@@ -1101,8 +1101,8 @@
         });
 
 
-        function timeZoneInSession(ClientTimeZoneValue, ClientDateTimeValue) {           
-            var param = "{'clientTimeZone': '" + ClientTimeZoneValue + "','clientDateTime':'" + ClientDateTimeValue + "'}";
+        function timeZoneInSession(ClientTimeZoneValue, ClientDateTimeValue, timezone) {           
+            var param = "{'clientTimeZone': '" + ClientTimeZoneValue + "','clientDateTime':'" + ClientDateTimeValue + "','otherTimeZone':'" + timezone + "'}";
             try {
                 $.ajax({
                     type: "POST",
@@ -1122,9 +1122,17 @@
         }
 
         function setTimezoneCookie() {
-            var dt = new Date();               
-            timeZoneInSession(dt.getTimezoneOffset(), dt.toString());
-         }
+            var dt = new Date(); 
+            var timezone = '';
+
+            //Getting client time zone as per IANA
+            //Reference--https://timeapi.io/documentation/iana-timezones
+            if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
+                timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            }
+
+            timeZoneInSession(dt.getTimezoneOffset(), dt.toString(), timezone);
+        }        
 
         function showProgressModal() {
             $("#progress-modal").modal({ backdrop: 'static', keyboard: false });

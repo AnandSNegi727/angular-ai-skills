@@ -42,8 +42,23 @@
 
         function setTimezoneCookie() {
             var dt = new Date();
+
             document.getElementById('<%= ClientTimeZone.ClientID %>').value = dt.getTimezoneOffset();
-            document.getElementById('<%= ClientDateTime.ClientID %>').value = dt.toString();
+            document.getElementById('<%= ClientDateTime.ClientID %>').value = dt.toString();      
+            
+            getOtherTimeZone();
+        }
+
+        function getOtherTimeZone()
+        {
+            //Getting client time zone as per IANA
+            //Reference--https://timeapi.io/documentation/iana-timezones
+            if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {                
+                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;              
+                if (tz != undefined && tz != null) {                    
+                    document.getElementById('<%= ClientTimeZoneIana.ClientID %>').value = tz;                    
+                    }
+                }
         }
 
     </script>
@@ -275,6 +290,7 @@
                                     <asp:HiddenField ID="hidnWaitPeriod" runat="server" />
                                     <asp:HiddenField ID="ClientTimeZone" runat="server" />
                                     <asp:HiddenField ID="ClientDateTime" runat="server" />
+                                    <asp:HiddenField ID="ClientTimeZoneIana" runat="server" />
                                 </div>
                             </div>
                         </div>

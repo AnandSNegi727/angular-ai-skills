@@ -1,7 +1,6 @@
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.System.Common;
 using ATI.Loyalty.Common.Business.System.Configuration;
-using ATI.Loyalty.Common.Data.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.BusinessObjects.NetworkSubnet;
 using ATI.Loyalty.WebApp.App_Constants;
@@ -46,7 +45,8 @@ namespace ATI.Loyalty.WebApp
 
         private long SessionId = 0;
         private string DomainValue = string.Empty;
-        private bool IsIDSLoginEnabled = WebAppPageHelper.IsIDSLoginEnabled();
+        private string windowsTimeZone = string.Empty;
+        private bool IsIDSLoginEnabled = WebAppPageHelper.IsIDSLoginEnabled();     
 
         #endregion Variables
 
@@ -71,7 +71,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     ViewState[PASSWORD_VISIBILITY] = 0;
                     Session[AUTHORIZATION_SESSION_KEY] = null;
-                    Session[USERNAME] = null;
+                    Session[USERNAME] = null;                  
+
 
                     #region populate domains
 
@@ -130,7 +131,7 @@ namespace ATI.Loyalty.WebApp
             }
             ConfigInfo objConfigInfo = StaticGlobalInfo.objConfigInfo;
             hidnWaitPeriod.Value = objConfigInfo.MSGEXPPERIOD.ToString();
-            lblError.Text = string.Empty;
+            lblError.Text = string.Empty;           
         }
 
         #endregion Page Load
@@ -427,7 +428,6 @@ namespace ATI.Loyalty.WebApp
         /// <returns></returns>
         private bool GetActiveDirectoryUsers(UserSessionInfo objUserSessionInfo)
         {
-
             string adsgroup = null;
             string AdGroupSites = string.Empty;
             string LoginName = string.Empty;
@@ -473,7 +473,12 @@ namespace ATI.Loyalty.WebApp
                     double timeZoneOffset = 0;
                     Double.TryParse(ClientTimeZone.Value, out timeZoneOffset);
                     TimeZoneInfo tmZoneInfo = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(ClientDateTime.Value, -timeZoneOffset);
-                    Session["TimeZone"] = tmZoneInfo.StandardName;
+
+                    string ianaTimeZone = ClientTimeZoneIana.Value;
+
+                    windowsTimeZone = WebAppPageHelper.ClientBrowserTimeZoneMapperWithWindowsId(ianaTimeZone);
+
+                    Session["TimeZone"] = string.IsNullOrWhiteSpace(windowsTimeZone) ? tmZoneInfo.StandardName : windowsTimeZone;
                     Session["TimeOffset"] = tmZoneInfo.BaseUtcOffset;
 
                     ConfigInfo objPropConfigInfo = StaticGlobalInfo.objConfigInfo;
@@ -1131,7 +1136,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     lblError.Text = "You don't have privileges to login";
                     ViewState[AUTHORIZATION_SESSION_KEY] = string.Empty;
-                    ErrorLoggerDAL.ErrorLog("IDS-GetActiveDirectoryUsers", "GetActiveDirectoryGroupsFromOAuth","No UserGroups returned");
+                    ErrorLoggerDAL.ErrorLog("IDS-GetActiveDirectoryUsers", "GetActiveDirectoryGroupsFromOAuth", "No UserGroups returned");
                 }
                 else if (lstActiveDirGrpInfo.Count > 0)
                 {
@@ -1281,7 +1286,7 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 var domain = result.Identity.Claims.Where(x => x.Type == "domain_name").FirstOrDefault()?.Value;
-                
+
                 var accessTokenClaim = result.Properties.Dictionary
                 .FirstOrDefault(x => x.Key == "access_token");
                 if (accessTokenClaim.Value != null)
@@ -1295,7 +1300,7 @@ namespace ATI.Loyalty.WebApp
                     LoginManager objLoginManager = new LoginManager();
                     UserLoginDataStore details = objLoginManager.GetLoginDetails(null, username);
                     domain = details.Domain;
-                }                
+                }
 
                 SetCookies();
                 GetUsers(username, result.Identity.Claims, domain);
@@ -1365,7 +1370,9 @@ namespace ATI.Loyalty.WebApp
                     Context.ApplicationInstance.CompleteRequest();
                 }
             }
-        }
+        }  
+
+
         #endregion
     }
 }

@@ -665,5 +665,21 @@ namespace ATI.Loyalty.WebApp.Utils
             Loyalty.Common.Shared.LoggingManager.WriteDebug(string.Format("For adjustment, adgroupid {0}, bucketId {1}, bucketviewid {2}, defaultbucketViewId {3}", adGroupIdHavingMaxLimit, bucketId, bucketViewId, defaultbucketView.Id));
             return adGroupIdHavingMaxLimit;
         }
+        public static string ClientBrowserTimeZoneMapperWithWindowsId(string clientBrowserTimeZone)
+        {
+            string result=string.Empty;         
+
+            //Can add more timezone if required
+            switch (clientBrowserTimeZone)
+            {               
+                case AppConstants.IANAARIZONATIMEZONE:
+                    result = AppConstants.WINDOWSTIMEZONEID;
+                    break;                    
+                default:
+                    break;
+            }
+
+            return result;
+        }
     }
 }
