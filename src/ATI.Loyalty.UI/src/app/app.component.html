@@ -1,15 +1,16 @@
 <section class="at-container-fluid">
-  <at-shell>
-  <at-sidenav
-      class="at-sidenav"
-      [config]="sideNavConfig"
-      (handleChanges)="handleSidenavEvents($event)"></at-sidenav>
+  <at-shell *ngIf="showSideNav">
+    <at-sidenav
+                class="at-sidenav"
+                [config]="sideNavConfig"
+                (handleChanges)="handleSidenavEvents($event)"></at-sidenav>
     <at-header
-      [config]="headerConfig"
-      (handleChanges)="handleHeaderEvents($event)">
+               [config]="headerConfig"
+               (handleChanges)="handleHeaderEvents($event)">
     </at-header>
     <section class="at-main-content">
       <router-outlet></router-outlet>
     </section>
   </at-shell>
+  <router-outlet *ngIf="!showSideNav"></router-outlet>
 </section>

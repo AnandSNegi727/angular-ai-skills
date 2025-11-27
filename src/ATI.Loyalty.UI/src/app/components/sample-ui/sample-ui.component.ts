@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import { ExcelService } from 'src/app/services/excel.service';
 import { lastValueFrom } from 'rxjs';
@@ -24,7 +24,8 @@ import { CompslipComponent } from '../compslip/compslip.component';
 @Component({
   selector: 'app-sample-ui',
   templateUrl: './sample-ui.component.html',
-  styleUrls: ['./sample-ui.component.css']
+  styleUrls: ['./sample-ui.component.css'],
+  encapsulation: ViewEncapsulation.None
 })
 export class SampleUiComponent {
 closecompslippreview() {
@@ -55,6 +56,7 @@ previewcompslip() {
   exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
   loggedinusername:string|undefined;
   isExportDone: boolean = false;
+  activeTab: 'Export' | 'Import' = 'Export';
   constructor(public excelService: ExcelService,
     private externalService: ExternalService,
     private snackbar: MatSnackBar, private httpClient: HttpClient,
@@ -152,18 +154,18 @@ previewcompslip() {
       }
       else {
         this.isExportDone = false;
-        this.SnackbarOpen(this.snackbar, 'Error occured!');
+        this.SnackbarOpen(this.snackbar, 'Error occured!','error-snackbar');
       }
     }
     else {
       this.isExportDone = false;
-      this.SnackbarOpen(this.snackbar, 'Please select Configuration');
+      this.SnackbarOpen(this.snackbar, 'Please select Configuration', 'error-snackbar');
     }
   }
 
   ImportData(): void {
     if (this.UploadedFileData.length == 0) {
-      this.SnackbarOpen(this.snackbar, 'Please choose file to import');
+      this.SnackbarOpen(this.snackbar, 'Please choose file to import', 'error-snackbar');
     }
     else {
       this.excelService.showloader = true;
@@ -233,7 +235,7 @@ previewcompslip() {
           this.UploadedFileData.push({ 'Data': jsonData, 'Order': this.GetOrderFromData(sname), 'SheetName': sname });
         }
         catch (error: any) {
-          this.SnackbarOpen(this.snackbar, error);
+          this.SnackbarOpen(this.snackbar, error, 'error-snackbar');
           this.excelService.isFileUploading.next(false);
         }
       });
@@ -293,8 +295,8 @@ previewcompslip() {
     }
   }
 
-  private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string) {
-    this.exhelper.SnackbarOpen(snbar, snbarMessage);
+  private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string, cssclassname: string = 'custom-snackbar') {
+    this.exhelper.SnackbarOpen(snbar, snbarMessage, cssclassname);
   }
 
   getUploadedFile(value: any) {

@@ -1,6 +1,6 @@
 import { ILauncherCard } from '@aristocrat/components/molecules/card';
 import { ISideNavConfig } from '@aristocrat/components/organisms/shell/sidenav';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { IFooter } from '@aristocrat/components/organisms/shell/footer/src/footer.component';
 import { SnackbarService } from '@aristocrat/components/services/snackbar';
 import { ATStorageService } from '@aristocrat/components/services/storage';
@@ -11,6 +11,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '@aristocrat/components/auth';
 import { environment } from 'src/environments/environment';
+import { filter } from 'rxjs';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -19,6 +20,7 @@ import { environment } from 'src/environments/environment';
 export class AppComponent { headerConfig!: IHeaderConfig;
     footerConfig!: IFooter;
     sideNavConfig!: ISideNavConfig;
+    showSideNav: boolean = true;
 
      constructor(
        private translate: TranslateService,
@@ -27,7 +29,19 @@ export class AppComponent { headerConfig!: IHeaderConfig;
        private snackbar: SnackbarService,
        private router: Router,
        private authService: AuthService
-     ) {}
+     ) {
+       this.router.events
+         .pipe(
+           filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+         )
+         .subscribe((event) => {
+           const hiddenRoutes = ['/updateconfiguration'];
+           if (hiddenRoutes.includes(event.urlAfterRedirects))
+             this.showSideNav = false;
+           else
+             this.showSideNav = true;
+         });
+}
 
      ngOnInit(): void {
        this.translate.get('global').subscribe((res: any) => {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -8,7 +8,8 @@ import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper'
 @Component({
   selector: 'app-excel-uploader',
   templateUrl: './excel-uploader.component.html',
-  styleUrls: ['./excel-uploader.component.css']
+  styleUrls: ['./excel-uploader.component.css'],
+  encapsulation: ViewEncapsulation.None
 })
 export class ExcelUploaderComponent {
   @Input() isMobileView: boolean = false;
@@ -48,8 +49,8 @@ export class ExcelUploaderComponent {
     }
   }
 
-  private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string) {
-    this.exhelper.SnackbarOpen(snbar, snbarMessage);
+  private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string, cssclassname: string = 'custom-snackbar') {
+    this.exhelper.SnackbarOpen(snbar, snbarMessage, cssclassname);
   }
 
   onDragOver(event: any): void {
@@ -82,7 +83,7 @@ export class ExcelUploaderComponent {
       this.uploadedFile.emit(data);
     }
     else {
-      this.SnackbarOpen(this.snackbar, 'Please select only xlsx file');
+      this.SnackbarOpen(this.snackbar, 'Please select only xlsx file', 'error-snackbar');
       this.selectedFileName = "";
       this.excelService.isFileUploading.next(false);
     }
