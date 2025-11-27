@@ -1,8 +1,10 @@
-using BUSINESS.DAL;
-using Entity;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
+using BUSINESS.DAL;
+using Entity;
 using Infragistics.Web.UI.GridControls;
 using System;
 using System.Collections.Generic;
@@ -13,11 +15,12 @@ using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.UserControls;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
-    public partial class ucViewEventSchedule : System.Web.UI.UserControl
+    public partial class ucViewEventSchedule : BaseUserControl
     {
 
         EventManagementDal awardDAL = new EventManagementDal();
@@ -41,6 +44,16 @@ namespace ATI.Loyalty.WebApp.Event_Management
         {
             get { return (long)ViewState["EventID"]; }
             set { ViewState["EventID"] = value; }
+        }
+        public long PickedUpCount
+        {
+            get { return (long)ViewState["PickedUpCount"]; }
+            set { ViewState["PickedUpCount"] = value; }
+        }
+        public long EventScheduleBlockID
+        {
+            get { return (long)ViewState["EventScheduleBlockID"]; }
+            set { ViewState["EventScheduleBlockID"] = value; }
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -95,7 +108,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
             ddlEventType.DataTextField = "EventTypeName";
             ddlEventType.DataValueField = "EventTypeID";
             ddlEventType.DataBind();
-        }        
+        }
 
         public void PopulateEventScheduleData(long? EventScheduleId)
         {
@@ -294,7 +307,23 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         protected void imgbtnDelete_Command(object sender, CommandEventArgs e)
         {
-            new EventManagementDal().UpdateEventScheduleBlock(new EventSheduleBlock { EventScheduleBlockID = Convert.ToInt64(e.CommandArgument), Active = false });
+
+
+            if (PickedUpCount > 0)
+            {
+                //do not allow to delete
+                string message = Globalize("PickedUpAlert");   //"The Event Block cannot be deleted because some tickets have already been pickedUp.";
+                string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, GlobalResourceKeys.ALERT_KEY, message);
+
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
+            }
+            else
+            {
+                new EventManagementDal().UpdateEventScheduleBlock(new EventSheduleBlock { EventScheduleBlockID = Convert.ToInt64(e.CommandArgument), Active = false });
+
+            }
+
+
             long ScheduleID = Convert.ToInt64(hdnScheduleId.Value);
             bool visibility = true;
             if (_objGroupPermission != null)
@@ -303,6 +332,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                     visibility = false;
                 else visibility = true;
             }
+
             PopulateGridData(ScheduleID, visibility);
         }
 
@@ -336,10 +366,14 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         protected void whdgViewEventScheduleGrid_CellSelectionChanged(object sender, Infragistics.Web.UI.GridControls.SelectedCellEventArgs e)
         {
+
             try
             {
                 if (e.CurrentSelectedCells.Count > 0 && e.CurrentSelectedCells[0] != null)
                 {
+                    HiddenField hdnPickedUpCount = e.CurrentSelectedCells[0].Row.Items[9].FindControl("hdnPickedUpCount") as HiddenField;
+                    PickedUpCount = Convert.ToInt64(hdnPickedUpCount.Value);
+
                     if (e.CurrentSelectedCells[0].Column.Key != "EditChild")
                     {
                         if (e.CurrentSelectedCells[0].Column.Key == "BlockName")
@@ -360,5 +394,45 @@ namespace ATI.Loyalty.WebApp.Event_Management
             }
         }
 
+        protected void imgbtnDelete_Click(object sender, ImageClickEventArgs e)
+        {
+            var btn = (ImageButton)sender;
+            string header = Globalize("CONFIRMATION");
+            EventScheduleBlockID = Convert.ToInt64(btn.CommandArgument);
+            lblConfirmMessage1.Text = Globalize("CONFIRM_DELETE");
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowConfirmPopup", "ShowConfirmPopup('" + header.ToUpper() + "');", true);
+            upAlertPopup.Update();
+        }
+
+        protected void btnOK_Click(object sender, EventArgs e)
+        {
+
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "CloseConfirmPopup", "CloseConfirmPopup();", true);
+
+            if (PickedUpCount > 0) // todo also i need here if the start date is 
+            {
+                //do not allow to delete          
+                string message = Globalize("PickedUpAlert");   
+                string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, GlobalResourceKeys.ALERT_KEY, message);
+
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
+            }
+            else
+            {
+                new EventManagementDal().UpdateEventScheduleBlock(new EventSheduleBlock { EventScheduleBlockID = Convert.ToInt64(EventScheduleBlockID), Active = false }); //todo
+
+                long ScheduleID = Convert.ToInt64(hdnScheduleId.Value);
+                bool visibility = true;
+                if (_objGroupPermission != null)
+                {
+                    if (!_objGroupPermission.EBM_DELETEBLOCK)
+                        visibility = false;
+                    else visibility = true;
+                }
+
+                PopulateGridData(ScheduleID, visibility);
+
+            }
+        }
     }
 }

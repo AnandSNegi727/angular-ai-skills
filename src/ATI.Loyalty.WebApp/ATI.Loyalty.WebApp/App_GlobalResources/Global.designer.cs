@@ -322,11 +322,29 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to CONFIRMATION.
+        /// </summary>
+        internal static string CONFIRMATION {
+            get {
+                return ResourceManager.GetString("CONFIRMATION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Confirmation.
         /// </summary>
         internal static string ConfirmPopupHeader {
             get {
                 return ResourceManager.GetString("ConfirmPopupHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure, you want to delete?.
+        /// </summary>
+        internal static string CONFIRM_DELETE {
+            get {
+                return ResourceManager.GetString("CONFIRM_DELETE", resourceCulture);
             }
         }
         
@@ -849,6 +867,15 @@ namespace Resources {
         internal static string PaymentMapping {
             get {
                 return ResourceManager.GetString("PaymentMapping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Event Block cannot be deleted because some tickets have already been pickedUp..
+        /// </summary>
+        internal static string PickedUpAlert {
+            get {
+                return ResourceManager.GetString("PickedUpAlert", resourceCulture);
             }
         }
         
