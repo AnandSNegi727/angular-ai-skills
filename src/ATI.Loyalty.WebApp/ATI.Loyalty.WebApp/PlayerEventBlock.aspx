@@ -147,7 +147,7 @@
 
                                                 <div class="row form-group">
                                                     <div class="col col-md">
-                                                        <ig:WebDataGrid ID="eventBlockGrid" StyleSetName="Default" runat="server" Width="100%"
+                                                        <ig:WebDataGrid ID="eventBlockGrid" StyleSetName="Default" runat="server" Width="100%" OnPageIndexChanged="eventBlockGrid_OnPageIndexChanged"
                                                             Height="350px" InitialDataBindDepth="-1" DataKeyFields="BlockAllocationID" key="BlockAllocationID" AutoGenerateBands="False" EnableAjax="false"
                                                             AutoGenerateColumns="False" Border="0" CellPadding="0" EnableDataViewState="True" OnDataFiltering="eventBlockGrid_DataFiltering"
                                                             OnRowSelectionChanged="eventBlockGrid_RowSelectionChanged">
