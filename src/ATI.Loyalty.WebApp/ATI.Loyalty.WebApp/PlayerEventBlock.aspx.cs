@@ -240,8 +240,6 @@ namespace ATI.Loyalty.WebApp
             {
                 var lstBlocks = EventBlockViewState = _objEventBlock.GetEventBlocks(playerId, ConcatenateCheckBoxItems());
                 Session["PlayerId"] = playerId;
-
-                eventBlockGrid.ClearDataSource();
                 eventBlockGrid.DataSource = lstBlocks;
                 eventBlockGrid.DataBind();
             }
@@ -385,6 +383,10 @@ namespace ATI.Loyalty.WebApp
         protected void grdActiveEventSchedules_OnPageIndexChanged(object sender, PagingEventArgs e)
         {
             BindGridSchedules(_playerId);
+        }
+        protected void eventBlockGrid_OnPageIndexChanged(object sender, PagingEventArgs e)
+        {
+            BindGrid(_playerId);
         }
 
         protected void grdActiveEventSchedules_DataFiltering(object sender, FilteringEventArgs e)
