@@ -155,7 +155,7 @@ namespace Lookup.UserControls
                         {
                             LoggingManager.LogEvent(LogLevel.Info,
                                 "User = " + Environment.UserName + ", Date/Time of Redemption = " + DateTime.Now +
-                                ", Location = " + Environment.MachineName + ", Document ID = " + txtDocumentId.Text +
+                                ", Location = " + _out.OutletName + ", Document ID = " + txtDocumentId.Text +
                                 ", Redeemption By = " + (isScanned ? "Scanned" : "Manual") + ", Redeemption Response = " +
                                 _out.ResponseMessage);
                             SetMessge(Convert.ToString(_out.ResponseCode), _out.ResponseMessage);
@@ -225,11 +225,11 @@ namespace Lookup.UserControls
                         if (one.errorCode != null)
                         {
                             errorCode = -1;
-                            LoggingManager.LogEvent(LogLevel.Info, "User = " + Environment.UserName + ", Date/Time of Redemption = " + DateTime.Now + ", Location = " + Environment.MachineName + ", Document ID = " + txtDocumentId.Text + ", Redeemption By = " + redeemptionType + ", Redeemption Response = " + one.errorText);
+                            LoggingManager.LogEvent(LogLevel.Info, "User = " + Environment.UserName + ", Date/Time of Redemption = " + DateTime.Now + ", Location = " + entity.OutletName + ", Document ID = " + txtDocumentId.Text + ", Redeemption By = " + redeemptionType + ", Redeemption Response = " + one.errorText);
                         }
                         else
                         {
-                            LoggingManager.LogEvent(LogLevel.Info, "User = " + Environment.UserName + ", Date/Time of Redemption = " + DateTime.Now + ", Location = " + Environment.MachineName + ", Document ID = " + txtDocumentId.Text + ", Redeemption By = " + redeemptionType + ", Redeemption Response = Success");
+                            LoggingManager.LogEvent(LogLevel.Info, "User = " + Environment.UserName + ", Date/Time of Redemption = " + DateTime.Now + ", Location = " + entity.OutletName + ", Document ID = " + txtDocumentId.Text + ", Redeemption By = " + redeemptionType + ", Redeemption Response = Success");
                             one.errorText = RedeemMessage;
                         }
 
