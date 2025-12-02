@@ -192,7 +192,7 @@ namespace ATI.Loyalty.WebApp
 			int.TryParse(cmbBucketView.SelectedValue, out bucketViewId);
 			decimal maxAdjustment;
 			decimal.TryParse(txtMaxAdjustment.Text, out maxAdjustment);
-			if (maxAdjustment <= 0)
+			if (maxAdjustment < 0)
 			{
 				lblMessageAdjustmentLimit.Text = "Max Adjustment is invalid";
 				return;
