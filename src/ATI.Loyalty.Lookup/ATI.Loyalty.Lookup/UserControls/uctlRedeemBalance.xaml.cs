@@ -126,7 +126,7 @@ namespace Lookup.UserControls
                     if (_out != null && _out.ResponseMessage != null)
                     {
                         _out.ResponseMessage = _out.ResponseMessage.Replace("\\n", "\n");
-                        _out.ResponseMessage = _out.ResponseMessage.Replace("<Location>", Environment.MachineName);
+                        _out.ResponseMessage = _out.ResponseMessage.Replace("<Location>", _out.OutletName);
                         _out.ResponseMessage = _out.ResponseMessage.Replace("<LOCATIONDATETIME>",
                             DateTime.Now.ToString("MMMM dd, yyyy hh:mm:ss"));
                     }
@@ -209,8 +209,8 @@ namespace Lookup.UserControls
                             offerDesc = entity.OfferDescription,
                             offerExpDate = entity.ExpirationDate,
                             offerGross = Convert.ToInt64(entity.Amount) * 100000,
-                            offerLocId = Environment.MachineName,
-                            offerMemo = string.Format("Redeeemed at {0}", Environment.MachineName),
+                            offerLocId = entity.OutletName,
+                            offerMemo = string.Format("Redeeemed at {0}", entity.OutletName),
                             offerName = entity.OfferName,
                             offerQuantity = entity.Quantity,
                             offerStatus = "settled",
