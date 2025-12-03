@@ -72,6 +72,7 @@ function NewAuthentication(overridetypeid, showpassword, showreason, showcomment
         case OverRideType.Linkplayer:
             document.getElementById('ddlLinkReason').style.display = "block";
             document.getElementById('ddlLinkReason').selectedIndex = 0;
+            break;
         case OverRideType.Unlinkplayer:
             document.getElementById('ddlUnLinkReason').style.display = "block";
             document.getElementById('ddlUnLinkReason').selectedIndex = 0;
