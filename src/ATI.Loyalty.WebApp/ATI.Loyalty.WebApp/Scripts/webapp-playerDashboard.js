@@ -35,6 +35,7 @@ function NewAuthentication(overridetypeid, showpassword, showreason, showcomment
     //parent.mask.style.display = 'None';
     launchWindow2('#divAuthorize');
     document.getElementById('ddlLinkReason').style.display = "none";
+    document.getElementById('ddlUnLinkReason').style.display = "none";
     document.getElementById('ddlTierReason').style.display = "none";
     document.getElementById('ddlAdjustChoiceCredit').style.display = "none";
     document.getElementById('ddlAdjustGift').style.display = "none";
@@ -80,9 +81,11 @@ function NewAuthentication(overridetypeid, showpassword, showreason, showcomment
             document.getElementById('ddlTierReason').selectedIndex = 0;
             break;
         case OverRideType.Linkplayer:
-        case OverRideType.Unlinkplayer:
             document.getElementById('ddlLinkReason').style.display = "block";
             document.getElementById('ddlLinkReason').selectedIndex = 0;
+        case OverRideType.Unlinkplayer:
+            document.getElementById('ddlUnLinkReason').style.display = "block";
+            document.getElementById('ddlUnLinkReason').selectedIndex = 0;
             break;
         case OverRideType.AdjustEntries:
             document.getElementById('ddlAdjustEntriesReason').style.display = "block";
@@ -132,6 +135,7 @@ function showSecAuthorizeModalPopup(overridetypeid, showpassword, showreason, sh
     document.getElementById('hdnOverrideTypeID').value = overridetypeid;
 
     document.getElementById('ddlLinkReason').style.display = "none";
+    document.getElementById('ddlUnLinkReason').style.display = "none";
     document.getElementById('ddlTierReason').style.display = "none";
     document.getElementById('ddlAdjustChoiceCredit').style.display = "none";
     document.getElementById('ddlAdjustGift').style.display = "none";
@@ -179,9 +183,11 @@ function showSecAuthorizeModalPopup(overridetypeid, showpassword, showreason, sh
             document.getElementById('ddlTierReason').selectedIndex = 0;
             break;
         case OverRideType.Linkplayer:
-        case OverRideType.Unlinkplayer:
             document.getElementById('ddlLinkReason').style.display = "block";
             document.getElementById('ddlLinkReason').selectedIndex = 0;
+        case OverRideType.Unlinkplayer:
+            document.getElementById('ddlUnLinkReason').style.display = "block";
+            document.getElementById('ddlUnLinkReason').selectedIndex = 0;
             break;
         case OverRideType.AdjustEntries:
             document.getElementById('ddlAdjustEntriesReason').style.display = "block";
