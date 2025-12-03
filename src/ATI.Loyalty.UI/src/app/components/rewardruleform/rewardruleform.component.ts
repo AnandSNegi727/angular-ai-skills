@@ -179,8 +179,6 @@ export class RewardruleformComponent implements OnInit {
   isload: boolean=false;
   showLoader: boolean=false;
   isStepperClick:boolean|undefined=undefined;
-  rewardRuleStartDateTime:string='';
-  rewardRuleEndDateTime:string='';
   constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, 
     private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper,private externalService: ExternalService,public authService: AuthService) {
   }
@@ -724,6 +722,7 @@ export class RewardruleformComponent implements OnInit {
 
   saveRewardRule(isFromCancelButton: boolean = false) {
     var rewardRuleObj: RewardRule = {} as RewardRule;
+
     var activationSchedule: ActivationSchedule[] = [] as ActivationSchedule[];
     this.activationSchedule.controls.forEach(x => {
       if (x.get("isActive")?.value) {
@@ -814,7 +813,7 @@ export class RewardruleformComponent implements OnInit {
           if (isFromCancelButton)
             this.router.navigate(['/rewardrulelist']);
           else
-              this.saveOverview.emit(res?.result?.single[0]?.right);
+            this.saveOverview.emit(res?.result?.single[0]?.right);
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
@@ -966,16 +965,6 @@ export class RewardruleformComponent implements OnInit {
       const endDate = `${this.datePipe.transform(this.rewardRuleOverviewForm.get('rewardRuleEndDate')?.value, 'YYYY-MM-dd')}T${this.rewardRuleOverviewForm.get('rewardRuleEndTime')?.value}`;
       let isEditMode:boolean=this.rewardRuleService.isEditOrCopyModeEnable();
 
-      let isResetRequired:boolean=false;
-
-      if ((this.rewardRuleStartDateTime != '' && this.getDateAndTimePart(this.rewardRuleStartDateTime).formattedDate != this.getDateAndTimePart(startDate).formattedDate)
-        || (this.rewardRuleEndDateTime != '' && this.getDateAndTimePart(this.rewardRuleEndDateTime).formattedDate != this.getDateAndTimePart(endDate).formattedDate)) {
-        isResetRequired = true;       
-      }
-
-       this.rewardRuleStartDateTime = startDate;
-       this.rewardRuleEndDateTime = endDate;     
-
       if (!startDate || !endDate) {
         return;
       }
@@ -991,21 +980,18 @@ export class RewardruleformComponent implements OnInit {
       const weekDays = this.rewardRuleOverviewForm.get('activationSchedule') as FormArray;
       weekDays.controls.forEach((dayGroup: AbstractControl) => {
         const weekdayName = dayGroup.get('day')?.value;
-        const activeDays = dayGroup.get('isActive')?.value;
-        const disableActive = dayGroup.get('isDisable')?.value;
-        
         const weekdayIndex = this.getWeekdayIndex(weekdayName);
 
         if (daysInRange.has(weekdayIndex)) {
           dayGroup.get('isDisable')?.setValue(false);
 
-          if (activeDays == false && disableActive == false && !isResetRequired) {
+          if (dayGroup.get('isActive')?.value == false && isEditMode && ((startDate + ':00') != this.editResponseData.rewardRuleStartDateTime || (endDate + ':00') != this.editResponseData.rewardRuleEndDateTime)) {
             dayGroup.get('isActive')?.setValue(false);
           }
           else {
             dayGroup.get('isActive')?.setValue(true);
           }
-
+          
           if (this.rewardRuleOverviewForm.get('isAddDayWiseSchedule')?.value) {
             dayGroup.get('startTime')?.setValue(dayGroup.get('startTime')?.value == "" ? "00:00" : dayGroup.get('startTime')?.value);
             dayGroup.get('endTime')?.setValue(dayGroup.get('endTime')?.value == "" ? "23:59" : dayGroup.get('endTime')?.value);
