@@ -1045,12 +1045,12 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <returns>List&lt;ReasonCodeInfo&gt;.</returns>
         [OperationBehavior]
-        public List<ReasonCodeInfo> getLinkReasonCodes()
+        public List<ReasonCodeInfo> getLinkReasonCodes(string reasonType)
         {
             List<ReasonCodeInfo> objReasonCodeInfo = new List<ReasonCodeInfo>();
             try
             {
-                objReasonCodeInfo = ATILoyaltyLiteDataAccess.getLinkReasonCodes();
+                objReasonCodeInfo = ATILoyaltyLiteDataAccess.getLinkReasonCodes(reasonType);
 
             }
             catch (Exception ex)

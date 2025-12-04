@@ -298,7 +298,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// </summary>
         /// <returns></returns>
         [OperationContract]
-        List<ReasonCodeInfo> getLinkReasonCodes();
+        List<ReasonCodeInfo> getLinkReasonCodes(string reasonType);
 
         /// <summary>
         /// Gets the override reason codes.
