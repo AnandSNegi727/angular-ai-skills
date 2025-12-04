@@ -167,6 +167,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     LoggingManager.WriteInfo("Master GetProperty end");
                     BindInHouse();
+                    BindStates();
                     SetInputFocus();
 
                     SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
@@ -382,6 +383,30 @@ namespace ATI.Loyalty.WebApp
             ddlInHouse.Items.Insert(1, new ListItem("Yes", "Yes"));
             ddlInHouse.Items.Insert(2, new ListItem("No", "No"));
         }
+        private void BindStates()
+        {
+            DataSet ds = EnrollmentDAL.GetStateCodeList(null);
+            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+            {
+                BindDropDown(ddlstate, ds.Tables[0], "StateCode", "StateCodeDesc");
+            }
+        }
+        private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
+        {
+            try
+            {
+                drpObject.DataSource = dataBinder;
+                drpObject.DataTextField = text;
+                drpObject.DataValueField = value;
+                drpObject.DataBind();
+                var li = new ListItem("-- Select state --", "-1");
+                drpObject.Items.Insert(0, li);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+            }
+        }
         /// <summary>
         /// Sets the input focus.
         /// </summary>
@@ -424,7 +449,7 @@ namespace ATI.Loyalty.WebApp
             PName = txtPlayerId.Text.Trim();
 
             string playerCity = txtcity.Text.Trim();
-            string playerState = txtstate.Text.Trim();
+            string playerState = ddlstate.SelectedValue.Trim();
             string playerDob = txtdob.Text;
             string emailAddress = txtEmail.Text.Trim();
             string phoneNumber = txtPhone.Text.Trim();
@@ -436,7 +461,7 @@ namespace ATI.Loyalty.WebApp
 
             playerDob = txtdob.Text == "Birthday" ? string.Empty : txtdob.Text;
             playerCity = playerCity == "City" ? string.Empty : playerCity;
-            playerState = playerState == "State" ? string.Empty : playerState;
+            playerState = (playerState == "-1") ? string.Empty : playerState;
             playerDob = playerDob == "  /  /    " ? string.Empty : playerDob;
             emailAddress = emailAddress == "Email Address" ? string.Empty : emailAddress;
             phoneNumber = phoneNumber == "Phone Number" ? string.Empty : phoneNumber;
@@ -446,7 +471,6 @@ namespace ATI.Loyalty.WebApp
 
 
             txtcity.Text = playerCity;
-            txtstate.Text = playerState;
             txtdob.Text = playerDob;
 
             txtEmail.Text = emailAddress;
@@ -511,7 +535,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind start");
                         DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Trim(), txtcity.Text.Trim(),
-                        txtstate.Text.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(),
+                        playerState.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(),
                         ddlInHouse.SelectedValue, 100, clientTime, isArchivedAccount);
 
                         LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind end");
@@ -529,7 +553,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             else if (PName != "" ||
-                txtcity.Text != "" || txtstate.Text != "" || txtdob.Text != "  /  /    " || ddlProperty.SelectedValue != ZERO || txtEmail.Text != "" || txtPhone.Text != "" || ddlInHouse.SelectedValue != "-1")
+                txtcity.Text != "" || playerState.Trim() != "" || txtdob.Text != "  /  /    " || ddlProperty.SelectedValue != ZERO || txtEmail.Text != "" || txtPhone.Text != "" || ddlInHouse.SelectedValue != "-1")
             {
 
                 if (txtdob.Text != "  /  /    ")
@@ -581,7 +605,7 @@ namespace ATI.Loyalty.WebApp
 
                 LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind start");
                 DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Length == 1 ? null : PName, txtcity.Text.Trim(),
-                    txtstate.Text.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(), ddlInHouse.SelectedValue,
+                    playerState.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(), ddlInHouse.SelectedValue,
                     100, clientTime, isArchivedAccount);
 
                 LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind end");
@@ -1266,7 +1290,7 @@ namespace ATI.Loyalty.WebApp
             else if (playerInfoSet.Tables[0].Rows.Count > 1)
             {
                 Session["PlayerSearchSessionData"] = playerInfoSet;
-                string strval = "," + playerName + "," + playerName + "," + playerName + "," + txtcity.Text + "," + txtstate.Text + "," + Convert.ToString(DateTime.MinValue) + "," + ddlProperty.SelectedValue;
+                string strval = "," + playerName + "," + playerName + "," + playerName + "," + txtcity.Text + "," + ((ddlstate.SelectedValue == "-1") ? String.Empty : ddlstate.SelectedValue) + "," + Convert.ToString(DateTime.MinValue) + "," + ddlProperty.SelectedValue;
                 Response.Redirect("SearchPlayer.aspx?Searchvalues=" + strval);
 
             }
