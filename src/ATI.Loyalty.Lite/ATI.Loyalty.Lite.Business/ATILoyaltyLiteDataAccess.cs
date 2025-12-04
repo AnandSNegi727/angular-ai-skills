@@ -3629,14 +3629,14 @@ namespace ATI.Loyalty.Lite.Business
         /// <returns>
         /// List&lt;ReasonCodeInfo&gt;.
         /// </returns>
-        public static List<ReasonCodeInfo> getLinkReasonCodes()
+        public static List<ReasonCodeInfo> getLinkReasonCodes(string reasonType)
         {
             List<ReasonCodeInfo> objLinkRsn = new List<ReasonCodeInfo>();
             try
             {
                 HALo.SideCar.Business.SideCarTableAdapters.LinkedPlayerReason_GetTableAdapter objLrsn = new HALo.SideCar.Business.SideCarTableAdapters.LinkedPlayerReason_GetTableAdapter();
                 SideCar.LinkedPlayerReason_GetDataTable objTble = new SideCar.LinkedPlayerReason_GetDataTable();
-                objLrsn.Fill(objTble);
+                objLrsn.Fill(objTble, reasonType);
                 foreach (var item in objTble)
                 {
 

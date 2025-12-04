@@ -2075,12 +2075,13 @@ namespace ATI.Loyalty.WebApp.Business
         /// Gets the link reason lookup.
         /// </summary>
         /// <returns></returns>
-        public static DataSet GetLinkReasonLookup()
+        public static DataSet GetLinkUnlinkReasonLookup(string linkOrUnlink)
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_LinkedPlayerReason_Get");
+            db.AddInParameter(dbCommand, "@ReasonType", DbType.String, linkOrUnlink);
             try
             {
                 ds = db.ExecuteDataSet(dbCommand);

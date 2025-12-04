@@ -90,6 +90,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         private AccessControlManager _accessControlManager = new AccessControlManager();
 
         private string _action = string.Empty;
+        private string linkOrUnlink=string.Empty;
         private long SessionId = 0;
         private bool _archived = false;
         private bool isChargelessCompPermission = false;
@@ -333,7 +334,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 BindddlTierReason();
                 LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlTierReason end and BindddlLinkReason start");
                 BindddlLinkReason();
-                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlLinkReason end and ShowAuthorizationPopup start");
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlLinkReason end and BindddlUnLinkReason start");
+                BindddlUnLinkReason();
+                LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu BindddlUnLinkReason end and ShowAuthorizationPopup start");
                 ShowAuthorizationPopup();
                 LoggingManager.WriteInfo("uc_PlayerDashBoardTopMenu ShowAuthorizationPopup end");
             }
@@ -686,6 +689,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             ddlAdjustChoiceCredit.SelectedIndex = -1;
             ddlAdjustGift.SelectedIndex = -1;
             ddlLinkReason.SelectedIndex = -1;
+            ddlUnLinkReason.SelectedIndex = -1;
             ddlTierReason.SelectedIndex = -1;
             ddlAdjustEntriesReason.SelectedIndex = -1;
             ddlPendingEarningReason.SelectedIndex = -1;
@@ -1028,6 +1032,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     ddlAdjustChoiceCredit.Style.Add("display", "none");
                     ddlAdjustBalance.Style.Add("display", "none");
                     ddlLinkReason.Style.Add("display", "none");
+                    ddlUnLinkReason.Style.Add("display", "none");
                     ddlTierReason.Style.Add("display", "none");
                     ddlExclusionReason.Style.Add("display", "none");
                     ddlAddExclusion.Style.Add("display", "none");
@@ -1082,8 +1087,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                             break;
 
                         case OverRideType.Linkplayer:
-                        case OverRideType.Unlinkplayer:
                             ddlLinkReason.Style.Add(DISPLAY, BLOCK);
+                            break;
+                        case OverRideType.Unlinkplayer:
+                            ddlUnLinkReason.Style.Add(DISPLAY, BLOCK);
                             break;
 
                         case OverRideType.Adjustplayertier:
@@ -1182,11 +1189,19 @@ namespace ATI.Loyalty.WebApp.UserControls
             ddlTierReason.DataBind();
             ddlTierReason.Items.Insert(0, new ListItem(SELECT_REASON, GlobalConstants.ZERO));
 
-            ddlLinkReason.DataSource = objPlayerManager.GetLinkReasonLookup();
+            linkOrUnlink = "Linked";
+            ddlLinkReason.DataSource = objPlayerManager.GetLinkUnlinkReasonLookup(linkOrUnlink);
             ddlLinkReason.DataTextField = "LinkPlayerReason";
             ddlLinkReason.DataValueField = REASON_ID;
             ddlLinkReason.DataBind();
             ddlLinkReason.Items.Insert(0, new ListItem(SELECT_REASON, GlobalConstants.ZERO));
+
+            linkOrUnlink = "UnLinked";
+            ddlUnLinkReason.DataSource = objPlayerManager.GetLinkUnlinkReasonLookup(linkOrUnlink);
+            ddlUnLinkReason.DataTextField = "LinkPlayerReason";
+            ddlUnLinkReason.DataValueField = REASON_ID;
+            ddlUnLinkReason.DataBind();
+            ddlUnLinkReason.Items.Insert(0, new ListItem(SELECT_REASON, GlobalConstants.ZERO));
 
             ddlAddExclusion.DataSource = objPlayerManager.GetOverrideReasons((long)OverRideType.AddConfigExclusion);
             ddlAddExclusion.DataTextField = OVERRIDE_REASON;
@@ -1264,11 +1279,32 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             try
             {
-                ddlLinkReason.DataSource = objPlayerManager.GetLinkReasonLookup();
+                linkOrUnlink = "Linked";
+                ddlLinkReason.DataSource = objPlayerManager.GetLinkUnlinkReasonLookup(linkOrUnlink);
                 ddlLinkReason.DataTextField = LINKPLAYER_REASON;
                 ddlLinkReason.DataValueField = REASON_ID;
                 ddlLinkReason.DataBind();
                 ddlLinkReason.Items.Insert(0, new ListItem(SELECT_REASON, GlobalConstants.ZERO));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        ///// <summary>
+        ///// Bindddls the UnLinkReason.
+        ///// </summary>
+        private void BindddlUnLinkReason()
+        {
+            try
+            {
+                linkOrUnlink = "UnLinked";
+                ddlUnLinkReason.DataSource = objPlayerManager.GetLinkUnlinkReasonLookup(linkOrUnlink);
+                ddlUnLinkReason.DataTextField = LINKPLAYER_REASON;
+                ddlUnLinkReason.DataValueField = REASON_ID;
+                ddlUnLinkReason.DataBind();
+                ddlUnLinkReason.Items.Insert(0, new ListItem(SELECT_REASON, GlobalConstants.ZERO));
             }
             catch (Exception ex)
             {
@@ -1865,8 +1901,10 @@ namespace ATI.Loyalty.WebApp.UserControls
                         return ddlTierReason.SelectedValue;
 
                     case OverRideType.Linkplayer:
-                    case OverRideType.Unlinkplayer:
                         return ddlLinkReason.SelectedValue;
+
+                    case OverRideType.Unlinkplayer:
+                        return ddlUnLinkReason.SelectedValue;
 
                     case OverRideType.AdjustAwarded:
                         return ddlAdjustEntriesReason.SelectedValue;

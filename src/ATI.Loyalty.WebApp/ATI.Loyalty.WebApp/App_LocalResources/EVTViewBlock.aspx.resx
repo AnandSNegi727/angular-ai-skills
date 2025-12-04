@@ -160,7 +160,7 @@
     <value>Change Status</value>
   </data>
   <data name="ClearInvtText" xml:space="preserve">
-    <value>Are you sure you want to clear the invitation list?</value>
+    <value>This will clear all players who have not picked up their tickets. Do you want to continue?</value>
   </data>
   <data name="drpBlockOverageValue1" xml:space="preserve">
     <value>%</value>
@@ -343,6 +343,9 @@
     <value>Summary Counts</value>
   </data>
   <data name="UpdateWaitStatusErrMsg" xml:space="preserve">
+    <value>Please select at least one Patron to change status.</value>
+  </data>
+  <data name="ClearPlayerErrMsg" xml:space="preserve">
     <value>Please select at least one Patron to change status.</value>
   </data>
   <data name="ViewBlockSuccessErrMsg" xml:space="preserve">

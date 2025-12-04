@@ -1742,12 +1742,12 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// List&lt;ReasonCodeInfo&gt;.
         /// </returns>
-        public List<ReasonCodeInfo> getLinkReasonCodes()
+        public List<ReasonCodeInfo> getLinkReasonCodes(string reasonType)
         {
             List<ReasonCodeInfo> objReasonCodeInfo = new List<ReasonCodeInfo>();
             try
             {
-                objReasonCodeInfo = ATILoyaltyLiteService.getLinkReasonCodes();
+                objReasonCodeInfo = ATILoyaltyLiteService.getLinkReasonCodes(reasonType);
                 logEvent(LogLevel.INFO, "Client Manager getLinkReasonCodes execution successful.");
             }
             catch (Exception ex)
