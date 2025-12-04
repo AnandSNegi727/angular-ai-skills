@@ -443,6 +443,13 @@ namespace ATI.Loyalty.WebApp
                 {
                     foreach (GridViewRow item in gridPatronDetailsgrid.Rows)
                     {
+                        DropDownList Status = (DropDownList)item.FindControl("ddlStatus");
+                        statusVal = (Status != null && Status.SelectedValue != "" && Status.SelectedValue != null) ? Convert.ToInt64(Status.SelectedValue) : 0;
+                        TextBox textbox = (TextBox)item.FindControl("txtAllocationCount");
+                        AllocationCountVal = (!String.IsNullOrEmpty(textbox.Text) && textbox != null) ? Convert.ToInt16(textbox.Text) : 0;
+                        HiddenField hdnEventScheduleID = (HiddenField)item.FindControl("hdnEventScheduleBlockID");
+                        Scheduleid = (!String.IsNullOrEmpty(hdnEventScheduleID.Value) && hdnEventScheduleID != null) ? Convert.ToInt64(hdnEventScheduleID.Value) : 0;
+
                         var objSessionInfo = new SessionInfo();
                         objSessionInfo = (SessionInfo)Session["UserSessionData"];
                         string strUserName = Convert.ToString(objSessionInfo.LoginName);
@@ -577,7 +584,7 @@ namespace ATI.Loyalty.WebApp
             DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "");
             objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null)
+            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null && dsOfferDetail.Tables[0].Rows.Count > 1)
             {
                 DataRow offer = dsOfferDetail.Tables[0].Rows[0];
                 if (SafeDataUtil.SafeBool(offer["IsPrivate"].ToString()) && !_objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
@@ -787,13 +794,13 @@ namespace ATI.Loyalty.WebApp
                         TextBox txtAllocationCount = (e.Row.FindControl("txtAllocationCount") as TextBox);
                         txtAllocationCount.Enabled = objGroupPermissionInfo.EVENTBLOCKEDIT_PATRONTICKETSTATUS;
                     }
-                    if (!IsBucketExpiredOrValid())
+                    /*if (!IsBucketExpiredOrValid())
                     {
                         lblerror.Text = "Associated bucket is not valid, Can't change the ticket staus.";
                         ddlstatus.Enabled = false;
                         btnSave.Enabled = false;
                         btnGuest.Enabled = false;
-                    }
+                    }*/
                 }
             }
         }
