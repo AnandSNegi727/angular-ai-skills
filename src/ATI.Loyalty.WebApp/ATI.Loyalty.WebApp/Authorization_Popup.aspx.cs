@@ -53,6 +53,8 @@ namespace ATI.Loyalty.WebApp
         private long playerID = 0;
 
         private string str_UniversalPlayerID = string.Empty;
+        
+        private string linkOrUnlink = string.Empty;
 
         /// <summary>
         /// The overridetype
@@ -111,6 +113,7 @@ namespace ATI.Loyalty.WebApp
             {
                 BindddlTierReason();
                 BindddlLinkReason();
+                BindddlUnLinkReason();
 
                 var overridereasonsDataSet = objPlayerManager.GetOverrideReasons(null);
                 var overridereasonsList = overridereasonsDataSet.Tables[0].AsEnumerable()
@@ -134,18 +137,6 @@ namespace ATI.Loyalty.WebApp
                 BindOverRideReasons(ddlDeleteExclusionReason, OverRideType.DeleteExclusion, overridereasonsList);
                 BindOverRideReasons(ddlIssueComp, OverRideType.IssueComp, overridereasonsList);
                 BindOverRideReasons(ddlBucketReason, OverRideType.BucketActivation, overridereasonsList);
-
-                ddlTierReason.DataSource = objPlayerManager.GetTierReasonLookup();
-                ddlTierReason.DataTextField = "TierReason";
-                ddlTierReason.DataValueField = "ID";
-                ddlTierReason.DataBind();
-                ddlTierReason.Items.Insert(0, new ListItem("Select Reason", "0"));
-
-                ddlLinkReason.DataSource = objPlayerManager.GetLinkReasonLookup();
-                ddlLinkReason.DataTextField = "LinkPlayerReason";
-                ddlLinkReason.DataValueField = "ID";
-                ddlLinkReason.DataBind();
-                ddlLinkReason.Items.Insert(0, new ListItem("Select Reason", "0"));
 
                 DisplayOverride();
             }
@@ -264,11 +255,32 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                ddlLinkReason.DataSource = objPlayerManager.GetLinkReasonLookup();
+                linkOrUnlink = "Linked";
+                ddlLinkReason.DataSource = objPlayerManager.GetLinkUnlinkReasonLookup(linkOrUnlink);
                 ddlLinkReason.DataTextField = LINKPLAYER_REASON;
                 ddlLinkReason.DataValueField = REASON_ID;
                 ddlLinkReason.DataBind();
                 ddlLinkReason.Items.Insert(0, new ListItem(SELECT_REASON, ZERO));
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(LINKPLAYER_REASON, "DashBoard", ex.Message);
+            }
+        }
+
+        ///// <summary>
+        ///// Bindddls the UnLinkReason.
+        ///// </summary>
+        private void BindddlUnLinkReason()
+        {
+            try
+            {
+                linkOrUnlink = "UnLinked";
+                ddlUnLinkReason.DataSource = objPlayerManager.GetLinkUnlinkReasonLookup(linkOrUnlink);
+                ddlUnLinkReason.DataTextField = LINKPLAYER_REASON;
+                ddlUnLinkReason.DataValueField = REASON_ID;
+                ddlUnLinkReason.DataBind();
+                ddlUnLinkReason.Items.Insert(0, new ListItem(SELECT_REASON, ZERO));
             }
             catch (Exception ex)
             {
@@ -311,6 +323,7 @@ namespace ATI.Loyalty.WebApp
                     ddlAdjustChoiceCredit.Style.Add("display", "none");
                     ddlAdjustBalance.Style.Add("display", "none");
                     ddlLinkReason.Style.Add("display", "none");
+                    ddlUnLinkReason.Style.Add("display", "none");
                     ddlTierReason.Style.Add("display", "none");
                     ddlExclusionReason.Style.Add("display", "none");
                     ddlAdjustEntriesReason.Style.Add("display", "none");
@@ -365,9 +378,12 @@ namespace ATI.Loyalty.WebApp
                             break;
 
                         case OverRideType.Linkplayer:
-                        case OverRideType.Unlinkplayer:
                             ddlLinkReason.Style.Add("display", "block");
                             ddlLinkReason.AddCssClass("searchable");
+                            break;
+                        case OverRideType.Unlinkplayer:
+                            ddlUnLinkReason.Style.Add("display", "block");
+                            ddlUnLinkReason.AddCssClass("searchable");
                             break;
 
                         case OverRideType.Adjustplayertier:
@@ -950,8 +966,9 @@ namespace ATI.Loyalty.WebApp
                         return ddlTierReason.SelectedValue;
 
                     case OverRideType.Linkplayer:
-                    case OverRideType.Unlinkplayer:
                         return ddlLinkReason.SelectedValue;
+                    case OverRideType.Unlinkplayer:
+                        return ddlUnLinkReason.SelectedValue;
 
                     case OverRideType.AdjustAwarded:
                         return ddlAdjustEntriesReason.SelectedValue;

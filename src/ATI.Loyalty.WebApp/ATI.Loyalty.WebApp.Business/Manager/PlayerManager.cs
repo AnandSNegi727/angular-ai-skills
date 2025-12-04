@@ -395,9 +395,9 @@ namespace ATI.Loyalty.WebApp.Business
         /// Gets the link reason lookup.
         /// </summary>
         /// <returns></returns>
-        public DataSet GetLinkReasonLookup()
+        public DataSet GetLinkUnlinkReasonLookup(string linkOrUnlink)
         {
-            return PlayerDAL.GetLinkReasonLookup();
+            return PlayerDAL.GetLinkUnlinkReasonLookup(linkOrUnlink);
         }
 
         /// <summary>

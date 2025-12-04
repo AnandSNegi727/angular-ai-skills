@@ -51,6 +51,7 @@ namespace ATI.Loyalty.WebApp
         private long _overridesessionid;
         private long _overridetypeid;
         private bool _showUI;
+        private string linkOrUnlink = string.Empty;
         #endregion
 
         #region Properties
@@ -134,8 +135,16 @@ namespace ATI.Loyalty.WebApp
                             ddlReason.SelectedValue = ZERO;
                             break;
                         case OverRideType.Linkplayer:
+                            linkOrUnlink = "Linked";
+                            ddlReason.DataSource = objPlayerManager.GetLinkUnlinkReasonLookup(linkOrUnlink);
+                            ddlReason.DataTextField = "LinkPlayerReason";
+                            ddlReason.DataValueField = REASON_ID;
+                            ddlReason.DataBind();
+                            ddlReason.Items.Insert(0, new ListItem(SELECT_REASON, ZERO));
+                            break;
                         case OverRideType.Unlinkplayer:
-                            ddlReason.DataSource = objPlayerManager.GetLinkReasonLookup();
+                            linkOrUnlink = "UnLinked";
+                            ddlReason.DataSource = objPlayerManager.GetLinkUnlinkReasonLookup(linkOrUnlink);
                             ddlReason.DataTextField = "LinkPlayerReason";
                             ddlReason.DataValueField = REASON_ID;
                             ddlReason.DataBind();

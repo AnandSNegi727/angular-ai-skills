@@ -143,6 +143,7 @@
                             <asp:Panel ID="pnlReason" runat="server" CssClass="col-6 col-md-6 text-left" ClientIDMode="Static">
                                 <asp:Label ID="Label2" Text="<%$Resources:Global, ReasonWithColon%>" runat="server"></asp:Label>
                                 <asp:DropDownList CssClass="form-control form-control-sm" ClientIDMode="Static" ID="ddlLinkReason" runat="server"></asp:DropDownList>
+                                <asp:DropDownList CssClass="form-control form-control-sm" ClientIDMode="Static" ID="ddlUnLinkReason" runat="server"></asp:DropDownList>
                                 <asp:DropDownList CssClass="form-control form-control-sm" ClientIDMode="Static" ID="ddlTierReason" runat="server"></asp:DropDownList>
                                 <asp:DropDownList CssClass="form-control form-control-sm" ClientIDMode="Static" ID="ddlAdjustChoiceCredit" runat="server"></asp:DropDownList>
                                 <asp:DropDownList CssClass="form-control form-control-sm" ClientIDMode="Static" ID="ddlAdjustGift" runat="server"></asp:DropDownList>
