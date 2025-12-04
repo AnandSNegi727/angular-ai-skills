@@ -1,4 +1,5 @@
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
@@ -238,7 +239,7 @@ namespace BUSINESS.DAL
                         sqlCommand.CommandType = CommandType.StoredProcedure;
 
                         sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventBlockID);
-                        if (playerIDs != null)
+                        if (!playerIDs.IsNullOrEmpty())
                         {
                             DataTable tvpPlayerDatatable = new DataTable();
                             tvpPlayerDatatable.Columns.Add("PlayerID", typeof(long));
