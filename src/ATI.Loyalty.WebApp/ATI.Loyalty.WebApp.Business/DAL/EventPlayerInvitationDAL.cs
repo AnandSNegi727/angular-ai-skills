@@ -1,6 +1,7 @@
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Rewards.DAL;
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using Entity;
 using Microsoft.Practices.EnterpriseLibrary.Data;
 using System;
@@ -9,6 +10,7 @@ using System.Data;
 using System.Data.Common;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Transactions;
 using System.Web.Configuration;
 
 namespace BUSINESS.DAL
@@ -55,7 +57,7 @@ namespace BUSINESS.DAL
                 _db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockID);
                 _db.AddInParameter(dbCommand, "@Blacklist", DbType.Boolean, false);
                 whiteListCount = (long)_db.ExecuteScalar(dbCommand);
-                
+
             }
             catch (Exception ex)
             {
@@ -145,7 +147,7 @@ namespace BUSINESS.DAL
             bool saved = false;
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
             if (sqlConnectionObj == null)
-            {                
+            {
                 using (var objSqlCon = new SqlConnection(strConnectionString))
                 {
                     try
@@ -222,14 +224,37 @@ namespace BUSINESS.DAL
         /// </summary>
         /// <param name="eventID"></param>
         /// <returns></returns>
-        public long DeleteAllEventInvitations(long eventBlockID)
+        public long DeleteAllEventInvitations(long eventBlockID, List<long> playerIDs = null)
         {
             long deleted = 0;
             try
             {
-                DbCommand dbCommand = _db.GetStoredProcCommand("[EVT].[usp_UC_X_EventBlockInvited_Delete]");
-                _db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventBlockID);
-                deleted = Convert.ToInt64(_db.ExecuteScalar(dbCommand));
+                string sqlTransaction = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                using (TransactionScope scope = new TransactionScope())
+                {
+                    using (var objSqlCon = new SqlConnection(sqlTransaction))
+                    {
+                        SqlCommand sqlCommand = new SqlCommand("[EVT].[usp_UC_X_EventBlockInvited_Delete]", objSqlCon);
+                        sqlCommand.CommandType = CommandType.StoredProcedure;
+
+                        sqlCommand.Parameters.AddWithValue("@EventScheduleBlockID", eventBlockID);
+                        if (playerIDs != null)
+                        {
+                            DataTable tvpPlayerDatatable = new DataTable();
+                            tvpPlayerDatatable.Columns.Add("PlayerID", typeof(long));
+                            foreach (var id in playerIDs)
+                            {
+                                tvpPlayerDatatable.Rows.Add(id);
+                            }
+                            SqlParameter tvpPlayerParam = sqlCommand.Parameters.AddWithValue("@PlayerIDs", tvpPlayerDatatable);
+                            tvpPlayerParam.SqlDbType = SqlDbType.Structured;
+                        }
+                        if (objSqlCon.State != ConnectionState.Open)
+                            objSqlCon.Open();
+                        sqlCommand.ExecuteNonQuery();
+                        scope.Complete();
+                    }
+                }
             }
             catch (Exception ex)
             {
