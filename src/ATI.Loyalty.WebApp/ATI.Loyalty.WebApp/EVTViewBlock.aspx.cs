@@ -1160,16 +1160,16 @@ namespace ATI.Loyalty.WebApp
                 {
                     message = GlobalConstants.FUNCTIONNOTALLOWED;
                 }
-                else 
+                else
                 {
-                    message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE,playerStatus);
+                    message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerStatus);
                 }
                 message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
                 string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, Globalize(GlobalResourceKeys.ALERT_KEY), message);
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
 
             }
-            }
+        }
 
         /// <summary>
         /// Handles the Click event of the lnkRefreshGrid control.
@@ -1597,6 +1597,7 @@ namespace ATI.Loyalty.WebApp
             lblListMessage.Text = Localize("ListClearErrMsg");
             lblListMessage.ForeColor = System.Drawing.Color.Green;
             BindInvitedPlayers(eventScheduleBlockID);
+            BindGrid();
             ScriptManager.RegisterStartupScript(Page, GetType(), "CloseUpperLevelPopup", "CloseUpperLevelPopup();", true);
         }
 
@@ -1627,7 +1628,7 @@ namespace ATI.Loyalty.WebApp
         {
             var status = e.Row.Items[grdPatronGrid.Columns.FromKey("AllocationStatus").Index].Value.ToString();
             var playerStatus = e.Row.Items[grdPatronGrid.Columns.FromKey("PlayerStatus").Index].Value.ToString();
-            if (status == "Picked Up" || !playerStatus.Equals("Active"))
+            if (status == "Picked Up")
             {
                 e.Row.Items[9].CssClass = "chk-disabled";
             }
@@ -2573,5 +2574,33 @@ namespace ATI.Loyalty.WebApp
 
         #endregion
 
+        protected void btnClear_Click(object sender, EventArgs e)
+        {
+            List<long> lstplayerIDs = new List<long>();
+            lblMessage.Text = string.Empty;
+            foreach (GridRecord row in grdPatronGrid.Rows)
+            {
+                long playerID = Convert.ToInt64(row.Items[0].Value);
+                bool isSelected = Convert.ToBoolean(row.Items[9].Value);
+                if (isSelected)
+                {
+                    lstplayerIDs.Add(playerID);
+                }
+
+
+            }
+            if (lstplayerIDs.Count > 0)
+            {
+                _dal.DeleteAllEventInvitations(eventScheduleBlockID, lstplayerIDs);
+                BindInvitedPlayers(eventScheduleBlockID);
+                BindGrid();
+            }
+            else 
+            {
+                lblMessage.Text = Localize("ClearPlayerErrMsg");
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+
+            }
+        }
     }
 }
