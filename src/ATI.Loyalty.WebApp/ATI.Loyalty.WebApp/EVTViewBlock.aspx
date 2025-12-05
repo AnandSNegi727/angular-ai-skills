@@ -121,10 +121,9 @@
         }
 
         function CloseUpperLevelPopup() {
-            $('#mask').hide();
-            $('.window').hide();
-            $('#ctl00_ContentPlaceHolder1_wdwAddPatrons').css('z-index', 100000);
-            return false;
+            $('#divAlertModalPopup').modal('hide');
+            $('body').removeClass('modal-open');
+            $('.modal-backdrop').remove();
         }
 
 
@@ -595,7 +594,7 @@
                                     <asp:Button ID="btnAddImport" runat="server" CssClass="btn btn-sm btn-primary" Text="<%$Resources:btnAddImportTxt %>" OnClick="btnAddImport_Click" />
                                     <asp:Button ID="btnUpdateStatus" runat="server" CssClass="btn btn-sm btn-success"  Text="<%$Resources:btnUpdateStatusTxt %>" OnClick="btnUpdateStatus_Click" />
                                     <asp:Button ID="btnSave" runat="server" CssClass="btn btn-sm btn-info" Text="<%$Resources:btnSaveTxt %>" OnClick="btnSave_Click" />
-                                    <asp:Button ID="btnClear" runat="server" CssClass="btn btn-sm btn-outline-primary" Text="<%$Resources:btnClearTxt %>" />
+                                    <asp:Button ID="btnClear" runat="server" CssClass="btn btn-sm btn-outline-primary" Text="<%$Resources:btnClearTxt %>"  OnClick="btnClear_Click"    />
                                     <asp:Button ID="btnCancel" runat="server" CssClass="btn btn-sm btn-secondary" Text="<%$Resources:btnCancelTxt %>" OnClick="btnCancel_Click" />
                                 </div>
                             </div>
@@ -706,7 +705,7 @@
                                     <asp:Button ID="imgBtnAccessListSave" runat="server" Text="<%$Resources:btnSaveTxt %>" CssClass="btn btn-sm btn-success" OnClick="imgBtnAccessListSave_OnClick" />
                                 </div>
                                  <div class="form-group col-1 col-md-1 mt-3 pt-1">
-                                    <asp:Button ID="imgbtnClearList" runat="server" Text="Clear" ToolTip="Clear Player's List" CssClass="btn btn-sm btn-danger" OnClientClick="AlertModalPopup('CLEAR INVITATION LIST');" />
+                                    <asp:Button ID="imgbtnClearList" runat="server" Text="Clear" ToolTip="Clear Player's List" CssClass="btn btn-sm btn-danger" OnClientClick="AlertModalPopup('CLEAR LIST');" />
                                 </div>
                                 
                             </div>
@@ -900,7 +899,7 @@
 
 
     <%-- Alert model popup --%>
-    <div id="divAlertModalPopup" class="modal fade">
+    <div id="divAlertModalPopup" class="modal fade"  role="dialog">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header bg-info">
@@ -918,11 +917,11 @@
                                 </div>
                             </div>
                             <div class="row pt-2">
-                                <div class="col-12">
+                                <div class="col-12 text-right">
                                     <asp:Button ID="imgBtnClearInvitationList" OnClick="imgBtnClearInvitationList_OnClick"
-                                        runat="server" CssClass="btn btn-success" Text="<%$Resources:imgBtnClearInvitationListTxt %>" />
+                                        runat="server" CssClass="btn btn-success"   Text="<%$Resources:imgBtnClearInvitationListTxt %>" />
                                     <asp:Button ID="ImageButton5" runat="server" data-dismiss="modal"
-                                        CssClass="GoLeft btn btn-secondary" Text="<%$Resources:ImageButton5Txt %>" />
+                                        CssClass="btn btn-secondary" Text="<%$Resources:ImageButton5Txt %>" />
                                 </div>
                             </div>
                         </div>
