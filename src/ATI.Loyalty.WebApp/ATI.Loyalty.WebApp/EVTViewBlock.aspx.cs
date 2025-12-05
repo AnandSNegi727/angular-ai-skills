@@ -1627,7 +1627,7 @@ namespace ATI.Loyalty.WebApp
         protected void grdPatronGrid_OnInitializeRow(object sender, RowEventArgs e)
         {
             var status = e.Row.Items[grdPatronGrid.Columns.FromKey("AllocationStatus").Index].Value.ToString();
-            var playerStatus = e.Row.Items[grdPatronGrid.Columns.FromKey("PlayerStatus").Index].Value.ToString();
+           // var playerStatus = e.Row.Items[grdPatronGrid.Columns.FromKey("PlayerStatus").Index].Value.ToString(); // undo this change will check back while disabling this for inactive players
             if (status == "Picked Up")
             {
                 e.Row.Items[9].CssClass = "chk-disabled";
