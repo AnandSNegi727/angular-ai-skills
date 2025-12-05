@@ -346,7 +346,7 @@
     <value>Please select at least one Patron to change status.</value>
   </data>
   <data name="ClearPlayerErrMsg" xml:space="preserve">
-    <value>Please select at least one Patron to change status.</value>
+    <value>Please select at least one Patron to clear.</value>
   </data>
   <data name="ViewBlockSuccessErrMsg" xml:space="preserve">
     <value />
