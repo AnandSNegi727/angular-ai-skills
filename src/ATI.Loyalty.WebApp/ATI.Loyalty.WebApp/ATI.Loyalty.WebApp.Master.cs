@@ -517,7 +517,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind start");
                         DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Trim(), txtcity.Text.Trim(),
-                        playerState.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(),
+                        playerState, dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(),
                         ddlInHouse.SelectedValue, 100, clientTime, isArchivedAccount);
 
                         LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind end");
@@ -535,7 +535,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             else if (PName != "" ||
-                txtcity.Text != "" || playerState.Trim() != "" || txtdob.Text != "  /  /    " || ddlProperty.SelectedValue != ZERO || txtEmail.Text != "" || txtPhone.Text != "" || ddlInHouse.SelectedValue != "-1")
+                txtcity.Text != "" || playerState != "" || txtdob.Text != "  /  /    " || ddlProperty.SelectedValue != ZERO || txtEmail.Text != "" || txtPhone.Text != "" || ddlInHouse.SelectedValue != "-1")
             {
 
                 if (txtdob.Text != "  /  /    ")
@@ -587,7 +587,7 @@ namespace ATI.Loyalty.WebApp
 
                 LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind start");
                 DataSet dsplayerinfo = PlayerDAL.PlayerAlphaFind("", PName.Length == 1 ? null : PName, txtcity.Text.Trim(),
-                    playerState.Trim(), dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(), ddlInHouse.SelectedValue,
+                    playerState, dt, Convert.ToInt64(ddlProperty.SelectedValue), txtEmail.Text.Trim(), txtPhone.Text.Trim(), ddlInHouse.SelectedValue,
                     100, clientTime, isArchivedAccount);
 
                 LoggingManager.WriteInfo("ImgSearch_Click PlayerAlphaFind end");
@@ -1272,7 +1272,7 @@ namespace ATI.Loyalty.WebApp
             else if (playerInfoSet.Tables[0].Rows.Count > 1)
             {
                 Session["PlayerSearchSessionData"] = playerInfoSet;
-                string strval = "," + playerName + "," + playerName + "," + playerName + "," + txtcity.Text + "," + ((ddlstate.SelectedValue == "-1") ? String.Empty : ddlstate.SelectedValue) + "," + Convert.ToString(DateTime.MinValue) + "," + ddlProperty.SelectedValue;
+                string strval = "," + playerName + "," + playerName + "," + playerName + "," + txtcity.Text + "," + ((ddlstate.SelectedValue == "-1") ? String.Empty : ddlstate.SelectedValue.Trim()) + "," + Convert.ToString(DateTime.MinValue) + "," + ddlProperty.SelectedValue;
                 Response.Redirect("SearchPlayer.aspx?Searchvalues=" + strval);
 
             }
