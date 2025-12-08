@@ -167,7 +167,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     LoggingManager.WriteInfo("Master GetProperty end");
                     BindInHouse();
-                    BindStates();
+                    //BindStates();
                     SetInputFocus();
 
                     SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
@@ -382,6 +382,12 @@ namespace ATI.Loyalty.WebApp
             ddlInHouse.Items.Insert(0, new ListItem("Select In-House", "-1"));
             ddlInHouse.Items.Insert(1, new ListItem("Yes", "Yes"));
             ddlInHouse.Items.Insert(2, new ListItem("No", "No"));
+
+            DataSet ds = EnrollmentDAL.GetStateCodeList(null);
+            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+            {
+                BindDropDown(ddlstate, ds.Tables[0], "StateCode", "StateCodeDesc");
+            }
         }
         private void BindStates()
         {
