@@ -123,16 +123,6 @@ namespace ATI.Loyalty.WebApp
                     _objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
                 }
 
-                //code for debug
-                if (Session[USER_SESSION_DATA] == null)
-                {
-                    LoggingManager.WriteInfo("SESSION IS NULL on Master Page!");
-                }
-                else
-                {
-                    LoggingManager.WriteInfo("SESSION is PRESENT");
-                }
-
                 if (Session[USER_SESSION_DATA] == null)
                     Response.Redirect(LOGIN_PAGE);
 
@@ -176,8 +166,7 @@ namespace ATI.Loyalty.WebApp
                         }
                     }
                     LoggingManager.WriteInfo("Master GetProperty end");
-                    BindInHouse();
-                    //BindStates();
+                    BindInHouseANDStates();
                     SetInputFocus();
 
                     SessionInfo objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
@@ -387,7 +376,7 @@ namespace ATI.Loyalty.WebApp
             LoggingManager.WriteInfo("Master load end");
         }
 
-        private void BindInHouse()
+        private void BindInHouseANDStates()
         {
             ddlInHouse.Items.Insert(0, new ListItem("Select In-House", "-1"));
             ddlInHouse.Items.Insert(1, new ListItem("Yes", "Yes"));
@@ -396,33 +385,10 @@ namespace ATI.Loyalty.WebApp
             DataSet ds = EnrollmentDAL.GetStateCodeList(null);
             if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
             {
-                BindDropDown(ddlstate, ds.Tables[0], "StateCode", "StateCodeDesc");
+                UIUtility.BindDropDown(ddlstate, ds.Tables[0], "StateCodeDesc", "StateCode", "Select state");
             }
         }
-        private void BindStates()
-        {
-            DataSet ds = EnrollmentDAL.GetStateCodeList(null);
-            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
-            {
-                BindDropDown(ddlstate, ds.Tables[0], "StateCode", "StateCodeDesc");
-            }
-        }
-        private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
-        {
-            try
-            {
-                drpObject.DataSource = dataBinder;
-                drpObject.DataTextField = text;
-                drpObject.DataValueField = value;
-                drpObject.DataBind();
-                var li = new ListItem("-- Select state --", "-1");
-                drpObject.Items.Insert(0, li);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
-            }
-        }
+
         /// <summary>
         /// Sets the input focus.
         /// </summary>
