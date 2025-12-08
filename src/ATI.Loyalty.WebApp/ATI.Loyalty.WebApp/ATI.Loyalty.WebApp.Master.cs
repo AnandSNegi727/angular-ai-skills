@@ -385,7 +385,7 @@ namespace ATI.Loyalty.WebApp
             DataSet ds = EnrollmentDAL.GetStateCodeList(null);
             if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
             {
-                UIUtility.BindDropDown(ddlstate, ds.Tables[0], "StateCodeDesc", "StateCode", "Select state");
+                UIUtility.BindDropDown(ddlstate, ds.Tables[0], "StateCodeDesc", "StateCode", "Select State");
             }
         }
 
