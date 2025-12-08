@@ -123,6 +123,16 @@ namespace ATI.Loyalty.WebApp
                     _objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
                 }
 
+                //code for debug
+                if (Session[USER_SESSION_DATA] == null)
+                {
+                    LoggingManager.WriteInfo("SESSION IS NULL on Master Page!");
+                }
+                else
+                {
+                    LoggingManager.WriteInfo("SESSION is PRESENT");
+                }
+
                 if (Session[USER_SESSION_DATA] == null)
                     Response.Redirect(LOGIN_PAGE);
 
