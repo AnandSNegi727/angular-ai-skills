@@ -396,8 +396,11 @@
                                             onblur="onOutFocusSearchControl(this.id,this.placeholder);" placeholder="<%$Resources:Global, PlayerCity %>" runat="server" />
                                     </div>
                                     <div class="col">
-                                        <asp:TextBox CssClass="form-control form-control-sm" ID="txtstate" onmouseup="onFocusSearchControl(this.id,this.placeholder);"
-                                            onblur="onOutFocusSearchControl(this.id,this.placeholder);" placeholder="<%$Resources:Global, PlayerState %>" runat="server" />
+                                    <asp:DropDownList 
+                                        CssClass="form-control form-control-sm searchable"
+                                        ID="ddlstate"
+                                        runat="server">
+                                    </asp:DropDownList>
                                     </div>
 
                                     <div class="col">
