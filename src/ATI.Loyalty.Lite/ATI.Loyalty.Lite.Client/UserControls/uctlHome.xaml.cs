@@ -683,7 +683,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 DominantPropertyComboBox.SelectedValuePath = "CropProp";
                 TierComboBox.DisplayMemberPath = "TierName";
                 TierComboBox.SelectedValuePath = "TierId";
-                StateComboBox.DisplayMemberPath = "StateCode";
+                StateComboBox.DisplayMemberPath = "StateCodeDesc";
                 StateComboBox.SelectedValuePath = "StateCodeID";
                 BindInHouse();
                 PatronMatchxamGrid.ItemsSource = null;
@@ -1174,7 +1174,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             DominantPropertyComboBox.SelectedValuePath = "PropertyId";
             TierComboBox.DisplayMemberPath = "TierName";
             TierComboBox.SelectedValuePath = "TierId";
-            StateComboBox.DisplayMemberPath = "StateCode";
+            StateComboBox.DisplayMemberPath = "StateCodeDesc";
             StateComboBox.SelectedValuePath = "StateCodeID";
 
             _clientManager.USP_UC_L_OverrideLog_LoginResult(LogedInUser, LOYALTYLITE, SUCCESSFUL, ClientManager.PropertyID, IpAddress);
@@ -2465,7 +2465,8 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         if (StateComboBox.SelectedIndex != -1)
                         {
-                            player.State = (StateComboBox.Text.Trim() == string.Empty) ? null : StateComboBox.Text.Trim();
+                            var selectedState = StateComboBox.SelectedItem as StateDetails;
+                            player.State = selectedState?.StateCode;
                         }
                         if (TierComboBox.SelectedIndex != -1)
                         {
