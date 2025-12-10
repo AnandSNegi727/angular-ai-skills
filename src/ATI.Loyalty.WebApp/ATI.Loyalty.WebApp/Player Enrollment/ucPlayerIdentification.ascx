@@ -21,7 +21,7 @@
         }
     }
 
-    function CallTypeDropdownChange(sender) {
+    function CallTypeDropdownChange(sender) {        
         $('#hdnIdentificationButton')[0].click();
     }
 </script>
@@ -317,7 +317,7 @@
         }
     }
 
-    function processIdentification(filedata) {
+    function processIdentification(filedata) {        
         try {
             var dd = document.getElementById('<%= ddlType.ClientID%>');
             for (var i = 0; i < dd.options.length; i++) {
@@ -354,8 +354,7 @@
                         document.getElementById('<%= ddlCountry.ClientID%>').value = keypair[1];
                         break;
                 }
-            }
-            $('select[id$="ddlType"]').change();
+            }                       
         }
         catch (e) {
 
