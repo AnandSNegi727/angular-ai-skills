@@ -64,11 +64,15 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="UserName">Name of the user.</param>
         /// <param name="Password">The password.</param>
         /// <param name="Domain">The domain.</param>
-        /// <param name="LocationID">The location identdoorifier.</param>
+        /// <param name="LocationID">The location identifier.</param>
+        /// <param name="corpProp">The corp prop.</param>
+        /// <param name="employeeNumber">employee Number.</param>
+        /// <param name="activeDirectoryGroupInfos">Ad groups info</param>
+        /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos=null)
+        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos, string IpAddress = null)
         {
-            return LoginUser(UserName, Password, Domain, LocationID, corpProp, employeeNumber, IpAddress, activeDirectoryGroupInfos);
+            return LoginUser(UserName, Password, Domain, LocationID, corpProp, employeeNumber, activeDirectoryGroupInfos, IpAddress);
         }
         private static IRepositoryHelper _helper
         {
@@ -87,15 +91,14 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="LocationID">The location identifier.</param>
         /// <param name="corpProp">The corp prop.</param>
         /// <param name="employeeNumber">employee Number.</param>
+        /// <param name="activeDirectoryGroupInfos">Ad groups info.</param>
         /// <param name="IpAddress">The ip address.</param>
-        /// <param name="activeDirectoryGroupInfos">Ad groups info
         /// <returns></returns>
-        protected override LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo> groups = null)
+        protected override LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, List<ActiveDirectoryGroupInfo> groups, string IpAddress = null)
         {
             _logger.Information(USER_LOGIN_ATTEMPT);
             LoginResponse loginResponse = new LoginResponse();
-            bool loginSuccess = false;
-            //int employeeNumber = 0;
+            bool loginSuccess = false;            
             bool hasOverridePermission = false;
             bool hasVoidNonPlayTripPermission = false;
             
@@ -104,36 +107,17 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
             UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
             if (objProperty == null)
                 objProperty = new UC_X_Property { PropertyID = 0 };
-
-
-            ADSHelperFactory factory = new ADSHelperFactory(_helper.DbConnectionString);
-            var helper = factory.Create(Domain);
-
+          
             try
             {
-                if (helper != null)
-                {
-                    //UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
-                    //userLoginDataStore.UserName = UserName;
-                    //ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
-                    //aDHelper.ProcessDirectorySearch(userLoginDataStore, helper, Password, Domain);
-
-                    //List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();
-                    //if(userLoginDataStore.UserGroups != null)
-                    //{
-                    //    foreach (var usergroup in userLoginDataStore.UserGroups)
-                    //    {
-                    //        ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
-                    //        groups.Add(activeDirectoryGroupInfo);
-                    //    }
-                    //}                    
+                if (groups != null)
+                {                                      
                     if (groups.Count > 0)
                     {
                         loginSuccess = ValidatePermission(groups);
                         hasOverridePermission = ValidateOverridePermission(groups);
                         hasVoidNonPlayTripPermission = ValidateVoidNonPlayTripPermission(groups);
-
-                        //if (!GetEmployeeNumber(helper, corpProp, out employeeNumber))
+                        
                         if (employeeNumber < 0)
                         {
                             _logger.Information(UNABLE_TO_PARSE);

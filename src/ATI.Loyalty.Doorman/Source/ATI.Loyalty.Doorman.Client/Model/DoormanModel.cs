@@ -44,15 +44,12 @@ namespace ATI.Loyalty.Doorman.Client.Model
                     }
                     else
                     {
-                        //_serviceClient.ErrorLog(SIGNIN_BUTTON_CLICK, UTCLLOGINPANEL, "Couldn't retrieve ADDomain info from database for domain: " + domain);
-                        //MergeUtlity.ShowMessage(Constants.InvalidLogin);
-                        //return;
+                        return null;
                     }
                                         
                     var empStr = adsHelper.GetAttribute(employeeIdAttributeConfigValue);
                     _=!int.TryParse(empStr, out employeeNumber);
                       
-
                     return client.Login(userName, password, domain, locationID, App.CorpProp, employeeNumber, IpAddress, activeDirectoryGroupInfos.ToArray());
                 }
             }
@@ -309,27 +306,6 @@ namespace ATI.Loyalty.Doorman.Client.Model
                 return false;
             }
            
-        }
-
-        ///// <summary>
-        ///// Void the Doorman entry for buckets.
-        ///// </summary>
-        ///// <param name="request">The request.</param>
-        ///// <returns></returns>
-        public static bool GetADGroups(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo)
-        {
-            try
-            {
-                using (DoormanServiceClient client = new DoormanServiceClient())
-                {
-                    return client.VoidDoormanEntry(adjustmentRequest, overrideInfo, App.CorpProp);
-                }
-            }
-            catch (Exception)
-            {
-                return false;
-            }
-
-        }
+        }     
     }
 }

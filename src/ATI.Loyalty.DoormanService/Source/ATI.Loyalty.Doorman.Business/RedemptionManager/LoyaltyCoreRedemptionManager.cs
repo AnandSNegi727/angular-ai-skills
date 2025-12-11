@@ -138,22 +138,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             var userId = Convert.ToInt64(user.Tables[0].Rows[0]["UserId"]);
 
             Config objConfig = new Config();
-            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
-
-            //ADSHelperFactory factory = new ADSHelperFactory(_helper.DbConnectionString);
-            //var helper = factory.Create(adjustmentRequest.Domain);
-
-            //UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
-            //userLoginDataStore.UserName = adjustmentRequest.UserId;
-            //ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
-            //aDHelper.ProcessDirectorySearch(userLoginDataStore, helper, adjustmentRequest.Password, adjustmentRequest.Domain);
-
-            //List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();            
-            //foreach (var usergroup in userLoginDataStore.UserGroups)
-            //{
-            //    ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
-            //    groups.Add(activeDirectoryGroupInfo);
-            //}
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);          
 
             string grpname = groups.FirstOrDefault().GroupName;
             long adGroupID = 0;

@@ -44,6 +44,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         #endregion
 
         #region Public Methods
+
         /// <summary>
         /// Logins the specified user name.
         /// </summary>
@@ -51,14 +52,18 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="Password">The password.</param>
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
+        /// <param name="corpProp">corpProp</param>
+        /// <param name="employeeNumber">employeeNumber</param>
+        /// <param name="activeDirectoryGroupInfos">activeDirectoryGroupInfos</param>
         /// <param name="IpAddress"></param>
         /// <returns></returns>
-        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = null)
+
+        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos, string IpAddress = null)
         {
             LoginResponse response = new LoginResponse { Success = false };
             try
             {
-                response = LoginUser(UserName, Password, Domain, LocationID, corpProp, employeeNumber, IpAddress);
+                response = LoginUser(UserName, Password, Domain, LocationID, corpProp, employeeNumber, activeDirectoryGroupInfos, IpAddress);
 
                 if (response != null && response.Success)
                 {

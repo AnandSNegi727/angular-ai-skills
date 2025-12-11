@@ -103,7 +103,7 @@ namespace ATI.Loyalty.Doorman.Service
             LoginResponse response = new LoginResponse { Success = false };
             try
             {
-                response = _loginManager.Login(UserName, Password, Domain, LocationID, corpProp, employeeNumber, IpAddress, activeDirectoryGroupInfos);
+                response = _loginManager.Login(UserName, Password, Domain, LocationID, corpProp, employeeNumber, activeDirectoryGroupInfos, IpAddress);
             }
             catch (Exception ex)
             {
@@ -257,7 +257,9 @@ namespace ATI.Loyalty.Doorman.Service
         /// <summary>
         /// Get AD Helper object
         /// </summary>
-        /// <param name="domain"></param>
+        /// <param name="domain">domain</param>
+        /// <param name="corpProp">propcode</param>
+        /// <param name="employeeIdAttributeConfigValue">employeeIdAttributeConfigValue</param>
         /// <returns></returns>
         public ADSHelper GetActiveDirectorySearcher(string domain, string corpProp, out string employeeIdAttributeConfigValue)
         {
