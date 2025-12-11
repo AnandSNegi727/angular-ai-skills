@@ -11,6 +11,7 @@ using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Doorman.Common.Constants;
 using Serilog;
 using ILogger = Serilog.ILogger;
+using ATI.Loyalty.Common.Authentication;
 
 namespace ATI.Loyalty.Doorman.Business.LoginManager
 {
@@ -52,12 +53,12 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="LocationID">The location identifier.</param>
         /// <param name="IpAddress"></param>
         /// <returns></returns>
-        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
+        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = null)
         {
             LoginResponse response = new LoginResponse { Success = false };
             try
             {
-                response = LoginUser(UserName, Password, Domain, LocationID, corpProp, IpAddress);
+                response = LoginUser(UserName, Password, Domain, LocationID, corpProp, employeeNumber, IpAddress);
 
                 if (response != null && response.Success)
                 {

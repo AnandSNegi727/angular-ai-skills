@@ -1,10 +1,17 @@
+using Ati.Buckets.Models.BO;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Authentication.Interfaces;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Doorman.Client.DoormanService;
+using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Doorman.Common.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Net.PeerToPeer;
 
 namespace ATI.Loyalty.Doorman.Client.Model
 {
@@ -20,19 +27,40 @@ namespace ATI.Loyalty.Doorman.Client.Model
         /// <param name="IpAddress">The ip address.</param> 
         /// <returns></returns>
         public static LoginResponse Login(string userName, string password, string domain, long locationID,string IpAddress = null)
-        {
+        {            
             try
             {
                 using (DoormanServiceClient client = new DoormanServiceClient())
                 {
-                    return client.Login(userName, password, domain, locationID, App.CorpProp, IpAddress);
+                    List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
+                    string employeeIdAttributeConfigValue = string.Empty;
+                    int employeeNumber = -1;
+
+                    var adsHelper = client.GetActiveDirectorySearcher(out employeeIdAttributeConfigValue, domain, App.CorpProp);
+                    if (adsHelper != null)
+                    {                        
+                        activeDirectoryGroupInfos = adsHelper.GetADUserGroup(userName, password);
+                        
+                    }
+                    else
+                    {
+                        //_serviceClient.ErrorLog(SIGNIN_BUTTON_CLICK, UTCLLOGINPANEL, "Couldn't retrieve ADDomain info from database for domain: " + domain);
+                        //MergeUtlity.ShowMessage(Constants.InvalidLogin);
+                        //return;
+                    }
+                                        
+                    var empStr = adsHelper.GetAttribute(employeeIdAttributeConfigValue);
+                    _=!int.TryParse(empStr, out employeeNumber);
+                      
+
+                    return client.Login(userName, password, domain, locationID, App.CorpProp, employeeNumber, IpAddress, activeDirectoryGroupInfos.ToArray());
                 }
             }
             catch
             {
                 return null;
             }
-        }
+        }   
 
         /// <summary>
         /// Inserts the overriding log.
@@ -121,8 +149,16 @@ namespace ATI.Loyalty.Doorman.Client.Model
             try
             {
                 using (DoormanServiceClient client = new DoormanServiceClient())
-                {
-                    return client.RedeemDoormanEntry(request, adjustmentRequest, App.CorpProp);
+                {                    
+                    List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();                  
+
+                    var adsHelper = client.GetActiveDirectorySearcher(out string employeeIdAttributeConfigValue, adjustmentRequest.Domain, App.CorpProp);
+                    if (adsHelper != null)
+                    {
+                        activeDirectoryGroupInfos = adsHelper.GetADUserGroup(adjustmentRequest.UserId, adjustmentRequest.Password);
+
+                    }
+                    return client.RedeemDoormanEntry(request, adjustmentRequest, App.CorpProp, activeDirectoryGroupInfos.ToArray());
                 }
             }
             catch(Exception)
@@ -273,6 +309,27 @@ namespace ATI.Loyalty.Doorman.Client.Model
                 return false;
             }
            
+        }
+
+        ///// <summary>
+        ///// Void the Doorman entry for buckets.
+        ///// </summary>
+        ///// <param name="request">The request.</param>
+        ///// <returns></returns>
+        public static bool GetADGroups(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo)
+        {
+            try
+            {
+                using (DoormanServiceClient client = new DoormanServiceClient())
+                {
+                    return client.VoidDoormanEntry(adjustmentRequest, overrideInfo, App.CorpProp);
+                }
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+
         }
     }
 }

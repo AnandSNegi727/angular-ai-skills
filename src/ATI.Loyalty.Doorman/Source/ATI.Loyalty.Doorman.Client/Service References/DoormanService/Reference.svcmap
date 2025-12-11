@@ -18,15 +18,16 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost:5003/?wsdl" Protocol="http" SourceId="1" />
+    <MetadataSource Address="https://localhost:5004/loyalty.doormanservice/?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="item.xsd" MetadataType="Schema" ID="37cc1616-a3e8-4cfa-9b34-e7a3ef7cf796" SourceId="1" SourceUrl="http://localhost:5003/?xsd=xsd1" />
-    <MetadataFile FileName="DoormanService1.wsdl" MetadataType="Wsdl" ID="b4d0a2c8-6146-4374-80e0-3e2436390e65" SourceId="1" SourceUrl="http://localhost:5003/?wsdl" />
-    <MetadataFile FileName="item1.xsd" MetadataType="Schema" ID="1cf66e5a-9b3e-4f7c-a153-ed7574fb49a9" SourceId="1" SourceUrl="http://localhost:5003/?xsd=xsd3" />
-    <MetadataFile FileName="item2.xsd" MetadataType="Schema" ID="142d70c8-a09b-4772-bc32-14d60ede9fea" SourceId="1" SourceUrl="http://localhost:5003/?xsd=xsd2" />
-    <MetadataFile FileName="item3.xsd" MetadataType="Schema" ID="0d202e53-4dd9-4ce7-916d-62ec09c2283c" SourceId="1" SourceUrl="http://localhost:5003/?xsd=xsd0" />
-    <MetadataFile FileName="item4.xsd" MetadataType="Schema" ID="0de465ff-1252-493c-a475-e302be6bf205" SourceId="1" SourceUrl="http://localhost:5003/?xsd=xsd4" />
+    <MetadataFile FileName="item5.xsd" MetadataType="Schema" ID="69546821-55cd-410a-94e9-636487045960" SourceId="1" SourceUrl="https://localhost:5004/loyalty.doormanservice/?xsd=xsd1" />
+    <MetadataFile FileName="item51.xsd" MetadataType="Schema" ID="0df1ad45-f047-42d0-a39b-8af6f82adb6f" SourceId="1" SourceUrl="https://localhost:5004/loyalty.doormanservice/?xsd=xsd0" />
+    <MetadataFile FileName="DoormanService2.wsdl" MetadataType="Wsdl" ID="2475440b-a190-475c-8aa8-abb78e31f191" SourceId="1" SourceUrl="https://localhost:5004/loyalty.doormanservice/?wsdl" />
+    <MetadataFile FileName="item52.xsd" MetadataType="Schema" ID="4f3b7fc8-8b57-4046-bc10-d873d22bbd7b" SourceId="1" SourceUrl="https://localhost:5004/loyalty.doormanservice/?xsd=xsd5" />
+    <MetadataFile FileName="item53.xsd" MetadataType="Schema" ID="f28ef051-1afc-44e8-9c82-e3caf062823c" SourceId="1" SourceUrl="https://localhost:5004/loyalty.doormanservice/?xsd=xsd4" />
+    <MetadataFile FileName="item54.xsd" MetadataType="Schema" ID="bc963946-ac31-4275-bdc2-83a046f7f6a0" SourceId="1" SourceUrl="https://localhost:5004/loyalty.doormanservice/?xsd=xsd3" />
+    <MetadataFile FileName="item55.xsd" MetadataType="Schema" ID="76e713fa-9b27-46ca-b6a0-b4431d978312" SourceId="1" SourceUrl="https://localhost:5004/loyalty.doormanservice/?xsd=xsd2" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

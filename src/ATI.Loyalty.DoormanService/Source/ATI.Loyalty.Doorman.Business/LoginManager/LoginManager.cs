@@ -96,7 +96,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
         /// <returns></returns>
-        public abstract LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null);
+        public abstract LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = null);
 
         /// <summary>
         /// Logins the user.
@@ -107,12 +107,12 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="LocationID">The location identifier.</param>
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        protected virtual LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
+        protected virtual LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo> groups = null)
         {
             _logger.Information(USER_LOGIN_ATTEMPT);
             LoginResponse loginResponse = new LoginResponse();
             bool loginSuccess = false;
-            int employeeNumber = 0;
+            //int employeeNumber = 0;
             bool hasOverridePermission = false;
 
             //Get the property
@@ -126,26 +126,27 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
 
             try
             {
-                UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
-                userLoginDataStore.UserName = UserName;
-                ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
-                aDHelper.ProcessDirectorySearch(userLoginDataStore, helper, Password, Domain);
+                //UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
+                //userLoginDataStore.UserName = UserName;
+                //ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
+                //aDHelper.ProcessDirectorySearch(userLoginDataStore, helper, Password, Domain);
 
-                List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();
-                if(userLoginDataStore.UserGroups != null)
-                {
-                    foreach (var usergroup in userLoginDataStore.UserGroups)
-                    {
-                        ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
-                        groups.Add(activeDirectoryGroupInfo);
-                    }
-                }                
+                //List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();
+                //if(userLoginDataStore.UserGroups != null)
+                //{
+                //    foreach (var usergroup in userLoginDataStore.UserGroups)
+                //    {
+                //        ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
+                //        groups.Add(activeDirectoryGroupInfo);
+                //    }
+                //}                
 
                 if (groups.Count > 0)
                 {
                     loginSuccess = ValidatePermission(groups);
                     hasOverridePermission = ValidateOverridePermission(groups);
-                    if (!GetEmployeeNumber(helper, corpProp, out employeeNumber))
+                    //if (!GetEmployeeNumber(helper, corpProp, out employeeNumber))
+                    if (employeeNumber < 0)
                     {
                         _logger.Information(UNABLE_TO_PARSE);
                         db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);

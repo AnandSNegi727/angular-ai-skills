@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.ServiceModel;
+using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Doorman.Common.Entity;
 
 namespace ATI.Loyalty.Doorman.Common.ServiceContract
@@ -45,7 +46,7 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
         [OperationContract]
-        LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null);
+        LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = null);
 
         /// <summary>
         /// Gets the player information.
@@ -75,9 +76,10 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         /// <param name="RedeemRequest">The redeem request.</param>
         /// <param name="adjustmentRequest">The adjustment request.</param>
         /// <param name="corpProp">The Corp Prop</param>
+        /// <param name="groups">The AD groups</param>
         /// <returns></returns>
         [OperationContract]
-        RedeemResponse RedeemDoormanEntry(RedeemRequest RedeemRequest, AdjustmentRequests adjustmentRequest, string corpProp);
+        RedeemResponse RedeemDoormanEntry(RedeemRequest RedeemRequest, AdjustmentRequests adjustmentRequest, string corpProp, List<ActiveDirectoryGroupInfo> groups);
 
 
         /// <summary>
@@ -145,5 +147,15 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         /// <returns></returns>
         [OperationContract]
         bool VoidDoormanEntry(AdjustmentRequests adjustmentRequest, OverrideLogInfo overrideInfo, string corpProp);
+
+        /// <summary>
+        ///  Get AD Helper object
+        /// </summary>
+        /// <param name="domain"></param>
+        /// <param name="corpProp"></param>
+        /// <param name="employeeIdAttributeConfigValue"></param>
+        /// <returns></returns>
+        [OperationContract]
+        ADSHelper GetActiveDirectorySearcher(string domain, string corpProp, out string employeeIdAttributeConfigValue);
     }
 }

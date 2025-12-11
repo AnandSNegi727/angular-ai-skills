@@ -1,10 +1,16 @@
-using System;
-using System.Collections.Generic;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Authentication.Factory;
 using ATI.Loyalty.Common.Container;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
+using ATI.Loyalty.Common.Utilities;
+using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Common.ServiceContract;
+using System;
+using System.Collections.Generic;
 using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 
 namespace ATI.Loyalty.Doorman.Service
@@ -92,12 +98,12 @@ namespace ATI.Loyalty.Doorman.Service
         /// <param name="corpProp">The Corp Prop</param>
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        public LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
+        public LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo>  activeDirectoryGroupInfos = null)
         {
             LoginResponse response = new LoginResponse { Success = false };
             try
             {
-                response = _loginManager.Login(UserName, Password, Domain, LocationID, corpProp, IpAddress);
+                response = _loginManager.Login(UserName, Password, Domain, LocationID, corpProp, employeeNumber, IpAddress, activeDirectoryGroupInfos);
             }
             catch (Exception ex)
             {
@@ -163,9 +169,9 @@ namespace ATI.Loyalty.Doorman.Service
         /// <param name="adjustmentRequest">The adjustment request.</param>
         /// <param name="corpProp">The Corp Prop</param>
         /// <returns></returns>
-        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
+        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp, List<ActiveDirectoryGroupInfo> groups)
         {
-            return _redemptionManager.RedeemDoormanEntry(redeemRequest, adjustmentRequest, corpProp);
+            return _redemptionManager.RedeemDoormanEntry(redeemRequest, adjustmentRequest, corpProp, groups);
         }
 
         /// <summary>
@@ -246,6 +252,35 @@ namespace ATI.Loyalty.Doorman.Service
         public void LogUserLogin(string userId, string applicationName, string result, long propertyId, string ipAddress, bool isLogoff = false)
         {
             _logger.LogUserLogin(userId, applicationName, result, propertyId, ipAddress, isLogoff);
+        }
+
+        /// <summary>
+        /// Get AD Helper object
+        /// </summary>
+        /// <param name="domain"></param>
+        /// <returns></returns>
+        public ADSHelper GetActiveDirectorySearcher(string domain, string corpProp, out string employeeIdAttributeConfigValue)
+        {
+            ADSHelper adsHelper = null;
+            employeeIdAttributeConfigValue = "EmployeeIDAttribute";
+            string connectionString = ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>().DbConnectionString;
+            try
+            {
+                ADSHelperFactory adsHelperFactory = new ADSHelperFactory(connectionString);
+                PermissionListFactory permissionsFactory = new PermissionListFactory(connectionString);
+                adsHelper = (ADSHelper)adsHelperFactory.Create(domain);
+
+                SafeData data = new SafeData();
+                employeeIdAttributeConfigValue = data.SafeString(_config.GetConfigPropDetailValue(DoormanConstants.EmployeeIDAttributeConfigName, corpProp));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogMessage(LogLevel.Error, string.Format("exception in GetActiveDirectorySearcher {0}", ex.ToString()));
+                
+            }
+                                    
+            _logger.LogMessage(LogLevel.Info, string.Format("returning ADhelper and employeeIdAttributeConfigValue as {0}", employeeIdAttributeConfigValue));
+            return adsHelper;
         }
     }
 }

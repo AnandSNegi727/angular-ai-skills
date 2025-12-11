@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" />
+  <xs:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" />
+  <xs:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:element name="IsRegisteredClient">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsRegisteredClientResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsRegisteredClientResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetApplicationData">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="corpProp" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetApplicationDataResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="GetApplicationDataResult" nillable="true" type="q1:ApplicationData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsNineDigitOn">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsNineDigitOnResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsNineDigitOnResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Login">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Domain" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="LocationID" type="xs:long" />
+        <xs:element minOccurs="0" name="corpProp" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="employeeNumber" type="xs:int" />
+        <xs:element minOccurs="0" name="IpAddress" nillable="true" type="xs:string" />
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" minOccurs="0" name="activeDirectoryGroupInfos" nillable="true" type="q2:ArrayOfActiveDirectoryGroupInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LoginResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="LoginResult" nillable="true" type="q3:LoginResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlayerInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="PlayerID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="doormanID" type="xs:long" />
+        <xs:element minOccurs="0" name="corpProp" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="LoggedInUser" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlayerInfoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="GetPlayerInfoResult" nillable="true" type="q4:PlayerInfoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetGuestInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="primaryUPlayerID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="guestUPlayerID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="doormanID" type="xs:long" />
+        <xs:element minOccurs="0" name="corpProp" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetGuestInfoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="GetGuestInfoResult" nillable="true" type="q5:PlayerInfoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RedeemDoormanEntry">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="RedeemRequest" nillable="true" type="q6:RedeemRequest" />
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="adjustmentRequest" nillable="true" type="q7:AdjustmentRequests" />
+        <xs:element minOccurs="0" name="corpProp" nillable="true" type="xs:string" />
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" minOccurs="0" name="groups" nillable="true" type="q8:ArrayOfActiveDirectoryGroupInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RedeemDoormanEntryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="RedeemDoormanEntryResult" nillable="true" type="q9:RedeemResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetOVerrideType">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="overrideTypeId" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetOVerrideTypeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="GetOVerrideTypeResult" nillable="true" type="q10:OverrideInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertOverridingLog">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="strIPAddress" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="strComments" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="strSupervisorLogin" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="strLoginUserName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="strNewValue" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="StrOriginalValue" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="lnPlayerID" type="xs:long" />
+        <xs:element minOccurs="0" name="lnPropertyID" type="xs:long" />
+        <xs:element minOccurs="0" name="StrCreatedBy" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="transactionID" type="xs:long" />
+        <xs:element minOccurs="0" name="reasonID" nillable="true" type="xs:long" />
+        <xs:element minOccurs="0" name="passwordUsed" nillable="true" type="xs:long" />
+        <xs:element minOccurs="0" name="overrideTypeId" nillable="true" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="InsertOverridingLogResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="InsertOverridingLogResult" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VoidTrip">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="tripNumber" nillable="true" type="q11:ArrayOflong" />
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="overrideInfo" nillable="true" type="q12:OverrideLogInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VoidTripResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="VoidTripResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DenyDoormanTrip">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="doormanId" nillable="true" type="xs:long" />
+        <xs:element minOccurs="0" name="playerId" nillable="true" type="xs:long" />
+        <xs:element minOccurs="0" name="reason" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="createdBy" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DenyDoormanTripResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="DenyDoormanTripResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogUserLogin">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="applicationName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="result" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="propertyId" type="xs:long" />
+        <xs:element minOccurs="0" name="ipAddress" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="isLogoff" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogUserLoginResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VoidDoormanEntry">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="adjustmentRequest" nillable="true" type="q13:AdjustmentRequests" />
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" minOccurs="0" name="overrideInfo" nillable="true" type="q14:OverrideLogInfo" />
+        <xs:element minOccurs="0" name="corpProp" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VoidDoormanEntryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="VoidDoormanEntryResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActiveDirectorySearcher">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="domain" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="corpProp" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActiveDirectorySearcherResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" minOccurs="0" name="GetActiveDirectorySearcherResult" nillable="true" type="q15:ADSHelper" />
+        <xs:element minOccurs="0" name="employeeIdAttributeConfigValue" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
