@@ -7,6 +7,7 @@ using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
 using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Enums;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Common.ServiceContract;
 using System;
@@ -98,7 +99,7 @@ namespace ATI.Loyalty.Doorman.Service
         /// <param name="corpProp">The Corp Prop</param>
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        public LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo>  activeDirectoryGroupInfos = null)
+        public LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos, string IpAddress = null)
         {
             LoginResponse response = new LoginResponse { Success = false };
             try
@@ -260,11 +261,13 @@ namespace ATI.Loyalty.Doorman.Service
         /// <param name="domain">domain</param>
         /// <param name="corpProp">propcode</param>
         /// <param name="employeeIdAttributeConfigValue">employeeIdAttributeConfigValue</param>
+        /// <param name="hostMode">hostMode</param>
         /// <returns></returns>
-        public ADSHelper GetActiveDirectorySearcher(string domain, string corpProp, out string employeeIdAttributeConfigValue)
+        public ADSHelper GetActiveDirectorySearcher(string domain, string corpProp, out string employeeIdAttributeConfigValue, out HostMode hostMode)
         {
             ADSHelper adsHelper = null;
             employeeIdAttributeConfigValue = "EmployeeIDAttribute";
+            hostMode = _config.HostMode;
             string connectionString = ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>().DbConnectionString;
             try
             {

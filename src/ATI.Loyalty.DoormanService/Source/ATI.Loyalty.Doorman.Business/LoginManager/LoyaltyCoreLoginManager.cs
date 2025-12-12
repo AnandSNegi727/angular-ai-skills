@@ -116,14 +116,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
                     {
                         loginSuccess = ValidatePermission(groups);
                         hasOverridePermission = ValidateOverridePermission(groups);
-                        hasVoidNonPlayTripPermission = ValidateVoidNonPlayTripPermission(groups);
-                        
-                        if (employeeNumber < 0)
-                        {
-                            _logger.Information(UNABLE_TO_PARSE);
-                            loginSuccess = false;
-                            db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
-                        }
+                        hasVoidNonPlayTripPermission = ValidateVoidNonPlayTripPermission(groups);                                              
                     }
 
                     loginResponse.EntryPrice = 0;//db.usp_UC_X_GetDoormanEntryPrice(LocationID),

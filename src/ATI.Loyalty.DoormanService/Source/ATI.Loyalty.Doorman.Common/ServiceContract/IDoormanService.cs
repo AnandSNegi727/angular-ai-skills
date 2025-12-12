@@ -1,7 +1,8 @@
-using System.Collections.Generic;
-using System.ServiceModel;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Enums;
+using System.Collections.Generic;
+using System.ServiceModel;
 
 namespace ATI.Loyalty.Doorman.Common.ServiceContract
 {
@@ -46,7 +47,7 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
         [OperationContract]
-        LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress = null, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = null);
+        LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos, string IpAddress = null);
 
         /// <summary>
         /// Gets the player information.
@@ -154,8 +155,9 @@ namespace ATI.Loyalty.Doorman.Common.ServiceContract
         /// <param name="domain"></param>
         /// <param name="corpProp"></param>
         /// <param name="employeeIdAttributeConfigValue"></param>
+        /// <param name="hostMode">hostMode</param>
         /// <returns></returns>
         [OperationContract]
-        ADSHelper GetActiveDirectorySearcher(string domain, string corpProp, out string employeeIdAttributeConfigValue);
+        ADSHelper GetActiveDirectorySearcher(string domain, string corpProp, out string employeeIdAttributeConfigValue, out HostMode hostMode);
     }
 }

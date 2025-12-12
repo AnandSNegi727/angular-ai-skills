@@ -96,27 +96,6 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
 
             return response;
         }
-        #endregion
-
-        #region Protected Methods
-        /// <summary>
-        /// Gets the employee number.
-        /// </summary>
-        /// <param name="helper"></param>
-        /// <param name="corpProp"></param>
-        /// <param name="employeeNumber"></param>
-        /// <returns></returns>
-        protected override bool GetEmployeeNumber(IADSHelper helper, string corpProp, out int employeeNumber)
-        {
-            employeeNumber = 0;
-            SafeData data = new SafeData();
-            _employeeIDAttribute = data.SafeString(_config.GetConfigPropDetailValue(DoormanConstants.EmployeeIDAttributeConfigName, corpProp));
-            var empStr = helper.GetAttribute(_employeeIDAttribute);
-            if (!int.TryParse(empStr, out employeeNumber))
-                return false;
-
-            return true;
-        }
-        #endregion
+        #endregion             
     }
 }

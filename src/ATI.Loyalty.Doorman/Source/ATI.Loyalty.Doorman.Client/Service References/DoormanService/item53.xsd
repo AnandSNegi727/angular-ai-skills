@@ -9,4 +9,11 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="DenialReasonCode" nillable="true" type="tns:DenialReasonCode" />
+  <xs:simpleType name="HostMode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MOHEGUNSUN" />
+      <xs:enumeration value="OASISLOYALTY" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="HostMode" nillable="true" type="tns:HostMode" />
 </xs:schema>

@@ -25,7 +25,7 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
         bool IsNineDigitOn();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/Login", ReplyAction="http://tempuri.org/IDoormanService/LoginResponse")]
-        ATI.Loyalty.Doorman.Common.Entity.LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress, ATI.Loyalty.Common.Authentication.ActiveDirectoryGroupInfo[] activeDirectoryGroupInfos);
+        ATI.Loyalty.Doorman.Common.Entity.LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, ATI.Loyalty.Common.Authentication.ActiveDirectoryGroupInfo[] activeDirectoryGroupInfos, string IpAddress);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/GetPlayerInfo", ReplyAction="http://tempuri.org/IDoormanService/GetPlayerInfoResponse")]
         ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetPlayerInfo(string PlayerID, long doormanID, string corpProp, string LoggedInUser);
@@ -55,7 +55,7 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
         bool VoidDoormanEntry(ATI.Loyalty.Doorman.Common.Entity.AdjustmentRequests adjustmentRequest, ATI.Loyalty.Doorman.Common.Entity.OverrideLogInfo overrideInfo, string corpProp);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDoormanService/GetActiveDirectorySearcher", ReplyAction="http://tempuri.org/IDoormanService/GetActiveDirectorySearcherResponse")]
-        ATI.Loyalty.Common.Authentication.ADSHelper GetActiveDirectorySearcher(out string employeeIdAttributeConfigValue, string domain, string corpProp);
+        ATI.Loyalty.Common.Authentication.ADSHelper GetActiveDirectorySearcher(out string employeeIdAttributeConfigValue, out ATI.Loyalty.Doorman.Common.Enums.HostMode hostMode, string domain, string corpProp);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -97,8 +97,8 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
             return base.Channel.IsNineDigitOn();
         }
         
-        public ATI.Loyalty.Doorman.Common.Entity.LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, string IpAddress, ATI.Loyalty.Common.Authentication.ActiveDirectoryGroupInfo[] activeDirectoryGroupInfos) {
-            return base.Channel.Login(UserName, Password, Domain, LocationID, corpProp, employeeNumber, IpAddress, activeDirectoryGroupInfos);
+        public ATI.Loyalty.Doorman.Common.Entity.LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, ATI.Loyalty.Common.Authentication.ActiveDirectoryGroupInfo[] activeDirectoryGroupInfos, string IpAddress) {
+            return base.Channel.Login(UserName, Password, Domain, LocationID, corpProp, employeeNumber, activeDirectoryGroupInfos, IpAddress);
         }
         
         public ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse GetPlayerInfo(string PlayerID, long doormanID, string corpProp, string LoggedInUser) {
@@ -137,8 +137,8 @@ namespace ATI.Loyalty.Doorman.Client.DoormanService {
             return base.Channel.VoidDoormanEntry(adjustmentRequest, overrideInfo, corpProp);
         }
         
-        public ATI.Loyalty.Common.Authentication.ADSHelper GetActiveDirectorySearcher(out string employeeIdAttributeConfigValue, string domain, string corpProp) {
-            return base.Channel.GetActiveDirectorySearcher(out employeeIdAttributeConfigValue, domain, corpProp);
+        public ATI.Loyalty.Common.Authentication.ADSHelper GetActiveDirectorySearcher(out string employeeIdAttributeConfigValue, out ATI.Loyalty.Doorman.Common.Enums.HostMode hostMode, string domain, string corpProp) {
+            return base.Channel.GetActiveDirectorySearcher(out employeeIdAttributeConfigValue, out hostMode, domain, corpProp);
         }
     }
 }

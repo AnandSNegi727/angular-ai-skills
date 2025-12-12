@@ -214,20 +214,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
             }
 
             return overridePermission;
-        }
-
-        /// <summary>
-        /// Gets the employee number.
-        /// </summary>
-        /// <param name="helper">The helper.</param>
-        /// <param name="employeeNumber">The employee number.</param>
-        /// <returns></returns>
-        protected virtual bool GetEmployeeNumber(IADSHelper helper, string corpProp, out int employeeNumber)
-        {
-            employeeNumber = 0;
-            return true;
-        }
-
+        }        
 
     }
 }

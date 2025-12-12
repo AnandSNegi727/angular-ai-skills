@@ -3,6 +3,7 @@
   <xs:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" />
   <xs:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" />
   <xs:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Enums" />
   <xs:element name="IsRegisteredClient">
     <xs:complexType>
       <xs:sequence />
@@ -50,8 +51,8 @@
         <xs:element minOccurs="0" name="LocationID" type="xs:long" />
         <xs:element minOccurs="0" name="corpProp" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="employeeNumber" type="xs:int" />
-        <xs:element minOccurs="0" name="IpAddress" nillable="true" type="xs:string" />
         <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" minOccurs="0" name="activeDirectoryGroupInfos" nillable="true" type="q2:ArrayOfActiveDirectoryGroupInfo" />
+        <xs:element minOccurs="0" name="IpAddress" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -231,6 +232,7 @@
       <xs:sequence>
         <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" minOccurs="0" name="GetActiveDirectorySearcherResult" nillable="true" type="q15:ADSHelper" />
         <xs:element minOccurs="0" name="employeeIdAttributeConfigValue" nillable="true" type="xs:string" />
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Enums" minOccurs="0" name="hostMode" type="q16:HostMode" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

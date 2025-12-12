@@ -7,6 +7,7 @@ using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Doorman.Client.DoormanService;
 using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Enums;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -33,10 +34,10 @@ namespace ATI.Loyalty.Doorman.Client.Model
                 using (DoormanServiceClient client = new DoormanServiceClient())
                 {
                     List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
-                    string employeeIdAttributeConfigValue = string.Empty;
-                    int employeeNumber = -1;
-
-                    var adsHelper = client.GetActiveDirectorySearcher(out employeeIdAttributeConfigValue, domain, App.CorpProp);
+                    string employeeIdAttributeConfigValue = string.Empty; 
+                    int employeeNumber = 0;
+                    HostMode hostMode = HostMode.OASISLOYALTY; //default to OASISLOYALTY
+                    var adsHelper = client.GetActiveDirectorySearcher(out employeeIdAttributeConfigValue, out hostMode, domain, App.CorpProp);
                     if (adsHelper != null)
                     {                        
                         activeDirectoryGroupInfos = adsHelper.GetADUserGroup(userName, password);
@@ -46,11 +47,19 @@ namespace ATI.Loyalty.Doorman.Client.Model
                     {
                         return null;
                     }
-                                        
-                    var empStr = adsHelper.GetAttribute(employeeIdAttributeConfigValue);
-                    _=!int.TryParse(empStr, out employeeNumber);
+
+                    // For MohegunSun host mode, get employee number from AD attribute else it is 0
+                    if (hostMode == HostMode.MOHEGUNSUN)
+                    {
+
+                        var empStr = adsHelper.GetAttribute(employeeIdAttributeConfigValue);
+                        if (!int.TryParse(empStr, out employeeNumber))
+                        {
+                            employeeNumber = -1;
+                        }
+                    }
                       
-                    return client.Login(userName, password, domain, locationID, App.CorpProp, employeeNumber, IpAddress, activeDirectoryGroupInfos.ToArray());
+                    return client.Login(userName, password, domain, locationID, App.CorpProp, employeeNumber, activeDirectoryGroupInfos.ToArray(), IpAddress);
                 }
             }
             catch
@@ -149,7 +158,7 @@ namespace ATI.Loyalty.Doorman.Client.Model
                 {                    
                     List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();                  
 
-                    var adsHelper = client.GetActiveDirectorySearcher(out string employeeIdAttributeConfigValue, adjustmentRequest.Domain, App.CorpProp);
+                    var adsHelper = client.GetActiveDirectorySearcher(out string employeeIdAttributeConfigValue, out HostMode hostMode, adjustmentRequest.Domain, App.CorpProp);
                     if (adsHelper != null)
                     {
                         activeDirectoryGroupInfos = adsHelper.GetADUserGroup(adjustmentRequest.UserId, adjustmentRequest.Password);
