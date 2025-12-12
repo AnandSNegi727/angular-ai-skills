@@ -18,7 +18,6 @@ using ATI.Loyalty.Lite.Entity.Enum;
 using ATI.Loyalty.Lite.ScreenScraper;
 using ATI.Loyalty.Models.BO.Balance;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
-using ATI.Loyalty.Shared.Entities;
 using HALo.SideCar.Business;
 using HALo.SideCar.Business.SideCarTableAdapters;
 using HALo.SideCar.Business.SpyderService;
