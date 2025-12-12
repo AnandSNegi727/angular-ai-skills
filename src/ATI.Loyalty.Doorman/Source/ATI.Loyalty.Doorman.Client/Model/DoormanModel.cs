@@ -1,10 +1,18 @@
+using Ati.Buckets.Models.BO;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Authentication.Interfaces;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Utilities;
 using ATI.Loyalty.Doorman.Client.DoormanService;
+using ATI.Loyalty.Doorman.Common.Constants;
 using ATI.Loyalty.Doorman.Common.Entity;
+using ATI.Loyalty.Doorman.Common.Enums;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Net.PeerToPeer;
 
 namespace ATI.Loyalty.Doorman.Client.Model
 {
@@ -20,19 +28,45 @@ namespace ATI.Loyalty.Doorman.Client.Model
         /// <param name="IpAddress">The ip address.</param> 
         /// <returns></returns>
         public static LoginResponse Login(string userName, string password, string domain, long locationID,string IpAddress = null)
-        {
+        {            
             try
             {
                 using (DoormanServiceClient client = new DoormanServiceClient())
                 {
-                    return client.Login(userName, password, domain, locationID, App.CorpProp, IpAddress);
+                    List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();
+                    string employeeIdAttributeConfigValue = string.Empty; 
+                    int employeeNumber = 0;
+                    HostMode hostMode = HostMode.OASISLOYALTY; //default to OASISLOYALTY
+                    var adsHelper = client.GetActiveDirectorySearcher(out employeeIdAttributeConfigValue, out hostMode, domain, App.CorpProp);
+                    if (adsHelper != null)
+                    {                        
+                        activeDirectoryGroupInfos = adsHelper.GetADUserGroup(userName, password);
+                        
+                    }
+                    else
+                    {
+                        return null;
+                    }
+
+                    // For MohegunSun host mode, get employee number from AD attribute else it is 0
+                    if (hostMode == HostMode.MOHEGUNSUN)
+                    {
+
+                        var empStr = adsHelper.GetAttribute(employeeIdAttributeConfigValue);
+                        if (!int.TryParse(empStr, out employeeNumber))
+                        {
+                            employeeNumber = -1;
+                        }
+                    }
+                      
+                    return client.Login(userName, password, domain, locationID, App.CorpProp, employeeNumber, activeDirectoryGroupInfos.ToArray(), IpAddress);
                 }
             }
             catch
             {
                 return null;
             }
-        }
+        }   
 
         /// <summary>
         /// Inserts the overriding log.
@@ -121,8 +155,16 @@ namespace ATI.Loyalty.Doorman.Client.Model
             try
             {
                 using (DoormanServiceClient client = new DoormanServiceClient())
-                {
-                    return client.RedeemDoormanEntry(request, adjustmentRequest, App.CorpProp);
+                {                    
+                    List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos = new List<ActiveDirectoryGroupInfo>();                  
+
+                    var adsHelper = client.GetActiveDirectorySearcher(out string employeeIdAttributeConfigValue, out HostMode hostMode, adjustmentRequest.Domain, App.CorpProp);
+                    if (adsHelper != null)
+                    {
+                        activeDirectoryGroupInfos = adsHelper.GetADUserGroup(adjustmentRequest.UserId, adjustmentRequest.Password);
+
+                    }
+                    return client.RedeemDoormanEntry(request, adjustmentRequest, App.CorpProp, activeDirectoryGroupInfos.ToArray());
                 }
             }
             catch(Exception)
@@ -273,6 +315,6 @@ namespace ATI.Loyalty.Doorman.Client.Model
                 return false;
             }
            
-        }
+        }     
     }
 }

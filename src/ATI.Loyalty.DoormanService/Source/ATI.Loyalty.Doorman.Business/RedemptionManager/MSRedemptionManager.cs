@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Serializer;
 using ATI.Loyalty.Doorman.Business.PlayerCompService;
 using ATI.Loyalty.Doorman.Common;
@@ -17,7 +18,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
 
         }
 
-        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
+        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp, List<ActiveDirectoryGroupInfo> groups)
         {
             RedeemResponse response = new RedeemResponse { Success = false };
             try
@@ -87,7 +88,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
                             && compActionResponse.playerCompId != "0")
                         {
                             _logger.Information("CompAction response Success", redeemRequest.PlayerId, redeemRequest.DoormanId);
-                            response.Success = Redeem(redeemRequest, adjustmentRequest, corpProp) > 0;
+                            response.Success = Redeem(redeemRequest, adjustmentRequest, corpProp, groups) > 0;
 
                             ATISerializer<c_playerCompAction> responseSerializer = new ATISerializer<c_playerCompAction>();
                             string resString = responseSerializer.Serialize(compActionResponse);

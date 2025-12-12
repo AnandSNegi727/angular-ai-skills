@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Authentication.Business;
 using ATI.Loyalty.Common.Authentication.Factory;
@@ -9,6 +7,9 @@ using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Doorman.Data.DAL;
+using System;
+using System.Collections.Generic;
+using System.Net;
 using ContainerUnity = ATI.Loyalty.Common.Container.Unity;
 using ILogger = Serilog.ILogger;
 using UC_X_Property = ATI.Loyalty.Doorman.Common.Entity.UC_X_Property;
@@ -95,8 +96,12 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="Password">The password.</param>
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
+        /// <param name="corpProp">The corp prop.</param>
+        /// <param name="employeeNumber">employee Number.</param>
+        /// <param name="activeDirectoryGroupInfos">Ad groups info</param>
+        /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        public abstract LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null);
+        public abstract LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos, string IpAddress = null);
 
         /// <summary>
         /// Logins the user.
@@ -105,47 +110,30 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="Password">The password.</param>
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
+        /// <param name="employeeNumber">employeeNumber</param>
+        /// <param name="groups">groups</param>
         /// <param name="IpAddress">The ip address.</param>
         /// <returns></returns>
-        protected virtual LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
+        protected virtual LoginResponse LoginUser(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, List<ActiveDirectoryGroupInfo> groups, string IpAddress = null)
         {
             _logger.Information(USER_LOGIN_ATTEMPT);
             LoginResponse loginResponse = new LoginResponse();
-            bool loginSuccess = false;
-            int employeeNumber = 0;
+            bool loginSuccess = false;            
             bool hasOverridePermission = false;
 
             //Get the property
             Config objConfig = new Config();
             UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
             if (objProperty == null)
-                objProperty = new UC_X_Property { PropertyID = 0 };
-
-            ADSHelperFactory factory = new ADSHelperFactory(db.ConnectionString);
-            var helper = factory.Create(Domain);
+                objProperty = new UC_X_Property { PropertyID = 0 };            
 
             try
-            {
-                UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
-                userLoginDataStore.UserName = UserName;
-                ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
-                aDHelper.ProcessDirectorySearch(userLoginDataStore, helper, Password, Domain);
-
-                List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();
-                if(userLoginDataStore.UserGroups != null)
-                {
-                    foreach (var usergroup in userLoginDataStore.UserGroups)
-                    {
-                        ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
-                        groups.Add(activeDirectoryGroupInfo);
-                    }
-                }                
-
+            {                         
                 if (groups.Count > 0)
                 {
                     loginSuccess = ValidatePermission(groups);
-                    hasOverridePermission = ValidateOverridePermission(groups);
-                    if (!GetEmployeeNumber(helper, corpProp, out employeeNumber))
+                    hasOverridePermission = ValidateOverridePermission(groups);                    
+                    if (employeeNumber < 0)
                     {
                         _logger.Information(UNABLE_TO_PARSE);
                         db.USP_UC_L_OverrideLog_LoginResult(UserName, DOORMAN, FAILED, objProperty.PropertyID, IpAddress);
@@ -230,20 +218,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
             }
 
             return overridePermission;
-        }
-
-        /// <summary>
-        /// Gets the employee number.
-        /// </summary>
-        /// <param name="helper">The helper.</param>
-        /// <param name="employeeNumber">The employee number.</param>
-        /// <returns></returns>
-        protected virtual bool GetEmployeeNumber(IADSHelper helper, string corpProp, out int employeeNumber)
-        {
-            employeeNumber = 0;
-            return true;
-        }
-
+        }        
 
     }
 }

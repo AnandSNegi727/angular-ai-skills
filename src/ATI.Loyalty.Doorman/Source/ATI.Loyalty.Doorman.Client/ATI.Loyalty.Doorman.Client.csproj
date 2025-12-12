@@ -492,6 +492,12 @@
     </None>
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Common.Authentication.ADSHelper.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.ApplicationData.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.LoginResponse.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.OverrideInfo.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.PlayerInfoResponse.datasource" />
+    <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.RedeemResponse.datasource" />
     <!--<None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.ApplicationData.datasource" />
     <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.LoginResponse.datasource" />
     <None Include="Properties\DataSources\ATI.Loyalty.Doorman.Common.Entity.OverrideInfo.datasource" />
@@ -509,6 +515,7 @@
     <None Include="Service References\DoormanService\DoormanService1.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\DoormanService\DoormanService2.wsdl" />
     <None Include="Service References\DoormanService\DoormanService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -559,6 +566,24 @@
     <Content Include="Assets\buttonUp_on.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="Service References\DoormanService\item5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\item51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\item52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\item53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\item54.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DoormanService\item55.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\DoormanService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
