@@ -828,7 +828,14 @@ namespace ATI.Loyalty.WebApp
                             txtAllocationCount.Enabled = objGroupPermissionInfo.EVENTBLOCKEDIT_PATRONTICKETSTATUS;
                         }
                     }
-                }
+                    if (!IsBucketExpiredOrValid())
+                    {
+                        lblerror.Text = "Associated bucket is not valid, Can't change the ticket staus.";
+                        ddlstatus.Enabled = false;
+                        btnSave.Enabled = false;
+                        btnGuest.Enabled = false;
+                    }
+            }
             }
         }
 

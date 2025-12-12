@@ -54,6 +54,9 @@
         .table td, .table th {
             padding: .35rem !important;
         }
+        .select2-container {
+            width: 117.469px !important;
+        }
     </style>
 </head>
 
