@@ -128,7 +128,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 objLinkinfo.TransactionDate = DateTime.Now;
                 AuthorizationBox.Visibility = Visibility.Hidden;
 
-                DataSet dsPlayersToForward = clientManager.AdjustPlayerLinking(objLinkinfo, ClientManager.OverRideType.Linkplayer);
+                DataSet dsPlayersToForward = clientManager.AdjustPlayerLinking(objLinkinfo, ClientManager.OverRideType.Unlinkplayer);
                 var bucketInfo = ClientManager.BucketInfoCollection;
                 int pointBucketId = bucketInfo.SingleOrDefault(x => x.IsTierPoints).ID;
                 //This need to be removed in future version if required
