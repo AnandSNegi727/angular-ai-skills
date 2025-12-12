@@ -16,6 +16,7 @@ using ATI.Loyalty.Lite.Business.Interface;
 using ATI.Loyalty.Lite.Entity;
 using ATI.Loyalty.Lite.Entity.Enum;
 using ATI.Loyalty.Lite.ScreenScraper;
+using ATI.Loyalty.Models.BO.Balance;
 using ATI.Loyalty.Models.Enums.Player.ContactInformation;
 using HALo.SideCar.Business;
 using HALo.SideCar.Business.SideCarTableAdapters;
@@ -43,7 +44,6 @@ using System.Xml;
 using System.Xml.Serialization;
 using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 using SharedEntity = ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Models.BO.Balance;
 
 namespace ATI.Loyalty.Lite.Business
 {
@@ -3601,7 +3601,12 @@ namespace ATI.Loyalty.Lite.Business
                     ret = db.ExecuteDataSet(dbCommand);
                     scope.Complete();
                 }
-
+                int tierid = Convert.ToInt32(ret.Tables[0].Rows[0][0]);
+                if (tierid > 0)
+                {
+                    InsertOverridingLog(string.Empty, objstatus.Comment, objstatus.LoggedInUser, objstatus.LoggedInUser, objstatus.TierID.ToString(), objstatus.OriginalValue.ToString(), Convert.ToInt64(objstatus.PlayerId), objstatus.PropertyId, OverRideType.Adjustplayertier, LOYALTY_LITE, objstatus.ReasonCodeId, objstatus.PasswordEntered, tierid);
+                }
+               
             }
             catch (Exception ex)
             {
