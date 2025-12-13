@@ -301,7 +301,7 @@
                         </div>
                         <div class="form-group col-4 col-md-4">
                             <asp:Label ID="lblCostToPatron" runat="server" Text="Cost To Patron"></asp:Label>
-                            <span style="color:red">*</span>
+                         
                             <asp:TextBox ID="txtCostToPatron" class="decimal" CssClass="form-control form-control-sm" MaxLength="9" runat="server" onkeypress="return ValidateDecimal(this);" onkeyup="return ValidateDeciamlScale(this);"></asp:TextBox>
                         </div>
                         <div class="form-group col-4 col-md-4">
@@ -312,7 +312,7 @@
 
                     <div class="row form-group">
                         <div id="dvBcktChrge" class="col-4 col-md-4">
-                            <span>Bucket/Consolidated To Charge<span style="color:red">*</span></span>
+                            <span>Bucket To Charge</span>
                             <asp:UpdatePanel ID="updBucktToChrge" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
                                 <ContentTemplate>
                                     <asp:DropDownList ID="ddlBucketToCharge" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>

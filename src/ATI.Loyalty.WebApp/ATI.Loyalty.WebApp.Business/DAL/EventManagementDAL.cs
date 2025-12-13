@@ -23,7 +23,7 @@ namespace BUSINESS.DAL
         #region Constants
         private const string OFFER_TYPE_ID_PARAM_NAME = "OfferTypeId";
         private const string OFFER_TYPE_PARAM_NAME = "OfferTypeName";
-        private enum EnumEventStatus { New = 1, Active = 2, Inactive = 3, Expired = 4};
+        private enum EnumEventStatus { New = 1, Active = 2, Inactive = 3, Expired = 4 };
         #endregion
         /// <summary>
         /// Gets the master event details.
@@ -496,7 +496,7 @@ namespace BUSINESS.DAL
 
             if (searchCriteria.EventStatus != -1)
             {
-                db.AddInParameter(dbCommand, "@EventStatusID",DbType.Int64, searchCriteria.EventStatus);
+                db.AddInParameter(dbCommand, "@EventStatusID", DbType.Int64, searchCriteria.EventStatus);
             }
 
             try
@@ -842,7 +842,7 @@ namespace BUSINESS.DAL
             return ds;
 
         }
-        
+
         /// <summary>
         /// Inserts the event block.
         /// </summary>
@@ -927,9 +927,8 @@ namespace BUSINESS.DAL
                     db.AddInParameter(dbCommand, "@MaxAllowedPerPlayer", DbType.Int32, objEventblock.MaxAllowedPerPlayer);
                     db.AddInParameter(dbCommand, "@BlockValue", DbType.Decimal, objEventblock.BlockValue);
                     db.AddInParameter(dbCommand, "@CostToPlayer", DbType.Decimal, objEventblock.CostToPlayer);
-                    if (objEventblock.BucketViewID > 0)
-                        db.AddInParameter(dbCommand, "@BucketViewID", DbType.Int64, objEventblock.BucketViewID);
-                   
+                    db.AddInParameter(dbCommand, "@BucketViewID", DbType.Int64, objEventblock.BucketViewID);
+
                     db.AddInParameter(dbCommand, "@NotificationEmailAddress", DbType.String, objEventblock.NotificationEmailAddress);
                     db.AddInParameter(dbCommand, "@NotifyAvailableCount", DbType.Int32, objEventblock.NotifyAvailableCount);
                     db.AddInParameter(dbCommand, "@BlockOverage", DbType.Int32, objEventblock.BlockOverage);

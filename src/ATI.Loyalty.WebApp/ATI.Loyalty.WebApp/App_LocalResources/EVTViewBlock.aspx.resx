@@ -217,7 +217,7 @@
     <value>Block Value</value>
   </data>
   <data name="lblBucketToChargeTxt" xml:space="preserve">
-    <value>Bucket / Consolidated</value>
+    <value>Bucket</value>
   </data>
   <data name="lblCancelledTxt" xml:space="preserve">
     <value>Cancelled</value>
