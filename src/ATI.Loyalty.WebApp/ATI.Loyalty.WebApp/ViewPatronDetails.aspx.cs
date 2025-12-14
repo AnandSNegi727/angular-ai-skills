@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -71,7 +71,7 @@ namespace ATI.Loyalty.WebApp
         long playerId = 0;
 
         private const string BLOCK_ALLOCATION_ID = "BlocationId";
-
+        private bool _hasPickedUpRow = false;
         #endregion
 
         #region " Public Variables"
@@ -234,12 +234,14 @@ namespace ATI.Loyalty.WebApp
                         {
                             //User could not add Guest after picked up status
                             btnGuest.Enabled = false;
-
+                            btnSave.Enabled = false;
                             //User can not change quantity after picked up status
                             foreach (GridViewRow item in gridPatronDetailsgrid.Rows)
                             {
                                 TextBox textbox = (TextBox)item.FindControl("txtAllocationCount");
                                 textbox.Enabled = false;
+                                DropDownList ddlStatus = (DropDownList)item.FindControl("ddlstatus");
+                                ddlStatus.Enabled = false;
                             }
                         }
                     }
@@ -337,19 +339,6 @@ namespace ATI.Loyalty.WebApp
                     return;
                 }
 
-                if (OverrideEntry)
-                {
-                    if (objGroupPermissionInfo.EBM_EVENTBLOCKOVERAGE)
-                    {
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "AlertModalPopup", "AlertModalPopup('Validate');", true);
-                    }
-                    else
-                    {
-                        lblerror.Text = Localize("lblTicketAmtExceedErrMsg");
-                    }
-                    return;
-                }
-
                 // Validate against EventBlockLimit for each item
                 foreach (var item in data)
                 {
@@ -367,8 +356,21 @@ namespace ATI.Loyalty.WebApp
                     {
                         lblerror.Text = Localize("lblSeatNotAvailErrMsg");
                         rsvpValidation = false;
-                        break;
+                        return;
                     }
+                }
+
+                if (OverrideEntry)
+                {
+                    if (objGroupPermissionInfo.EBM_EVENTBLOCKOVERAGE)
+                    {
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "AlertModalPopup", "AlertModalPopup('Validate');", true);
+                    }
+                    else
+                    {
+                        lblerror.Text = Localize("lblTicketAmtExceedErrMsg");
+                    }
+                    return;
                 }
 
                 if (rsvpValidation)
@@ -753,7 +755,25 @@ namespace ATI.Loyalty.WebApp
                         }
 
                         if (lblerror.Text == string.Empty || lblerror.Visible == false)
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
+                        {
+                            if(data.Count == 1 && statusVal == Convert.ToInt64(AllocationStatus.PickedUp)){
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup",
+                                    "SuccessModalPopup('Success'); document.getElementById('" + btnRebindGrid.ClientID + "').click();", true);
+                            }
+                            else
+                            {
+                                gridPatronDetailsgrid.DataSource = Session["GridData"];
+                                gridPatronDetailsgrid.DataBind();
+                                if (_hasPickedUpRow)
+                                {
+                                    btnSave.Enabled = false;
+                                    btnGuest.Enabled = false;
+                                }
+
+                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
+                            }
+
+                        }
                     }
                 }
             }
@@ -761,6 +781,12 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog("ucOverride1_OnOK", GetType().Name, ex.Message);
             }
+        }
+        protected void btnRebindGrid_Click(object sender, EventArgs e)
+        {
+            // Rebind the page as in Edit mode
+            Session["EventState"] = Localize("ViewTxt");
+            BindingEventData();
         }
 
 
@@ -828,6 +854,20 @@ namespace ATI.Loyalty.WebApp
                             txtAllocationCount.Enabled = objGroupPermissionInfo.EVENTBLOCKEDIT_PATRONTICKETSTATUS;
                         }
                     }
+                    // PickedUp row ALWAYS disabled
+                    var dataItem = (EventSheduleBlock)e.Row.DataItem;
+
+                    if (dataItem != null &&
+                        dataItem.AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp))
+                    {
+                        if (ddlstatus != null)
+                            ddlstatus.Enabled = false;
+
+                        if (txtAllocationCount != null)
+                            txtAllocationCount.Enabled = false;
+
+                        _hasPickedUpRow = true;
+                    }
                     if (!IsBucketExpiredOrValid())
                     {
                         lblerror.Text = "Associated bucket is not valid, Can't change the ticket staus.";
@@ -835,7 +875,7 @@ namespace ATI.Loyalty.WebApp
                         btnSave.Enabled = false;
                         btnGuest.Enabled = false;
                     }
-            }
+                }
             }
         }
 

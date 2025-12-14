@@ -355,9 +355,11 @@
         </div>
 
         <asp:HiddenField ID="hidDateFormat" runat="server" />
-        <asp:HiddenField ID="hdnAllocationStatus" runat="server" />
+        <asp:HiddenField ID="hdnAllocationStatus" runat="server" ClientIDMode="Static" />
         <asp:HiddenField ID="hdnTranId" runat="server" />
         <asp:HiddenField ID="HiddenField1" runat="server" />
+        <asp:Button ID="btnRebindGrid" runat="server" Style="display:none" OnClick="btnRebindGrid_Click" />
+
     </form>
 
  <!-- Bootstrap 4 -->
