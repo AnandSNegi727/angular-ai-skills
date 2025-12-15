@@ -484,7 +484,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select a bucket, as this block has an associated cost to the patron..
+        ///   Looks up a localized string similar to Select a bucket, as this block has an associated cost to patron..
         /// </summary>
         internal static string EBMBucketRequired {
             get {
@@ -502,7 +502,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add a cost to the patron, as this block is associated with a bucket..
+        ///   Looks up a localized string similar to Add a cost to patron, as this block is associated with a bucket..
         /// </summary>
         internal static string EBMCostToPatronRequired {
             get {
