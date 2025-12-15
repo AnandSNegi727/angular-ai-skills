@@ -225,4 +225,7 @@
   <data name="ViewTxt" xml:space="preserve">
     <value>view</value>
   </data>
+	<data name="NoDataFound" xml:space="preserve">
+    <value>No data found.</value>
+  </data>
 </root>

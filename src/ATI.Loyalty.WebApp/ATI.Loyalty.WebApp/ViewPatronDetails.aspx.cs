@@ -142,15 +142,18 @@ namespace ATI.Loyalty.WebApp
             List<EventSheduleBlock> data = Session["GridData"] as List<EventSheduleBlock>;
             if (data == null || data.Count == 0)
             {
-                lblerror.Text = "No data found.";
+                lblerror.Text = Localize("NoDataFound");
                 return;
             }
             int newGuestTotal = GuestList.Count + 1;
+            int quantity = 0;
+            int maxAllowed = 0;
+            int allowedGuests = 0;
             foreach (var row in data)
             {
-                int quantity = row.AllocationCount;
-                int maxAllowed = row.MaxAllowedPerPlayer;
-                int allowedGuests = quantity - 1;
+                quantity = row.AllocationCount;
+                maxAllowed = row.MaxAllowedPerPlayer;
+                allowedGuests = quantity - 1;
                 if (allowedGuests < 0)
                     allowedGuests = 0;
                 if (newGuestTotal > allowedGuests)
@@ -203,7 +206,7 @@ namespace ATI.Loyalty.WebApp
             {
                 List<EventSchedules> lstEventSchedules = new List<EventSchedules>();
                 long Eventid = Convert.ToInt64(Session["EventId_View"]);
-                long BlockAllocationID = Convert.ToInt64(Session["BlocationId"]);
+                long BlockAllocationID = Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]);
                 var lstGuestList = _eventBlockManager.GetGuestList(playerId, Eventid, BlockAllocationID);
                 lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(playerId, Eventid, BlockAllocationID);
                 if (lstEventSchedules.Count > 0)
@@ -227,7 +230,7 @@ namespace ATI.Loyalty.WebApp
                         hdnAllocationStatus.Value = lstEventScheduleBlock[0].Status.ToString();
                         hdnTranId.Value = lstEventScheduleBlock[0].TransactionId.ToString();
                         Session["GridData"] = lstEventScheduleBlock;
-                        gridPatronDetailsgrid.DataSource = Session["GridData"];
+                        gridPatronDetailsgrid.DataSource = lstEventScheduleBlock;
                         gridPatronDetailsgrid.DataBind();
                         if (gridPatronDetailsgrid.Rows != null && gridPatronDetailsgrid.Rows.Count > 0
                             && lstEventScheduleBlock[0].Status.Equals(Localize("StatusPickedUP"), StringComparison.InvariantCultureIgnoreCase))
@@ -308,11 +311,14 @@ namespace ATI.Loyalty.WebApp
                     lblerror.Text = Localize("MinEventBlockReqErrMsg");
                     return;
                 }
+                long statusVal = 0;
+                int AllocationCountVal = 0;
+                int MaxAllowed = 0;
                 foreach (var item in data)
                 {
-                    long statusVal = item.AllocationStatusID;
-                    int AllocationCountVal = item.AllocationCount;
-                    int MaxAllowed = item.MaxAllowedPerPlayer;
+                    statusVal = item.AllocationStatusID;
+                    AllocationCountVal = item.AllocationCount;
+                    MaxAllowed = item.MaxAllowedPerPlayer;
 
                     if (statusVal > 0 && AllocationCountVal > 0)
                         Count += 1;
@@ -339,10 +345,10 @@ namespace ATI.Loyalty.WebApp
                 // Validate against EventBlockLimit for each item
                 foreach (var item in data)
                 {
-                    if ((Session["EventState"].ToString() == Localize("ViewTxt")))
+                    if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
                     {
                         EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
-                        List<EventSchedules> lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(playerId, item.EventID, Convert.ToInt64(Session["BlocationId"]));
+                        List<EventSchedules> lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(playerId, item.EventID, Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
                         List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
                         lstEventScheduleBlock = lstEventSchedules[0].Transactions;
                         if (lstEventScheduleBlock.Count > 0)
@@ -441,11 +447,14 @@ namespace ATI.Loyalty.WebApp
 
                 if (data != null && data.Count > 0)
                 {
+                    long statusVal = 0;
+                    int AllocationCountVal = 0;
+                    long Scheduleid = 0;
                     foreach (var row in data)
                     {
-                        long statusVal = row.AllocationStatusID;
-                        int AllocationCountVal = row.AllocationCount;
-                        long Scheduleid = row.EventScheduleBlockID;
+                        statusVal = row.AllocationStatusID;
+                        AllocationCountVal = row.AllocationCount;
+                        Scheduleid = row.EventScheduleBlockID;
 
                         var objSessionInfo = (SessionInfo)Session["UserSessionData"];
                         string strUserName = Convert.ToString(objSessionInfo.LoginName);
@@ -683,26 +692,36 @@ namespace ATI.Loyalty.WebApp
                     {
                         foreach (var item in data)
                         {
-                            long scheduleId = item.EventScheduleBlockID;
-                            long statusVal = item.AllocationStatusID;
-                            int AllocationCountVal = item.AllocationCount;
+                            EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
 
-                            EventBlockCount objList = _eventBlockManager.GetEventBlockCount(scheduleId);
-
-                            bool status = false;
-                            if (statusVal == Convert.ToInt64(AllocationStatus.PickedUp) ||
-                                statusVal == Convert.ToInt64(AllocationStatus.RSVP) ||
-                                statusVal == Convert.ToInt64(AllocationStatus.NoShow))
+                            if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
                             {
-                                status = true;
+                                List<EventSchedules> lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(playerId, item.EventID, Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
+                                List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
+                                lstEventScheduleBlock = lstEventSchedules[0].Transactions;
+                                if (lstEventScheduleBlock.Count > 0)
+                                {
+                                    if (lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp) || lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.RSVP) ||
+                                        lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.NoShow))
+                                    {
+                                        objList.EventBlockLimit = (objList.EventBlockLimit - objList.BlockAllocated) + lstEventScheduleBlock[0].AllocationCount;
+                                        if (objList.EventBlockLimit < item.AllocationCount)
+                                        {
+                                            lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                            rsvpValidation = false;
+                                            return;
+                                        }
+                                    }
+                                }
                             }
-
-                            if ((Session["EventState"].ToString() == Localize("ViewTxt") && !status && objList.EventBlockLimit < AllocationCountVal) ||
-                                (status && (objList.EventBlockLimit < (AllocationCountVal + objList.BlockAllocated))))
+                            else
                             {
-                                lblerror.Text = Localize("lblSeatNotAvailErrMsg");
-                                rsvpValidation = false;
-                                break;
+                                if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                                {
+                                    lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                    rsvpValidation = false;
+                                    return;
+                                }
                             }
                         }
                     }
@@ -914,14 +933,14 @@ namespace ATI.Loyalty.WebApp
             if (lstEventScheduleBlock.Count > 0)
             {
                 Session["GridData"] = lstEventScheduleBlock;
-                gridPatronDetailsgrid.DataSource = Session["GridData"];
+                gridPatronDetailsgrid.DataSource = lstEventScheduleBlock;
                 gridPatronDetailsgrid.DataBind();
 
             }
             else
             {
                 Session["GridData"] = null;
-                gridPatronDetailsgrid.DataSource = Session["GridData"];
+                gridPatronDetailsgrid.DataSource = null;
                 gridPatronDetailsgrid.DataBind();
             }
         }
