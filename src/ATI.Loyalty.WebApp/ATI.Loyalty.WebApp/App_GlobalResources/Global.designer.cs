@@ -19,7 +19,7 @@ namespace Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option or rebuild the Visual Studio project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Global {
@@ -484,6 +484,33 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select a bucket, as this block has an associated cost to patron..
+        /// </summary>
+        internal static string EBMBucketRequired {
+            get {
+                return ResourceManager.GetString("EBMBucketRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cost to patron must be greater than 0..
+        /// </summary>
+        internal static string EBMCostToPatron {
+            get {
+                return ResourceManager.GetString("EBMCostToPatron", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a cost to patron, as this block is associated with a bucket..
+        /// </summary>
+        internal static string EBMCostToPatronRequired {
+            get {
+                return ResourceManager.GetString("EBMCostToPatronRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Email.
         /// </summary>
         internal static string Email {
@@ -871,7 +898,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The Event Block cannot be deleted because some tickets have already been pickedUp..
+        ///   Looks up a localized string similar to The Event Block cannot be deleted because some tickets have already been Picked Up..
         /// </summary>
         internal static string PickedUpAlert {
             get {

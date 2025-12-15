@@ -1123,7 +1123,11 @@ namespace ATI.Loyalty.WebApp
         #region " Is Bucket Valid "
         private bool IsBucketExpiredOrValid()
         {
-            if (Session["BucketViewIdForCharge"] != null)
+            if (Session["BucketViewIdForCharge"] == null)
+            {
+                return true;
+            }
+            else
             {
                 List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> allBucketViews = BucketApiHandler.ApiAccess.GetAllBucketViews().Where(bv => bv.IsActive).ToList();
                 List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews().Where(bv => bv.Id.Equals(Convert.ToInt32(Session["BucketViewIdForCharge"]))).ToList();

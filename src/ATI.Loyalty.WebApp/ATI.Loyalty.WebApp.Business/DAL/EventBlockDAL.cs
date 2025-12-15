@@ -46,9 +46,10 @@ namespace BUSINESS.DAL
                     {
                         EventBlocks data = new EventBlocks
                         {
+                            
                             EventID = DataParser.GetSafeLong(reader, "EventID", 0),
-                            BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),
-                            BucketViewID = (int)DataParser.GetSafeInt16(reader, "BucketViewID", 0),
+                            BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),    
+                            BucketViewID = reader["BucketViewID"] as short ?,
                             PropertyId = DataParser.GetSafeLong(reader, "PropertyID", 0),
                             EventName = DataParser.GetSafeString(reader, "EventName", string.Empty),
                             EventBlockName = DataParser.GetSafeString(reader, "BlockName", string.Empty),

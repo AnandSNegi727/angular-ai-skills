@@ -7,12 +7,15 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
 using ATI.Loyalty.WebApp.Common;
@@ -27,8 +30,10 @@ using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
+using ClosedXML;
 using Entity;
 using Infragistics.Web.UI.GridControls;
+using SubSonic.Query;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -209,6 +214,8 @@ namespace ATI.Loyalty.WebApp
         DashBoardOfferManager _objOffer = new DashBoardOfferManager();
 
         PropertyGroupManager propGroupManager = null;
+        private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
+
         #endregion
 
         #region " Public Variables"
@@ -471,7 +478,11 @@ namespace ATI.Loyalty.WebApp
         #region Is Bucket Valid
         private bool IsBucketExpiredOrValid()
         {
-            if (Session["BucketViewIdForCharge"] != null)
+            if (Session["BucketViewIdForCharge"] == null)
+            {
+                return true;
+            }
+            else
             {
                 List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> allBucketViews = BucketApiHandler.ApiAccess.GetAllBucketViews().Where(bv => bv.IsActive).ToList();
                 List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews().Where(bv => bv.Id.Equals(Convert.ToInt32(Session["BucketViewIdForCharge"]))).ToList();
@@ -759,9 +770,14 @@ namespace ATI.Loyalty.WebApp
                     if (!string.IsNullOrEmpty(txtCostToPatron.Text))
                         objEventBlock.CostToPlayer = Convert.ToDecimal(txtCostToPatron.Text);
 
-                    if (!string.IsNullOrEmpty(txtBucketToCharge.Text))
-                        objEventBlock.BucketViewID = Convert.ToInt64(Session["BucketViewIdForCharge"]);
+                    if (!string.IsNullOrEmpty(ddlBucketToCharge.Text))
+                    {
+                        if (Convert.ToInt64(ddlBucketToCharge.SelectedValue) == -1)
+                            objEventBlock.BucketViewID = null;
+                        else
+                            objEventBlock.BucketViewID = Convert.ToInt64(ddlBucketToCharge.SelectedValue);
 
+                    }
                     if (!string.IsNullOrEmpty(txtNotificationAddress.Text))
                         objEventBlock.NotificationEmailAddress = txtNotificationAddress.Text;
 
@@ -1627,7 +1643,7 @@ namespace ATI.Loyalty.WebApp
         protected void grdPatronGrid_OnInitializeRow(object sender, RowEventArgs e)
         {
             var status = e.Row.Items[grdPatronGrid.Columns.FromKey("AllocationStatus").Index].Value.ToString();
-           // var playerStatus = e.Row.Items[grdPatronGrid.Columns.FromKey("PlayerStatus").Index].Value.ToString(); // undo this change will check back while disabling this for inactive players
+            // var playerStatus = e.Row.Items[grdPatronGrid.Columns.FromKey("PlayerStatus").Index].Value.ToString(); // undo this change will check back while disabling this for inactive players
             if (status == "Picked Up")
             {
                 e.Row.Items[9].CssClass = "chk-disabled";
@@ -1734,11 +1750,12 @@ namespace ATI.Loyalty.WebApp
                     txtMAxNoAllowed.Text = Convert.ToString(lstBlockDetails[0].MaxAllowedPerPlayer);
                     txtBlockValue.Text = lstBlockDetails[0].BlockValue > 0 ? String.Format("{0:0.##}", lstBlockDetails[0].BlockValue) : string.Empty;
                     txtCostToPatron.Text = lstBlockDetails[0].CostToPlayer > 0 ? String.Format("{0:0.##}", lstBlockDetails[0].CostToPlayer) : string.Empty;
+                    BindBucketToCharge();
                     if (lstBlockDetails[0].BucketViewID > 0)
                     {
                         BucketViewInfo bucketViewInfo = BucketApiHandler.ApiAccess.GetBucketViewById(lstBlockDetails[0].BucketViewID, false);
-                        txtBucketToCharge.Text = txtBucketToCharge.ToolTip = bucketViewInfo.DisplayName;
-                        Session["BucketViewIdForCharge"] = Convert.ToString(lstBlockDetails[0].BucketViewID);
+                        ddlBucketToCharge.ToolTip = bucketViewInfo.DisplayName;
+                        Session["BucketViewIdForCharge"] = ddlBucketToCharge.SelectedValue = Convert.ToString(lstBlockDetails[0].BucketViewID);
                     }
                     else
                     {
@@ -2506,6 +2523,48 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+
+        public void BindBucketToCharge()
+        {
+            List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews()
+                                   ?.Where(x => (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0) &&
+                                   !x.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture) &&
+                                   !x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture)
+                                   )?.ToList();
+            List<long> adGroupIds = GetAdGroupList();
+            var bucketViewAdGroups = _bucketPermissionDal.GetAllBucketViewAdGroup(adGroupIds);
+
+            ValidateBucketViewRequest request = new ValidateBucketViewRequest()
+            {
+                BucketViewsToValidate = extendedBucketViewList,
+                Buckets = this.BucketInfoCollection,
+                BucketViewAdGroups = bucketViewAdGroups,
+                BucketStatuses = new[] { ATI.Loyalty.Common.Shared.BucketApiEnums.BucketStatus.Active },
+                CurrentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP])),
+                ExcludeDComp = true,
+                ExcludeFreePlayBuckets = true,
+                ExcludeTierPoint = true,
+                ExcludePromo = true
+            };
+
+
+            if (extendedBucketViewList != null)
+            {
+                var validatedBuckets = BucketViewsHelper.Instance().ValidateBucketViews(request);
+
+                extendedBucketViewList = validatedBuckets.ValidBucketViews;
+
+                ddlBucketToCharge.Items.Clear();
+                ddlBucketToCharge.AppendDataBoundItems = true;
+                ddlBucketToCharge.Items.Add(new ListItem("--Select--", "-1"));
+                ddlBucketToCharge.DataSource = extendedBucketViewList.OrderBy(x => x.DisplayName);
+                ddlBucketToCharge.DataTextField = "DisplayName";
+                ddlBucketToCharge.DataValueField = "Id";
+                ddlBucketToCharge.DataBind();
+            }
+        }
+            
+
         #endregion
 
         #region " Public methods"
@@ -2559,20 +2618,55 @@ namespace ATI.Loyalty.WebApp
         protected new bool Validate()
         {
 
-            if (FormValidator.IsRequired(txtBlockName, lblMessage, "Block Name")) return false;
-            if (FormValidator.IsRequired(txtBlockCount, lblMessage, "Block Count")) return false;
+
+            if (FormValidator.IsRequired(txtBlockName, lblMessage, "Block Name"))
+            {
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+            if (FormValidator.IsRequired(txtBlockCount, lblMessage, "Block Count"))
+            {
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
             if (!string.IsNullOrEmpty(txtBlockCount.Text))
             {
                 if (Convert.ToInt32(txtBlockCount.Text) < (Convert.ToInt32(txtRSVP.Text) + Convert.ToInt32(txtPickedUp.Text) + Convert.ToInt32(txtNoShow.Text)))
                 {
                     lblMessage.Text = Localize("BlockCountErrMsg");
+                    lblMessage.ForeColor = System.Drawing.Color.Red;
+
                     return false;
                 }
             }
+
+            if (!txtCostToPatron.Text.IsNullOrEmpty() && Convert.ToInt16(txtCostToPatron.Text) <= 0)
+            {
+                lblMessage.Text = Globalize("EBMCostToPatron");
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+
+            }
+            if (Convert.ToInt16(ddlBucketToCharge.SelectedValue) > 0 && txtCostToPatron.Text.IsNullOrEmpty()) //making Cost to Patron mandtory if there exists a bucket 
+            {
+                lblMessage.Text = Globalize("EBMCostToPatronRequired");
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+
+            }
+
+
+            if (!txtCostToPatron.Text.IsNullOrEmpty() && Convert.ToInt16(txtCostToPatron.Text) > 0 && Convert.ToInt16(ddlBucketToCharge.SelectedValue) < 0) //making bucket mandtory if there exists a cost
+            {
+                lblMessage.Text = Globalize("EBMBucketRequired");
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+
+            }
+
             return true;
         }
 
-        #endregion
 
         protected void btnClear_Click(object sender, EventArgs e)
         {
@@ -2595,12 +2689,13 @@ namespace ATI.Loyalty.WebApp
                 BindInvitedPlayers(eventScheduleBlockID);
                 BindGrid();
             }
-            else 
+            else
             {
                 lblMessage.Text = Localize("ClearPlayerErrMsg");
                 lblMessage.ForeColor = System.Drawing.Color.Red;
 
             }
         }
+        #endregion
     }
 }

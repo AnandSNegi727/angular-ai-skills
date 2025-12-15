@@ -388,7 +388,7 @@
                                         </div>
                                         <div class="form-group col-2 col-md-2">
                                             <asp:Label ID="lblBucketToCharge" Text="<%$Resources:lblBucketToChargeTxt %>" runat="server"></asp:Label>
-                                            <asp:TextBox ID="txtBucketToCharge" runat="Server" Enabled="false" ReadOnly="true" CssClass="form-control form-control-sm" />
+                                    <asp:DropDownList ID="ddlBucketToCharge" CssClass="form-control form-control-sm" runat="server"></asp:DropDownList>
                                         </div>
                                        <%-- <div class="form-group col-2 col-md-2 displayNone">
                                             <asp:Label ID="lblSubBcktChrge" Text="<%$Resources:lblSubBcktChrgeTxt %>" runat="server"></asp:Label>
