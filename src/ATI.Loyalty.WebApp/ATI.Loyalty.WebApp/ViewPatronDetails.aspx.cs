@@ -37,6 +37,7 @@ using BUSINESS.Manager;
 using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using Microsoft.Extensions.Logging;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -71,7 +72,6 @@ namespace ATI.Loyalty.WebApp
         long playerId = 0;
 
         private const string BLOCK_ALLOCATION_ID = "BlocationId";
-        private bool _hasPickedUpRow = false;
         #endregion
 
         #region " Public Variables"
@@ -234,14 +234,11 @@ namespace ATI.Loyalty.WebApp
                         {
                             //User could not add Guest after picked up status
                             btnGuest.Enabled = false;
-                            btnSave.Enabled = false;
                             //User can not change quantity after picked up status
                             foreach (GridViewRow item in gridPatronDetailsgrid.Rows)
                             {
                                 TextBox textbox = (TextBox)item.FindControl("txtAllocationCount");
                                 textbox.Enabled = false;
-                                DropDownList ddlStatus = (DropDownList)item.FindControl("ddlstatus");
-                                ddlStatus.Enabled = false;
                             }
                         }
                     }
@@ -342,21 +339,36 @@ namespace ATI.Loyalty.WebApp
                 // Validate against EventBlockLimit for each item
                 foreach (var item in data)
                 {
-                    bool status = false;
-                    if (item.AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp) ||
-                        item.AllocationStatusID == Convert.ToInt64(AllocationStatus.RSVP) ||
-                        item.AllocationStatusID == Convert.ToInt64(AllocationStatus.NoShow))
+                    if ((Session["EventState"].ToString() == Localize("ViewTxt")))
                     {
-                        status = true;
+                        EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
+                        List<EventSchedules> lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(playerId, item.EventID, Convert.ToInt64(Session["BlocationId"]));
+                        List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
+                        lstEventScheduleBlock = lstEventSchedules[0].Transactions;
+                        if (lstEventScheduleBlock.Count > 0)
+                        {
+                            if (lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp) || lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.RSVP) ||
+                                lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.NoShow))
+                            {
+                                objList.EventBlockLimit = (objList.EventBlockLimit - objList.BlockAllocated) + lstEventScheduleBlock[0].AllocationCount;
+                                if (objList.EventBlockLimit < item.AllocationCount)
+                                {
+                                    lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                    rsvpValidation = false;
+                                    return;
+                                }
+                            }
+                        }
                     }
-
-                    EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
-                    if ((Session["EventState"].ToString() == Localize("ViewTxt") && status && objList.EventBlockLimit < item.AllocationCount) ||
-                        (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated)))
+                    else
                     {
-                        lblerror.Text = Localize("lblSeatNotAvailErrMsg");
-                        rsvpValidation = false;
-                        return;
+                        EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
+                        if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                        {
+                            lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                            rsvpValidation = false;
+                            return;
+                        }
                     }
                 }
 
@@ -756,23 +768,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (lblerror.Text == string.Empty || lblerror.Visible == false)
                         {
-                            if(data.Count == 1 && statusVal == Convert.ToInt64(AllocationStatus.PickedUp)){
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup",
-                                    "SuccessModalPopup('Success'); document.getElementById('" + btnRebindGrid.ClientID + "').click();", true);
-                            }
-                            else
-                            {
-                                gridPatronDetailsgrid.DataSource = Session["GridData"];
-                                gridPatronDetailsgrid.DataBind();
-                                if (_hasPickedUpRow)
-                                {
-                                    btnSave.Enabled = false;
-                                    btnGuest.Enabled = false;
-                                }
-
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
-                            }
-
+                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
                         }
                     }
                 }
@@ -781,12 +777,6 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog("ucOverride1_OnOK", GetType().Name, ex.Message);
             }
-        }
-        protected void btnRebindGrid_Click(object sender, EventArgs e)
-        {
-            // Rebind the page as in Edit mode
-            Session["EventState"] = Localize("ViewTxt");
-            BindingEventData();
         }
 
 
@@ -853,20 +843,6 @@ namespace ATI.Loyalty.WebApp
                         {
                             txtAllocationCount.Enabled = objGroupPermissionInfo.EVENTBLOCKEDIT_PATRONTICKETSTATUS;
                         }
-                    }
-                    // PickedUp row ALWAYS disabled
-                    var dataItem = (EventSheduleBlock)e.Row.DataItem;
-
-                    if (dataItem != null &&
-                        dataItem.AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp))
-                    {
-                        if (ddlstatus != null)
-                            ddlstatus.Enabled = false;
-
-                        if (txtAllocationCount != null)
-                            txtAllocationCount.Enabled = false;
-
-                        _hasPickedUpRow = true;
                     }
                     if (!IsBucketExpiredOrValid())
                     {
