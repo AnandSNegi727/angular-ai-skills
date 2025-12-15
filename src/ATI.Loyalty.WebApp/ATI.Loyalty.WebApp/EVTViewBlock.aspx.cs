@@ -7,6 +7,8 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
@@ -28,6 +30,7 @@ using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
+using ClosedXML;
 using Entity;
 using Infragistics.Web.UI.GridControls;
 using SubSonic.Query;
@@ -211,6 +214,8 @@ namespace ATI.Loyalty.WebApp
         DashBoardOfferManager _objOffer = new DashBoardOfferManager();
 
         PropertyGroupManager propGroupManager = null;
+        private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
+
         #endregion
 
         #region " Public Variables"
@@ -2526,10 +2531,28 @@ namespace ATI.Loyalty.WebApp
                                    !x.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture) &&
                                    !x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture)
                                    )?.ToList();
+            List<long> adGroupIds = GetAdGroupList();
+            var bucketViewAdGroups = _bucketPermissionDal.GetAllBucketViewAdGroup(adGroupIds);
+
+            ValidateBucketViewRequest request = new ValidateBucketViewRequest()
+            {
+                BucketViewsToValidate = extendedBucketViewList,
+                Buckets = this.BucketInfoCollection,
+                BucketViewAdGroups = bucketViewAdGroups,
+                BucketStatuses = new[] { ATI.Loyalty.Common.Shared.BucketApiEnums.BucketStatus.Active },
+                CurrentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP])),
+                ExcludeDComp = true,
+                ExcludeFreePlayBuckets = true,
+                ExcludeTierPoint = true,
+                ExcludePromo = true
+            };
+
 
             if (extendedBucketViewList != null)
             {
-                extendedBucketViewList = ValidateBucketViews(extendedBucketViewList);
+                var validatedBuckets = BucketViewsHelper.Instance().ValidateBucketViews(request);
+
+                extendedBucketViewList = validatedBuckets.ValidBucketViews;
 
                 ddlBucketToCharge.Items.Clear();
                 ddlBucketToCharge.AppendDataBoundItems = true;
@@ -2540,76 +2563,7 @@ namespace ATI.Loyalty.WebApp
                 ddlBucketToCharge.DataBind();
             }
         }
-
-        private List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> ValidateBucketViews(List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> bucketViewsList)
-        {
-            // Get all active consolidatedbucketviews whoses ny one of the bucket is active/notstarted
-            // Get active Defaultbucketviews who not part of consolidated bucket view and their bucket is on active/notstarted state
-            List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = bucketViewsList;
-            extendedBucketViewList = BucketViewHelper.FilterOutPointInTimeBucketViews(extendedBucketViewList);
-
-            Dictionary<int, List<int>> dictBucketViewBucketMapping = new Dictionary<int, List<int>>();
-            Dictionary<int, bool> dictBucketStatus = new Dictionary<int, bool>();
-            Dictionary<long, bool> dictFreePlay = new Dictionary<long, bool>();
-            Dictionary<long, bool> dictAuthorisation = new Dictionary<long, bool>();
-            var currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["DefaultProp"]));
-
-            BucketInfoCollection.ForEach(bkt =>
-            {
-                if (!dictBucketStatus.ContainsKey(bkt.ID))
-                {
-                    dictBucketStatus.Add(bkt.ID, IsBucketValid(bkt, currentPropertyDateTime));
-                }
-            });
-            var bucketViewsWithActiveBuckets = extendedBucketViewList.Where(x => x.BucketInfo.Any(bkt => dictBucketStatus[bkt.Id])).ToList();
-            var consolidatedBucketViews = bucketViewsWithActiveBuckets.Where(x => x.IsActive && x.IsConsolidatedBucketView).ToList();
-
-            consolidatedBucketViews.ForEach(x =>
-            {
-                x.BucketInfo.ToList().ForEach(y =>
-                {
-                    if (!dictBucketViewBucketMapping.ContainsKey(y.Id))
-                    {
-                        var lst = new List<int>() { x.Id };
-                        dictBucketViewBucketMapping.Add(y.Id, lst);
-                    }
-                    else
-                    {
-                        dictBucketViewBucketMapping[y.Id].Add(x.Id);
-                    }
-                });
-            });
-
-            var defaultbucketviews = bucketViewsWithActiveBuckets.Where(x => x.IsActive && x.IsDefaultBucketView).ToList();
-
-            defaultbucketviews = defaultbucketviews.Where(x => x.BucketInfo.Any(y => !dictBucketViewBucketMapping.ContainsKey(y.Id))).ToList();
-
-            defaultbucketviews.AddRange(consolidatedBucketViews);
-
-            List<long> adGroupList = GetAdGroupList();
-
-            defaultbucketviews = bucketViewsList.CheckBucketViewPermission(defaultbucketviews, adGroupList);
-
-            defaultbucketviews.ForEach(x =>
-            {
-                int id = x.BucketInfo.FirstOrDefault().Id;
-                var info = BucketInfoCollection?.FirstOrDefault(y => y.ID == id);
-                if (!dictFreePlay.ContainsKey(x.Id))
-                {
-                    bool isFreeplay = info != null && info.IsFreeplay;
-                    dictFreePlay.Add(x.Id, isFreeplay);
-                }
-                if (!dictAuthorisation.ContainsKey(x.Id))
-                {
-                    bool isFunctionAuth = info != null && info.IsFunctionalAuthorization;
-                    dictAuthorisation.Add(x.Id, isFunctionAuth);
-                }
-            });
-
-            Session["FreePlayDict"] = dictFreePlay;
-            Session["AuthorisationDict"] = dictAuthorisation;
-            return defaultbucketviews.OrderBy(x => x.DisplayName).ToList();
-        }
+            
 
         #endregion
 
