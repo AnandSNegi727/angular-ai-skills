@@ -1,3 +1,18 @@
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.WebApp.App_Constants;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.UserControls;
+using ATI.Loyalty.WebApp.Utils;
+using ATI.Loyalty.WebApp.Utitlity;
+using BUSINESS.DAL;
+using BUSINESS.Enums;
+using BUSINESS.Utility;
+using Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,23 +22,10 @@ using System.Linq;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
-using BUSINESS.DAL;
-using BUSINESS.Enums;
-using BUSINESS.Utility;
-using Entity;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.WebApp.App_Constants;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utils;
-using ATI.Loyalty.WebApp.Utitlity;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
-    public partial class ucEventBlock : System.Web.UI.UserControl
+    public partial class ucEventBlock : BaseUserControl
     {
         #region " Private Variables"
 
@@ -170,14 +172,14 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 else if (eventDetail.OfferlevelID == 3)
                 {
                     bool isMasterEventActive = eventManagementDal.GetMasterEventActiveStatus(eventDetail.EventMasterID ?? 0);
-                    if(isMasterEventActive)
+                    if (isMasterEventActive)
                     {
                         btnAddChangeOffer.Enabled = false;
                     }
                     else
                     {
                         btnAddChangeOffer.Enabled = true;
-                    }                    
+                    }
                 }
                 else
                 {
@@ -270,7 +272,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 txtAddReservationStart.Visible = true;
                 txtaddReservationStartTime.Visible = true;
             }
-            else 
+            else
             {
                 divReserveStartTime.Visible = false;
                 divReserveStart.Visible = false;
@@ -312,13 +314,34 @@ namespace ATI.Loyalty.WebApp.Event_Management
             if (FormValidator.IsRequired(txtAddBlockName, lblAddErrorMsg, "Block Name")) return false;
             if (FormValidator.IsRequired(txtAddBlockCount, lblAddErrorMsg, "Block Count")) return false;
             if (FormValidator.IsRequired(txtAddMaxAlowed, lblAddErrorMsg, "Max # Allowed")) return false;
-            if (FormValidator.IsRequired(txtCostToPatron, lblAddErrorMsg, "Cost To Patron")) return false;
-            if (FormValidator.IsDropdownSelected(ddlBucketToCharge, lblAddErrorMsg, "Bucket/Consolidated To Charge")) return false;
             if (FormValidator.IsValidEmail(txtAddNotificationEmailAddress.Text, lblAddErrorMsg, "Notification Email Address")) return false;
             if (txtAddReservationStart.Enabled && txtAddReservationEnd.Enabled && !string.IsNullOrEmpty(txtAddReservationStart.Text) && !string.IsNullOrEmpty(txtAddReservationEnd.Text))
             {
                 if (FormValidator.IsValidFromTo(txtAddReservationStart, txtAddReservationEnd, "Reservation Start date and End Date", lblAddErrorMsg)) return false;
             }
+            if (!txtCostToPatron.Text.IsNullOrEmpty() && Convert.ToInt16(txtCostToPatron.Text) <= 0)
+            {
+                lblAddErrorMsg.Text = Globalize("EBMCostToPatron");
+                lblAddErrorMsg.ForeColor = System.Drawing.Color.Red;
+                return false;
+
+            }
+            if (Convert.ToInt16(ddlBucketToCharge.SelectedValue) > 0 && txtCostToPatron.Text.IsNullOrEmpty()) //making Cost to Patron mandtory if there exists a bucket 
+            {
+                lblAddErrorMsg.Text = Globalize("EBMCostToPatronRequired");
+                lblAddErrorMsg.ForeColor = System.Drawing.Color.Red;
+                return false;
+
+            }
+
+            if (!txtCostToPatron.Text.IsNullOrEmpty() && Convert.ToInt16(txtCostToPatron.Text) > 0 && Convert.ToInt16(ddlBucketToCharge.SelectedValue) < 0) //making bucket mandtory if there exists a cost
+            {
+                lblAddErrorMsg.Text = Globalize("EBMBucketRequired");
+                lblAddErrorMsg.ForeColor = System.Drawing.Color.Red;
+                return false;
+
+            }
+          
             return true;
         }
 
@@ -339,7 +362,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
                 ddlBucketToCharge.Items.Clear();
                 ddlBucketToCharge.AppendDataBoundItems = true;
-                ddlBucketToCharge.Items.Add(new ListItem("---Select---", "-1"));
+                ddlBucketToCharge.Items.Add(new ListItem("--Select--", "-1"));
                 ddlBucketToCharge.DataSource = extendedBucketViewList.OrderBy(x => x.DisplayName);
                 ddlBucketToCharge.DataTextField = "DisplayName";
                 ddlBucketToCharge.DataValueField = "Id";
@@ -472,7 +495,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         private bool IsBucketValid(Ati.Buckets.Models.BO.BucketStore.BucketInfo bucketInfo, DateTime currentPropertyDateTime)
         {
-            var bucketStatuses =  new[] { BucketStatus.Started, BucketStatus.NotStarted, BucketStatus.Active };
+            var bucketStatuses = new[] { BucketStatus.Started, BucketStatus.NotStarted, BucketStatus.Active };
             (bool status, _) = BucketInfoHelper.GetMatchedBucketStatus(bucketInfo, bucketStatuses, currentPropertyDateTime);
             return status;
         }

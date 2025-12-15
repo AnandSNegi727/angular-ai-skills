@@ -14,7 +14,7 @@ namespace Entity
         public string StartTime { get; set; }
         public string Status { get; set; }
         public long BlockAllocationID { get; set; }
-        public int BucketViewID { get; set; }
+        public int ? BucketViewID { get; set; }
         public long PropertyId { get; set; }
     }
 

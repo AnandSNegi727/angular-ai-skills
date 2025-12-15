@@ -555,5 +555,16 @@
   </data>
 	<data name="CONFIRMATION" xml:space="preserve">
     <value>CONFIRMATION</value>
+  </data>	 	
+  <data name="EBMBucketRequired" xml:space="preserve">
+    <value>Select a bucket, as this block has an associated cost to patron.</value>
   </data>
+
+    <data name="EBMCostToPatronRequired" xml:space="preserve">
+    <value>Add a cost to patron, as this block is associated with a bucket.</value>
+  </data> 
+  <data name="EBMCostToPatron" xml:space="preserve">
+    <value>Cost to patron must be greater than 0.</value>
+  </data>
+
 </root>
