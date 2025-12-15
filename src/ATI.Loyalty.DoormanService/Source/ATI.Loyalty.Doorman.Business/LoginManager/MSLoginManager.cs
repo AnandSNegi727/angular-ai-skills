@@ -11,6 +11,7 @@ using ATI.Loyalty.Doorman.Data;
 using ATI.Loyalty.Doorman.Common.Constants;
 using Serilog;
 using ILogger = Serilog.ILogger;
+using ATI.Loyalty.Common.Authentication;
 
 namespace ATI.Loyalty.Doorman.Business.LoginManager
 {
@@ -43,6 +44,7 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         #endregion
 
         #region Public Methods
+
         /// <summary>
         /// Logins the specified user name.
         /// </summary>
@@ -50,14 +52,18 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
         /// <param name="Password">The password.</param>
         /// <param name="Domain">The domain.</param>
         /// <param name="LocationID">The location identifier.</param>
+        /// <param name="corpProp">corpProp</param>
+        /// <param name="employeeNumber">employeeNumber</param>
+        /// <param name="activeDirectoryGroupInfos">activeDirectoryGroupInfos</param>
         /// <param name="IpAddress"></param>
         /// <returns></returns>
-        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, string IpAddress = null)
+
+        public override LoginResponse Login(string UserName, string Password, string Domain, long LocationID, string corpProp, int employeeNumber, List<ActiveDirectoryGroupInfo> activeDirectoryGroupInfos, string IpAddress = null)
         {
             LoginResponse response = new LoginResponse { Success = false };
             try
             {
-                response = LoginUser(UserName, Password, Domain, LocationID, corpProp, IpAddress);
+                response = LoginUser(UserName, Password, Domain, LocationID, corpProp, employeeNumber, activeDirectoryGroupInfos, IpAddress);
 
                 if (response != null && response.Success)
                 {
@@ -90,27 +96,6 @@ namespace ATI.Loyalty.Doorman.Business.LoginManager
 
             return response;
         }
-        #endregion
-
-        #region Protected Methods
-        /// <summary>
-        /// Gets the employee number.
-        /// </summary>
-        /// <param name="helper"></param>
-        /// <param name="corpProp"></param>
-        /// <param name="employeeNumber"></param>
-        /// <returns></returns>
-        protected override bool GetEmployeeNumber(IADSHelper helper, string corpProp, out int employeeNumber)
-        {
-            employeeNumber = 0;
-            SafeData data = new SafeData();
-            _employeeIDAttribute = data.SafeString(_config.GetConfigPropDetailValue(DoormanConstants.EmployeeIDAttributeConfigName, corpProp));
-            var empStr = helper.GetAttribute(_employeeIDAttribute);
-            if (!int.TryParse(empStr, out employeeNumber))
-                return false;
-
-            return true;
-        }
-        #endregion
+        #endregion             
     }
 }
