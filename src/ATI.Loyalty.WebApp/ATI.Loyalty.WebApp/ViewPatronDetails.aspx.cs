@@ -60,6 +60,21 @@ namespace ATI.Loyalty.WebApp
         List<EventBlocks> _lstBlockDetails;
         DashBoardOfferManager _objOffer = new DashBoardOfferManager();
         PropertyGroupManager propGroupManager = null;
+        private List<EventSheduleBlock> PatronDetailsGridData
+        {
+            get
+            {
+                if (ViewState["PatronDetailsGridData"] == null)
+                    ViewState["PatronDetailsGridData"] = new List<EventSheduleBlock>();
+
+                return (List<EventSheduleBlock>)ViewState["PatronDetailsGridData"];
+            }
+            set
+            {
+                ViewState["PatronDetailsGridData"] = value;
+            }
+        }
+
         private int SessionUserId
         {
             get
@@ -139,7 +154,7 @@ namespace ATI.Loyalty.WebApp
         {
             lblerror.Text = "";
             StoreGridValues();
-            List<EventSheduleBlock> data = Session["GridData"] as List<EventSheduleBlock>;
+            List<EventSheduleBlock> data = PatronDetailsGridData;
             if (data == null || data.Count == 0)
             {
                 lblerror.Text = Localize("NoDataFound");
@@ -229,8 +244,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         hdnAllocationStatus.Value = lstEventScheduleBlock[0].Status.ToString();
                         hdnTranId.Value = lstEventScheduleBlock[0].TransactionId.ToString();
-                        Session["GridData"] = lstEventScheduleBlock;
-                        gridPatronDetailsgrid.DataSource = lstEventScheduleBlock;
+                        PatronDetailsGridData = lstEventScheduleBlock;
+                        gridPatronDetailsgrid.DataSource = PatronDetailsGridData;
                         gridPatronDetailsgrid.DataBind();
                         if (gridPatronDetailsgrid.Rows != null && gridPatronDetailsgrid.Rows.Count > 0
                             && lstEventScheduleBlock[0].Status.Equals(Localize("StatusPickedUP"), StringComparison.InvariantCultureIgnoreCase))
@@ -305,7 +320,7 @@ namespace ATI.Loyalty.WebApp
                 bool OverrideEntry = false;
                 bool rsvpValidation = true;
                 int Count = 0;
-                List<EventSheduleBlock> data = Session["GridData"] as List<EventSheduleBlock>;
+                List<EventSheduleBlock> data = PatronDetailsGridData;
                 if (data == null || data.Count == 0)
                 {
                     lblerror.Text = Localize("MinEventBlockReqErrMsg");
@@ -341,13 +356,11 @@ namespace ATI.Loyalty.WebApp
                     lblerror.Text = Localize("lblMinBlockEventErrMsg");
                     return;
                 }
-
-                // Validate against EventBlockLimit for each item
                 foreach (var item in data)
                 {
+                    EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
                     if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
                     {
-                        EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
                         List<EventSchedules> lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(playerId, item.EventID, Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
                         List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
                         lstEventScheduleBlock = lstEventSchedules[0].Transactions;
@@ -364,11 +377,19 @@ namespace ATI.Loyalty.WebApp
                                     return;
                                 }
                             }
+                            else
+                            {
+                                if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                                {
+                                    lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                    rsvpValidation = false;
+                                    return;
+                                }
+                            }
                         }
                     }
                     else
                     {
-                        EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
                         if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
                         {
                             lblerror.Text = Localize("lblSeatNotAvailErrMsg");
@@ -443,7 +464,7 @@ namespace ATI.Loyalty.WebApp
 
             try
             {
-                List<EventSheduleBlock> data = Session["GridData"] as List<EventSheduleBlock>;
+                List<EventSheduleBlock> data = PatronDetailsGridData;
 
                 if (data != null && data.Count > 0)
                 {
@@ -686,7 +707,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divAuthentication');", true);
 
-                    List<EventSheduleBlock> data = Session["GridData"] as List<EventSheduleBlock>;
+                    List<EventSheduleBlock> data = PatronDetailsGridData;
 
                     if (data != null && data.Count > 0)
                     {
@@ -706,6 +727,15 @@ namespace ATI.Loyalty.WebApp
                                     {
                                         objList.EventBlockLimit = (objList.EventBlockLimit - objList.BlockAllocated) + lstEventScheduleBlock[0].AllocationCount;
                                         if (objList.EventBlockLimit < item.AllocationCount)
+                                        {
+                                            lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                            rsvpValidation = false;
+                                            return;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
                                         {
                                             lblerror.Text = Localize("lblSeatNotAvailErrMsg");
                                             rsvpValidation = false;
@@ -879,7 +909,7 @@ namespace ATI.Loyalty.WebApp
         {
             StoreGridValues();
             gridPatronDetailsgrid.PageIndex = e.NewPageIndex;
-            gridPatronDetailsgrid.DataSource = Session["GridData"];
+            gridPatronDetailsgrid.DataSource = PatronDetailsGridData;
             gridPatronDetailsgrid.DataBind();
         }
 
@@ -932,21 +962,21 @@ namespace ATI.Loyalty.WebApp
             lstEventScheduleBlock = _eventBlockManager.GetEventSheduleBlock(Convert.ToInt64(Session["EventId_View"]));
             if (lstEventScheduleBlock.Count > 0)
             {
-                Session["GridData"] = lstEventScheduleBlock;
+                PatronDetailsGridData = lstEventScheduleBlock;
                 gridPatronDetailsgrid.DataSource = lstEventScheduleBlock;
                 gridPatronDetailsgrid.DataBind();
 
             }
             else
             {
-                Session["GridData"] = null;
+                PatronDetailsGridData = new List<EventSheduleBlock>();
                 gridPatronDetailsgrid.DataSource = null;
                 gridPatronDetailsgrid.DataBind();
             }
         }
         private void StoreGridValues()
         {
-            List<EventSheduleBlock> data = Session["GridData"] as List<EventSheduleBlock>;
+            List<EventSheduleBlock> data = PatronDetailsGridData;
 
             foreach (GridViewRow row in gridPatronDetailsgrid.Rows)
             {
@@ -965,7 +995,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
 
-            Session["GridData"] = data;
+            PatronDetailsGridData = data;
         }
 
 
