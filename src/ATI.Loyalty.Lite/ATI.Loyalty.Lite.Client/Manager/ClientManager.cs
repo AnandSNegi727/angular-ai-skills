@@ -4437,10 +4437,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
             try
             {
                 objOffer = ATILoyaltyLiteService.GetOfferDetails(OfferMasterId, playerOfferId, App.AssignedPropertyIDs);
-                objOffer.AmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.Amount.GetValueOrDefault());
-                objOffer.AvailableAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.AvailableAmount.GetValueOrDefault());
-                objOffer.RedemptionAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.RedemptionAmount.GetValueOrDefault());
-                objOffer.IssuedAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.IssuedAmount.GetValueOrDefault());
+                if(objOffer != null)
+                {
+                    objOffer.AmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.Amount.GetValueOrDefault());
+                    objOffer.AvailableAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.AvailableAmount.GetValueOrDefault());
+                    objOffer.RedemptionAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.RedemptionAmount.GetValueOrDefault());
+                    objOffer.IssuedAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.IssuedAmount.GetValueOrDefault());
+                }
             }
             catch (Exception ex)
             {

@@ -128,8 +128,11 @@
                                             <ig:TemplateColumn Key="AllocationStatus" HeaderText="Status"  Width="2.0*" HeaderStyle="{StaticResource ColumnColor}"  >
                                                 <ig:TemplateColumn.ItemTemplate>
                                                     <DataTemplate>
-                                                        <ComboBox Name="StatusName" Width="90" Validation.ErrorTemplate="{x:Null}"  ItemsSource="{Binding Path=AllocationStatus}"  Text="{Binding Path=Status}" DisplayMemberPath="AllocationStatus">
-                                                        </ComboBox>
+                                                        <ComboBox Width="90"
+                                                                  ItemsSource="{Binding AllocationStatus}"
+                                                                  DisplayMemberPath="AllocationStatus"
+                                                                  SelectedValuePath="AllocationStatusID"
+                                                                  SelectedValue="{Binding AllocationStatusID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                                     </DataTemplate>
                                                 </ig:TemplateColumn.ItemTemplate>
                                             </ig:TemplateColumn>

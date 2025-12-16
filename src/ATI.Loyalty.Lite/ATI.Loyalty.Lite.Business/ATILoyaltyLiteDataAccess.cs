@@ -7495,7 +7495,7 @@ namespace ATI.Loyalty.Lite.Business
                 db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, OfferMasterId);
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIDs);
                 var dataSet = db.ExecuteDataSet(dbCommand);
-                if (dataSet.HasData())
+                if (dataSet.HasData() && dataSet.Tables.Count > 1)
                 {
                     DataTable offersTable = dataSet.Tables[0].DefaultView.ToTable();
                     objPlayerOffer = new Offer();
@@ -15736,7 +15736,7 @@ namespace ATI.Loyalty.Lite.Business
                         data.EventScheduleBlockID = reader.GetInt64(reader.GetOrdinal(EVENTSCHEDULEBLOCKID));
                         data.BlockName = reader.GetString(reader.GetOrdinal(BLOCKNAME));
                         data.BlockCode = reader.GetString(reader.GetOrdinal(BLOCKCODE));
-                        data.MaxAllowedPerPlayer = reader.GetInt32(reader.GetOrdinal(MAXALLOWEDPERPLAYER));
+                        data.MaxAllowedPerPlayer = reader.IsDBNull(reader.GetOrdinal(MAXALLOWEDPERPLAYER)) ? 0 : Convert.ToInt32(reader.GetValue(reader.GetOrdinal(MAXALLOWEDPERPLAYER)));
                         data.AllocationStatus = GetBlockAllocationStatus();
                         objList.Add(data);
                     }

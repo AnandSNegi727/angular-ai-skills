@@ -295,42 +295,28 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bool OverrideEntry = false;
                 bool rsvpValidation = true;
 
+                var PatronxamGridData = PatronxamGrid.ItemsSource as List<EventSheduleBlock>;
                 if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == UPDATE_TICKET_STATUS_PERMISSION) == null && ClientManager.BlockAllocationID > 0)
                 {
                     lblMessage.Content = TICKETS_PICKUP_ACCESS_DENIED;
                 }
-                else if (PatronxamGrid.Rows != null && PatronxamGrid.Rows.Count > 0)
+                else if (PatronxamGridData != null && PatronxamGridData.Count > 0)
                 {
                     int Count = 0;
                     string allocationStatus = string.Empty;
-                    foreach (Row item in PatronxamGrid.Rows)
+                    foreach (var item in PatronxamGridData)
                     {
-                        var Status = (ComboBox)GetDescendantFromName(item.Control, "StatusName");
-                        if (Status.SelectionBoxItem != null && Convert.ToString(Status.SelectionBoxItem) != "")
-                        {
-                            statusVal = ((BlockAllocationStatus)(Status.SelectionBoxItem)).AllocationStatusID;
-                            allocationStatus = ((BlockAllocationStatus)(Status.SelectionBoxItem)).AllocationStatus;
-                        }
-                        else
-                            statusVal = 0;
-
+                        statusVal = item.AllocationStatusID;
+                        item.Status = item.AllocationStatus
+                            .FirstOrDefault(x => x.AllocationStatusID == item.AllocationStatusID)
+                            ?.AllocationStatus;
+                        allocationStatus = item.Status;
+                        AllocationCountVal = item.AllocationCount;
+                        MaxAllowed = Convert.ToInt32(item.MaxAllowedPerPlayer);
                         if (RSVP_STATUS.Equals(allocationStatus, StringComparison.InvariantCultureIgnoreCase) && UIHelper.ValidatePlayerRestriction(Restrictions.RsvpEventBlockManagementReservations, this.Parent))
                         {
                             return;
                         }
-
-                        var AllocationCount = (TextBox)GetDescendantFromName(item.Control, "Count");
-                        if (!String.IsNullOrEmpty(AllocationCount.Text))
-                            AllocationCountVal = Convert.ToInt32(AllocationCount.Text);
-                        else
-                            AllocationCountVal = 0;
-
-                        var MaxAllowedVal = (TextBlock)GetDescendantFromName(item.Control, "MaxAllowed");
-                        if (!String.IsNullOrEmpty(MaxAllowedVal.Text))
-                            MaxAllowed = Convert.ToInt32(MaxAllowedVal.Text);
-                        else
-                            MaxAllowed = 0;
-
                         if (statusVal > 0 && AllocationCountVal > 0)
                             Count = Count + 1;
                         if (AllocationCountVal > MaxAllowed)
@@ -342,7 +328,51 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     {
                         lblMessage.Content = "Please fill atleast one Block Event Values.";
                     }
-                    else if (OverrideEntry)
+                    foreach (var item in PatronxamGridData)
+                    {
+                        EventBlockCount objList = clientmanger.GetEventBlockCount(item.EventScheduleBlockID);
+                        if (ClientManager.EventDetailMove != "event")
+                        {
+                            if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                            {
+                                lblMessage.Content = "RSVPing for a block without availability.";
+                                rsvpValidation = false;
+                                return;
+                            }
+
+                        }
+                        else
+                        {
+                            List<EventSchedule> lstEventSchedules = clientmanger.GetEventScheduleByEvent(ClientManager.AccountDetails.PlayerId, item.EventID, ClientManager.BlockAllocationID);
+                            List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
+                            lstEventScheduleBlock = lstEventSchedules[0].Transactions;
+                            if (lstEventScheduleBlock.Count > 0)
+                            {
+                                if (lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp) || lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.RSVP) ||
+                                    lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.NoShow))
+                                {
+                                    objList.EventBlockLimit = (objList.EventBlockLimit - objList.BlockAllocated) + lstEventScheduleBlock[0].AllocationCount;
+                                    if (objList.EventBlockLimit < item.AllocationCount)
+                                    {
+                                        lblMessage.Content = "RSVPing for a block without availability.";
+                                        rsvpValidation = false;
+                                        return;
+                                    }
+                                }
+                                else
+                                {
+                                    if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                                    {
+                                        lblMessage.Content = "RSVPing for a block without availability.";
+                                        rsvpValidation = false;
+                                        return;
+                                    }
+                                }
+                            }
+
+                        }
+                    }
+                    if (OverrideEntry)
                     {
                         if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EVENTBLOCKOVERAGE") != null)
                         {
@@ -351,45 +381,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         }
                         else
                             lblMessage.Content = "The ticket amount exceeds the Max # Allowed.";
+                        return;
                     }
-                    else
+                    if (rsvpValidation)
                     {
-                        if (PatronxamGrid.Rows != null && PatronxamGrid.Rows.Count > 0)
-                        {
-                            EventBlockCount objList = new EventBlockCount();
-
-                            foreach (Row item in PatronxamGrid.Rows)
-                            {
-                                var EventScheduleID = (TextBlock)GetDescendantFromName(item.Control, "EventScheduleBlockID");
-                                if (!String.IsNullOrEmpty(EventScheduleID.Text))
-                                    Scheduleid = Convert.ToInt64(EventScheduleID.Text);
-                                else
-                                    Scheduleid = 0;
-
-                                if (Scheduleid > 0)
-                                {
-                                    objList = clientmanger.GetEventBlockCount(Scheduleid);
-
-                                    var AllocationCount = (TextBox)GetDescendantFromName(item.Control, "Count");
-                                    if (!String.IsNullOrEmpty(AllocationCount.Text))
-                                        AllocationCountVal = Convert.ToInt32(AllocationCount.Text);
-                                    else
-                                        AllocationCountVal = 0;
-
-                                    if (objList.EventBlockLimit < (AllocationCountVal + objList.BlockAllocated))
-                                    {
-                                        lblMessage.Content = "RSVPing for a block without availability.";
-                                        rsvpValidation = false;
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                        if (rsvpValidation)
-                        {
-                            ClientManager.OverrideType = ClientManager.OverRideType.EBMUpdateStatus;
-                            this.AuthorizationBox.Visibility = Visibility.Visible;
-                        }
+                        ClientManager.OverrideType = ClientManager.OverRideType.EBMUpdateStatus;
+                        this.AuthorizationBox.Visibility = Visibility.Visible;
                     }
                 }
                 else
@@ -413,32 +410,15 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             totalAmountToCharged = 0;
             try
             {
-                if (PatronxamGrid.Rows != null && PatronxamGrid.Rows.Count > 0)
+                var PatronxamGridData = PatronxamGrid.ItemsSource as List<EventSheduleBlock>;
+                if (PatronxamGridData != null && PatronxamGridData.Count > 0)
                 {
-                    foreach (Row item in PatronxamGrid.Rows)
+                    foreach (var item in PatronxamGridData)
                     {
+                        statusVal = item.AllocationStatusID;
+                        AllocationCountVal = item.AllocationCount;
+                        Scheduleid = item.EventScheduleBlockID;
                         long blockAllocationID = 0;
-                        var Status = (ComboBox)GetDescendantFromName(item.Control, "StatusName");
-                        if (Status.SelectionBoxItem != null && Convert.ToString(Status.SelectionBoxItem) != string.Empty)
-                        {
-                            statusVal = ((BlockAllocationStatus)(Status.SelectionBoxItem)).AllocationStatusID;
-                        }
-                        else
-                        {
-                            statusVal = 0;
-                        }
-
-                        var AllocationCount = (TextBox)GetDescendantFromName(item.Control, "Count");
-                        if (!String.IsNullOrEmpty(AllocationCount.Text))
-                            AllocationCountVal = Convert.ToInt16(AllocationCount.Text);
-                        else
-                            AllocationCountVal = 0;
-
-                        var EventScheduleID = (TextBlock)GetDescendantFromName(item.Control, "EventScheduleBlockID");
-                        if (!String.IsNullOrEmpty(EventScheduleID.Text))
-                            Scheduleid = Convert.ToInt64(EventScheduleID.Text);
-                        else
-                            Scheduleid = 0;
 
                         if (statusVal > 0 && AllocationCountVal > 0 && Scheduleid > 0 && ClientManager.BlockAllocationID > 0)
                         {
@@ -641,35 +621,51 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 bool rsvpValidation = true;
                 string cookie = Application.GetCookie(new Uri(Assembly.GetExecutingAssembly().Location + @"\user"));
                 string[] split = cookie.Split(new Char[] { ';' });
-
-                if (PatronxamGrid.Rows != null && PatronxamGrid.Rows.Count > 0)
+                var PatronxamGridData = PatronxamGrid.ItemsSource as List<EventSheduleBlock>;
+                if (PatronxamGridData != null && PatronxamGridData.Count > 0)
                 {
-                    EventBlockCount objList = new EventBlockCount();
-
-                    foreach (Row item in PatronxamGrid.Rows)
+                    foreach (var item in PatronxamGridData)
                     {
-                        var EventScheduleID = (TextBlock)GetDescendantFromName(item.Control, "EventScheduleBlockID");
-                        if (!String.IsNullOrEmpty(EventScheduleID.Text))
-                            Scheduleid = Convert.ToInt64(EventScheduleID.Text);
-                        else
-                            Scheduleid = 0;
-
-                        if (Scheduleid > 0)
+                        EventBlockCount objList = clientmanger.GetEventBlockCount(item.EventScheduleBlockID);
+                        if (ClientManager.EventDetailMove != "event")
                         {
-                            objList = clientmanger.GetEventBlockCount(Scheduleid);
-
-                            var AllocationCount = (TextBox)GetDescendantFromName(item.Control, "Count");
-                            if (!String.IsNullOrEmpty(AllocationCount.Text))
-                                AllocationCountVal = Convert.ToInt32(AllocationCount.Text);
-                            else
-                                AllocationCountVal = 0;
-
-                            if (objList.EventBlockLimit < (AllocationCountVal + objList.BlockAllocated))
+                            if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
                             {
                                 lblMessage.Content = "RSVPing for a block without availability.";
                                 rsvpValidation = false;
-                                break;
+                                return;
                             }
+
+                        }
+                        else
+                        {
+                            List<EventSchedule> lstEventSchedules = clientmanger.GetEventScheduleByEvent(ClientManager.AccountDetails.PlayerId, item.EventID, ClientManager.BlockAllocationID);
+                            List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
+                            lstEventScheduleBlock = lstEventSchedules[0].Transactions;
+                            if (lstEventScheduleBlock.Count > 0)
+                            {
+                                if (lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp) || lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.RSVP) ||
+                                    lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.NoShow))
+                                {
+                                    objList.EventBlockLimit = (objList.EventBlockLimit - objList.BlockAllocated) + lstEventScheduleBlock[0].AllocationCount;
+                                    if (objList.EventBlockLimit < item.AllocationCount)
+                                    {
+                                        lblMessage.Content = "RSVPing for a block without availability.";
+                                        rsvpValidation = false;
+                                        return;
+                                    }
+                                }
+                                else
+                                {
+                                    if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                                    {
+                                        lblMessage.Content = "RSVPing for a block without availability.";
+                                        rsvpValidation = false;
+                                        return;
+                                    }
+                                }
+                            }
+
                         }
                     }
                 }
