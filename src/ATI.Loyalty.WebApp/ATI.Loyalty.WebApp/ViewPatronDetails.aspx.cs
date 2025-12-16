@@ -468,6 +468,9 @@ namespace ATI.Loyalty.WebApp
 
                 if (data != null && data.Count > 0)
                 {
+
+                    var objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                    string strUserName = Convert.ToString(objSessionInfo.LoginName);
                     long statusVal = 0;
                     int AllocationCountVal = 0;
                     long Scheduleid = 0;
@@ -476,9 +479,6 @@ namespace ATI.Loyalty.WebApp
                         statusVal = row.AllocationStatusID;
                         AllocationCountVal = row.AllocationCount;
                         Scheduleid = row.EventScheduleBlockID;
-
-                        var objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                        string strUserName = Convert.ToString(objSessionInfo.LoginName);
 
                         _lstBlockDetails = _eventBlockManager.GetEventBlocks(playerId, Convert.ToInt64(AllocationStatus.PickedUp).ToString());
 
