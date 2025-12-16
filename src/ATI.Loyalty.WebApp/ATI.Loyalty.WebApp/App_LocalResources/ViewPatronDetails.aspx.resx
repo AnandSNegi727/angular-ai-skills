@@ -166,7 +166,7 @@
     <value>Event Type:</value>
   </data>
   <data name="lblGuestNotAllowedErrMsg" xml:space="preserve">
-    <value>Guest limit exceeded. Maximum allowed guests: Quantity – 1.</value>
+    <value>Total players and guests cannot exceed the added quantity.</value>
   </data>
   <data name="lblMaxAllowedErrMsg" xml:space="preserve">
     <value>Please remove guest or quantity. MaxAllowed player is :-</value>
