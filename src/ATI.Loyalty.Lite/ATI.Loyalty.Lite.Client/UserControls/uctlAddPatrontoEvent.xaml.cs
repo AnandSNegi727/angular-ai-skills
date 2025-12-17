@@ -420,7 +420,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                         if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EVENTBLOCKOVERAGE") != null)
                         {
                             ConfirmBox.Visibility = Visibility.Visible;
-                            ConfirmBox.UpdateMessageTextBlock.Text = "The ticket amount exceeds the Max # Allowed. Would you like to override?";
+                            ConfirmBox.UpdateMessageTextBlock.Text = Client.Resources.Resource.TICKET_AMOUNT_OVERRIDE;
                         }
                         else
                             lblMessage.Content = Client.Resources.Resource.TICKET_AMOUNT_EXCEEDED;
@@ -682,7 +682,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                 {
                                     lblMessage.Content = Client.Resources.Resource.SEAT_NOT_AVAILABLE;
                                     rsvpValidation = false;
-                                    return;
+                                    break;
                                 }
 
                             }
@@ -701,7 +701,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                         {
                                             lblMessage.Content = Client.Resources.Resource.SEAT_NOT_AVAILABLE;
                                             rsvpValidation = false;
-                                            return;
+                                            break;
                                         }
                                     }
                                     else
@@ -710,7 +710,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                                         {
                                             lblMessage.Content = Client.Resources.Resource.SEAT_NOT_AVAILABLE;
                                             rsvpValidation = false;
-                                            return;
+                                            break;
                                         }
                                     }
                                 }

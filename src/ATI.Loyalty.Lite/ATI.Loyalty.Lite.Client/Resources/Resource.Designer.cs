@@ -556,6 +556,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The ticket amount exceeds the Max # Allowed. Would you like to override?.
+        /// </summary>
+        internal static string TICKET_AMOUNT_OVERRIDE {
+            get {
+                return ResourceManager.GetString("TICKET_AMOUNT_OVERRIDE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Swipe Player Card to pick up Event Tickets..
         /// </summary>
         internal static string TICKET_PICKUP_MESSAGE {

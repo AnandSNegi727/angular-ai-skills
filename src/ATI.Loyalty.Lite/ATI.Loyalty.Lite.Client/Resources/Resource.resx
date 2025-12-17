@@ -303,4 +303,7 @@
 	<data name="NO_DATA_FOUND" xml:space="preserve">
     <value>No data found.</value>
   </data>
+	<data name="TICKET_AMOUNT_OVERRIDE" xml:space="preserve">
+    <value>The ticket amount exceeds the Max # Allowed. Would you like to override?</value>
+  </data>
 </root>
