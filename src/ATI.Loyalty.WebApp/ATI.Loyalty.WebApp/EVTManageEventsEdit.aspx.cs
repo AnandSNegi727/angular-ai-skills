@@ -224,10 +224,10 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 if (ds != null && ds.Tables.Count > 0)
                 {
                     DsEventSchedule = ds.Copy();
-                    var dRelation = new DataRelation("ParentChild", ds.Tables[0].Columns["EventID"],
-                        ds.Tables[1].Columns["EventID"]);
+                    var dRelation = new DataRelation("ParentChild", ds.Tables[0].Columns["EventScheduleID"],
+                        ds.Tables[1].Columns["EventScheduleID"]);
                     ds.Relations.Add(dRelation);
-                    ds.Tables[0].PrimaryKey = new DataColumn[] { ds.Tables[0].Columns["EventID"] };
+                    ds.Tables[0].PrimaryKey = new DataColumn[] { ds.Tables[0].Columns["EventScheduleID"] };
 
                     if (ds.Tables[0] != null)
                     {
@@ -341,10 +341,13 @@ namespace ATI.Loyalty.WebApp.Event_Management
         {
             try
             {
+                string[] args = e.CommandArgument.ToString().Split('|');
+                int eventId = int.Parse(args[0]);
+                int eventScheduleId = int.Parse(args[1]);
                 if (_groupPermission.EBM_EVENTBLOCKEDIT)
                 {
-                    ucEventBlock.EventScheduleId = 0;
-                    ucEventBlock.EventId = Convert.ToInt64(e.CommandArgument);
+                    ucEventBlock.EventScheduleId = Convert.ToInt64(eventScheduleId);
+                    ucEventBlock.EventId = Convert.ToInt64(eventId);
                     ucEventBlock.BlockMasterEventID = MasterEventId;
                     ucEventBlock.ResetControlls();
                     ucEventBlock.BindEventScheduleByEventID();
@@ -897,7 +900,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                          .Select(r => r.Field<int?>("PickedUp"))
                          .FirstOrDefault();
 
-                    if (pickedUp!=null &&  pickedUp > 0)
+                    if (pickedUp != null && pickedUp > 0)
                     {
                         //do not allow to delete
                         string message = Globalize("PickedUpAlert");
@@ -917,7 +920,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                         }
                     }
                 }
-                
+
             }
             catch (Exception ex)
             {

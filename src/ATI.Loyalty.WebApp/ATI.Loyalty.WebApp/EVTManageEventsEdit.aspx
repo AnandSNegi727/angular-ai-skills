@@ -217,7 +217,7 @@
                                             <div id="divHiraricalGrid" runat="server">
                                                 <ig:WebHierarchicalDataGrid ID="whdgEventScheduleGrid" runat="server" Width="100%"
                                                     Height="345px" InitialDataBindDepth="-1" AutoGenerateBands="False" AutoGenerateColumns="False"
-                                                    EnableAjax="false" DataKeyFields="EventID" Key="EventID" OnCellSelectionChanged="whdgEventScheduleGrid_CellSelectionChanged">
+                                                    EnableAjax="false" DataKeyFields="EventScheduleID" Key="EventScheduleID" OnCellSelectionChanged="whdgEventScheduleGrid_CellSelectionChanged">
                                                     <ExpandCollapseAnimation SlideCloseDirection="Auto" SlideCloseDuration="300" SlideOpenDirection="Auto"
                                                         SlideOpenDuration="300" />
                                                     <Columns>
@@ -249,7 +249,7 @@
                                                         <ig:TemplateDataField Key="EditItem" Width="40px">
                                                             <ItemTemplate>
                                                                 <asp:ImageButton ID="imgbtnAddEventBlock" runat="server" AlternateText="Add Block"
-                                                                    ToolTip="Add Block" CommandArgument='<%# Eval("EventID") %>' OnCommand="imgbtnAddEventBlock_OnCommand"
+                                                                    ToolTip="Add Block" CommandArgument='<%# Eval("EventID") + "|" + Eval("EventScheduleID") %>' OnCommand="imgbtnAddEventBlock_OnCommand"
                                                                     ImageUrl="~/Images/buttonAdd.png" />
                                                                 <asp:HiddenField ID="hdnEventScheduleID" runat="server" Value='<%# Eval("EventScheduleID")%>' />
                                                                 <asp:HiddenField ID="hdnRecur" runat="server" Value='<%# Eval("Recur")%>' />
