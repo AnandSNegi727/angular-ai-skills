@@ -1745,7 +1745,7 @@ namespace ATI.Loyalty.WebApp
 
                     txtBlockName.Text = lstBlockDetails[0].BlockName;
                     txtBlockCode.Text = lstBlockDetails[0].BlockCode;
-                    drpStatus.SelectedValue = Convert.ToString(lstBlockDetails[0].Active);
+                    drpStatus.SelectedValue = lstBlockDetails[0].Active ? "1": "0";
                     txtBlockCount.Text = Convert.ToString(lstBlockDetails[0].BlockCount);
                     txtBlockOverage.Text = Convert.ToString(lstBlockDetails[0].BlockOverage);
                     drpBlockOverage.SelectedValue = Convert.ToString(lstBlockDetails[0].BlockOverageType);
