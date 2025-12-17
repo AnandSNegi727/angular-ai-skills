@@ -345,13 +345,15 @@ namespace ATI.Loyalty.WebApp
 
             if (lstBlockDetails.IsNullOrEmpty() && eventScheduleBlockID > 0)
             {
-                lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);
+                lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);                
             }
 
             if (!lstBlockDetails.IsNullOrEmpty())
             {
                 uc_GroupSearchView.StartDate = lstBlockDetails?[0].ScheduleStartTime.ToString("d", CultureInfo.InvariantCulture);
                 uc_GroupSearchView.EndDate = lstBlockDetails?[0].ScheduleEndTime.ToString("d", CultureInfo.InvariantCulture);
+
+                SetUpdateButtonsVisibility(lstBlockDetails);
             }
 
             BindWaitingList();
@@ -785,7 +787,7 @@ namespace ATI.Loyalty.WebApp
                         objEventBlock.NotifyAvailableCount = Convert.ToInt32(txtNotifyAvailableCount.Text);
 
                     objEventBlock.CreatedBy = _objGetSessionInfo.LoginName;
-                    objEventBlock.Active = true;
+                    objEventBlock.Active = string.Equals(drpStatus.SelectedValue, "1") ? true : false;
                     objEventBlock.OfferID = OfferSearchId;
                     if (!string.IsNullOrEmpty(txtBlockOverage.Text))
                     {
@@ -1608,7 +1610,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void imgBtnClearInvitationList_OnClick(object sender, EventArgs e)
-        {
+        {            
             _dal.DeleteAllEventInvitations(eventScheduleBlockID);
             lblListMessage.Text = Localize("ListClearErrMsg");
             lblListMessage.ForeColor = System.Drawing.Color.Green;
@@ -1743,7 +1745,7 @@ namespace ATI.Loyalty.WebApp
 
                     txtBlockName.Text = lstBlockDetails[0].BlockName;
                     txtBlockCode.Text = lstBlockDetails[0].BlockCode;
-                    drpStatus.SelectedValue = Convert.ToString(lstBlockDetails[0].Active);
+                    drpStatus.SelectedValue = lstBlockDetails[0].Active ? "1": "0";
                     txtBlockCount.Text = Convert.ToString(lstBlockDetails[0].BlockCount);
                     txtBlockOverage.Text = Convert.ToString(lstBlockDetails[0].BlockOverage);
                     drpBlockOverage.SelectedValue = Convert.ToString(lstBlockDetails[0].BlockOverageType);
@@ -1822,6 +1824,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         btnAddChange.Enabled = false;
                     }
+
+                    SetUpdateButtonsVisibility(lstBlockDetails);
                     BindGrid();
                 }
             }
@@ -1830,6 +1834,20 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteError(ex.ToString());
             }
             return lstBlockDetails;
+        }
+
+        private void SetUpdateButtonsVisibility(List<EventBlockDetail> lstBlockDetails)
+        {
+            if (lstBlockDetails.FirstOrDefault().Active)
+            {
+                btnAddImport.Enabled = btnUpdateStatus.Enabled = btnClear.Enabled = true;
+                btnAddImport.ToolTip = btnUpdateStatus.ToolTip = btnClear.ToolTip = string.Empty;
+            }
+            else
+            {
+                btnAddImport.Enabled = btnUpdateStatus.Enabled = btnClear.Enabled = false;
+                btnAddImport.ToolTip = btnUpdateStatus.ToolTip = btnClear.ToolTip = Localize("EventBlockButtonsDisabledToolTipMessage");
+            }
         }
 
         /// <summary>
