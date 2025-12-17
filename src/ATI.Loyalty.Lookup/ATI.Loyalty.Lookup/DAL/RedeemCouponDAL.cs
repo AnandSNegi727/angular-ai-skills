@@ -70,5 +70,36 @@ namespace Lookup.DAL
             }
             return objRedeemCoupon;
         }
+
+        /// <summary>
+        /// Get Outlet by player offerID
+        /// </summary>
+        /// <param name="PlayerOfferID"></param>
+        public static string GetOutletByPlayerOfferID(long playerOfferID)
+        {
+            string location = string.Empty;
+            try
+            {
+                DbCommand dbCommand = Db.GetStoredProcCommand("OFR.usp_UC_PL_Offer_GetByPlayerOfferID");
+
+                Db.AddInParameter(dbCommand, "@PlayerOfferID", DbType.Int64, playerOfferID);
+
+                var ds = Db.ExecuteDataSet(dbCommand);
+
+                if (ds.Tables.Count > 0)
+                {
+                    if (ds.Tables[0].Rows.Count > 0)
+                    {
+                        location= Convert.ToString(ds.Tables[0].Rows[0]["Location"]);
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.LogEvent(LogLevel.Error, ex);
+            }
+            return location;
+        }
     }
 }
