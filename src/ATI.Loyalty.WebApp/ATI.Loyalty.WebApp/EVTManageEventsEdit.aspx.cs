@@ -346,8 +346,8 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 int eventScheduleId = int.Parse(args[1]);
                 if (_groupPermission.EBM_EVENTBLOCKEDIT)
                 {
-                    ucEventBlock.EventScheduleId = Convert.ToInt64(eventScheduleId);
-                    ucEventBlock.EventId = Convert.ToInt64(eventId);
+                    ucEventBlock.EventScheduleId = eventScheduleId;
+                    ucEventBlock.EventId = eventId;
                     ucEventBlock.BlockMasterEventID = MasterEventId;
                     ucEventBlock.ResetControlls();
                     ucEventBlock.BindEventScheduleByEventID();
