@@ -126,7 +126,6 @@ namespace Lookup.UserControls
                     if (_out != null && _out.ResponseMessage != null)
                     {
                         _out.ResponseMessage = _out.ResponseMessage.Replace("\\n", "\n");
-                        _out.ResponseMessage = _out.ResponseMessage.Replace("<Location>", _out.OutletName);
                         _out.ResponseMessage = _out.ResponseMessage.Replace("<LOCATIONDATETIME>",
                             DateTime.Now.ToString("MMMM dd, yyyy hh:mm:ss"));
                     }
@@ -157,7 +156,7 @@ namespace Lookup.UserControls
                                 "User = " + Environment.UserName + ", Date/Time of Redemption = " + DateTime.Now +
                                 ", Location = " + _out.OutletName + ", Document ID = " + txtDocumentId.Text +
                                 ", Redeemption By = " + (isScanned ? "Scanned" : "Manual") + ", Redeemption Response = " +
-                                _out.ResponseMessage);
+                                _out.ResponseMessage);                       
                             SetMessge(Convert.ToString(_out.ResponseCode), _out.ResponseMessage);
                         }
                         txtDocumentId.Text = string.Empty;
@@ -209,8 +208,8 @@ namespace Lookup.UserControls
                             offerDesc = entity.OfferDescription,
                             offerExpDate = entity.ExpirationDate,
                             offerGross = Convert.ToInt64(entity.Amount) * 100000,
-                            offerLocId = entity.OutletName,
-                            offerMemo = string.Format("Redeeemed at {0}", entity.OutletName),
+                            offerLocId = entity.RequestorId,
+                            offerMemo = string.Format("Redeeemed at {0}", entity.RequestorId),
                             offerName = entity.OfferName,
                             offerQuantity = entity.Quantity,
                             offerStatus = "settled",
@@ -229,10 +228,12 @@ namespace Lookup.UserControls
                         }
                         else
                         {
-                            LoggingManager.LogEvent(LogLevel.Info, "User = " + Environment.UserName + ", Date/Time of Redemption = " + DateTime.Now + ", Location = " + entity.OutletName + ", Document ID = " + txtDocumentId.Text + ", Redeemption By = " + redeemptionType + ", Redeemption Response = Success");
-                            one.errorText = RedeemMessage;
-                        }
+                            string location = RedeemCouponDAL.GetOutletByPlayerOfferID(entity.PlayerOfferId);
+                            entity.ResponseMessage = entity.ResponseMessage.Replace("<Location>", location);
+                            one.errorText = entity.ResponseMessage;
+                            LoggingManager.LogEvent(LogLevel.Info, "User = " + Environment.UserName + ", Date/Time of Redemption = " + DateTime.Now + ", Location = " + location + ", Document ID = " + txtDocumentId.Text + ", Redeemption By = " + redeemptionType + ", Redeemption Response = Success");
 
+                        }
                         SetMessge(errorCode.ToString(), one.errorText);
                         txtDocumentId.Text = string.Empty;
                         txtDocumentId.Focus();
