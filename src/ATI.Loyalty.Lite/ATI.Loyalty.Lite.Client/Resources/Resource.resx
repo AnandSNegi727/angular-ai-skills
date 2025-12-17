@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- 
+	<!-- 
     Microsoft ResX Schema 
     
     Version 2.0
@@ -59,227 +59,248 @@
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
-  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
-    <xsd:element name="root" msdata:IsDataSet="true">
-      <xsd:complexType>
-        <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" />
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string" />
-              <xsd:attribute name="type" type="xsd:string" />
-              <xsd:attribute name="mimetype" type="xsd:string" />
-              <xsd:attribute ref="xml:space" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string" />
-              <xsd:attribute name="name" type="xsd:string" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="data">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
-              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
-              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
-              <xsd:attribute ref="xml:space" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="resheader">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" />
-            </xsd:complexType>
-          </xsd:element>
-        </xsd:choice>
-      </xsd:complexType>
-    </xsd:element>
-  </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="ADDRESS_PREFERRED_VALIDATION" xml:space="preserve">
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="ADDRESS_PREFERRED_VALIDATION" xml:space="preserve">
     <value>Changes cannot be saved without any other Address preferred selection.</value>
   </data>
-  <data name="ASCSequentialPinValidationMsg" xml:space="preserve">
+	<data name="ASCSequentialPinValidationMsg" xml:space="preserve">
     <value>The Pin cannot be sequential. Example 0123 or 1234 or 2345</value>
   </data>
-  <data name="BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED" xml:space="preserve">
+	<data name="BAD_NONE_PROVIDED_STATUS_CANNOT_BE_SELECTED" xml:space="preserve">
     <value>Cannot be selected as preferred/Opt-In for {0} status</value>
   </data>
-  <data name="BDayCombinationPinValidationMsg" xml:space="preserve">
+	<data name="BDayCombinationPinValidationMsg" xml:space="preserve">
     <value>Pin cannot be a combination of month or day or year of player's Birth-date.</value>
   </data>
-  <data name="BAD_STATUS_CANNOT_BE_SELECTED" xml:space="preserve">
+	<data name="BAD_STATUS_CANNOT_BE_SELECTED" xml:space="preserve">
     <value>Cannot be selected as preferred/opt-in/ global preference for bad status</value>
   </data>
-  <data name="COMP_VALUE_REQUIRED" xml:space="preserve">
+	<data name="COMP_VALUE_REQUIRED" xml:space="preserve">
     <value>Comp Value required.</value>
   </data>
-  <data name="CR_LT_PERMISSION_DENIED_ERR_MSG" xml:space="preserve">
+	<data name="CR_LT_PERMISSION_DENIED_ERR_MSG" xml:space="preserve">
     <value>User does not have permission to edit/update Patron Data or Contact information for a Credit/Credit Limited Player</value>
   </data>
-  <data name="DESCSequentialPinValidationMsg" xml:space="preserve">
+	<data name="DESCSequentialPinValidationMsg" xml:space="preserve">
     <value>The Pin cannot be sequential. Example 0987 or 9876 or 8765...</value>
   </data>
-  <data name="EMAIL_PREFERRED_VALIDATION" xml:space="preserve">
+	<data name="EMAIL_PREFERRED_VALIDATION" xml:space="preserve">
     <value>Changes cannot be saved without any other Email preferred selection.</value>
   </data>
-  <data name="ERROR_MESSAGE" xml:space="preserve">
+	<data name="ERROR_MESSAGE" xml:space="preserve">
     <value>Error while processing the request. Check logs for more detail.</value>
   </data>
-  <data name="EVENT_MANAGEMENT" xml:space="preserve">
+	<data name="EVENT_MANAGEMENT" xml:space="preserve">
     <value>Event Management</value>
   </data>
-  <data name="EXCESS_COMP_COUNT" xml:space="preserve">
+	<data name="EXCESS_COMP_COUNT" xml:space="preserve">
     <value>Comp count is more than the configured value.</value>
   </data>
-  <data name="EXCESS_DCOMP_COUNT" xml:space="preserve">
+	<data name="EXCESS_DCOMP_COUNT" xml:space="preserve">
     <value>Discretionary Comp count is more than the configured value.</value>
   </data>
-  <data name="FUNCTION_NOT_ALLOWED" xml:space="preserve">
+	<data name="FUNCTION_NOT_ALLOWED" xml:space="preserve">
     <value>Function not allowed due to account status.</value>
   </data>
-  <data name="GUEST_LIMIT_OVERRIDE" xml:space="preserve">
+	<data name="GUEST_LIMIT_OVERRIDE" xml:space="preserve">
     <value>The authorizer is not allowed to override the Per Guest Limit.</value>
   </data>
-  <data name="GUEST_LIMIT_REACHED" xml:space="preserve">
+	<data name="GUEST_LIMIT_REACHED" xml:space="preserve">
     <value>Guest Limit has reached and the Comp/Dcomp cannot be issued.</value>
   </data>
-  <data name="INVALID_DATE_RANGE" xml:space="preserve">
+	<data name="INVALID_DATE_RANGE" xml:space="preserve">
     <value>Please enter valid Issued Date range.</value>
   </data>
-  <data name="INVALID_ISSUE_DATE" xml:space="preserve">
+	<data name="INVALID_ISSUE_DATE" xml:space="preserve">
     <value>Please enter valid Issued Date.</value>
   </data>
-  <data name="ISSUE_COMP_ACCOUNT_NEGATIVE_MESSAGE" xml:space="preserve">
+	<data name="ISSUE_COMP_ACCOUNT_NEGATIVE_MESSAGE" xml:space="preserve">
     <value> Also the account will be taken {0} into the negative.</value>
   </data>
-  <data name="ISSUE_COMP_ERROR" xml:space="preserve">
+	<data name="ISSUE_COMP_ERROR" xml:space="preserve">
     <value>Error occurred while Issuing a Comp.</value>
   </data>
-  <data name="ISSUE_COMP_FUTURE_DATE_ERROR" xml:space="preserve">
+	<data name="ISSUE_COMP_FUTURE_DATE_ERROR" xml:space="preserve">
     <value>User do not have permission to modify the date of a Comp to a future date.</value>
   </data>
-  <data name="ISSUE_COMP_NEGATIVE_MESSAGE" xml:space="preserve">
+	<data name="ISSUE_COMP_NEGATIVE_MESSAGE" xml:space="preserve">
     <value>User doesn't have the permission to Issue Comps which takes Comp Balance to negative.</value>
   </data>
-  <data name="ISSUE_COMP_PAST_DATE_ERROR" xml:space="preserve">
+	<data name="ISSUE_COMP_PAST_DATE_ERROR" xml:space="preserve">
     <value>User do not have permission to modify the date of a Comp to a prior date.</value>
   </data>
-  <data name="ISSUE_COMP_PERMISSION_DISABLED" xml:space="preserve">
+	<data name="ISSUE_COMP_PERMISSION_DISABLED" xml:space="preserve">
     <value>User doesn't have the permission to Issue Comps.</value>
   </data>
-  <data name="ISSUE_DCOMP_FUTURE_DATE_ERROR" xml:space="preserve">
+	<data name="ISSUE_DCOMP_FUTURE_DATE_ERROR" xml:space="preserve">
     <value>User do not have permission to modify the date of a Discretionary comp to a future date.</value>
   </data>
-  <data name="ISSUE_DCOMP_NEGATIVE_MESSAGE" xml:space="preserve">
+	<data name="ISSUE_DCOMP_NEGATIVE_MESSAGE" xml:space="preserve">
     <value>User doesn't have the permission to Issue Discretionary Comps which takes Discretionary Comps Balance to negative.</value>
   </data>
-  <data name="ISSUE_DCOMP_PAST_DATE_ERROR" xml:space="preserve">
+	<data name="ISSUE_DCOMP_PAST_DATE_ERROR" xml:space="preserve">
     <value>User do not have permission to modify the date of a Discretionary Comp to a prior date.</value>
   </data>
-  <data name="ISSUE_DCOMP_PERMISSION_DISABLED" xml:space="preserve">
+	<data name="ISSUE_DCOMP_PERMISSION_DISABLED" xml:space="preserve">
     <value>User doesn't have the permission to Issue Discretionary Comps.</value>
   </data>
-  <data name="MM_DD_YYYY_FORMAT" xml:space="preserve">
+	<data name="MM_DD_YYYY_FORMAT" xml:space="preserve">
     <value>MM/dd/yyyy</value>
   </data>
-  <data name="NEGATIVE_ADJUSTMENT_VALIDATION_MESSAGE" xml:space="preserve">
+	<data name="NEGATIVE_ADJUSTMENT_VALIDATION_MESSAGE" xml:space="preserve">
     <value>Adjusted balance is more than the available {0} balance.</value>
   </data>
-  <data name="NEGATIVE_LIMIT_OVERRIDE" xml:space="preserve">
+	<data name="NEGATIVE_LIMIT_OVERRIDE" xml:space="preserve">
     <value>The authorizer is not allowed to override the Negative Limit.</value>
   </data>
-  <data name="NEGATIVE_LIMIT_REACHED" xml:space="preserve">
+	<data name="NEGATIVE_LIMIT_REACHED" xml:space="preserve">
     <value>Negative Limit for User has reached and Comp/Dcomp cannot be issued.</value>
   </data>
-  <data name="NumericalPinValidationMsg" xml:space="preserve">
+	<data name="NumericalPinValidationMsg" xml:space="preserve">
     <value>The Pin must be 4 digit number.</value>
   </data>
-  <data name="OPTIN_REQUIRED" xml:space="preserve">
+	<data name="OPTIN_REQUIRED" xml:space="preserve">
     <value>Opt-In is required, if preferred is selected.</value>
   </data>
-  <data name="PHONE_PREFERRED_VALIDATION" xml:space="preserve">
+	<data name="PHONE_PREFERRED_VALIDATION" xml:space="preserve">
     <value>Changes cannot be saved without any other Phone preferred selection.</value>
   </data>
-  <data name="PLAYER_ACCOUNT_HEADER" xml:space="preserve">
+	<data name="PLAYER_ACCOUNT_HEADER" xml:space="preserve">
     <value>Player Search</value>
   </data>
-  <data name="PLAYER_ACCOUNT_MESSAGE" xml:space="preserve">
+	<data name="PLAYER_ACCOUNT_MESSAGE" xml:space="preserve">
     <value>Waiting for card swipe to load player details.</value>
   </data>
-  <data name="PLAYER_PROPERTY_RELATION_ERROR" xml:space="preserve">
+	<data name="PLAYER_PROPERTY_RELATION_ERROR" xml:space="preserve">
     <value>User Not Authorized Due to Player Property Relationship.</value>
   </data>
-  <data name="PrivateOfferLabel" xml:space="preserve">
+	<data name="PrivateOfferLabel" xml:space="preserve">
     <value>Private</value>
   </data>
-  <data name="SameDigitPinValidationMsg" xml:space="preserve">
+	<data name="SameDigitPinValidationMsg" xml:space="preserve">
     <value>The Pin cannot be all of the same digits. Example 0000 or 1111 or 2222...</value>
   </data>
-  <data name="SECONDARY_AUTHORIZATION_MESSAGE" xml:space="preserve">
+	<data name="SECONDARY_AUTHORIZATION_MESSAGE" xml:space="preserve">
     <value>The Limit has been reached. Secondary authorized user credentials are required to proceed.</value>
   </data>
-  <data name="SMS_PREFERRED_VALIDATION" xml:space="preserve">
+	<data name="SMS_PREFERRED_VALIDATION" xml:space="preserve">
     <value>Changes cannot be saved without any other SMS preferred selection.</value>
   </data>
-  <data name="SOCIAL_PREFERRED_VALIDATION" xml:space="preserve">
+	<data name="SOCIAL_PREFERRED_VALIDATION" xml:space="preserve">
     <value>Changes cannot be saved without any other Social preferred selection.</value>
   </data>
-  <data name="SQL_MAX_DATE" xml:space="preserve">
+	<data name="SQL_MAX_DATE" xml:space="preserve">
     <value>12/31/9999 11:59:59 PM</value>
   </data>
-  <data name="SQL_MIN_DATE" xml:space="preserve">
+	<data name="SQL_MIN_DATE" xml:space="preserve">
     <value>1/1/1753 12:00:00 AM</value>
   </data>
-  <data name="SSN_FORMAT_MSG" xml:space="preserve">
+	<data name="SSN_FORMAT_MSG" xml:space="preserve">
     <value>SSN should be 9 digits Number with XXX-XX-XXXX format.</value>
   </data>
-  <data name="TEMP_PLAYER_ERROR" xml:space="preserve">
+	<data name="TEMP_PLAYER_ERROR" xml:space="preserve">
     <value>Temporary player can not redeem comp.</value>
   </data>
-  <data name="TICKET_PICKUP_MESSAGE" xml:space="preserve">
+	<data name="TICKET_PICKUP_MESSAGE" xml:space="preserve">
     <value>Swipe Player Card to pick up Event Tickets.</value>
   </data>
-  <data name="TRANSACTION_LIMIT_OVERRIDE" xml:space="preserve">
+	<data name="TRANSACTION_LIMIT_OVERRIDE" xml:space="preserve">
     <value>The authorizer is not allowed to override the Per Transaction Limit.</value>
   </data>
-  <data name="TRANSACTION_LIMIT_REACHED" xml:space="preserve">
+	<data name="TRANSACTION_LIMIT_REACHED" xml:space="preserve">
     <value>Per Transaction Limit reached and Comp/Dcomp cannot be issued.</value>
   </data>
-  <data name="UNAUTHORIZED_SECONDARY_USER" xml:space="preserve">
+	<data name="UNAUTHORIZED_SECONDARY_USER" xml:space="preserve">
     <value>Secondary User is not authorized to Issue selected Comp/Discretionary Comp.</value>
   </data>
-  <data name="USER_LIMIT_OVERRIDE" xml:space="preserve">
+	<data name="USER_LIMIT_OVERRIDE" xml:space="preserve">
     <value>The authorizer is not allowed to override the Per User Limit.</value>
   </data>
-  <data name="USER_LIMIT_REACHED" xml:space="preserve">
+	<data name="USER_LIMIT_REACHED" xml:space="preserve">
     <value>User Limit has reached and the Comp/Dcomp cannot be issued.</value>
   </data>
-  <data name="VOID_DCOMP_DISABLED" xml:space="preserve">
+	<data name="VOID_DCOMP_DISABLED" xml:space="preserve">
     <value>User do not have permission to Void  Discretionary Comp.</value>
   </data>
-  <data name="CHARGELESSCOMP_PERMISSION" xml:space="preserve">
+	<data name="CHARGELESSCOMP_PERMISSION" xml:space="preserve">
     <value>User doesn't have permission to Issue Cashless Comp.</value>
+  </data>
+	<data name="MIN_BLOCK_EVENT" xml:space="preserve">
+    <value>Please fill atleast one Block Event Values.</value>
+  </data>
+	<data name="EVENT_BLOCK_REQUIRED" xml:space="preserve">
+    <value>Atleast one Event Block required.</value>
+  </data>
+	<data name="MAX_ALLOWED_LIMIT" xml:space="preserve">
+    <value>Please remove guest or quantity. MaxAllowed player is :-</value>
+  </data>
+	<data name="SEAT_NOT_AVAILABLE" xml:space="preserve">
+    <value>Seat is not available for player.</value>
+  </data>
+	<data name="TICKET_AMOUNT_EXCEEDED" xml:space="preserve">
+    <value>The ticket count exceeds the Max # Allowed.</value>
+  </data>
+	<data name="GUEST_NOT_ALLOWED" xml:space="preserve">
+    <value>Total players and guests cannot exceed the added quantity.</value>
+  </data>
+	<data name="NO_DATA_FOUND" xml:space="preserve">
+    <value>No data found.</value>
   </data>
 </root>
