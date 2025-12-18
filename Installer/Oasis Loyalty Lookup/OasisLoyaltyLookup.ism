@@ -571,21 +571,23 @@
 		<row><td>IntergrationGatewayConfiguration</td><td>BannerLine</td><td>Line</td><td>0</td><td>44</td><td>374</td><td>0</td><td>1</td><td/><td/><td/><td/><td/><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>Branding1</td><td>Text</td><td>4</td><td>229</td><td>50</td><td>13</td><td>3</td><td/><td>{&amp;MSSWhiteSerif8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>Branding2</td><td>Text</td><td>3</td><td>228</td><td>50</td><td>13</td><td>65537</td><td/><td>{&amp;Tahoma8}InstallShield</td><td/><td/><td>0</td><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Text4</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Cancel</td><td>PushButton</td><td>301</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_CANCEL##</td><td>Text3</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##NEW_STRING34##</td><td/><td/><td/><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>234</td><td>326</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##NEW_STRING33##</td><td/><td/><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit2</td><td>Edit</td><td>142</td><td>56</td><td>211</td><td>16</td><td>7</td><td>EDIT_OPENGATEWAY_HOST</td><td/><td>Edit3</td><td>##NEW_STRING44##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit3</td><td>Edit</td><td>142</td><td>81</td><td>211</td><td>16</td><td>7</td><td>EDIT_OPENGATEWAY_PORT</td><td/><td>Edit4</td><td>##NEW_STRING45##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit4</td><td>Edit</td><td>142</td><td>106</td><td>211</td><td>16</td><td>7</td><td>OFFER_POS_TERMINAL_ID</td><td/><td>Edit5</td><td>##NEW_STRING46##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit5</td><td>Edit</td><td>205</td><td>131</td><td>147</td><td>16</td><td>7</td><td>INTEGRATION_GATEWAY_SESSION_CLIENT</td><td/><td>Edit6</td><td>##NEW_STRING48##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Edit6</td><td>Edit</td><td>205</td><td>161</td><td>147</td><td>16</td><td>2097159</td><td>INTEGRATION_GATEWAY_SESSION_PASSWORD</td><td/><td>Back</td><td>##NEW_STRING49##</td><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Text2</td><td>Text</td><td>24</td><td>56</td><td>108</td><td>16</td><td>65539</td><td>NewProperty31</td><td>##NEW_STRING36##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit1</td><td>Edit</td><td>186</td><td>184</td><td>166</td><td>15</td><td>135</td><td>CORPPROP</td><td>##NEW_STRING55##</td><td>Text4</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit2</td><td>Edit</td><td>186</td><td>56</td><td>166</td><td>16</td><td>7</td><td>EDIT_OPENGATEWAY_HOST</td><td/><td>Edit3</td><td>##NEW_STRING44##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit3</td><td>Edit</td><td>186</td><td>81</td><td>166</td><td>16</td><td>7</td><td>EDIT_OPENGATEWAY_PORT</td><td/><td>Edit4</td><td>##NEW_STRING45##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit4</td><td>Edit</td><td>186</td><td>106</td><td>166</td><td>16</td><td>7</td><td>OFFER_POS_TERMINAL_ID</td><td/><td>Edit5</td><td>##NEW_STRING46##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit5</td><td>Edit</td><td>186</td><td>131</td><td>166</td><td>16</td><td>7</td><td>INTEGRATION_GATEWAY_SESSION_CLIENT</td><td/><td>Edit6</td><td>##NEW_STRING48##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Edit6</td><td>Edit</td><td>186</td><td>161</td><td>166</td><td>16</td><td>2097159</td><td>INTEGRATION_GATEWAY_SESSION_PASSWORD</td><td/><td>Back</td><td>##NEW_STRING49##</td><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Next</td><td>PushButton</td><td>230</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Edit1</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Text1</td><td>Text</td><td>23</td><td>186</td><td>75</td><td>15</td><td>65539</td><td>NewProperty41</td><td>##NEW_STRING54##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Text2</td><td>Text</td><td>24</td><td>56</td><td>108</td><td>16</td><td>65539</td><td>NewProperty31</td><td>##NEW_STRING36##</td><td>Text1</td><td/><td/><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>Text3</td><td>Text</td><td>24</td><td>83</td><td>101</td><td>16</td><td>65539</td><td>NewProperty32</td><td>##NEW_STRING37##</td><td>Edit2</td><td/><td/><td/><td/><td/></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>Text4</td><td>Text</td><td>24</td><td>106</td><td>101</td><td>16</td><td>65539</td><td>NewProperty33</td><td>##NEW_STRING38##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Text5</td><td>Text</td><td>24</td><td>131</td><td>151</td><td>16</td><td>65539</td><td>NewProperty34</td><td>##NEW_STRING39##</td><td>Text3</td><td/><td/><td/><td/><td/></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Text6</td><td>Text</td><td>24</td><td>161</td><td>171</td><td>16</td><td>65539</td><td>NewProperty37</td><td>##NEW_STRING42##</td><td>Text5</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Text5</td><td>Text</td><td>24</td><td>131</td><td>151</td><td>16</td><td>65539</td><td>NewProperty34</td><td>##NEW_STRING39##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Text6</td><td>Text</td><td>24</td><td>161</td><td>171</td><td>16</td><td>65539</td><td>NewProperty37</td><td>##NEW_STRING42##</td><td>Cancel</td><td/><td/><td/><td/><td/></row>
 		<row><td>LicenseAgreement</td><td>Agree</td><td>RadioButtonGroup</td><td>8</td><td>190</td><td>291</td><td>40</td><td>3</td><td>AgreeToLicense</td><td/><td>Back</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>LicenseAgreement</td><td>Back</td><td>PushButton</td><td>164</td><td>243</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_BACK##</td><td>Next</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>LicenseAgreement</td><td>Banner</td><td>Bitmap</td><td>0</td><td>0</td><td>374</td><td>44</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary1</td></row>
@@ -1177,6 +1179,7 @@ strText = objFile.ReadAll
 objFile.Close
 
 strUpdatedText=Replace(strText,"**INTEGRATION_GATEWAY_SESSION_PASSWORD**", Session.Property("ENCRYPTED_IG_PASSWORD"))
+strUpdatedText=Replace(strUpdatedText,"**CorpProp**", Session.Property("CORPPROP"))
 
 
 Set objFile = objFSO.OpenTextFile(strFileName, 2)
@@ -7738,6 +7741,8 @@ end if
 		<row><td>NEW_STRING51</td><td>1033</td><td>Http</td><td>0</td><td/><td>-1733572141</td></row>
 		<row><td>NEW_STRING52</td><td>1033</td><td>Https</td><td>0</td><td/><td>-1733598733</td></row>
 		<row><td>NEW_STRING53</td><td>1033</td><td>{&amp;MSSansBold8}Transport selection screen</td><td>0</td><td/><td>-1733598701</td></row>
+		<row><td>NEW_STRING54</td><td>1033</td><td>CorpProp</td><td>0</td><td/><td>-1775379282</td></row>
+		<row><td>NEW_STRING55</td><td>1033</td><td>{2}</td><td>0</td><td/><td>-1775377234</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING7</td><td>1033</td><td/><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING8</td><td>1033</td><td>ATI DB Server</td><td>0</td><td/><td>1940200144</td></row>
@@ -10020,6 +10025,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ApplicationUsers</td><td>AllUsers</td><td/></row>
 		<row><td>CLIENT_ENDPOINT_ADDRESS</td><td>http://172.28.70.6:5285/OpenGateway</td><td/></row>
 		<row><td>CMD_PATH</td><td>C:\Windows\System32\cmd.exe</td><td/></row>
+		<row><td>CORPPROP</td><td/><td/></row>
 		<row><td>DWUSINTERVAL</td><td>30</td><td/></row>
 		<row><td>DWUSLINK</td><td>CE5C205FBE6B80DF89ACB78FC9DB978FFEFC808FCE1BF7E8CEAB809F9E5CC7C8AE7CF0F889AC</td><td/></row>
 		<row><td>DefaultUIFont</td><td>Tahoma8</td><td/></row>
@@ -10028,7 +10034,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>DisplayNameCustom</td><td>##IDS__DisplayName_Custom##</td><td/></row>
 		<row><td>DisplayNameMinimal</td><td>##IDS__DisplayName_Minimal##</td><td/></row>
 		<row><td>DisplayNameTypical</td><td>##IDS__DisplayName_Typical##</td><td/></row>
-		<row><td>Display_IsBitmapDlg</td><td>1</td><td/></row>		
+		<row><td>Display_IsBitmapDlg</td><td>1</td><td/></row>
 		<row><td>EDIT_CSIP</td><td>http://**CSIP**:8082/ConfigurationService</td><td/></row>
 		<row><td>EDIT_DB_INSTANCES</td><td>0</td><td/></row>
 		<row><td>EDIT_DB_NAME</td><td>LoyaltyDB</td><td/></row>
@@ -10118,6 +10124,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>NewProperty39</td><td>0</td><td/></row>
 		<row><td>NewProperty4</td><td>0</td><td/></row>
 		<row><td>NewProperty40</td><td>0</td><td/></row>
+		<row><td>NewProperty41</td><td>0</td><td/></row>
 		<row><td>NewProperty5</td><td>0</td><td/></row>
 		<row><td>NewProperty6</td><td>0</td><td/></row>
 		<row><td>NewProperty7</td><td>0</td><td/></row>
@@ -10164,7 +10171,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SECURITYMODE</td><td>None</td><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;NEW_DIRECTORY1;IISROOTFOLDER;EDIT_OPENGATEWAY_HOST;EDIT_OPENGATEWAY_PORT;OFFER_POS_TERMINAL_ID;INTEGRATION_GATEWAY_SESSION_CLIENT;INTEGRATION_GATEWAY_SESSION_PASSWORD;TRANSPORT</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;EDIT_DB_SERVER;EDIT_DB_NAME;EDIT_DB_USER;EDIT_DB_PASSWORD;NEW_DIRECTORY1;IISROOTFOLDER;EDIT_OPENGATEWAY_HOST;EDIT_OPENGATEWAY_PORT;OFFER_POS_TERMINAL_ID;INTEGRATION_GATEWAY_SESSION_CLIENT;INTEGRATION_GATEWAY_SESSION_PASSWORD;TRANSPORT;CORPPROP</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>TRANSPORT</td><td>2</td><td/></row>
 		<row><td>UpgradeCode</td><td>{175B21BC-18A2-4AD9-B99B-011B64D71DA5}</td><td/></row>
