@@ -978,7 +978,7 @@
 		<row><td>IntergrationGatewayConfiguration</td><td>Back</td><td>NewDialog</td><td>DatabaseDetail</td><td>1</td><td>1</td></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>Next</td><td>DoAction</td><td>RunRequiredIGFieldValidation</td><td>1</td><td>1</td></row>
-		<row><td>IntergrationGatewayConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>RAISE_DETAILERROR_POPUP = "1"</td><td>3</td></row>
+		<row><td>IntergrationGatewayConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>RAISE_DETAILERROR_POPUP = "1" OR CORPPROP = ""</td><td>3</td></row>
 		<row><td>IntergrationGatewayConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>RAISE_DETAILERROR_POPUP = "0"</td><td>2</td></row>
 		<row><td>LicenseAgreement</td><td>Back</td><td>NewDialog</td><td>InstallWelcome</td><td>1</td><td>0</td></row>
 		<row><td>LicenseAgreement</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>0</td></row>
