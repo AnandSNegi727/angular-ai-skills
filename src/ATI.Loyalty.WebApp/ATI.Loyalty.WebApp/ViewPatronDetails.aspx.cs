@@ -48,8 +48,6 @@ namespace ATI.Loyalty.WebApp
         OverrideDAL dal = new OverrideDAL();
         EventBlockManager _eventBlockManager = new EventBlockManager();
         UC_X_OverrideType one;
-        private long statusVal = 0;
-        private int AllocationCountVal = 0;
         IExclusionManager _exclusionManager;
         PlayerManager objPM = new PlayerManager();
         GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
@@ -322,7 +320,6 @@ namespace ATI.Loyalty.WebApp
                 lblerror.Text = "";
                 bool OverrideEntry = false;
                 bool rsvpValidation = true;
-                int Count = 0;
                 List<EventSheduleBlock> data = PatronDetailsGridData;
                 if (data == null || data.Count == 0)
                 {
@@ -340,9 +337,6 @@ namespace ATI.Loyalty.WebApp
                         AllocationCountVal = item.AllocationCount;
                         MaxAllowed = item.MaxAllowedPerPlayer;
 
-                        if (statusVal > 0 && AllocationCountVal > 0)
-                            Count += 1;
-
                         if (AllocationCountVal > MaxAllowed)
                         {
                             OverrideEntry = true;
@@ -354,13 +348,13 @@ namespace ATI.Loyalty.WebApp
                             lblerror.Text = Localize("lblMaxAllowedErrMsg") + MaxAllowed;
                             return;
                         }
-                    }
-                }
 
-                if (Count == 0)
-                {
-                    lblerror.Text = Localize("lblMinBlockEventErrMsg");
-                    return;
+                        if (!(statusVal > 0 && AllocationCountVal > 0))
+                        {
+                            lblerror.Text = Localize("lblMinBlockEventErrMsg");
+                            return;
+                        }
+                    }
                 }
                 foreach (var item in data)
                 {
@@ -463,7 +457,7 @@ namespace ATI.Loyalty.WebApp
                     return Convert.ToInt64(AllocationStatus.Invited);
             }
         }
-        private decimal SaveData()
+        private bool SaveData()
         {
             decimal totalAmountToCharged = 0;
             long defaultPropertyID = 1;
@@ -610,6 +604,61 @@ namespace ATI.Loyalty.WebApp
                                     ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferName);
                             }
 
+                            if (totalAmountToCharged > 0)
+                            {
+                                decimal amountTobeDeducted = 0;
+                                long parentTransId = 0;
+
+                                if (statusVal.Equals(2))
+                                {
+                                    amountTobeDeducted = totalAmountToCharged;
+                                }
+                                else if (statusVal != 2)
+                                {
+                                    amountTobeDeducted = totalAmountToCharged;
+                                    if (Math.Sign(amountTobeDeducted).Equals(1))
+                                        parentTransId = Convert.ToInt64(hdnTranId.Value);
+                                }
+
+                                long transactionId = GetAdjustmentDoneAfterDBSuccess(amountTobeDeducted, out string errorMsg, parentTransId);
+
+                                if (!string.IsNullOrEmpty(errorMsg))
+                                {
+                                    lblerror.Text = errorMsg;
+                                    lblerror.ForeColor = System.Drawing.Color.Red;
+
+                                    _eventBlockManager.UpdateBlockAllocation(
+                                        Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
+                                        GetStatusValue(hdnAllocationStatus.Value),
+                                        AllocationCountVal,
+                                        Convert.ToString(objSessionInfo.LoginName));
+
+                                    return false;
+                                }
+
+                                if (transactionId > 0)
+                                {
+                                    _eventBlockManager.UpdateBlockAllocation(
+                                        Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
+                                        statusVal,
+                                        AllocationCountVal,
+                                        Convert.ToString(objSessionInfo.LoginName),
+                                        transactionId);
+                                }
+                                else
+                                {
+                                    lblerror.Text = "Bucket Limit exceeded for the transaction.";
+                                    lblerror.ForeColor = System.Drawing.Color.Red;
+
+                                    _eventBlockManager.UpdateBlockAllocation(
+                                        Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
+                                        GetStatusValue(hdnAllocationStatus.Value),
+                                        AllocationCountVal,
+                                        Convert.ToString(objSessionInfo.LoginName));
+
+                                    return false;
+                                }
+                            }
                         }
                     }
                 }
@@ -618,8 +667,7 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog("Save", "ViewPatronDetails", ex.Message);
             }
-
-            return totalAmountToCharged;
+            return true;
         }
 
         private List<PlayerOffer> GetMapPlayerOffer(DataTable dt)
@@ -718,8 +766,6 @@ namespace ATI.Loyalty.WebApp
 
                 if ((string)Session["Invalidpassword"] != Localize("InvalidPwdTxt"))
                 {
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divAuthentication');", true);
-
                     List<EventSheduleBlock> data = PatronDetailsGridData;
 
                     if (data != null && data.Count > 0)
@@ -774,67 +820,22 @@ namespace ATI.Loyalty.WebApp
 
                     if (rsvpValidation)
                     {
-                        decimal result = SaveData();
-                        if (result > 0)
-                        {
-                            decimal amountTobeDeducted = 0;
-                            long parentTransId = 0;
+                        bool isSaved = SaveData();
 
-                            if (statusVal.Equals(2))
-                            {
-                                amountTobeDeducted = result;
-                            }
-                            else if (statusVal != 2)
-                            {
-                                amountTobeDeducted = result;
-                                if (Math.Sign(amountTobeDeducted).Equals(1))
-                                    parentTransId = Convert.ToInt64(hdnTranId.Value);
-                            }
+                        if (!isSaved)
+                            return;
 
-                            long transactionId = GetAdjustmentDoneAfterDBSuccess(amountTobeDeducted, out string errorMsg, parentTransId);
+                        ScriptManager.RegisterStartupScript(
+                            Page, this.GetType(),
+                            "HideAuth",
+                            "HideModelPopUp('divAuthentication');",
+                            true);
 
-                            if (!string.IsNullOrEmpty(errorMsg))
-                            {
-                                lblerror.Text = errorMsg;
-                                lblerror.ForeColor = System.Drawing.Color.Red;
-
-                                _eventBlockManager.UpdateBlockAllocation(
-                                    Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
-                                    GetStatusValue(hdnAllocationStatus.Value),
-                                    AllocationCountVal,
-                                    Convert.ToString(objSessionInfo.LoginName));
-
-                                return;
-                            }
-
-                            if (transactionId > 0)
-                            {
-                                _eventBlockManager.UpdateBlockAllocation(
-                                    Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
-                                    statusVal,
-                                    AllocationCountVal,
-                                    Convert.ToString(objSessionInfo.LoginName),
-                                    transactionId);
-                            }
-                            else
-                            {
-                                lblerror.Text = "Bucket Limit exceeded for the transaction.";
-                                lblerror.ForeColor = System.Drawing.Color.Red;
-
-                                _eventBlockManager.UpdateBlockAllocation(
-                                    Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
-                                    GetStatusValue(hdnAllocationStatus.Value),
-                                    AllocationCountVal,
-                                    Convert.ToString(objSessionInfo.LoginName));
-
-                                return;
-                            }
-                        }
-
-                        if (lblerror.Text == string.Empty || lblerror.Visible == false)
-                        {
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
-                        }
+                        ScriptManager.RegisterStartupScript(
+                            Page, this.GetType(),
+                            "SuccessModalPopup",
+                            "SuccessModalPopup('Success');",
+                            true);
                     }
                 }
             }
