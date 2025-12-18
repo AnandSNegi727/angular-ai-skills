@@ -7495,37 +7495,40 @@ namespace ATI.Loyalty.Lite.Business
                 db.AddInParameter(dbCommand, "@OfferMasterId", DbType.Int64, OfferMasterId);
                 db.AddInParameter(dbCommand, "@PropertyIDs", DbType.String, propertyIDs);
                 var dataSet = db.ExecuteDataSet(dbCommand);
-                if (dataSet.HasData() && dataSet.Tables.Count > 1)
+                if (dataSet.HasData())
                 {
                     DataTable offersTable = dataSet.Tables[0].DefaultView.ToTable();
-                    objPlayerOffer = new Offer();
-                    objPlayerOffer.OfferName = DBUtil.Parse<string>(offersTable.Rows[0]["NAME"]);
-                    objPlayerOffer.GamingDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["GamingDate"]);
-                    objPlayerOffer.TransactionDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["TransactionDate"]);
-                    objPlayerOffer.Quantity = DBUtil.Parse<long>(offersTable.Rows[0]["Quantity"]);
-                    objPlayerOffer.Amount = DBUtil.ParseWithGetNullIfDefault<decimal>(offersTable.Rows[0]["GrossAmount"]);
-                    objPlayerOffer.ExpirationDateTimeOffSet = DBUtil.ParseWithGetNullIfDefault<DateTimeOffset>(offersTable.Rows[0]["Expiration"]);
-                    objPlayerOffer.ExpirationDate = objPlayerOffer.ExpirationDateTimeOffSet.HasValue ? objPlayerOffer.ExpirationDateTimeOffSet.GetValueOrDefault().DateTime : (Nullable<DateTime>)null;
-                    objPlayerOffer.StatusID = DBUtil.Parse<long>(offersTable.Rows[0]["StatusId"]);
-                    objPlayerOffer.Status = DBUtil.Parse<string>(offersTable.Rows[0]["Status"]);
-                    objPlayerOffer.UserID = DBUtil.Parse<string>(offersTable.Rows[0]["UserId"]);
-                    objPlayerOffer.RedeemedDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["RedeemedDate"]);
-                    objPlayerOffer.VoidedDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["VoidedDate"]);
-                    objPlayerOffer.Memo = DBUtil.Parse<string>(offersTable.Rows[0]["Memo"]);
-                    objPlayerOffer.AvailableAmount = DBUtil.ParseWithGetNullIfDefault<decimal>(offersTable.Rows[0]["AvailableAmount"]);
-                    objPlayerOffer.Printable = DBUtil.Parse<bool>(offersTable.Rows[0]["Printable"]);
-                    objPlayerOffer.OfferStartDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["OfferStartDate"]);
-                    objPlayerOffer.RedemptionAmount = DBUtil.ParseWithGetNullIfDefault<decimal>(offersTable.Rows[0]["RedemptionAmount"]);
-                    objPlayerOffer.IssuedAmount = DBUtil.ParseWithGetNullIfDefault<decimal>(offersTable.Rows[0]["GrossAmount"]);
-                    objPlayerOffer.PropertyName = DBUtil.Parse<string>(offersTable.Rows[0]["PropertyNames"]);
-                    objPlayerOffer.CampaignName = DBUtil.Parse<string>(offersTable.Rows[0]["CampaignName"]);
-                    objPlayerOffer.SegmentName = DBUtil.Parse<string>(offersTable.Rows[0]["SegmentName"]);
-                    objPlayerOffer.RedeemedProperty = DBUtil.Parse<string>(offersTable.Rows[0]["RedeemProperty"]);
-                    objPlayerOffer.Location = DBUtil.Parse<string>(offersTable.Rows[0]["Location"]);
-                    objPlayerOffer.Disclaimer = DBUtil.Parse<string>(offersTable.Rows[0]["Disclaimer"]);
-                    objPlayerOffer.IsDateTimeConversionRequired = DBUtil.Parse<bool>(offersTable.Rows[0]["IsDateTimeConversionRequired"]);
-                    objPlayerOffer.OfferType = DBUtil.Parse<string>(offersTable.Rows[0]["OfferType"]);
-                    objPlayerOffer.PrivateOffer = DBUtil.Parse<bool>(offersTable.Rows[0]["IsPrivate"]) ? GlobalConstants.Yes : GlobalConstants.No;
+                    if(offersTable.Rows.Count > 0)
+                    {
+                        objPlayerOffer = new Offer();
+                        objPlayerOffer.OfferName = DBUtil.Parse<string>(offersTable.Rows[0]["NAME"]);
+                        objPlayerOffer.GamingDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["GamingDate"]);
+                        objPlayerOffer.TransactionDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["TransactionDate"]);
+                        objPlayerOffer.Quantity = DBUtil.Parse<long>(offersTable.Rows[0]["Quantity"]);
+                        objPlayerOffer.Amount = DBUtil.ParseWithGetNullIfDefault<decimal>(offersTable.Rows[0]["GrossAmount"]);
+                        objPlayerOffer.ExpirationDateTimeOffSet = DBUtil.ParseWithGetNullIfDefault<DateTimeOffset>(offersTable.Rows[0]["Expiration"]);
+                        objPlayerOffer.ExpirationDate = objPlayerOffer.ExpirationDateTimeOffSet.HasValue ? objPlayerOffer.ExpirationDateTimeOffSet.GetValueOrDefault().DateTime : (Nullable<DateTime>)null;
+                        objPlayerOffer.StatusID = DBUtil.Parse<long>(offersTable.Rows[0]["StatusId"]);
+                        objPlayerOffer.Status = DBUtil.Parse<string>(offersTable.Rows[0]["Status"]);
+                        objPlayerOffer.UserID = DBUtil.Parse<string>(offersTable.Rows[0]["UserId"]);
+                        objPlayerOffer.RedeemedDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["RedeemedDate"]);
+                        objPlayerOffer.VoidedDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["VoidedDate"]);
+                        objPlayerOffer.Memo = DBUtil.Parse<string>(offersTable.Rows[0]["Memo"]);
+                        objPlayerOffer.AvailableAmount = DBUtil.ParseWithGetNullIfDefault<decimal>(offersTable.Rows[0]["AvailableAmount"]);
+                        objPlayerOffer.Printable = DBUtil.Parse<bool>(offersTable.Rows[0]["Printable"]);
+                        objPlayerOffer.OfferStartDate = DBUtil.ParseWithGetNullIfDefault<DateTime>(offersTable.Rows[0]["OfferStartDate"]);
+                        objPlayerOffer.RedemptionAmount = DBUtil.ParseWithGetNullIfDefault<decimal>(offersTable.Rows[0]["RedemptionAmount"]);
+                        objPlayerOffer.IssuedAmount = DBUtil.ParseWithGetNullIfDefault<decimal>(offersTable.Rows[0]["GrossAmount"]);
+                        objPlayerOffer.PropertyName = DBUtil.Parse<string>(offersTable.Rows[0]["PropertyNames"]);
+                        objPlayerOffer.CampaignName = DBUtil.Parse<string>(offersTable.Rows[0]["CampaignName"]);
+                        objPlayerOffer.SegmentName = DBUtil.Parse<string>(offersTable.Rows[0]["SegmentName"]);
+                        objPlayerOffer.RedeemedProperty = DBUtil.Parse<string>(offersTable.Rows[0]["RedeemProperty"]);
+                        objPlayerOffer.Location = DBUtil.Parse<string>(offersTable.Rows[0]["Location"]);
+                        objPlayerOffer.Disclaimer = DBUtil.Parse<string>(offersTable.Rows[0]["Disclaimer"]);
+                        objPlayerOffer.IsDateTimeConversionRequired = DBUtil.Parse<bool>(offersTable.Rows[0]["IsDateTimeConversionRequired"]);
+                        objPlayerOffer.OfferType = DBUtil.Parse<string>(offersTable.Rows[0]["OfferType"]);
+                        objPlayerOffer.PrivateOffer = DBUtil.Parse<bool>(offersTable.Rows[0]["IsPrivate"]) ? GlobalConstants.Yes : GlobalConstants.No;
+                    }
                 }
             }
             catch (Exception ex)
