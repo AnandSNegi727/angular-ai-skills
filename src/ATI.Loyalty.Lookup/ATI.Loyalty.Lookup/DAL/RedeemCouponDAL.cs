@@ -34,7 +34,7 @@ namespace Lookup.DAL
 
                 Db.AddInParameter(dbCommand, "@barcode", DbType.String, objRedeemCoupon.BarCode);
                 Db.AddInParameter(dbCommand, "@requestorId", DbType.String, objRedeemCoupon.RequestorId);
-                Db.AddInParameter(dbCommand, "@corpprop", DbType.String, CorpProp);
+                Db.AddInParameter(dbCommand, "@corpProp", DbType.String, CorpProp);
 
                 var ds = Db.ExecuteDataSet(dbCommand);
 
