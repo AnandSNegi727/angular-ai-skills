@@ -421,7 +421,9 @@ namespace BUSINESS.DAL
                     db.AddInParameter(dbCommand, "@AllocationCount", DbType.Int16, allocationCount);
                     db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, createdBy);
                     db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, defaultPropertyID);
-                    id = Convert.ToInt64(db.ExecuteNonQuery(dbCommand));
+                    object result = db.ExecuteScalar(dbCommand);
+                    if (result != null)
+                        id = Convert.ToInt64(result);
                     scope.Complete();
                 }
             }

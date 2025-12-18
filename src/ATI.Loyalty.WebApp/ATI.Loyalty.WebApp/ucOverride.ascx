@@ -49,7 +49,25 @@
 
     <div class="card-footer text-right">
         <asp:Button ID="btnpopupCancel" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClick="btnPopupCancel_Click" />
-        <asp:Button ID="btnPopupSubmit" runat="server" Text="Save" CssClass="btn btn-sm btn-info" OnClick="btnPopupSubmit_Click" />
+        <asp:Button ID="btnPopupSubmit" runat="server" OnClientClick="ShowProgress();" Text="Save" CssClass="btn btn-sm btn-info" OnClick="btnPopupSubmit_Click" />
     </div>
 </div>
+<script type="text/javascript">
+    function ShowProgress() {
+        // Show loader
+        var spinner = document.getElementById("page-spinner");
+        if (spinner) spinner.style.display = "block";
+
+        // Disable buttons **after a tiny delay** to allow postback to start
+        setTimeout(function () {
+            var btnSubmit = document.getElementById("<%= btnPopupSubmit.ClientID %>");
+        var btnCancel = document.getElementById("<%= btnpopupCancel.ClientID %>");
+        if (btnSubmit) btnSubmit.disabled = true;
+        if (btnCancel) btnCancel.disabled = true;
+    }, 10); // 10ms is enough
+
+        return true; // allow postback
+    }
+
+</script>
 

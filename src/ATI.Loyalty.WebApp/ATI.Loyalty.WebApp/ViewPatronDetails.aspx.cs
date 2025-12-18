@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -37,6 +37,7 @@ using BUSINESS.Manager;
 using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using Microsoft.Extensions.Logging;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -47,10 +48,6 @@ namespace ATI.Loyalty.WebApp
         OverrideDAL dal = new OverrideDAL();
         EventBlockManager _eventBlockManager = new EventBlockManager();
         UC_X_OverrideType one;
-        private long statusVal = 0;
-        private int AllocationCountVal = 0;
-        private long MaxAllowed = 0;
-        private long Scheduleid = 0;
         IExclusionManager _exclusionManager;
         PlayerManager objPM = new PlayerManager();
         GroupPermissionManager objGroupPermissionManager = new GroupPermissionManager();
@@ -61,6 +58,21 @@ namespace ATI.Loyalty.WebApp
         List<EventBlocks> _lstBlockDetails;
         DashBoardOfferManager _objOffer = new DashBoardOfferManager();
         PropertyGroupManager propGroupManager = null;
+        private List<EventSheduleBlock> PatronDetailsGridData
+        {
+            get
+            {
+                if (ViewState["PatronDetailsGridData"] == null)
+                    ViewState["PatronDetailsGridData"] = new List<EventSheduleBlock>();
+
+                return (List<EventSheduleBlock>)ViewState["PatronDetailsGridData"];
+            }
+            set
+            {
+                ViewState["PatronDetailsGridData"] = value;
+            }
+        }
+
         private int SessionUserId
         {
             get
@@ -73,7 +85,6 @@ namespace ATI.Loyalty.WebApp
         long playerId = 0;
 
         private const string BLOCK_ALLOCATION_ID = "BlocationId";
-
         #endregion
 
         #region " Public Variables"
@@ -139,42 +150,57 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnAddGuests_Click(object sender, EventArgs e)
         {
-            int maxAllowedGuest = 0;
+            lblerror.Text = "";
+            StoreGridValues();
+            List<EventSheduleBlock> data = PatronDetailsGridData;
+            if (data == null || data.Count == 0)
+            {
+                lblerror.Text = Localize("NoDataFound");
+                return;
+            }
+            int newGuestTotal = GuestList.Count + 1;
             int quantity = 0;
-            ucViewPatronDetails ucViewPatronDetails;
-            ucViewPatronDetails = (ucViewPatronDetails)LoadControl("~/Event Management/ucViewPatronDetails.ascx");
-
-            if (gridPatronDetailsgrid.Rows != null && gridPatronDetailsgrid.Rows.Count > 0)
+            int maxAllowed = 0;
+            int allowedGuests = 0;
+            foreach (var row in data)
             {
-                foreach (GridViewRow item in gridPatronDetailsgrid.Rows)
+                if(row.AllocationCount > 0)
                 {
-                    TextBox textbox = (TextBox)item.FindControl("txtAllocationCount");
-                    quantity = Convert.ToInt32(textbox.Text);
-                    maxAllowedGuest = Convert.ToInt32(item.Cells[7].Text);
+                    quantity = row.AllocationCount;
+                    maxAllowed = row.MaxAllowedPerPlayer;
+                    allowedGuests = quantity - 1;
+                    if (allowedGuests < 0)
+                        allowedGuests = 0;
+                    if (newGuestTotal > allowedGuests)
+                    {
+                        lblerror.Text = Localize("lblGuestNotAllowedErrMsg");
+                        return;
+                    }
                 }
             }
-
-            int totalNoOfCount = maxAllowedGuest - quantity;
-            if (totalNoOfCount > GuestList.Count)
-            {
-                Guid lastKey = Guid.NewGuid();
-                tempList = GuestList;
-                if (GuestList.Count > 0)
-                {
-                    lastKey = GuestList.Last().Key;
-                    lastKey = Guid.NewGuid();
-                }
-                tempList[lastKey] = "ucViewPatronDetails" + lastKey.ToString().Replace('-', '_');
-                GuestList = tempList;
-                ucViewPatronDetails.ID = GuestList[lastKey];
-                pnlAddedGuest.Controls.AddAt(pnlAddedGuest.Controls.Count, ucViewPatronDetails);
-            }
-            else
-            {
-                lblerror.Text = Localize("lblGuestNotAllowedErrMsg");
-            }
-
+            AddGuestControl();
         }
+
+        private void AddGuestControl()
+        {
+            ucViewPatronDetails ucViewPatronDetails =
+               (ucViewPatronDetails)LoadControl("~/Event Management/ucViewPatronDetails.ascx");
+
+            Guid lastKey = Guid.NewGuid();
+            tempList = GuestList;
+
+            if (GuestList.Count > 0)
+            {
+                lastKey = Guid.NewGuid();
+            }
+
+            tempList[lastKey] = "ucViewPatronDetails" + lastKey.ToString().Replace('-', '_');
+            GuestList = tempList;
+
+            ucViewPatronDetails.ID = GuestList[lastKey];
+            pnlAddedGuest.Controls.AddAt(pnlAddedGuest.Controls.Count, ucViewPatronDetails);
+        }
+
 
         private void IntializeControl()
         {
@@ -196,7 +222,7 @@ namespace ATI.Loyalty.WebApp
             {
                 List<EventSchedules> lstEventSchedules = new List<EventSchedules>();
                 long Eventid = Convert.ToInt64(Session["EventId_View"]);
-                long BlockAllocationID = Convert.ToInt64(Session["BlocationId"]);
+                long BlockAllocationID = Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]);
                 var lstGuestList = _eventBlockManager.GetGuestList(playerId, Eventid, BlockAllocationID);
                 lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(playerId, Eventid, BlockAllocationID);
                 if (lstEventSchedules.Count > 0)
@@ -219,15 +245,14 @@ namespace ATI.Loyalty.WebApp
                     {
                         hdnAllocationStatus.Value = lstEventScheduleBlock[0].Status.ToString();
                         hdnTranId.Value = lstEventScheduleBlock[0].TransactionId.ToString();
-
-                        gridPatronDetailsgrid.DataSource = lstEventScheduleBlock;
+                        PatronDetailsGridData = lstEventScheduleBlock;
+                        gridPatronDetailsgrid.DataSource = PatronDetailsGridData;
                         gridPatronDetailsgrid.DataBind();
                         if (gridPatronDetailsgrid.Rows != null && gridPatronDetailsgrid.Rows.Count > 0
                             && lstEventScheduleBlock[0].Status.Equals(Localize("StatusPickedUP"), StringComparison.InvariantCultureIgnoreCase))
                         {
                             //User could not add Guest after picked up status
                             btnGuest.Enabled = false;
-
                             //User can not change quantity after picked up status
                             foreach (GridViewRow item in gridPatronDetailsgrid.Rows)
                             {
@@ -262,7 +287,6 @@ namespace ATI.Loyalty.WebApp
                             index++;
                             lastKey = Guid.NewGuid();
                         }
-                        btnAddGuests_Click(null, null);
                     }
                 }
             }
@@ -292,109 +316,113 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                StoreGridValues();
                 lblerror.Text = "";
                 bool OverrideEntry = false;
                 bool rsvpValidation = true;
-
-                if (gridPatronDetailsgrid.Rows != null && gridPatronDetailsgrid.Rows.Count > 0)
+                List<EventSheduleBlock> data = PatronDetailsGridData;
+                if (data == null || data.Count == 0)
                 {
-                    int Count = 0;
-                    foreach (GridViewRow item in gridPatronDetailsgrid.Rows)
+                    lblerror.Text = Localize("MinEventBlockReqErrMsg");
+                    return;
+                }
+                long statusVal = 0;
+                int AllocationCountVal = 0;
+                int MaxAllowed = 0;
+                foreach (var item in data)
+                {
+                    if(item.AllocationCount > 0)
                     {
-                        DropDownList Status = (DropDownList)item.FindControl("ddlStatus");
-                        TextBox textbox = (TextBox)item.FindControl("txtAllocationCount");
-                        statusVal = (Status != null && Status.SelectedValue != "" && Status.SelectedValue != null) ? Convert.ToInt64(Status.SelectedValue) : 0;
-                        var lbl = new Label();
-                        if (FormValidator.IsValidLong(textbox.Text, lbl, Localize("AllocationCountValErrMsg")))
-                        {
-                            lblerror.Text = Localize("lblAllocationCountErrMsg");
-                            break;
-                        }
-                        AllocationCountVal = (!String.IsNullOrEmpty(textbox.Text) && textbox != null) ? Convert.ToInt16(textbox.Text) : 0;
+                        statusVal = item.AllocationStatusID;
+                        AllocationCountVal = item.AllocationCount;
+                        MaxAllowed = item.MaxAllowedPerPlayer;
 
-                        var MaxAllowedVal = item.Cells[7].Text;
-                        if (!String.IsNullOrEmpty(MaxAllowedVal))
-                            MaxAllowed = Convert.ToInt32(MaxAllowedVal);
-                        else
-                            MaxAllowed = 0;
-
-                        if (statusVal > 0 && AllocationCountVal > 0)
-                            Count += 1;
                         if (AllocationCountVal > MaxAllowed)
                         {
                             OverrideEntry = true;
                         }
-                        int totalNoOfMembers = AllocationCountVal + GuestList.Count;
+
+                        int totalNoOfMembers = AllocationCountVal;
                         if (MaxAllowed < totalNoOfMembers && !OverrideEntry)
                         {
                             lblerror.Text = Localize("lblMaxAllowedErrMsg") + MaxAllowed;
                             return;
                         }
-                    }
 
-                    if (lblerror.Text == Localize("lblValidAllocationErrMsg"))
-                    {
-                        return;
-                    }
-                    if (Count == 0)
-                    {
-                        lblerror.Text = Localize("lblMinBlockEventErrMsg");
-                    }
-                    else if (OverrideEntry)
-                    {
-                        if (objGroupPermissionInfo.EBM_EVENTBLOCKOVERAGE)
+                        if (!(statusVal > 0 && AllocationCountVal > 0))
                         {
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "AlertModalPopup", "AlertModalPopup('Validate');", true);
+                            lblerror.Text = Localize("lblMinBlockEventErrMsg");
+                            return;
                         }
-                        else
-                            lblerror.Text = Localize("lblTicketAmtExceedErrMsg");
                     }
-                    else
+                }
+                foreach (var item in data)
+                {
+                    if(item.AllocationCount > 0)
                     {
-
-                        if (gridPatronDetailsgrid.Rows != null && gridPatronDetailsgrid.Rows.Count > 0)
+                        EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
+                        if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
                         {
-                            EventBlockCount objList = new EventBlockCount();
-
-                            foreach (GridViewRow item in gridPatronDetailsgrid.Rows)
+                            List<EventSchedules> lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(playerId, item.EventID, Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
+                            List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
+                            lstEventScheduleBlock = lstEventSchedules[0].Transactions;
+                            if (lstEventScheduleBlock.Count > 0)
                             {
-                                HiddenField hdnEventScheduleID = (HiddenField)item.FindControl("hdnEventScheduleBlockID");
-                                Scheduleid = (!String.IsNullOrEmpty(hdnEventScheduleID.Value) && hdnEventScheduleID != null) ? Convert.ToInt64(hdnEventScheduleID.Value) : 0;
-
-                                if (Scheduleid > 0)
+                                if (lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp) || lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.RSVP) ||
+                                    lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.NoShow))
                                 {
-                                    objList = _eventBlockManager.GetEventBlockCount(Scheduleid);
-
-                                    bool status = false;
-                                    if (statusVal == Convert.ToInt64(AllocationStatus.PickedUp) ||
-                                        statusVal == Convert.ToInt64(AllocationStatus.RSVP) ||
-                                        statusVal == Convert.ToInt64(AllocationStatus.NoShow))
-                                    {
-                                        status = true;
-                                    }
-
-                                    if ((Session["EventState"].ToString() == Localize("ViewTxt") && status && objList.EventBlockLimit < AllocationCountVal) || (objList.EventBlockLimit < (AllocationCountVal + objList.BlockAllocated)))
+                                    objList.EventBlockLimit = (objList.EventBlockLimit - objList.BlockAllocated) + lstEventScheduleBlock[0].AllocationCount;
+                                    if (objList.EventBlockLimit < item.AllocationCount)
                                     {
                                         lblerror.Text = Localize("lblSeatNotAvailErrMsg");
                                         rsvpValidation = false;
-                                        break;
+                                        return;
+                                    }
+                                }
+                                else
+                                {
+                                    if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                                    {
+                                        lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                        rsvpValidation = false;
+                                        return;
                                     }
                                 }
                             }
                         }
-
-                        if (rsvpValidation)
+                        else
                         {
-                            ucOverride1.OverrideTypeID = (long)OverRideType.EBMUpdateStatus;
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divUpdateStatus');", true);
-                            if (ucOverride1.ShowUI)
-                                ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Authorization');", true); //need to validate
+                            if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                            {
+                                lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                rsvpValidation = false;
+                                return;
+                            }
                         }
                     }
                 }
-                else
+
+                if (OverrideEntry)
                 {
-                    lblerror.Text = Localize("MinEventBlockReqErrMsg");
+                    if (objGroupPermissionInfo.EBM_EVENTBLOCKOVERAGE)
+                    {
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "AlertModalPopup", "AlertModalPopup('Validate');", true);
+                    }
+                    else
+                    {
+                        lblerror.Text = Localize("lblTicketAmtExceedErrMsg");
+                    }
+                    return;
+                }
+
+                if (rsvpValidation)
+                {
+                    ucOverride1.OverrideTypeID = (long)OverRideType.EBMUpdateStatus;
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divUpdateStatus');", true);
+                    if (ucOverride1.ShowUI)
+                    {
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "AuthenticationPopup", "AuthenticationPopup('Authorization');", true); //need to validate
+                    }
                 }
             }
             catch (Exception ex)
@@ -402,6 +430,7 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog("SaveButton_click", "ViewPatronDetails", ex.Message);
             }
         }
+
 
         private long GetStatusValue(string statusName)
         {
@@ -428,9 +457,8 @@ namespace ATI.Loyalty.WebApp
                     return Convert.ToInt64(AllocationStatus.Invited);
             }
         }
-        private decimal SaveData()
+        private bool SaveData()
         {
-            //bool result = false;
             decimal totalAmountToCharged = 0;
             long defaultPropertyID = 1;
 
@@ -439,103 +467,198 @@ namespace ATI.Loyalty.WebApp
 
             try
             {
-                if (gridPatronDetailsgrid.Rows != null && gridPatronDetailsgrid.Rows.Count > 0)
+                List<EventSheduleBlock> data = PatronDetailsGridData;
+
+                if (data != null && data.Count > 0)
                 {
-                    foreach (GridViewRow item in gridPatronDetailsgrid.Rows)
+
+                    var objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                    string strUserName = Convert.ToString(objSessionInfo.LoginName);
+                    long statusVal = 0;
+                    int AllocationCountVal = 0;
+                    long Scheduleid = 0;
+                    foreach (var row in data)
                     {
-                        var objSessionInfo = new SessionInfo();
-                        objSessionInfo = (SessionInfo)Session["UserSessionData"];
-                        string strUserName = Convert.ToString(objSessionInfo.LoginName);
-
-                        _lstBlockDetails = _eventBlockManager.GetEventBlocks(playerId, Convert.ToInt64(AllocationStatus.PickedUp).ToString());
-                        if (_lstBlockDetails != null && _lstBlockDetails.FirstOrDefault(x => x.BlockAllocationID.ToString() == Session[BLOCK_ALLOCATION_ID].ToString() &&
-                                  statusVal == Convert.ToInt64(AllocationStatus.PickedUp)) != null)
+                        if(row.AllocationCount > 0)
                         {
-                            lblerror.Text = Resource.TICKET_PICKED_UP_ERROR;
+                            statusVal = row.AllocationStatusID;
+                            AllocationCountVal = row.AllocationCount;
+                            Scheduleid = row.EventScheduleBlockID;
 
-                            //Guests can still be added.
-                            var values = pnlAddedGuest.Controls.OfType<ucViewPatronDetails>().ToList();
+                            _lstBlockDetails = _eventBlockManager.GetEventBlocks(playerId, Convert.ToInt64(AllocationStatus.PickedUp).ToString());
 
-                            //Delete old guest player against block allocation
-                            _eventBlockManager.DeleteBlockAllocationGuest(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
-
-                            //Add New guest based on block allocation
-                            values.ForEach(x => x.Save(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), strUserName));
-                        }
-                        else if (statusVal > 0 && AllocationCountVal > 0 && Session[BLOCK_ALLOCATION_ID] != null &&
-                                Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
-                        {
-                            PlayerRestriction playerRestriction = PlayerRestriction(playerId, defaultPropertyID, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
-                            if (Convert.ToInt64(AllocationStatus.RSVP) == statusVal && playerRestriction.IsRestricted)
+                            // CASE 1: Already Picked Up and trying to pick again
+                            if (_lstBlockDetails != null &&
+                                _lstBlockDetails.FirstOrDefault(x =>
+                                    x.BlockAllocationID.ToString() == Session[BLOCK_ALLOCATION_ID]?.ToString() &&
+                                    statusVal == Convert.ToInt64(AllocationStatus.PickedUp)) != null)
                             {
-                                lblerror.Text = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerRestriction.ExclusionPlan != null ? playerRestriction.ExclusionPlan.ExclusionPlanName : string.Empty); ;
-                                //result = false;
+                                lblerror.Text = Resource.TICKET_PICKED_UP_ERROR;
+
+                                var values = pnlAddedGuest.Controls.OfType<ucViewPatronDetails>().ToList();
+                                _eventBlockManager.DeleteBlockAllocationGuest(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
+                                values.ForEach(x => x.Save(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), strUserName));
                             }
-                            else
+
+                            // CASE 2: Update allocation in View Mode (existing record)
+                            else if (statusVal > 0 && AllocationCountVal > 0 &&
+                                    Session[BLOCK_ALLOCATION_ID] != null &&
+                                    Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
                             {
+                                PlayerRestriction playerRestriction =
+                                    PlayerRestriction(playerId, defaultPropertyID,
+                                    Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+
+                                if (statusVal == Convert.ToInt64(AllocationStatus.RSVP) && playerRestriction.IsRestricted)
+                                {
+                                    lblerror.Text = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE,
+                                        playerRestriction.ExclusionPlan?.ExclusionPlanName ?? "");
+                                }
+                                else
+                                {
+                                    var values = pnlAddedGuest.Controls.OfType<ucViewPatronDetails>().ToList();
+
+                                    if (!hdnAllocationStatus.Value.Equals(Localize("StatusPickedUP"), StringComparison.InvariantCultureIgnoreCase))
+                                    {
+                                        _eventBlockManager.DeleteBlockAllocationGuest(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
+                                        values.ForEach(x => x.Save(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), strUserName));
+                                    }
+
+                                    totalAmountToCharged = _eventBlockManager.UpdateBlockAllocation(
+                                        Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
+                                        statusVal,
+                                        AllocationCountVal,
+                                        strUserName
+                                    );
+                                }
+                            }
+
+                            // CASE 3: Insert new allocation
+                            else if (statusVal > 0 && AllocationCountVal > 0 && Scheduleid > 0)
+                            {
+
+                                Session[BLOCK_ALLOCATION_ID] = _eventBlockManager.InsertBlockAllocation(
+                                    Convert.ToInt64(Session["PlayerId"]),
+                                    Scheduleid,
+                                    statusVal,
+                                    AllocationCountVal,
+                                    strUserName,
+                                    defaultPropertyID
+                                );
                                 var values = pnlAddedGuest.Controls.OfType<ucViewPatronDetails>().ToList();
 
-                                if (!hdnAllocationStatus.Value.Equals(Localize("StatusPickedUP"), StringComparison.InvariantCultureIgnoreCase))// Need to work on this condition
-                                {
-                                    //Delete old guest player against block allocation
-                                    _eventBlockManager.DeleteBlockAllocationGuest(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
-
-                                    //Add New guest based on block allocation
-                                    values.ForEach(x => x.Save(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), strUserName));
-                                }
-
-                                totalAmountToCharged = _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), statusVal, AllocationCountVal, strUserName);
+                                _eventBlockManager.DeleteBlockAllocationGuest(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
+                                values.ForEach(x => x.Save(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), strUserName));
                             }
-                        }
-                        else if (statusVal > 0 && AllocationCountVal > 0 && Scheduleid > 0)
-                        {
-                            var values = pnlAddedGuest.Controls.OfType<ucViewPatronDetails>().ToList();
 
-                            //Delete old guest player against block allocation
-                            _eventBlockManager.DeleteBlockAllocationGuest(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
+                            // OFFER LOGIC
+                            string[] statusWithOffer = { "Picked Up", "Accepted", "RSVP" };
+                            List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(Scheduleid);
+                            PatronOffer patronOffer = CreatePatronOfferObj(lstBlockDetails, defaultPropertyID);
+                            OfferInsertPlayer offerInsertPlayer = new OfferInsertPlayer();
 
-                            //Add New guest based on block allocation
-                            values.ForEach(x => x.Save(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), strUserName));
-
-                            _eventBlockManager.InsertBlockAllocation(Convert.ToInt64(Session["PlayerId"]), Scheduleid, statusVal, AllocationCountVal, strUserName, defaultPropertyID);
-                        }
-
-                        string[] statusWithOffer = { "Picked Up", "Accepted", "RSVP" };
-                        List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(Scheduleid);
-                        PatronOffer patronOffer = CreatePatronOfferObj(lstBlockDetails, defaultPropertyID);
-                        OfferInsertPlayer offerInsertPlayer = new OfferInsertPlayer();
-                        if (!statusWithOffer.Contains(hdnAllocationStatus.Value) &&
-                            (statusVal == 1 || statusVal == 2 || statusVal == 7))
-                        {
-
-                            if (patronOffer != null)
+                            if (!statusWithOffer.Contains(hdnAllocationStatus.Value) &&
+                                (statusVal == 1 || statusVal == 2 || statusVal == 7))
                             {
-                                List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
-                                offerInsertPlayer.PlayerId = playerId;
-                                lPlayerIds.Add(offerInsertPlayer);
-                                patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
-
-                                DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
-                                if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
+                                if (patronOffer != null)
                                 {
-                                    ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
+                                    List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
+                                    offerInsertPlayer.PlayerId = playerId;
+                                    lPlayerIds.Add(offerInsertPlayer);
+
+                                    patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                                    DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
+
+                                    if (dsResult?.Tables?[0]?.Rows.Count > 0)
+                                        ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
                                 }
                             }
-                        }
-                        else if (statusWithOffer.Contains(hdnAllocationStatus.Value) && (statusVal == 3 || statusVal == 4 || statusVal == 8))
-                        {
-                            List<OfferRemovePlayer> lPlayerIds = new List<OfferRemovePlayer>();
-                            OfferRemovePlayer offerRemovetlayer = new OfferRemovePlayer();
-                            offerRemovetlayer.PlayerId = playerId;
-                            lPlayerIds.Add(offerRemovetlayer);
-                            DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
-                            DataTable dtGroupMasterIds = new DataTable();
-                            dtGroupMasterIds.Columns.Add("GroupMasterID", typeof(int));
-                            DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(lstBlockDetails[0].OfferID, dtPlayerIds, objSessionInfo.LoginName, defaultPropertyID, objSessionInfo.LoginName, "EventBlock", Request.UserHostAddress, Session["AuthComments"] as string, FormDAL.longornull(Session["AuthReason"]), (int)OverRideType.DeleteOffer, lstBlockDetails[0].EventScheduleBlockID, dtGroupMasterIds);
+                            else if (statusWithOffer.Contains(hdnAllocationStatus.Value) &&
+                                    (statusVal == 3 || statusVal == 4 || statusVal == 8))
+                            {
+                                List<OfferRemovePlayer> lPlayerIds = new List<OfferRemovePlayer>();
+                                OfferRemovePlayer offerRemovePlayer = new OfferRemovePlayer();
+                                offerRemovePlayer.PlayerId = playerId;
+                                lPlayerIds.Add(offerRemovePlayer);
 
-                            if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
-                                ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferName);
+                                DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                                DataTable dtGroupMasterIds = new DataTable();
+                                dtGroupMasterIds.Columns.Add("GroupMasterID", typeof(int));
 
+                                DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(
+                                    lstBlockDetails[0].OfferID,
+                                    dtPlayerIds,
+                                    objSessionInfo.LoginName,
+                                    defaultPropertyID,
+                                    objSessionInfo.LoginName,
+                                    "EventBlock",
+                                    Request.UserHostAddress,
+                                    Session["AuthComments"] as string,
+                                    FormDAL.longornull(Session["AuthReason"]),
+                                    (int)OverRideType.DeleteOffer,
+                                    lstBlockDetails[0].EventScheduleBlockID,
+                                    dtGroupMasterIds
+                                );
+
+                                if (dsResult?.Tables?[0]?.Rows.Count > 0)
+                                    ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferName);
+                            }
+
+                            if (totalAmountToCharged > 0)
+                            {
+                                decimal amountTobeDeducted = 0;
+                                long parentTransId = 0;
+
+                                if (statusVal.Equals(2))
+                                {
+                                    amountTobeDeducted = totalAmountToCharged;
+                                }
+                                else if (statusVal != 2)
+                                {
+                                    amountTobeDeducted = totalAmountToCharged;
+                                    if (Math.Sign(amountTobeDeducted).Equals(1))
+                                        parentTransId = Convert.ToInt64(hdnTranId.Value);
+                                }
+
+                                long transactionId = GetAdjustmentDoneAfterDBSuccess(amountTobeDeducted, out string errorMsg, parentTransId);
+
+                                if (!string.IsNullOrEmpty(errorMsg))
+                                {
+                                    lblerror.Text = errorMsg;
+                                    lblerror.ForeColor = System.Drawing.Color.Red;
+
+                                    _eventBlockManager.UpdateBlockAllocation(
+                                        Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
+                                        GetStatusValue(hdnAllocationStatus.Value),
+                                        AllocationCountVal,
+                                        Convert.ToString(objSessionInfo.LoginName));
+
+                                    return false;
+                                }
+
+                                if (transactionId > 0)
+                                {
+                                    _eventBlockManager.UpdateBlockAllocation(
+                                        Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
+                                        statusVal,
+                                        AllocationCountVal,
+                                        Convert.ToString(objSessionInfo.LoginName),
+                                        transactionId);
+                                }
+                                else
+                                {
+                                    lblerror.Text = "Bucket Limit exceeded for the transaction.";
+                                    lblerror.ForeColor = System.Drawing.Color.Red;
+
+                                    _eventBlockManager.UpdateBlockAllocation(
+                                        Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]),
+                                        GetStatusValue(hdnAllocationStatus.Value),
+                                        AllocationCountVal,
+                                        Convert.ToString(objSessionInfo.LoginName));
+
+                                    return false;
+                                }
+                            }
                         }
                     }
                 }
@@ -544,8 +667,9 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog("Save", "ViewPatronDetails", ex.Message);
             }
-            return totalAmountToCharged;
+            return true;
         }
+
         private List<PlayerOffer> GetMapPlayerOffer(DataTable dt)
         {
             List<PlayerOffer> lstPlayerOffer = new List<PlayerOffer>();
@@ -577,7 +701,7 @@ namespace ATI.Loyalty.WebApp
             DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "");
             objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null)
+            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null && dsOfferDetail.Tables[0].Rows.Count > 1)
             {
                 DataRow offer = dsOfferDetail.Tables[0].Rows[0];
                 if (SafeDataUtil.SafeBool(offer["IsPrivate"].ToString()) && !_objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
@@ -637,110 +761,90 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-
+                StoreGridValues();
                 bool rsvpValidation = true;
+
                 if ((string)Session["Invalidpassword"] != Localize("InvalidPwdTxt"))
                 {
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "Status Change", "HideModelPopUp('divAuthentication');", true);
-                    if (gridPatronDetailsgrid.Rows != null && gridPatronDetailsgrid.Rows.Count > 0)
+                    List<EventSheduleBlock> data = PatronDetailsGridData;
+
+                    if (data != null && data.Count > 0)
                     {
-                        EventBlockCount objList = new EventBlockCount();
-
-                        foreach (GridViewRow item in gridPatronDetailsgrid.Rows)
+                        foreach (var item in data)
                         {
-                            HiddenField hdnEventScheduleID = (HiddenField)item.FindControl("hdnEventScheduleBlockID");
-                            if (!String.IsNullOrEmpty(hdnEventScheduleID.Value))
-                                Scheduleid = Convert.ToInt64(hdnEventScheduleID.Value);
-                            else
-                                Scheduleid = 0;
-                            if (Scheduleid > 0)
+                            if(item.AllocationCount > 0)
                             {
-                                objList = _eventBlockManager.GetEventBlockCount(Scheduleid);
+                                EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
 
-                                DropDownList Status = (DropDownList)item.FindControl("ddlStatus");
-                                TextBox textbox = (TextBox)item.FindControl("txtAllocationCount");
-                                statusVal = (Status != null && Status.SelectedValue != "" && Status.SelectedValue != null) ? Convert.ToInt64(Status.SelectedValue) : 0;
-                                var lbl = new Label();
-
-                                if (FormValidator.IsValidLong(textbox.Text, lbl, Localize("AllocationCountValErrMsg")))
+                                if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
                                 {
-                                    lblerror.Text = Localize("lblAllocationCountErrMsg");
-                                    break;
+                                    List<EventSchedules> lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(playerId, item.EventID, Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]));
+                                    List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
+                                    lstEventScheduleBlock = lstEventSchedules[0].Transactions;
+                                    if (lstEventScheduleBlock.Count > 0)
+                                    {
+                                        if (lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp) || lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.RSVP) ||
+                                            lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.NoShow))
+                                        {
+                                            objList.EventBlockLimit = (objList.EventBlockLimit - objList.BlockAllocated) + lstEventScheduleBlock[0].AllocationCount;
+                                            if (objList.EventBlockLimit < item.AllocationCount)
+                                            {
+                                                lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                                rsvpValidation = false;
+                                                return;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                                            {
+                                                lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                                rsvpValidation = false;
+                                                return;
+                                            }
+                                        }
+                                    }
                                 }
-                                AllocationCountVal = (!String.IsNullOrEmpty(textbox.Text) && textbox != null) ? Convert.ToInt16(textbox.Text) : 0;
-
-                                bool status = false;
-                                if (statusVal == Convert.ToInt64(AllocationStatus.PickedUp) || statusVal == Convert.ToInt64(AllocationStatus.RSVP) || statusVal == Convert.ToInt64(AllocationStatus.NoShow))
+                                else
                                 {
-                                    status = true;
-                                }
-
-                                if ((Session["EventState"].ToString() == Localize("ViewTxt") && !status && objList.EventBlockLimit < AllocationCountVal) || (status && (objList.EventBlockLimit < (AllocationCountVal + objList.BlockAllocated))))
-                                {
-                                    lblerror.Text = Localize("lblSeatNotAvailErrMsg");
-                                    rsvpValidation = false;
-                                    break;
+                                    if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                                    {
+                                        lblerror.Text = Localize("lblSeatNotAvailErrMsg");
+                                        rsvpValidation = false;
+                                        return;
+                                    }
                                 }
                             }
                         }
                     }
+
                     if (rsvpValidation)
                     {
-                        decimal result = SaveData();
-                        if (result > 0)
-                        {
-                            decimal amountTobeDeducted = 0;
-                            long parentTransId = 0;
+                        bool isSaved = SaveData();
 
-                            if (statusVal.Equals(2)) // Adjustment in picked up status
-                            {
-                                amountTobeDeducted = result;
-                            }
-                            else if (statusVal != 2) // Reversal when status is Any Allocation Status
-                            {
-                                amountTobeDeducted = result;
-                                if (Math.Sign(amountTobeDeducted).Equals(1))
-                                    parentTransId = Convert.ToInt64(hdnTranId.Value);
-                            }
+                        if (!isSaved)
+                            return;
 
+                        ScriptManager.RegisterStartupScript(
+                            Page, this.GetType(),
+                            "HideAuth",
+                            "HideModelPopUp('divAuthentication');",
+                            true);
 
-                            //API call for transaction
-                            long transactionId = GetAdjustmentDoneAfterDBSuccess(amountTobeDeducted, out string errorMsg, parentTransId);
-
-                            //If Session object is null
-                            if (!string.IsNullOrEmpty(errorMsg))
-                            {
-                                lblerror.Text = errorMsg;
-                                lblerror.ForeColor = System.Drawing.Color.Red;
-                                _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), GetStatusValue(hdnAllocationStatus.Value), AllocationCountVal, Convert.ToString(objSessionInfo.LoginName));
-                                return;
-                            }
-
-                            if (transactionId > 0)  //If API call get success save transaction id
-                            {
-                                _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), statusVal, AllocationCountVal, Convert.ToString(objSessionInfo.LoginName), transactionId);
-                            }
-                            else    //If get fail for Redeem or reversal
-                            {
-                                lblerror.Text = "Bucket Limit exceeded for the transaction.";
-                                lblerror.ForeColor = System.Drawing.Color.Red;
-
-                                //If transaction get failed status should be revert
-                                _eventBlockManager.UpdateBlockAllocation(Convert.ToInt64(Session[BLOCK_ALLOCATION_ID]), GetStatusValue(hdnAllocationStatus.Value), AllocationCountVal, Convert.ToString(objSessionInfo.LoginName));
-                                return;
-                            }
-                        }
-                        if (lblerror.Text == string.Empty || lblerror.Visible == false)
-                            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SuccessModalPopup", "SuccessModalPopup('Success');", true);
+                        ScriptManager.RegisterStartupScript(
+                            Page, this.GetType(),
+                            "SuccessModalPopup",
+                            "SuccessModalPopup('Success');",
+                            true);
                     }
                 }
-
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog("ucOverride1_OnOK", GetType().Name, ex.Message);
             }
         }
+
 
         protected void btnSuccesOk_OnClick(object sender, EventArgs e)
         {
@@ -764,28 +868,47 @@ namespace ATI.Loyalty.WebApp
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
-                lstEventScheduleBlock = _eventBlockManager.GetEventSheduleBlock(Convert.ToInt64(Session["EventId_View"]));
+                var lstEventScheduleBlock = _eventBlockManager.GetEventSheduleBlock(Convert.ToInt64(Session["EventId_View"]));
                 if (lstEventScheduleBlock.Count > 0)
                 {
-                    DropDownList ddlstatus = (e.Row.FindControl("ddlstatus") as DropDownList);
-                    ddlstatus.DataSource = lstEventScheduleBlock[0].AllocationStatus;
-                    ddlstatus.DataTextField = "AllocationStatus";
-                    ddlstatus.DataValueField = "AllocationStatusID";
-                    ddlstatus.DataBind();
-                    ddlstatus.Items.Insert(0, new ListItem(""));
-                    if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
+                    DropDownList ddlstatus = e.Row.FindControl("ddlstatus") as DropDownList;
+                    TextBox txtAllocationCount = e.Row.FindControl("txtAllocationCount") as TextBox;
+                    Label lblStatus = e.Row.FindControl("lblStatus") as Label;
+
+                    if (ddlstatus != null)
                     {
-                        string status = (e.Row.FindControl("lblStatus") as Label).Text;
-                        if (status != "")
-                            ddlstatus.Items.FindByText(status).Selected = true;
+                        ddlstatus.DataSource = lstEventScheduleBlock[0].AllocationStatus;
+                        ddlstatus.DataTextField = "AllocationStatus";
+                        ddlstatus.DataValueField = "AllocationStatusID";
+                        ddlstatus.DataBind();
+                        ddlstatus.Items.Insert(0, new ListItem(""));
+
+                        if (!string.IsNullOrEmpty(lblStatus?.Text))
+                        {
+                            var item = ddlstatus.Items.FindByText(lblStatus.Text);
+                            if (item != null)
+                                item.Selected = true;
+                        }
+
+                        if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
+                        {
+                            ddlstatus.Enabled = objGroupPermissionInfo.EVENTBLOCKEDIT_PATRONTICKETSTATUS;
+                        }
                     }
 
-                    if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
+                    if (txtAllocationCount != null)
                     {
-                        ddlstatus.Enabled = objGroupPermissionInfo.EVENTBLOCKEDIT_PATRONTICKETSTATUS;
-                        TextBox txtAllocationCount = (e.Row.FindControl("txtAllocationCount") as TextBox);
-                        txtAllocationCount.Enabled = objGroupPermissionInfo.EVENTBLOCKEDIT_PATRONTICKETSTATUS;
+                        if (!string.IsNullOrEmpty(txtAllocationCount.Text))
+                        {
+                            int value;
+                            if (int.TryParse(txtAllocationCount.Text, out value))
+                                txtAllocationCount.Text = value.ToString();
+                        }
+
+                        if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
+                        {
+                            txtAllocationCount.Enabled = objGroupPermissionInfo.EVENTBLOCKEDIT_PATRONTICKETSTATUS;
+                        }
                     }
                     if (!IsBucketExpiredOrValid())
                     {
@@ -798,10 +921,13 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+
         protected void gridPatronDetailsgrid_PageIndexChanging(object sender, GridViewPageEventArgs e)
         {
+            StoreGridValues();
             gridPatronDetailsgrid.PageIndex = e.NewPageIndex;
-            BindGrid();
+            gridPatronDetailsgrid.DataSource = PatronDetailsGridData;
+            gridPatronDetailsgrid.DataBind();
         }
 
         #endregion
@@ -853,16 +979,42 @@ namespace ATI.Loyalty.WebApp
             lstEventScheduleBlock = _eventBlockManager.GetEventSheduleBlock(Convert.ToInt64(Session["EventId_View"]));
             if (lstEventScheduleBlock.Count > 0)
             {
+                PatronDetailsGridData = lstEventScheduleBlock;
                 gridPatronDetailsgrid.DataSource = lstEventScheduleBlock;
                 gridPatronDetailsgrid.DataBind();
 
             }
             else
             {
+                PatronDetailsGridData = new List<EventSheduleBlock>();
                 gridPatronDetailsgrid.DataSource = null;
                 gridPatronDetailsgrid.DataBind();
             }
         }
+        private void StoreGridValues()
+        {
+            List<EventSheduleBlock> data = PatronDetailsGridData;
+
+            foreach (GridViewRow row in gridPatronDetailsgrid.Rows)
+            {
+                HiddenField hdn = (HiddenField)row.FindControl("hdnEventScheduleBlockID");
+                long id = Convert.ToInt64(hdn.Value);
+
+                var item = data.FirstOrDefault(x => x.EventScheduleBlockID == id);
+                if (item != null)
+                {
+                    TextBox txt = (TextBox)row.FindControl("txtAllocationCount");
+                    DropDownList ddl = (DropDownList)row.FindControl("ddlstatus");
+
+                    item.AllocationCount = Convert.ToInt32(txt.Text);
+                    item.Status = ddl.SelectedItem.Text;
+                    item.AllocationStatusID = (ddl.SelectedValue != null && ddl.SelectedValue != "" && ddl.SelectedValue != null) ? Convert.ToInt64(ddl.SelectedValue) : 0;
+                }
+            }
+
+            PatronDetailsGridData = data;
+        }
+
 
         private long GetAdGroupId()
         {
