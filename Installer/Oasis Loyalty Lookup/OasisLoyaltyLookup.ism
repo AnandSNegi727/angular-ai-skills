@@ -962,10 +962,10 @@
 		<row><td>FilesInUse</td><td>Exit</td><td>EndDialog</td><td>Exit</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Ignore</td><td>EndDialog</td><td>Ignore</td><td>1</td><td>0</td></row>
 		<row><td>FilesInUse</td><td>Retry</td><td>EndDialog</td><td>Retry</td><td>1</td><td>0</td></row>
-		<row><td>HaltInstall</td><td>Continue</td><td>NewDialog</td><td>IntergrationGatewayConfiguration</td><td>HALT_INVOKER_DIALOG = "DB"</td><td>1</td></row>
-		<row><td>HaltInstall</td><td>Continue</td><td>NewDialog</td><td>ReadyToInstall</td><td>HALT_INVOKER_DIALOG = "IG" </td><td>2</td></row>
-		<row><td>HaltInstall</td><td>OK</td><td>NewDialog</td><td>DatabaseDetail</td><td>HALT_INVOKER_DIALOG = "DB"</td><td>2</td></row>
-		<row><td>HaltInstall</td><td>OK</td><td>NewDialog</td><td>IntergrationGatewayConfiguration</td><td>HALT_INVOKER_DIALOG = "IG" </td><td>3</td></row>
+		<row><td>HaltInstall</td><td>Continue</td><td>NewDialog</td><td>IntergrationGatewayConfiguration</td><td>HALT_INVOKER_DIALOG = "DB" OR CORPPROP = ""</td><td>1</td></row>
+		<row><td>HaltInstall</td><td>Continue</td><td>NewDialog</td><td>ReadyToInstall</td><td>HALT_INVOKER_DIALOG = "IG" OR CORPPROP = ""</td><td>2</td></row>
+		<row><td>HaltInstall</td><td>OK</td><td>NewDialog</td><td>DatabaseDetail</td><td>HALT_INVOKER_DIALOG = "DB" OR CORPPROP = ""</td><td>2</td></row>
+		<row><td>HaltInstall</td><td>OK</td><td>NewDialog</td><td>IntergrationGatewayConfiguration</td><td>HALT_INVOKER_DIALOG = "IG"  OR CORPPROP = ""</td><td>3</td></row>
 		<row><td>InstallChangeFolder</td><td>Cancel</td><td>EndDialog</td><td>Return</td><td>1</td><td>2</td></row>
 		<row><td>InstallChangeFolder</td><td>Cancel</td><td>Reset</td><td>0</td><td>1</td><td>1</td></row>
 		<row><td>InstallChangeFolder</td><td>NewFolder</td><td>DirectoryListNew</td><td>0</td><td>1</td><td>1</td></row>
