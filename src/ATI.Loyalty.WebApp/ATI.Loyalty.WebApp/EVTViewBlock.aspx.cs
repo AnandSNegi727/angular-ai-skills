@@ -10,6 +10,7 @@ using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
 using ATI.Loyalty.Common.Data;
 using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
@@ -173,7 +174,7 @@ namespace ATI.Loyalty.WebApp
         /// The tickets pickup access denied
         /// </summary>
         private const string TICKETS_PICKUP_ACCESS_DENIED = "Access Denied. You do not have appropriate permission.";
-        private const string INACTIVE_PLAYER_MESSAGE = "Action restricted for Player(s).";
+        private const string INACTIVE_PLAYER_MESSAGE = "Action restricted due to player(s) status.";
         #endregion
 
         IExclusionManager _exclusionManager;
@@ -345,7 +346,7 @@ namespace ATI.Loyalty.WebApp
 
             if (lstBlockDetails.IsNullOrEmpty() && eventScheduleBlockID > 0)
             {
-                lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);                
+                lstBlockDetails = _eventBlockManager.GetEventBlockDetail(eventScheduleBlockID);
             }
 
             if (!lstBlockDetails.IsNullOrEmpty())
@@ -397,16 +398,30 @@ namespace ATI.Loyalty.WebApp
                     List<string> lstplayerIDs = new List<string>();
                     int Count = 0;
                     string currentAllocationStatus = string.Empty;
+                    bool inactivePlayer = false;
+                    string playerStatus = string.Empty;
                     switch (btn.ID)
                     {
                         case "btnUpdateStatus":
                             btnHiddenVal.Value = "UpdateStatus";
+                            drpStatusList.Enabled = true;
+                            btnUpdateStatusSave.Visible = true;
                             foreach (GridRecord row in grdPatronGrid.Rows)
                             {
+                                playerStatus = string.Empty;
+                                inactivePlayer = false;
                                 string playerID = Convert.ToString(row.Items[0].Value);
                                 bool isSelected = Convert.ToBoolean(row.Items[9].Value);
                                 if (isSelected)
                                 {
+                                    playerStatus = Convert.ToString(row.Items[8].Value);
+
+                                    if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased", "DAP", "Self-Exclusion"))  // these values are same as they are in DB
+                                    {
+                                        inactivePlayer = true;
+                                        break;
+                                    }
+
                                     lstplayerIDs.Add(playerID);
                                     currentAllocationStatus = Convert.ToString(row.Items[6].Value);
                                     Count += 1;
@@ -428,7 +443,24 @@ namespace ATI.Loyalty.WebApp
                             break;
                     }
                     ViewState["UpdateStatusPlayerIDs"] = lstplayerIDs;
-                    if (lstplayerIDs.Count > 0)
+                    if (inactivePlayer)
+                    {
+                        List<BlockAllocationStatus> objList = new List<BlockAllocationStatus>();
+                        objList = _eventBlockManager.GetBlockAllocationStatus();
+
+                        drpStatusList.DataSource = objList;
+                        drpStatusList.DataTextField = "AllocationStatus";
+                        drpStatusList.DataValueField = "AllocationStatusID";
+                        drpStatusList.DataBind();
+                        drpStatusList.Items.Insert(0, new ListItem("--Select--", "0"));
+                        drpStatusList.Enabled = false;
+                        btnUpdateStatusSave.Visible = false;
+                        lblErorUpdateStatus.Text = INACTIVE_PLAYER_MESSAGE;
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "StatusChangePopup", "StatusChangePopup('Update Status');", true);
+                        upUpdateStatus.Update();
+
+                    }
+                    else if (lstplayerIDs.Count > 0)
                     {
                         List<BlockAllocationStatus> objList = new List<BlockAllocationStatus>();
                         objList = _eventBlockManager.GetBlockAllocationStatus();
@@ -443,7 +475,7 @@ namespace ATI.Loyalty.WebApp
                             drpStatusList.DataTextField = "AllocationStatus";
                             drpStatusList.DataValueField = "AllocationStatusID";
                             drpStatusList.DataBind();
-                            drpStatusList.Items.Insert(0, new ListItem("Select", "0"));
+                            drpStatusList.Items.Insert(0, new ListItem("--Select--", "0"));
                         }
                         if (!IsBucketExpiredOrValid())
                         {
@@ -1148,7 +1180,8 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="CommandEventArgs"/> instance containing the event data.</param>
         protected void lnkName_Command(object sender, CommandEventArgs e)
         {
-            var lnk = (LinkButton)sender; _ = e.CommandName;
+            var lnk = (LinkButton)sender;
+            _ = e.CommandName;
             string[] commandArgs = Convert.ToString(e.CommandArgument).Split(';');
             Session["EventState"] = "view";
             Session["PlayerId"] = Convert.ToString(commandArgs[0]);
@@ -1160,9 +1193,28 @@ namespace ATI.Loyalty.WebApp
             string popupHeaderTitle = header;
             string pageName = "ViewPatronDetails";
             string popupHeight = "580px";
-
+            bool inactivePlayer = false;
             string playerStatus = Convert.ToString(commandArgs[3]);
-            if (playerStatus.Equals("Active")) //if the status is active then popup to changes staus will apear
+
+            string message = string.Empty;
+            if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased"))  // these values are same as they are in DB
+            {
+                message = GlobalConstants.FUNCTIONNOTALLOWED;
+                inactivePlayer = true;
+            }
+            else if (playerStatus.IsIn("DAP", "Self-Exclusion"))
+            {
+                message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerStatus);
+                inactivePlayer = true;
+            }
+            if (inactivePlayer)
+            {
+                message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+                string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, Globalize(GlobalResourceKeys.ALERT_KEY), message);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
+            }
+            else
+
             {
                 StringBuilder jsScriptBuilder = new StringBuilder();
                 jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
@@ -1171,22 +1223,7 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
 
             }
-            else // display inactive player pop up
-            {
-                string message = string.Empty;
-                if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased"))  // these values are same as they are in DB
-                {
-                    message = GlobalConstants.FUNCTIONNOTALLOWED;
-                }
-                else
-                {
-                    message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerStatus);
-                }
-                message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
-                string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, Globalize(GlobalResourceKeys.ALERT_KEY), message);
-                ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
 
-            }
         }
 
         /// <summary>
@@ -1610,7 +1647,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void imgBtnClearInvitationList_OnClick(object sender, EventArgs e)
-        {            
+        {
             _dal.DeleteAllEventInvitations(eventScheduleBlockID);
             lblListMessage.Text = Localize("ListClearErrMsg");
             lblListMessage.ForeColor = System.Drawing.Color.Green;
@@ -1745,7 +1782,7 @@ namespace ATI.Loyalty.WebApp
 
                     txtBlockName.Text = lstBlockDetails[0].BlockName;
                     txtBlockCode.Text = lstBlockDetails[0].BlockCode;
-                    drpStatus.SelectedValue = lstBlockDetails[0].Active ? "1": "0";
+                    drpStatus.SelectedValue = lstBlockDetails[0].Active ? "1" : "0";
                     txtBlockCount.Text = Convert.ToString(lstBlockDetails[0].BlockCount);
                     txtBlockOverage.Text = Convert.ToString(lstBlockDetails[0].BlockOverage);
                     drpBlockOverage.SelectedValue = Convert.ToString(lstBlockDetails[0].BlockOverageType);
@@ -2581,7 +2618,7 @@ namespace ATI.Loyalty.WebApp
                 ddlBucketToCharge.DataBind();
             }
         }
-            
+
 
         #endregion
 

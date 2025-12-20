@@ -164,7 +164,7 @@ namespace ATI.Loyalty.WebApp
             int allowedGuests = 0;
             foreach (var row in data)
             {
-                if(row.AllocationCount > 0)
+                if (row.AllocationCount > 0)
                 {
                     quantity = row.AllocationCount;
                     maxAllowed = row.MaxAllowedPerPlayer;
@@ -329,9 +329,17 @@ namespace ATI.Loyalty.WebApp
                 long statusVal = 0;
                 int AllocationCountVal = 0;
                 int MaxAllowed = 0;
+                long defaultPropertyID = 1;
+
+                if (Session["DefaultProp"] != null)
+                    defaultPropertyID = Convert.ToInt64(Session["DefaultProp"]);
+
+                PlayerRestriction playerRestriction =
+                                  PlayerRestriction(playerId, defaultPropertyID,
+                                  Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
                 foreach (var item in data)
                 {
-                    if(item.AllocationCount > 0)
+                    if (item.AllocationCount > 0)
                     {
                         statusVal = item.AllocationStatusID;
                         AllocationCountVal = item.AllocationCount;
@@ -358,7 +366,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 foreach (var item in data)
                 {
-                    if(item.AllocationCount > 0)
+                    if (item.AllocationCount > 0)
                     {
                         EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
                         if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
@@ -368,6 +376,14 @@ namespace ATI.Loyalty.WebApp
                             lstEventScheduleBlock = lstEventSchedules[0].Transactions;
                             if (lstEventScheduleBlock.Count > 0)
                             {
+                                if (playerRestriction.IsRestricted && item.AllocationStatusID == Convert.ToInt64(AllocationStatus.RSVP))
+                                {
+                                    lblerror.Text = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE,
+                                        playerRestriction.ExclusionPlan?.ExclusionPlanName ?? "");
+                                    rsvpValidation = false;
+                                    return;
+                                }
+
                                 if (lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.PickedUp) || lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.RSVP) ||
                                     lstEventScheduleBlock[0].AllocationStatusID == Convert.ToInt64(AllocationStatus.NoShow))
                                 {
@@ -479,7 +495,7 @@ namespace ATI.Loyalty.WebApp
                     long Scheduleid = 0;
                     foreach (var row in data)
                     {
-                        if(row.AllocationCount > 0)
+                        if (row.AllocationCount > 0)
                         {
                             statusVal = row.AllocationStatusID;
                             AllocationCountVal = row.AllocationCount;
@@ -772,7 +788,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         foreach (var item in data)
                         {
-                            if(item.AllocationCount > 0)
+                            if (item.AllocationCount > 0)
                             {
                                 EventBlockCount objList = _eventBlockManager.GetEventBlockCount(item.EventScheduleBlockID);
 
