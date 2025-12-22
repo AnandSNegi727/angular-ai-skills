@@ -2572,7 +2572,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             List<StateDetails> objStates = new List<StateDetails>();
             try
             {
-                objStates = ATILoyaltyLiteService.getStates(countryCodeId).ToList();
+                objStates = ATILoyaltyLiteService.getStates(countryCodeId).OrderBy(s=>s.StateCodeDesc).ToList();
                 logEvent(LogLevel.INFO, "Client Manager getStates execution successful.");
             }
             catch (Exception ex)
