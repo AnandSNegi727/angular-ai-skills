@@ -731,7 +731,7 @@ namespace ATI.Loyalty.WebApp.Business
             return ds;
         }
 
-        public static DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, bool isConfigValue, int tierBucketId, int promoBucketId, DataTable dtBucketViews, bool hasDapOverride)
+        public static DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, bool isConfigValue, int promoBucketId, DataTable dtBucketViews)
         {
             var ds = new DataSet();
             int timeout = 1200; // 20 minutes CommandTimeOut as bulkupload might take time.
@@ -742,11 +742,9 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
             db.AddInParameter(dbCommand, "@Date", DbType.Date, propertyDateTime);
-            db.AddInParameter(dbCommand, "@ConfigValue", DbType.Boolean, isConfigValue);
-            db.AddInParameter(dbCommand, "@TierBucketID", DbType.Int32, tierBucketId);
+            db.AddInParameter(dbCommand, "@ConfigValue", DbType.Boolean, isConfigValue);            
             db.AddInParameter(dbCommand, "@PromoBucketID", DbType.Int32, promoBucketId);
-            db.AddInParameter(dbCommand, "@BucketViews", SqlDbType.Structured, dtBucketViews);
-            db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, hasDapOverride);
+            db.AddInParameter(dbCommand, "@BucketViews", SqlDbType.Structured, dtBucketViews);            
             try
             {
                 ds = db.ExecuteDataSet(dbCommand);
