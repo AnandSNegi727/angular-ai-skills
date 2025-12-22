@@ -19190,7 +19190,7 @@ namespace ATI.Loyalty.Lite.Business
 
         }
 
-        public DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, int tierBucketId, int promoBucketId, List<int> bucketViewIds, bool hasDapOverridePermission)
+        public DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, int promoBucketId, List<int> bucketViewIds)
         {
             var dtBucketViews = new DataTable();
             dtBucketViews.Columns.Add("BucketViewID", typeof(int));
@@ -19211,11 +19211,9 @@ namespace ATI.Loyalty.Lite.Business
                 db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
                 db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
                 db.AddInParameter(dbCommand, "@Date", DbType.Date, propertyDateTime);
-                db.AddInParameter(dbCommand, "@ConfigValue", DbType.Boolean, IsTodaysTierPointEnabled());
-                db.AddInParameter(dbCommand, "@TierBucketID", DbType.Int32, tierBucketId);
+                db.AddInParameter(dbCommand, "@ConfigValue", DbType.Boolean, IsTodaysTierPointEnabled());                
                 db.AddInParameter(dbCommand, "@PromoBucketID", DbType.Int32, promoBucketId);
-                db.AddInParameter(dbCommand, "@BucketViews", SqlDbType.Structured, dtBucketViews);
-                db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, hasDapOverridePermission);
+                db.AddInParameter(dbCommand, "@BucketViews", SqlDbType.Structured, dtBucketViews);                
                 ds = db.ExecuteDataSet(dbCommand);
             }
             catch (Exception ex)

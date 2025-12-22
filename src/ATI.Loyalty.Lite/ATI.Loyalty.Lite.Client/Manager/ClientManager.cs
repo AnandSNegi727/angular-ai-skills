@@ -11219,7 +11219,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                 if (primaryBucketViewId != 0) bucketViewIds.Add(primaryBucketViewId);
                 if (compOnOasisBucketViewId != 0) bucketViewIds.Add(compOnOasisBucketViewId);
 
-                var dsEarnedTodayBalances = ATILoyaltyLiteService.GetPlayerEarnedTodayBalance(playerId, propertyId, gamingDateTime, pointBucketId, promoBucketId, bucketViewIds, ClientManager.HasDapOverridePermissionGranted);
+                var dsEarnedTodayBalances = ATILoyaltyLiteService.GetPlayerEarnedTodayBalance(playerId, propertyId, gamingDateTime, promoBucketId, bucketViewIds);
                 if (bucketViewInfoCollection != null)
                 {
                     bucketViewIds.Clear();
