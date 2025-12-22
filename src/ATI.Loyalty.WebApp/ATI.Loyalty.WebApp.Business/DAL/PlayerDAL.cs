@@ -651,7 +651,7 @@ namespace ATI.Loyalty.WebApp.Business
 			if (str_City != "")
 				db.AddInParameter(dbCommand, "@City", DbType.String, str_City);
 			if (str_State != "")
-				db.AddInParameter(dbCommand, "@State", DbType.String, str_State);
+				db.AddInParameter(dbCommand, "@StateCode", DbType.String, str_State);
 			if (dt_DateofBirth != DateTime.MinValue)
 				db.AddInParameter(dbCommand, "@DateofBirth", DbType.DateTime, dt_DateofBirth);
 			if (ln_PropertyId != 0)

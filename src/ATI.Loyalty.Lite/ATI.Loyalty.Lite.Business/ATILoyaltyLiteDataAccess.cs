@@ -1121,7 +1121,7 @@ namespace ATI.Loyalty.Lite.Business
                 if (objInfo.City != "")
                     db.AddInParameter(dbCommand, "@City", DbType.String, objInfo.City);
                 if (objInfo.State != "")
-                    db.AddInParameter(dbCommand, "@State", DbType.String, objInfo.State);
+                    db.AddInParameter(dbCommand, "@StateCode", DbType.String, objInfo.State);
                 if (objInfo.DateOfBirth != DateTime.MinValue)
                     db.AddInParameter(dbCommand, "@DateofBirth", DbType.DateTime, objInfo.DateOfBirth);
                 if (objInfo.PropertyId != 0)
