@@ -45,6 +45,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Configuration;
 using System.Web.UI;
@@ -213,6 +214,7 @@ namespace ATI.Loyalty.WebApp
 
         }
         DashBoardOfferManager _objOffer = new DashBoardOfferManager();
+        private readonly GroupManager _objManager = new GroupManager();
 
         PropertyGroupManager propGroupManager = null;
         private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
@@ -876,10 +878,12 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnCancelPatron_Click(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("btnCancelPatron_Click() Method Start");
             lblMessage.Text = string.Empty;
             lblListMessage.Text = string.Empty;
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAddOrImportPopup');", true);
             BindData();
+            LoggingManager.WriteInfo("btnCancelPatron_Click() Method End");
         }
 
         /// <summary>
@@ -1390,11 +1394,19 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                bool _Deceased = false, _MergeVictim = false, _TempPlayer = false, _Archived = false, success = false, error = false;
-                bool _IsPlayerTierValid = false;
-                long PlayerID = 0, PlayerCounts = -1;
+                LoggingManager.WriteInfo("imgBtnAccessListSave_OnClick() Method Start");
+                bool _Archived = false, success = false, error = false;
+                ConcurrentDictionary<string, BlockAllocation> objDictionary = null;
 
-                var objDictionary = InvitedPlayers;
+                if (InvitedPlayers != null)
+                {
+                    objDictionary = new ConcurrentDictionary<string, BlockAllocation>(InvitedPlayers);
+                }
+                else
+                {
+                    objDictionary = new ConcurrentDictionary<string, BlockAllocation>();
+                }
+
                 if (!fuAddAccessList.HasFile)
                 {
                     lblListMessage.Text = PLEASE_SELECT_CSV;
@@ -1412,84 +1424,65 @@ namespace ATI.Loyalty.WebApp
                     string filePath = UPLOADS + fuAddAccessList.FileName;
                     string path = Server.MapPath(filePath);
                     fuAddAccessList.SaveAs(path);
-                    string[] playerIds = File.ReadAllLines(path);
-                    if (objDictionary == null)
+                    string[] universalIds = File.ReadAllLines(path);
+                    PlayerManager objPM = new PlayerManager();
+                    string createdByUser = _objGetSessionInfo.LoginName;
+                    bool isBlackList = radBtnAccessType.SelectedValue != ONE;
+                    #region Populating a dictionary concurrently
+
+                    Parallel.ForEach(universalIds, line =>
                     {
-                        objDictionary = new Dictionary<string, BlockAllocation>();
-                    }
-                    foreach (var playerId in playerIds)
-                    {
-                        PlayerID = _dal.GetPlayerID(playerId.Trim());
+                        string universalId = line.Trim();
+                        long PlayerID = _dal.GetPlayerID(universalId);
                         if (PlayerID != 0)
                         {
-                            _IsPlayerTierValid = IsPlayerTierValid(playerId.Trim());
-                            PlayerCounts = _dal.CheckPlayerCounts(playerId.Trim(), eventScheduleBlockID);
+                            bool _IsPlayerTierValid = IsPlayerTierValid(universalId);
+                            long PlayerCounts = _dal.CheckPlayerCounts(universalId, eventScheduleBlockID);
                             if (PlayerCounts == 0)
                             {
-                                PlayerManager objPM = new PlayerManager();
+                                PlayerValid validResult = _objManager.IsPlayerValid(PlayerID, universalId);
                                 PlayerRestriction playerRestriction = PlayerRestriction(PlayerID, PropertyId, Restrictions.IssueEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
-                                _Deceased = objPM.PlayerDeceased(PlayerID);
-                                _TempPlayer = objPM.IsTempPlayer(PlayerID);
-                                _Archived = objPM.PlayerArchived(PlayerID);
-                                MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
-                                _MergeVictim = objMergeInquiryMgr.IsPlayerMergeVictim(PlayerID);
-                                if (_Archived)
+                                bool _TempPlayer = objPM.IsTempPlayer(PlayerID);
+                                if (validResult.Archived)
                                 {
-                                    error = true;
+                                    _Archived = error = true;
                                 }
-
-                                if (!_TempPlayer && !playerRestriction.IsRestricted && !_Deceased && !_MergeVictim && _IsPlayerTierValid && !_Archived)
+                                if (!validResult.Dap && !playerRestriction.IsRestricted && !validResult.Deceased && !validResult.Merged && !validResult.Archived && !_TempPlayer && _IsPlayerTierValid)
                                 {
-
-                                    if (!objDictionary.ContainsKey(playerId.Trim()))
+                                    BlockAllocation allocation = new BlockAllocation
+                                    {
+                                        Blacklist = isBlackList,
+                                        EventScheduleBlockID = eventScheduleBlockID,
+                                        UniversalPlayerID = universalId,
+                                        PlayerID = PlayerID,
+                                        CreatedBy = createdByUser,
+                                        AllocationStatusID = 6,
+                                        AllocationCount = 1
+                                    };
+                                    if (objDictionary.TryAdd(universalId, allocation))
                                     {
                                         success = true;
-                                        objDictionary.Add(playerId.Trim(), new BlockAllocation
-                                        {
-                                            Blacklist = radBtnAccessType.SelectedValue != ONE,
-                                            EventScheduleBlockID = eventScheduleBlockID,
-                                            UniversalPlayerID = playerId.Trim(),
-                                            PlayerID = PlayerID,
-                                            CreatedBy = _objGetSessionInfo.LoginName,
-                                            AllocationStatusID = 6,
-                                            AllocationCount = 1
-
-                                        });
-                                    }
-                                    else
-                                    {
-                                        objDictionary[playerId.Trim()] = new BlockAllocation
-                                        {
-                                            Blacklist = radBtnAccessType.SelectedValue != ONE,
-                                            EventScheduleBlockID = eventScheduleBlockID,
-                                            UniversalPlayerID = playerId.Trim(),
-                                            PlayerID = PlayerID,
-                                            CreatedBy = _objGetSessionInfo.LoginName,
-                                            AllocationStatusID = 6,
-                                            AllocationCount = 1
-                                        };
                                     }
                                 }
                             }
                         }
-                    }
+                    });
 
+                    #endregion
 
-                    if (objDictionary.Any())
+                    Dictionary<string, BlockAllocation> universalIdWithBlockAllocation = new Dictionary<string, BlockAllocation>();
+                    universalIdWithBlockAllocation = objDictionary.ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+
+                    if (universalIdWithBlockAllocation.Any())
                     {
-                        bool saved = _dal.InsertEventInvitations(objDictionary);
+                        bool saved = _dal.InsertEventInvitations(universalIdWithBlockAllocation);
                         if (!saved)
                         {
                             lblListMessage.Text = NOT_SAVED;
                         }
                         else
                         {
-                            if (success && _Archived)
-                            {
-                                lblListMessage.Text = Localize("UPLOAD_ERROR");
-                                lblListMessage.ForeColor = System.Drawing.Color.Red;
-                            }
-                            if (success && error)
+                            if (success && (_Archived || error))
                             {
                                 lblListMessage.Text = Localize("UPLOAD_ERROR");
                                 lblListMessage.ForeColor = System.Drawing.Color.Red;
@@ -1521,6 +1514,7 @@ namespace ATI.Loyalty.WebApp
                     lblListMessage.Text = $"{UNSUPPORTED_FILE_TYPE}, only CSV is supported";
                 }
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
+                LoggingManager.WriteInfo("imgBtnAccessListSave_OnClick() Method End");
             }
             catch (Exception ex)
             {
@@ -1716,14 +1710,16 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                LoggingManager.WriteInfo("BindGrid() Method Start");
                 lblError.Text = string.Empty;
                 List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
-                lst = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]), searchtext);
-
-                grdPatronGrid.ClearDataSource();
+                lst = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]), searchtext);   
+                
                 Session["EventScheduleWaitList"] = null;
                 grdPatronGrid.DataSource = Session["EventScheduleWaitList"] = lst;
-                grdPatronGrid.DataBind();
+                grdPatronGrid.DataBind();                
+
+                LoggingManager.WriteInfo("BindGrid() Method End");
             }
             catch (Exception ex)
             {

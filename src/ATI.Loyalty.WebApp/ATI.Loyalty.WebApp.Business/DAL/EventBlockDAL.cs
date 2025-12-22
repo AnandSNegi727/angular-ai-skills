@@ -46,9 +46,9 @@ namespace BUSINESS.DAL
                     {
                         EventBlocks data = new EventBlocks
                         {
-                            
+
                             EventID = DataParser.GetSafeLong(reader, "EventID", 0),
-                            BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),    
+                            BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),
                             BucketViewID = reader["BucketViewID"] as short ?,
                             PropertyId = DataParser.GetSafeLong(reader, "PropertyID", 0),
                             EventName = DataParser.GetSafeString(reader, "EventName", string.Empty),
@@ -619,7 +619,7 @@ namespace BUSINESS.DAL
             try
             {
                 using (var reader = db.ExecuteReader(dbCommand))
-                {
+                {                   
                     #region Generate List
 
                     while (reader.Read())
@@ -628,11 +628,11 @@ namespace BUSINESS.DAL
                         {
                             BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),
                             TransactionId = DataParser.GetSafeLong(reader, "TransactionID", 0),
-                            Name = $"{DataParser.GetSafeString(reader, "FirstName", string.Empty)} {DataParser.GetSafeString(reader, "LastName", string.Empty)}",
+                            Name = string.Concat($"{DataParser.GetSafeString(reader, "FirstName", string.Empty)}", " ", $"{DataParser.GetSafeString(reader, "LastName", string.Empty)}"),
                             PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0),
                             UniversalPlayerID = DataParser.GetSafeString(reader, "UniversalPlayerID", string.Empty),
                             TierName = DataParser.GetSafeString(reader, "TierName", string.Empty),
-                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),                            
+                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),
                             City = DataParser.GetSafeString(reader, "City", string.Empty),
                             State = DataParser.GetSafeString(reader, "StateCodeDesc", string.Empty),
                             PhoneNumber = DataParser.GetSafeString(reader, "PhoneNumber", string.Empty),
@@ -640,16 +640,16 @@ namespace BUSINESS.DAL
                             GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty),
                             PlayerStatus= DataParser.GetSafeString(reader, "PlayerStatus", string.Empty)
                         };
-                        objList.Add(data);                        
+                        objList.Add(data);                     
                     }
                     #endregion
 
-                    reader.Close();                    
+                    reader.Close();
                 }
 
                 if (!objList.IsNullOrEmpty())
                 {
-                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
+                    objList = objList.OrderByDescending(x => x.BlockAllocationID).ToList<EventScheduleWaitList>();
                 }
             }
             catch (Exception ex)
@@ -699,18 +699,18 @@ namespace BUSINESS.DAL
                             State = DataParser.GetSafeString(reader, "StateCodeDesc", string.Empty),
                             PhoneNumber = DataParser.GetSafeString(reader, "PhoneNumber", string.Empty),
                             GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty),
-                            Check = false,                            
+                            Check = false,
                         };
                         objList.Add(data);
                     }
                     #endregion
 
-                    reader.Close();                    
+                    reader.Close();
                 }
 
                 if (!objList.IsNullOrEmpty())
                 {
-                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
+                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>();
                 }
             }
             catch (Exception ex)
@@ -765,7 +765,7 @@ namespace BUSINESS.DAL
             {
                 LoggingManager.WriteError(ex.ToString(), "GetEventBlockDetailsByBlockIds");
             }
-                
+
             return blockDetails;
         }
         /// <summary>
