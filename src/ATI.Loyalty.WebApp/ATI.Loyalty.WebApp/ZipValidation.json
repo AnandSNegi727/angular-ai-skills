@@ -1,0 +1,20 @@
+{
+  "Countries": [
+    {
+      "Name": "United States",
+      "IsExtendable": true,
+      "AllowCombined": true,
+      "TotalLength": 9,
+      "Parts": [ 5, 4 ],
+      "MinFirstPartLength": 5
+    },
+    {
+      "Name": "Canada",
+      "IsExtendable": true,
+      "AllowCombined": true,
+      "TotalLength": 6,
+      "Parts": [ 3, 3 ],
+      "MinFirstPartLength": 3
+    }
+  ]
+}

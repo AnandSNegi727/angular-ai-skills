@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -24,6 +24,8 @@ using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.Entity.Enums;
 using ATI.Loyalty.WebApp.Business.DAL;
 using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
+using System.IO;
+using Newtonsoft.Json;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -59,6 +61,21 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         IExclusionManager _exclusionManager;
         long _propertyId = 0;
         long _playerId = 0;
+        public class CountryZipRule
+        {
+            public string Name { get; set; }
+            public bool IsExtendable { get; set; }
+            public bool AllowCombined { get; set; }
+            public int TotalLength { get; set; }
+            public List<int> Parts { get; set; }
+            public int MinFirstPartLength { get; set; }
+        }
+
+        public class ZipConfig
+        {
+            public List<CountryZipRule> Countries { get; set; }
+        }
+
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -356,10 +373,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }
 
                 #endregion
+                bool shouldValidateZip = AddressRequired || (!string.IsNullOrEmpty(txtZipPostalCode.Text) || !string.IsNullOrEmpty(txtZipPlusFour.Text));
 
-                if (AddressRequired == true)
+                if (shouldValidateZip)
                 {
-                    if ((!FormValidator.IsRequired(txtZipPostalCode, lbl, "Zip / Postal Code")))
+                    if (!FormValidator.IsRequired(txtZipPostalCode, lbl, "Zip / Postal Code"))
                     {
                         bool result = FormValidator.IsAlphaNumeric(txtZipPostalCode, lbl, "Zip / Postal Code");
                         if (result)
@@ -369,8 +387,20 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         }
                         else
                         {
-                            sb.Append(string.Format("{0}", string.Empty));
+                            txtZipPostalCode.CssClass =  txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                        }
+
+                        string zipError;
+                        if (!IsValidZipByCountry(out zipError))
+                        {
+                            sb.Append("," + zipError);
+                            txtZipPostalCode.CssClass += $" {Validation_Error}";
+                            txtZipPlusFour.CssClass += $" {Validation_Error}";
+                        }
+                        else
+                        {
                             txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                            txtZipPlusFour.CssClass =  txtZipPlusFour.CssClass.Replace(Validation_Error, "");
                         }
                     }
                     else
@@ -475,6 +505,69 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             return (_out.Length > 1 ? _out : string.Empty);
+        }
+        private bool IsValidZipByCountry(out string errorMsg)
+        {
+            errorMsg = string.Empty;
+
+            string zip = txtZipPostalCode.Text.Trim();
+            string zipPlus = txtZipPlusFour.Text.Trim();
+            ZipConfig config = LoadZipConfig();
+
+            // Find country rule
+            CountryZipRule rule = config.Countries
+                .FirstOrDefault(c => string.Equals(c.Name, ddlCountry.SelectedItem.ToString(), StringComparison.OrdinalIgnoreCase));
+
+            if (rule == null)
+                return true; // no rule → skip validation
+
+            // Case 1: Combined allowed (first part = total, second empty)
+            if (rule.AllowCombined && zip.Length == rule.TotalLength && string.IsNullOrEmpty(zipPlus))
+                return true;
+
+            // Case 2: Split validation
+            if (rule.IsExtendable && rule.Parts != null && rule.Parts.Count == 2)
+            {
+                int firstPartLength = rule.Parts[0];
+                int secondPartLength = rule.Parts[1];
+
+                // Both parts filled
+                if (zip.Length == firstPartLength && zipPlus.Length == secondPartLength)
+                    return true;
+
+                // Only first part filled, second empty → first part must be >= min and <= total
+                if (string.IsNullOrEmpty(zipPlus))
+                {
+                    if (zip.Length >= rule.MinFirstPartLength && zip.Length <= rule.TotalLength)
+                        return true;
+                }
+
+                // Any other case exceeding total length → invalid
+                if (zip.Length + zipPlus.Length > rule.TotalLength)
+                {
+                    errorMsg = "Invalid Zip Code";
+                    return false;
+                }
+            }
+
+            // Case 3: Non-extendable single field
+            if (!rule.IsExtendable && zip.Length == rule.TotalLength)
+                return true;
+
+
+            errorMsg = "Invalid Zip Code";
+            return false;
+        }
+        private ZipConfig LoadZipConfig()
+        {
+            // JSON file ka path
+            string path = Server.MapPath("~/ZipValidation.json");
+            string json = File.ReadAllText(path);
+
+            // Deserialize JSON into C# object
+            ZipConfig config = JsonConvert.DeserializeObject<ZipConfig>(json);
+
+            return config;
         }
 
         private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
