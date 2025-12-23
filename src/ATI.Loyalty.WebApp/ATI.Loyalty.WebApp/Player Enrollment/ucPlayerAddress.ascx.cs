@@ -32,6 +32,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         private const Int64 USA = 253;
         private const string Validation_Error = "ValidationError";
+        private const string UnitedStates = "united states";
+        private const string Canada = "canada";
 
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
@@ -495,68 +497,46 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
             string zip = txtZipPostalCode.Text.Trim();
             string zipPlus = txtZipPlusFour.Text.Trim();
-            string country = ddlCountry.SelectedItem.ToString();
+            string country = ddlCountry.SelectedItem.ToString().ToLower();
 
-            int totalLength = 0;
-            int firstPartLength = 0;
-            int secondPartLength = 0;
-            int minFirstPartLength = 0;
-            bool allowCombined = false;
-            bool isExtendable = false;
-
-            // -------- COUNTRY CONFIG (hard-coded) --------
-            switch (country.ToLower())
+            // ---------- UNITED STATES ----------
+            if (country.ToLower() == UnitedStates)
             {
-                case "United States":
-                    totalLength = 9;
-                    firstPartLength = 5;
-                    secondPartLength = 4;
-                    minFirstPartLength = 5;
-                    allowCombined = true;
-                    isExtendable = true;
-                    break;
-
-                case "Canada":
-                    totalLength = 6;
-                    firstPartLength = 3;
-                    secondPartLength = 3;
-                    minFirstPartLength = 3;
-                    allowCombined = true;
-                    isExtendable = true;
-                    break;
-
-                default:
-                    return true; // No validation rule
-            }
-
-            // -------- COMMON VALIDATION LOGIC --------
-
-            // Combined allowed (single field)
-            if (allowCombined && zip.Length == totalLength && string.IsNullOrEmpty(zipPlus))
-                return true;
-
-            // Split validation
-            if (isExtendable)
-            {
-                if (zip.Length == firstPartLength && zipPlus.Length == secondPartLength)
+                // 5 digit only
+                if (zip.Length == 5 && string.IsNullOrEmpty(zipPlus))
                     return true;
 
-                if (string.IsNullOrEmpty(zipPlus))
-                {
-                    if (zip.Length >= minFirstPartLength && zip.Length <= totalLength)
-                        return true;
-                }
+                // 9 digit combined
+                if (zip.Length == 9 && string.IsNullOrEmpty(zipPlus))
+                    return true;
 
-                if (zip.Length + zipPlus.Length > totalLength)
-                {
-                    errorMsg = "Invalid Zip Code";
-                    return false;
-                }
+                // 5 + 4 split
+                if (zip.Length == 5 && zipPlus.Length == 4)
+                    return true;
+
+                errorMsg = "Invalid Zip Code";
+                return false;
             }
 
-            errorMsg = "Invalid Zip Code";
-            return false;
+            // ---------- CANADA ----------
+            if (country.ToLower() == Canada)
+            {
+                // 3 + 3 split
+                if (zip.Length == 3 && zipPlus.Length == 3)
+                    return true;
+
+                // 6 digit combined
+                if (zip.Length == 6 && string.IsNullOrEmpty(zipPlus))
+                    return true;
+
+                errorMsg = "Invalid Zip Code";
+                return false;
+            }
+
+            // No rule → valid
+            return true;
         }
+
 
         private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
         {

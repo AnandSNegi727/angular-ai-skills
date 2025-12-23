@@ -70,6 +70,8 @@ namespace ATI.Loyalty.WebApp
         private const string ZipCode = "ZipCode";
         private const string CIAddressList = "CIAddressList";
         private const string IDName = "id";
+        private const string UnitedStates = "united states";
+        private const string Canada = "canada";
         #endregion
 
         /// <summary>
@@ -528,9 +530,35 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 if (FormValidator.IsRequired(txtZipCode, lblErrorMsg, Globalize(ZipCode)))
                     return false;
-                if (txtZipPlusFour.Text.Length > 0)
+               /* if (txtZipPlusFour.Text.Length > 0)
                 {
                     if (txtZipPlusFour.Text.Length != 4)
+                    {
+                        lblErrorMsg.Text = Globalize("ZipCodeValidation");
+                        return false;
+                    }
+                }*/
+                // ---------- UNITED STATES ----------
+                if (ddlCountry.SelectedItem.ToString().ToLower() == UnitedStates)
+                {
+                    bool isValid =
+                        (txtZipCode.Text.Length == 5 && string.IsNullOrEmpty(txtZipPlusFour.Text)) ||   // 5 digit
+                        (txtZipCode.Text.Length == 9 && string.IsNullOrEmpty(txtZipPlusFour.Text)) ||   // 9 digit combined
+                        (txtZipCode.Text.Length == 5 && txtZipPlusFour.Text.Length == 4);               // 5 + 4
+
+                    if (!isValid)
+                    {
+                        lblErrorMsg.Text = Globalize("ZipCodeValidation");
+                        return false;
+                    }
+                }
+                else if (ddlCountry.SelectedItem.ToString().ToLower() == Canada)
+                {
+                    bool isValid =
+                        (txtZipCode.Text.Length == 3 && txtZipPlusFour.Text.Length == 3) ||              // 3 + 3
+                        (txtZipCode.Text.Length == 6 && string.IsNullOrEmpty(txtZipPlusFour.Text));      // 6 combined
+
+                    if (!isValid)
                     {
                         lblErrorMsg.Text = Globalize("ZipCodeValidation");
                         return false;
