@@ -24,8 +24,6 @@ using ATI.Loyalty.WebApp.Resources;
 using ATI.Loyalty.WebApp.Entity.Enums;
 using ATI.Loyalty.WebApp.Business.DAL;
 using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
-using System.IO;
-using Newtonsoft.Json;
 
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
@@ -61,21 +59,6 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         IExclusionManager _exclusionManager;
         long _propertyId = 0;
         long _playerId = 0;
-        public class CountryZipRule
-        {
-            public string Name { get; set; }
-            public bool IsExtendable { get; set; }
-            public bool AllowCombined { get; set; }
-            public int TotalLength { get; set; }
-            public List<int> Parts { get; set; }
-            public int MinFirstPartLength { get; set; }
-        }
-
-        public class ZipConfig
-        {
-            public List<CountryZipRule> Countries { get; set; }
-        }
-
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -512,62 +495,67 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
             string zip = txtZipPostalCode.Text.Trim();
             string zipPlus = txtZipPlusFour.Text.Trim();
-            ZipConfig config = LoadZipConfig();
+            string country = ddlCountry.SelectedItem.ToString();
 
-            // Find country rule
-            CountryZipRule rule = config.Countries
-                .FirstOrDefault(c => string.Equals(c.Name, ddlCountry.SelectedItem.ToString(), StringComparison.OrdinalIgnoreCase));
+            int totalLength = 0;
+            int firstPartLength = 0;
+            int secondPartLength = 0;
+            int minFirstPartLength = 0;
+            bool allowCombined = false;
+            bool isExtendable = false;
 
-            if (rule == null)
-                return true; // no rule → skip validation
+            // -------- COUNTRY CONFIG (hard-coded) --------
+            switch (country.ToLower())
+            {
+                case "United States":
+                    totalLength = 9;
+                    firstPartLength = 5;
+                    secondPartLength = 4;
+                    minFirstPartLength = 5;
+                    allowCombined = true;
+                    isExtendable = true;
+                    break;
 
-            // Case 1: Combined allowed (first part = total, second empty)
-            if (rule.AllowCombined && zip.Length == rule.TotalLength && string.IsNullOrEmpty(zipPlus))
+                case "Canada":
+                    totalLength = 6;
+                    firstPartLength = 3;
+                    secondPartLength = 3;
+                    minFirstPartLength = 3;
+                    allowCombined = true;
+                    isExtendable = true;
+                    break;
+
+                default:
+                    return true; // No validation rule
+            }
+
+            // -------- COMMON VALIDATION LOGIC --------
+
+            // Combined allowed (single field)
+            if (allowCombined && zip.Length == totalLength && string.IsNullOrEmpty(zipPlus))
                 return true;
 
-            // Case 2: Split validation
-            if (rule.IsExtendable && rule.Parts != null && rule.Parts.Count == 2)
+            // Split validation
+            if (isExtendable)
             {
-                int firstPartLength = rule.Parts[0];
-                int secondPartLength = rule.Parts[1];
-
-                // Both parts filled
                 if (zip.Length == firstPartLength && zipPlus.Length == secondPartLength)
                     return true;
 
-                // Only first part filled, second empty → first part must be >= min and <= total
                 if (string.IsNullOrEmpty(zipPlus))
                 {
-                    if (zip.Length >= rule.MinFirstPartLength && zip.Length <= rule.TotalLength)
+                    if (zip.Length >= minFirstPartLength && zip.Length <= totalLength)
                         return true;
                 }
 
-                // Any other case exceeding total length → invalid
-                if (zip.Length + zipPlus.Length > rule.TotalLength)
+                if (zip.Length + zipPlus.Length > totalLength)
                 {
                     errorMsg = "Invalid Zip Code";
                     return false;
                 }
             }
 
-            // Case 3: Non-extendable single field
-            if (!rule.IsExtendable && zip.Length == rule.TotalLength)
-                return true;
-
-
             errorMsg = "Invalid Zip Code";
             return false;
-        }
-        private ZipConfig LoadZipConfig()
-        {
-            // JSON file ka path
-            string path = Server.MapPath("~/ZipValidation.json");
-            string json = File.ReadAllText(path);
-
-            // Deserialize JSON into C# object
-            ZipConfig config = JsonConvert.DeserializeObject<ZipConfig>(json);
-
-            return config;
         }
 
         private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")

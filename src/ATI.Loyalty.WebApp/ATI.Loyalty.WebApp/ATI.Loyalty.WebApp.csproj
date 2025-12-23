@@ -3534,9 +3534,6 @@
     <Content Include="Themes\plugins\google-fonts\6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmhduz8A.woff2" />
     <Content Include="Themes\plugins\google-fonts\6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmRduz8A.woff2" />
     <Content Include="Themes\plugins\google-fonts\6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwmxduz8A.woff2" />
-    <Content Include="ZipValidation.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ActiveEventSchedule.aspx.cs">
