@@ -11328,7 +11328,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
                     totalAmount += playerBucketBalanceInfo.FirstOrDefault(b => b.BucketId == bucket.Id)?.BucketBalance ?? 0;
                     awardAmount += playerBucketBalanceInfo.FirstOrDefault(b => b.BucketId == bucket.Id)?.BucketAwardBalance ?? 0;
-                    var pointRow = dsEarnedTodayBucketsBalances.Tables[0].AsEnumerable().SingleOrDefault(row => row.Field<Int16>("BucketID") == bucket.Id);
+                    var pointRow = (dsEarnedTodayBucketsBalances.Tables.Count > 0) ? dsEarnedTodayBucketsBalances.Tables[0].AsEnumerable().SingleOrDefault(row => row.Field<Int16>("BucketID") == bucket.Id) : null;
                     earnedTodayAmount += pointRow != null ? Convert.ToDecimal(pointRow["BucketAmount"]) : 0;
                 }
             }

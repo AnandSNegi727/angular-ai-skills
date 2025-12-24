@@ -151,7 +151,7 @@ namespace BUSINESS.SyncPlayer
                         var playerPin = db.usp_UC_PL_PlayerPIN_GetAll(null, PlayerId);
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true);
+                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, (playerPin.First().PINActive.HasValue) ? playerPin.First().PINActive.Value : true);
                         }
                     }
                 }
@@ -264,7 +264,7 @@ namespace BUSINESS.SyncPlayer
 
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, loginUserId, true);
+                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, (playerPin.First().PINActive.HasValue) ? playerPin.First().PINActive.Value : true);
                         }
 
                     }
@@ -851,7 +851,7 @@ namespace BUSINESS.SyncPlayer
             return (int)propertyID % DeliveryEngineTotalPropertyMOD;
         }
 
-        public void SyncPlayerPin(string pin, long sourcePropertyId, long loginUserId, bool isForeignEnrollment = false)
+        public void SyncPlayerPin(string pin, long sourcePropertyId, long loginUserId, bool isForeignEnrollment = false, bool isPinActive = true)
         {
             long messageId = 0;
             PublishHelper publishHelper = new PublishHelper();
@@ -887,7 +887,7 @@ namespace BUSINESS.SyncPlayer
             cardCreateUpdateObj.GamingDateTime = DateTime.Now;
             cardCreateUpdateObj.IsPinCreate = true;
             cardCreateUpdateObj.Pin = pin;
-            cardCreateUpdateObj.PinActive = true;
+            cardCreateUpdateObj.PinActive = (isForeignEnrollment) ? isPinActive : true;
             cardCreateUpdateObj.PlayerID = PlayerId;
             cardCreateUpdateObj.PlayerMod = playerModValue;
             cardCreateUpdateObj.PropertyID = sourcePropertyId;

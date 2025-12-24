@@ -363,7 +363,7 @@ namespace ATI.Loyalty.UniMergeService.Business.Foreign_Enrollment
 
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, true);
+                            SyncPlayerPin(playerPin.First(), playerObj.PropertyID, true);
                         }
                     }
                 }
@@ -405,7 +405,7 @@ namespace ATI.Loyalty.UniMergeService.Business.Foreign_Enrollment
         /// <exception cref="System.Exception">Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// or
         /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId</exception>
-        public void SyncPlayerPin(string pin, long sourcePropertyId, bool isForeignEnrollment = false)
+        public void SyncPlayerPin(UC_PL_PlayerPIN pin, long sourcePropertyId, bool isForeignEnrollment = false)
         {
             long messageId = 0;
 
@@ -436,8 +436,8 @@ namespace ATI.Loyalty.UniMergeService.Business.Foreign_Enrollment
             PinCreateAndUpdateTransaction cardCreateUpdateObj = new PinCreateAndUpdateTransaction();
             cardCreateUpdateObj.GamingDateTime = DateTime.Now;
             cardCreateUpdateObj.IsPinCreate = true;
-            cardCreateUpdateObj.Pin = pin;
-            cardCreateUpdateObj.PinActive = true;
+            cardCreateUpdateObj.Pin = pin.PlayerPIN;
+            cardCreateUpdateObj.PinActive = (pin.PINActive.HasValue) ? pin.PINActive.Value : true;
             cardCreateUpdateObj.PlayerID = PlayerId;
             cardCreateUpdateObj.PlayerMod = playerModValue;
             cardCreateUpdateObj.PropertyID = sourcePropertyId;
