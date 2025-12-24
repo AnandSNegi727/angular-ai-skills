@@ -112,7 +112,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         public void PopulateEventScheduleData(long? EventScheduleId)
         {
-
+            LoggingManager.WriteInfo("PopulateEventScheduleData() Method Start");
             PopulateEventTypeDropdown();
             PopulatePropertyDropdown();
             List<EventScheduleOneTime> lstEventSchedule = new List<EventScheduleOneTime>();
@@ -160,6 +160,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 else if (OfferLevelID == 2 && !isMasterEventActive)
                     btnAddChange.Enabled = true;
             }
+            LoggingManager.WriteInfo("PopulateEventScheduleData() Method End");
 
         }
 
