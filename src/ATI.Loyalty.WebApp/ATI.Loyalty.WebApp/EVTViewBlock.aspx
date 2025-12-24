@@ -34,7 +34,7 @@
         }
 
         .gridUnhide{
-            visibility:inherit !important;
+            visibility:inherit !important;            
         }
            .chk-disabled {
             pointer-events: none;
@@ -277,7 +277,7 @@
 
         function HideModelPopUp(divId) {
             parent.hideModalPopup(divId);
-        }
+        }     
 
 
     </script>
@@ -555,7 +555,7 @@
                                                                 CssClass="wdgEditBlockCheck" />
                                                         </Columns>
                                                         <Behaviors>
-                                                            <ig:Paging PagerAppearance="Bottom" PagerMode="NumericFirstLast" PageSize="250"  EnableInheritance="true" FirstPageText="First" LastPageText="Last">
+                                                            <ig:Paging PagerAppearance="Bottom" PagerMode="NumericFirstLast" PageSize="10" QuickPages="10"  EnableInheritance="true" FirstPageText="First" LastPageText="Last">                                                              
                                                             </ig:Paging>
                                                             <ig:EditingCore>
                                                                 <Behaviors>
@@ -577,8 +577,6 @@
                                                             <ig:Activation Enabled="true" />
                                                             <ig:Filtering EnableInheritance="True">
                                                             </ig:Filtering>
-
-
                                                             <ig:ColumnResizing Enabled="true">
                                                             </ig:ColumnResizing>
                                                         </Behaviors>
