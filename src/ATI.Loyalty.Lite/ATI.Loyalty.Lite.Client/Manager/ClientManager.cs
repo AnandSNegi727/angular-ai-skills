@@ -2572,7 +2572,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             List<StateDetails> objStates = new List<StateDetails>();
             try
             {
-                objStates = ATILoyaltyLiteService.getStates(countryCodeId).ToList();
+                objStates = ATILoyaltyLiteService.getStates(countryCodeId).OrderBy(s=>s.StateCodeDesc).ToList();
                 logEvent(LogLevel.INFO, "Client Manager getStates execution successful.");
             }
             catch (Exception ex)
@@ -11219,7 +11219,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                 if (primaryBucketViewId != 0) bucketViewIds.Add(primaryBucketViewId);
                 if (compOnOasisBucketViewId != 0) bucketViewIds.Add(compOnOasisBucketViewId);
 
-                var dsEarnedTodayBalances = ATILoyaltyLiteService.GetPlayerEarnedTodayBalance(playerId, propertyId, gamingDateTime, pointBucketId, promoBucketId, bucketViewIds, ClientManager.HasDapOverridePermissionGranted);
+                var dsEarnedTodayBalances = ATILoyaltyLiteService.GetPlayerEarnedTodayBalance(playerId, propertyId, gamingDateTime, promoBucketId, bucketViewIds);
                 if (bucketViewInfoCollection != null)
                 {
                     bucketViewIds.Clear();
