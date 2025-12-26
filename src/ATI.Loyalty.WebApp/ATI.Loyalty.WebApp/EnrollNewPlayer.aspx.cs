@@ -3148,16 +3148,10 @@ namespace ATI.Loyalty.WebApp
                                     string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                     hexvalue = EncryptionUtil.Encrypt(ssn, encryptionKey);
                                 }
-                                var identification = EnrollmentDAL.GetIdentification(PlayerId, null);
-                                if(identification != null && string.IsNullOrEmpty(txtSSN.Text))
+
+                                if(!_objGroupPermission.VIEWSSN & !string.IsNullOrEmpty(ExistingSSNText))
                                 {
-                                    foreach (var i in identification)
-                                    {
-                                        if (i.IDNumber != null && !_objGroupPermission.VIEWSSN)
-                                        {
-                                            hexvalue = i.IDNumber.ToString();
-                                        }
-                                    }
+                                    hexvalue = EncryptionUtil.Encrypt(ExistingSSNText, StaticGlobalInfo.objConfigInfo.EncryptionKey);
                                 }
                                 
                                 PlayerIdentification playerIdentification = new PlayerIdentification();
