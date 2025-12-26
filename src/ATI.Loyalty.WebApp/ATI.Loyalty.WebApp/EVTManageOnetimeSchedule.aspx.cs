@@ -2,6 +2,7 @@ using System;
 using System.Web.UI;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.Common.Shared;
 
 
 namespace ATI.Loyalty.WebApp.Event_Management
@@ -28,6 +29,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
         {
             if (!IsPostBack)
             {
+                LoggingManager.WriteInfo("EVTManageOnetimeSchedule Page_Load Method Start");
                 if (Session["UserSessionData"] != null)
                     _objSessionInfo = (SessionInfo)Session["UserSessionData"];
                 if (Session["GROUPPERMISSIONS"] != null)
@@ -42,6 +44,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 }
                 ucViewEventSchedule.PopulateEventScheduleData(EventScheduleID);
                 ucViewEventSchedule.PopulateGridData(EventScheduleID, visibility);
+                LoggingManager.WriteInfo("EVTManageOnetimeSchedule Page_Load Method End");
             }
         }
 
