@@ -72,6 +72,8 @@ namespace ATI.Loyalty.WebApp
         private const string IDName = "id";
         private const string UnitedStates = "united states";
         private const string Canada = "canada";
+        private const string UnitedStatesRegex = @"^(?!00000)\d{5}(\d{4})?$";
+        private const string CanadaRegex = @"^(?![DFIOQU])[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\d[ABCEGHJ-NPRSTV-Z]\d$";
         #endregion
 
         /// <summary>
@@ -530,21 +532,32 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 if (FormValidator.IsRequired(txtZipCode, lblErrorMsg, Globalize(ZipCode)))
                     return false;
-               /* if (txtZipPlusFour.Text.Length > 0)
-                {
-                    if (txtZipPlusFour.Text.Length != 4)
-                    {
-                        lblErrorMsg.Text = Globalize("ZipCodeValidation");
-                        return false;
-                    }
-                }*/
+                /* if (txtZipPlusFour.Text.Length > 0)
+                 {
+                     if (txtZipPlusFour.Text.Length != 4)
+                     {
+                         lblErrorMsg.Text = Globalize("ZipCodeValidation");
+                         return false;
+                     }
+                 }*/
                 // ---------- UNITED STATES ----------
                 if (ddlCountry.SelectedItem.ToString().ToLower() == UnitedStates)
                 {
+                    string zip = txtZipCode.Text.Trim();
+                    string zipPlus = txtZipPlusFour.Text.Trim();
+
                     bool isValid =
-                        (txtZipCode.Text.Length == 5 && string.IsNullOrEmpty(txtZipPlusFour.Text)) ||   // 5 digit
-                        (txtZipCode.Text.Length == 9 && string.IsNullOrEmpty(txtZipPlusFour.Text)) ||   // 9 digit combined
-                        (txtZipCode.Text.Length == 5 && txtZipPlusFour.Text.Length == 4);               // 5 + 4
+                        // 5 digit only
+                        (zip.Length == 5 && string.IsNullOrEmpty(zipPlus) &&
+                         Regex.IsMatch(zip, UnitedStatesRegex))
+
+                        // 9 digit combined
+                        || (zip.Length == 9 && string.IsNullOrEmpty(zipPlus) &&
+                            Regex.IsMatch(zip, UnitedStatesRegex))
+
+                        // 5 + 4 split
+                        || (zip.Length == 5 && zipPlus.Length == 4 &&
+                            Regex.IsMatch(zip + zipPlus, UnitedStatesRegex));
 
                     if (!isValid)
                     {
@@ -554,9 +567,17 @@ namespace ATI.Loyalty.WebApp
                 }
                 else if (ddlCountry.SelectedItem.ToString().ToLower() == Canada)
                 {
+                    string zip = txtZipCode.Text.Trim();
+                    string zipPlus = txtZipPlusFour.Text.Trim();
+
                     bool isValid =
-                        (txtZipCode.Text.Length == 3 && txtZipPlusFour.Text.Length == 3) ||              // 3 + 3
-                        (txtZipCode.Text.Length == 6 && string.IsNullOrEmpty(txtZipPlusFour.Text));      // 6 combined
+                        // 3 + 3 split
+                        (zip.Length == 3 && zipPlus.Length == 3 &&
+                         Regex.IsMatch((zip + zipPlus).ToUpper(), CanadaRegex))
+
+                        // 6 digit combined
+                        || (zip.Length == 6 && string.IsNullOrEmpty(zipPlus) &&
+                            Regex.IsMatch(zip.ToUpper(), CanadaRegex));
 
                     if (!isValid)
                     {

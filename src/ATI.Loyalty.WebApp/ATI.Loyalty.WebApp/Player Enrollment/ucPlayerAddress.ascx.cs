@@ -34,6 +34,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         private const string Validation_Error = "ValidationError";
         private const string UnitedStates = "united states";
         private const string Canada = "canada";
+        private const string UnitedStatesRegex = @"^(?!00000)\d{5}(\d{4})?$";
+        private const string CanadaRegex = @"^(?![DFIOQU])[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\d[ABCEGHJ-NPRSTV-Z]\d$";
 
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
@@ -504,15 +506,25 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 // 5 digit only
                 if (zip.Length == 5 && string.IsNullOrEmpty(zipPlus))
-                    return true;
+                {
+                    if (Regex.IsMatch(zip, UnitedStatesRegex))
+                        return true;
+                }
 
                 // 9 digit combined
                 if (zip.Length == 9 && string.IsNullOrEmpty(zipPlus))
-                    return true;
+                {
+                    if (Regex.IsMatch(zip, UnitedStatesRegex))
+                        return true;
+                }
 
                 // 5 + 4 split
                 if (zip.Length == 5 && zipPlus.Length == 4)
-                    return true;
+                {
+                    if (Regex.IsMatch(zip + zipPlus, UnitedStatesRegex))
+                        return true;
+                }
+
 
                 errorMsg = "Invalid Zip Code";
                 return false;
@@ -523,11 +535,17 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             {
                 // 3 + 3 split
                 if (zip.Length == 3 && zipPlus.Length == 3)
-                    return true;
+                {
+                    if (Regex.IsMatch((zip + zipPlus).ToUpper(), CanadaRegex))
+                        return true;
+                }
 
                 // 6 digit combined
                 if (zip.Length == 6 && string.IsNullOrEmpty(zipPlus))
-                    return true;
+                {
+                    if (Regex.IsMatch(zip.ToUpper(), CanadaRegex))
+                        return true;
+                }
 
                 errorMsg = "Invalid Zip Code";
                 return false;
