@@ -3149,6 +3149,11 @@ namespace ATI.Loyalty.WebApp
                                     hexvalue = EncryptionUtil.Encrypt(ssn, encryptionKey);
                                 }
 
+                                if(!_objGroupPermission.VIEWSSN & !string.IsNullOrEmpty(ExistingSSNText))
+                                {
+                                    hexvalue = EncryptionUtil.Encrypt(ExistingSSNText, StaticGlobalInfo.objConfigInfo.EncryptionKey);
+                                }
+                                
                                 PlayerIdentification playerIdentification = new PlayerIdentification();
                                 playerIdentification.PlayerId = PlayerId;
                                 playerIdentification.IdentificationTypeId = IdentificationTypeId;
