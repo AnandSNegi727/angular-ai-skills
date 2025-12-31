@@ -642,7 +642,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UCPLPlayerMerge_Transactions))
                     {
@@ -673,6 +673,11 @@ namespace OasisLoyalty.UniMergeService.DAL
             }
 
             return result;
+        }
+
+        private TransactionScope GetTransaction(int transactionTimeout)
+        {
+            return new TransactionScope(TransactionScopeOption.Required, TimeSpan.FromSeconds(transactionTimeout), TransactionScopeAsyncFlowOption.Enabled);
         }
 
         private DataTable TVPPlayerBucketSauron(DataTable dtTransactions)
@@ -785,7 +790,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PLAYERMERGE_PLAY))
                     {
