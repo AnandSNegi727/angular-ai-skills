@@ -538,7 +538,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }
 
 
-                errorMsg = "Invalid Zip Code";
+                errorMsg = $"Invalid Zip Code for {ddlCountry.SelectedItem.Text}";
                 return false;
             }
 
@@ -559,7 +559,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                         return true;
                 }
 
-                errorMsg = "Invalid Zip Code";
+                errorMsg = $"Invalid Zip Code for {ddlCountry.SelectedItem.Text}";
                 return false;
             }
 

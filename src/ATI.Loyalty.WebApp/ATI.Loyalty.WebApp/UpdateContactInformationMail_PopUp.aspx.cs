@@ -532,14 +532,6 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 if (FormValidator.IsRequired(txtZipCode, lblErrorMsg, Globalize(ZipCode)))
                     return false;
-                if (txtZipPlusFour.Text.Length > 0)
-                {
-                    if (txtZipPlusFour.Text.Length != 4)
-                    {
-                        lblErrorMsg.Text = Globalize("ZipCodeValidation");
-                        return false;
-                    }
-                }
                 if (!chkBadMail.Checked)
                 {
                     // ---------- UNITED STATES ----------
@@ -563,7 +555,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (!isValid)
                         {
-                            lblErrorMsg.Text = Globalize("ZipCodeValidation");
+                            lblErrorMsg.Text = $"{Globalize("ZipCodeValidation")} for {ddlCountry.SelectedItem.Text}";
                             return false;
                         }
                     }
@@ -583,7 +575,7 @@ namespace ATI.Loyalty.WebApp
 
                         if (!isValid)
                         {
-                            lblErrorMsg.Text = Globalize("ZipCodeValidation");
+                            lblErrorMsg.Text = $"{Globalize("ZipCodeValidation")} for {ddlCountry.SelectedItem.Text}";
                             return false;
                         }
                     }
