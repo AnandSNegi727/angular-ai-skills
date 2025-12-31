@@ -366,28 +366,40 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 {
                     if (!FormValidator.IsRequired(txtZipPostalCode, lbl, "Zip / Postal Code"))
                     {
-                        bool result = FormValidator.IsAlphaNumeric(txtZipPostalCode, lbl, "Zip / Postal Code");
-                        if (result)
-                        {
-                            sb.Append(",Zip / Postal Code");
-                            txtZipPostalCode.CssClass += $" {Validation_Error}";
-                        }
-                        else
-                        {
-                            txtZipPostalCode.CssClass =  txtZipPostalCode.CssClass.Replace(Validation_Error, "");
-                        }
+                        string country = ddlCountry.SelectedItem.ToString().ToLower();
 
-                        string zipError;
-                        if (!IsValidZipByCountry(out zipError))
+                        // ---------- UNITED STATES ----------
+                        if (country.ToLower() != UnitedStates && country.ToLower() != Canada)
                         {
-                            sb.Append("," + zipError);
-                            txtZipPostalCode.CssClass += $" {Validation_Error}";
-                            txtZipPlusFour.CssClass += $" {Validation_Error}";
+                            bool result = FormValidator.IsAlphaNumeric(txtZipPostalCode, lbl, "Zip / Postal Code");
+                            if (result)
+                            {
+                                sb.Append(",Zip / Postal Code");
+                                txtZipPostalCode.CssClass += $" {Validation_Error}";
+                            }
+                            else
+                            {
+                                txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                            }
                         }
                         else
                         {
-                            txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
-                            txtZipPlusFour.CssClass =  txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                            if (!chkBad.Checked)
+                            {
+                                string zipError;
+                                if (!IsValidZipByCountry(out zipError))
+                                {
+                                    sb.Append("," + zipError);
+                                    txtZipPostalCode.CssClass += $" {Validation_Error}";
+                                    txtZipPlusFour.CssClass += $" {Validation_Error}";
+                                }
+                                else
+                                {
+                                    txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                                    txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                                }
+
+                            }
                         }
                     }
                     else

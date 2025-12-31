@@ -532,57 +532,60 @@ namespace ATI.Loyalty.WebApp
                     return false;
                 if (FormValidator.IsRequired(txtZipCode, lblErrorMsg, Globalize(ZipCode)))
                     return false;
-                /* if (txtZipPlusFour.Text.Length > 0)
-                 {
-                     if (txtZipPlusFour.Text.Length != 4)
-                     {
-                         lblErrorMsg.Text = Globalize("ZipCodeValidation");
-                         return false;
-                     }
-                 }*/
-                // ---------- UNITED STATES ----------
-                if (ddlCountry.SelectedItem.ToString().ToLower() == UnitedStates)
+                if (txtZipPlusFour.Text.Length > 0)
                 {
-                    string zip = txtZipCode.Text.Trim();
-                    string zipPlus = txtZipPlusFour.Text.Trim();
-
-                    bool isValid =
-                        // 5 digit only
-                        (zip.Length == 5 && string.IsNullOrEmpty(zipPlus) &&
-                         Regex.IsMatch(zip, UnitedStatesRegex))
-
-                        // 9 digit combined
-                        || (zip.Length == 9 && string.IsNullOrEmpty(zipPlus) &&
-                            Regex.IsMatch(zip, UnitedStatesRegex))
-
-                        // 5 + 4 split
-                        || (zip.Length == 5 && zipPlus.Length == 4 &&
-                            Regex.IsMatch(zip + zipPlus, UnitedStatesRegex));
-
-                    if (!isValid)
+                    if (txtZipPlusFour.Text.Length != 4)
                     {
                         lblErrorMsg.Text = Globalize("ZipCodeValidation");
                         return false;
                     }
                 }
-                else if (ddlCountry.SelectedItem.ToString().ToLower() == Canada)
+                if (!chkBadMail.Checked)
                 {
-                    string zip = txtZipCode.Text.Trim();
-                    string zipPlus = txtZipPlusFour.Text.Trim();
-
-                    bool isValid =
-                        // 3 + 3 split
-                        (zip.Length == 3 && zipPlus.Length == 3 &&
-                         Regex.IsMatch((zip + zipPlus).ToUpper(), CanadaRegex))
-
-                        // 6 digit combined
-                        || (zip.Length == 6 && string.IsNullOrEmpty(zipPlus) &&
-                            Regex.IsMatch(zip.ToUpper(), CanadaRegex));
-
-                    if (!isValid)
+                    // ---------- UNITED STATES ----------
+                    if (ddlCountry.SelectedItem.ToString().ToLower() == UnitedStates)
                     {
-                        lblErrorMsg.Text = Globalize("ZipCodeValidation");
-                        return false;
+                        string zip = txtZipCode.Text.Trim();
+                        string zipPlus = txtZipPlusFour.Text.Trim();
+
+                        bool isValid =
+                            // 5 digit only
+                            (zip.Length == 5 && string.IsNullOrEmpty(zipPlus) &&
+                             Regex.IsMatch(zip, UnitedStatesRegex))
+
+                            // 9 digit combined
+                            || (zip.Length == 9 && string.IsNullOrEmpty(zipPlus) &&
+                                Regex.IsMatch(zip, UnitedStatesRegex))
+
+                            // 5 + 4 split
+                            || (zip.Length == 5 && zipPlus.Length == 4 &&
+                                Regex.IsMatch(zip + zipPlus, UnitedStatesRegex));
+
+                        if (!isValid)
+                        {
+                            lblErrorMsg.Text = Globalize("ZipCodeValidation");
+                            return false;
+                        }
+                    }
+                    else if (ddlCountry.SelectedItem.ToString().ToLower() == Canada)
+                    {
+                        string zip = txtZipCode.Text.Trim();
+                        string zipPlus = txtZipPlusFour.Text.Trim();
+
+                        bool isValid =
+                            // 3 + 3 split
+                            (zip.Length == 3 && zipPlus.Length == 3 &&
+                             Regex.IsMatch((zip + zipPlus).ToUpper(), CanadaRegex))
+
+                            // 6 digit combined
+                            || (zip.Length == 6 && string.IsNullOrEmpty(zipPlus) &&
+                                Regex.IsMatch(zip.ToUpper(), CanadaRegex));
+
+                        if (!isValid)
+                        {
+                            lblErrorMsg.Text = Globalize("ZipCodeValidation");
+                            return false;
+                        }
                     }
                 }
 
