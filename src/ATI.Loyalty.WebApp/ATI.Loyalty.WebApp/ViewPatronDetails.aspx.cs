@@ -503,12 +503,11 @@ namespace ATI.Loyalty.WebApp
 
                             _lstBlockDetails = _eventBlockManager.GetEventBlocks(playerId, Convert.ToInt64(AllocationStatus.PickedUp).ToString());
 
-                            // CASE 1: Already Picked Up and trying to pick again for same block
+                            // CASE 1: Already Picked Up and trying to pick again
                             if (_lstBlockDetails != null &&
                                 _lstBlockDetails.FirstOrDefault(x =>
                                     x.BlockAllocationID.ToString() == Session[BLOCK_ALLOCATION_ID]?.ToString() &&
-                                    statusVal == Convert.ToInt64(AllocationStatus.PickedUp)) != null &&
-                                    Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
+                                    statusVal == Convert.ToInt64(AllocationStatus.PickedUp)) != null)
                             {
                                 lblerror.Text = Resource.TICKET_PICKED_UP_ERROR;
 
@@ -573,75 +572,52 @@ namespace ATI.Loyalty.WebApp
                             List<EventBlockDetail> lstBlockDetails = _eventBlockManager.GetEventBlockDetail(Scheduleid);
                             PatronOffer patronOffer = CreatePatronOfferObj(lstBlockDetails, defaultPropertyID);
                             OfferInsertPlayer offerInsertPlayer = new OfferInsertPlayer();
-                            if (Convert.ToString(Session["EventState"]).Equals(Localize("ViewTxt"), StringComparison.InvariantCultureIgnoreCase))
+
+                            if (!statusWithOffer.Contains(hdnAllocationStatus.Value) &&
+                                (statusVal == 1 || statusVal == 2 || statusVal == 7))
                             {
-
-                                if (!statusWithOffer.Contains(hdnAllocationStatus.Value) && (statusVal == 1 || statusVal == 2 || statusVal == 7))
+                                if (patronOffer != null)
                                 {
-                                    if (patronOffer != null)
-                                    {
-                                        List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
-                                        offerInsertPlayer.PlayerId = playerId;
-                                        lPlayerIds.Add(offerInsertPlayer);
-                                        patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                                    List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
+                                    offerInsertPlayer.PlayerId = playerId;
+                                    lPlayerIds.Add(offerInsertPlayer);
 
-                                        DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
-                                        if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
-                                        {
-                                            ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
-                                        }
-                                    }
-                                }
-                                else if (statusWithOffer.Contains(hdnAllocationStatus.Value) && (statusVal == 3 || statusVal == 4 || statusVal == 8))
-                                {
-                                    List<OfferRemovePlayer> lPlayerIds = new List<OfferRemovePlayer>();
-                                    OfferRemovePlayer offerRemovePlayer = new OfferRemovePlayer();
-                                    offerRemovePlayer.PlayerId = playerId;
-                                    lPlayerIds.Add(offerRemovePlayer);
-
-                                    DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
-                                    DataTable dtGroupMasterIds = new DataTable();
-                                    dtGroupMasterIds.Columns.Add("GroupMasterID", typeof(int));
-
-                                    DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(
-                                        lstBlockDetails[0].OfferID,
-                                        dtPlayerIds,
-                                        objSessionInfo.LoginName,
-                                        defaultPropertyID,
-                                        objSessionInfo.LoginName,
-                                        "EventBlock",
-                                        Request.UserHostAddress,
-                                        Session["AuthComments"] as string,
-                                        FormDAL.longornull(Session["AuthReason"]),
-                                        (int)OverRideType.DeleteOffer,
-                                        lstBlockDetails[0].EventScheduleBlockID,
-                                        dtGroupMasterIds
-                                    );
+                                    patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                                    DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
 
                                     if (dsResult?.Tables?[0]?.Rows.Count > 0)
-                                        ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferName);
+                                        ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
                                 }
-
                             }
-                            else
+                            else if (statusWithOffer.Contains(hdnAllocationStatus.Value) &&
+                                    (statusVal == 3 || statusVal == 4 || statusVal == 8))
                             {
-                                if (statusVal == 1 || statusVal == 2 || statusVal == 7)
-                                {
-                                    if (patronOffer != null)
-                                    {
-                                        List<OfferInsertPlayer> lPlayerIds = new List<OfferInsertPlayer>();
-                                        offerInsertPlayer.PlayerId = playerId;
-                                        lPlayerIds.Add(offerInsertPlayer);
-                                        patronOffer.PlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                                List<OfferRemovePlayer> lPlayerIds = new List<OfferRemovePlayer>();
+                                OfferRemovePlayer offerRemovePlayer = new OfferRemovePlayer();
+                                offerRemovePlayer.PlayerId = playerId;
+                                lPlayerIds.Add(offerRemovePlayer);
 
-                                        DataSet dsResult = _objOffer.AssignSameOffertoMultiplePatron(patronOffer);
-                                        if (dsResult != null && dsResult.Tables != null && dsResult.Tables[0].Rows.Count > 0)
-                                        {
-                                            ErrorLogHelper.LogPlayerOfferInsertErrors(dsResult);
-                                        }
-                                    }
-                                }
+                                DataTable dtPlayerIds = ConversionHelper.ToDataTable(lPlayerIds);
+                                DataTable dtGroupMasterIds = new DataTable();
+                                dtGroupMasterIds.Columns.Add("GroupMasterID", typeof(int));
 
+                                DataSet dsResult = _objOffer.RemoveOfferFromMultiPlePlayers(
+                                    lstBlockDetails[0].OfferID,
+                                    dtPlayerIds,
+                                    objSessionInfo.LoginName,
+                                    defaultPropertyID,
+                                    objSessionInfo.LoginName,
+                                    "EventBlock",
+                                    Request.UserHostAddress,
+                                    Session["AuthComments"] as string,
+                                    FormDAL.longornull(Session["AuthReason"]),
+                                    (int)OverRideType.DeleteOffer,
+                                    lstBlockDetails[0].EventScheduleBlockID,
+                                    dtGroupMasterIds
+                                );
+
+                                if (dsResult?.Tables?[0]?.Rows.Count > 0)
+                                    ErrorLogHelper.LogPlayerOfferRemovalErrors(dsResult, lstBlockDetails[0].OfferName);
                             }
 
                             if (totalAmountToCharged > 0)
@@ -709,6 +685,31 @@ namespace ATI.Loyalty.WebApp
             }
             return true;
         }
+
+        private List<PlayerOffer> GetMapPlayerOffer(DataTable dt)
+        {
+            List<PlayerOffer> lstPlayerOffer = new List<PlayerOffer>();
+
+            if (dt != null)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    PlayerOffer playerOffer = new PlayerOffer
+                    {
+                        PlayerOfferId = Convert.ToInt64(row["playerofferid"]),
+                        OfferMasterId = Convert.ToInt64(row["OfferMasterId"]),
+                        OfferTypeId = Convert.ToInt64(row["offertypeid"]),
+                        OfferName = row["offername"].ToString(),
+                        OfferCode = row["OfferCode"].ToString(),
+                        OfferTypeName = row["offertypename"].ToString(),
+                        OfferStatus = row["Status"].ToString(),
+                    };
+
+                    lstPlayerOffer.Add(playerOffer);
+                }
+            }
+            return lstPlayerOffer;
+        }
         private PatronOffer CreatePatronOfferObj(List<EventBlockDetail> lstBlockDetails, long defaultPropertyID)
         {
             PatronOffer patronOffer = null;
@@ -716,7 +717,7 @@ namespace ATI.Loyalty.WebApp
             DataSet dsOfferDetail = _objOffer.GetOfferDetail(0, lstBlockDetails[0].OfferID, "");
             objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null && dsOfferDetail.Tables[0].Rows.Count > 0)
+            if (dsOfferDetail != null && dsOfferDetail.Tables[0] != null && dsOfferDetail.Tables[0].Rows.Count > 1)
             {
                 DataRow offer = dsOfferDetail.Tables[0].Rows[0];
                 if (SafeDataUtil.SafeBool(offer["IsPrivate"].ToString()) && !_objGroupPermission.VIEWASSIGNPLAYERPRIVATEOFFER)
