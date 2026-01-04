@@ -495,7 +495,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PLAYERMERGE_STOPCODE))
                     {
@@ -543,7 +543,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_TIERPROMOTEDEMOTE_MRG))
                     {
@@ -590,7 +590,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PLAYERMERGE_PERSONALINFO))
                     {
@@ -922,10 +922,12 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PLAYERMERGE_STATUS))
                     {
+                        dbCommand.CommandTimeout = CommandTimeout;
+
                         db.AddInParameter(dbCommand, MERGE_ACTION_ID, DbType.Int64, mergeActionID);
                         db.AddInParameter(dbCommand, MERGE_ENQUIRY_SESSION_ID, DbType.Int64, mergeInquirySessionId);
                         db.AddInParameter(dbCommand, SURVIVOR_PLAYER_ID, DbType.Int64, survivorPlayerId);
@@ -997,7 +999,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(MRG_USP_UC_PL_PLAYERMERGE_HOST))
                     {
@@ -1468,6 +1470,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             DbCommand dbCommand = db.GetStoredProcCommand(OVERRIDELOG_INSERT_PROC);
             try
             {
+                dbCommand.CommandTimeout = CommandTimeout;
                 db.AddInParameter(dbCommand, USERID, DbType.String, userId);
                 db.AddInParameter(dbCommand, APPLICATIONNAME_PARAM, DbType.String, applicationName);
                 db.AddInParameter(dbCommand, RESULT_PARAM, DbType.String, result);
@@ -1689,7 +1692,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_RUNNINGBALANCESPLAYERPROPERTYREPROCESS_INS))
                     {
@@ -1727,7 +1730,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_RUNNINGBALANCESAWARDOFFERREPROCESS_INS))
                     {
@@ -3194,7 +3197,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PLAYERMERGE_EVENTBLOCK))
                     {
@@ -3239,7 +3242,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UC_PL_PLAYERMERGE_TRANSPORTATIONMANAGEMENT))
                     {
@@ -3305,7 +3308,7 @@ namespace OasisLoyalty.UniMergeService.DAL
 
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerUnmerge_Buckets"))
                     {
@@ -3339,7 +3342,7 @@ namespace OasisLoyalty.UniMergeService.DAL
             bool result = false;
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand(USP_UCPLUNPlayerMerge_Transactions))
                     {
@@ -3411,7 +3414,7 @@ namespace OasisLoyalty.UniMergeService.DAL
 
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerUnmerge_PersonalInfo"))
                     {
@@ -3478,7 +3481,7 @@ namespace OasisLoyalty.UniMergeService.DAL
 
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerUnMerge_TierPoints"))
                     {
@@ -3510,7 +3513,7 @@ namespace OasisLoyalty.UniMergeService.DAL
 
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_Promo_UnMerge"))
                     {
@@ -3537,7 +3540,7 @@ namespace OasisLoyalty.UniMergeService.DAL
 
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_PlayerUnmerge_RatingsTrips"))
                     {
@@ -3659,7 +3662,7 @@ namespace OasisLoyalty.UniMergeService.DAL
 
             try
             {
-                using (TransactionScope scope = new TransactionScope())
+                using (TransactionScope scope = GetTransaction(CommandTimeout))
                 {
                     using (DbCommand dbCommand = db.GetStoredProcCommand("dbo.USP_UC_PL_BalanceLogAfterMergeUnmerge_Insert"))
                     {
