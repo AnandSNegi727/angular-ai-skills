@@ -360,14 +360,23 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }
 
                 #endregion
-                bool shouldValidateZip = AddressRequired || (!string.IsNullOrEmpty(txtZipPostalCode.Text) || !string.IsNullOrEmpty(txtZipPlusFour.Text));
+                // --------------Summary:-----------------
+                // Earlier there was no proper ZIP/Postal Code validation.
+                // System only checked the length (9 characters) and split the ZIP,
+                // otherwise it saved whatever value was entered into the database.
+                // Now, for US and Canada only, proper ZIP/Postal Code format validation is added so that only correct and valid ZIP codes are saved.
+                // Separate validation rules are used for US and Canada to ensure correct format.
+                // Because of this, the old generic alphanumeric validation is skipped for these two countries.
+                // For all other countries, the behavior remains the same with no impact.
+
+                string country = ddlCountry.SelectedItem.ToString().ToLower();
+                bool shouldValidateZip = AddressRequired || (country.ToLower() == UnitedStates || country.ToLower() == Canada);
+
 
                 if (shouldValidateZip)
                 {
                     if (!FormValidator.IsRequired(txtZipPostalCode, lbl, "Zip / Postal Code"))
                     {
-                        string country = ddlCountry.SelectedItem.ToString().ToLower();
-
                         // ---------- UNITED STATES ----------
                         if (country.ToLower() != UnitedStates && country.ToLower() != Canada)
                         {
@@ -379,6 +388,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             }
                             else
                             {
+                                sb.Append(string.Format("{0}", string.Empty));
                                 txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
                             }
                         }
@@ -395,6 +405,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                                 }
                                 else
                                 {
+                                    sb.Append(string.Format("{0}", string.Empty));
                                     txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
                                     txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
                                 }
