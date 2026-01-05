@@ -28,7 +28,7 @@
         .modal-dialog {
             max-width: 800px !important;
         }
-        
+
         #divUpdateStatus .modal-dialog {
             max-width: 500px !important;
         }
@@ -36,10 +36,9 @@
         .gridUnhide{
             visibility:inherit !important;            
         }
-           .chk-disabled {
+        .chk-disabled {
             pointer-events: none;
-                filter: grayscale(100%)
-
+            filter: grayscale(100%)
         }
     </style>
     <script type="text/javascript">
@@ -277,7 +276,11 @@
 
         function HideModelPopUp(divId) {
             parent.hideModalPopup(divId);
-        }     
+        }
+
+        function dvProgressShow() {
+            document.getElementById('dvProgress').style.display = "block";
+        }
 
 
     </script>
@@ -693,7 +696,7 @@
                             <div class="row">
                                 <div class="form-group col-6 col-md-6">
                                     <span>Import Players (format : csv)</span>
-                                     <asp:FileUpload runat="server" ID="fuAddAccessList" CssClass="form-control form-control-sm"/>
+                                    <asp:FileUpload runat="server" ID="fuAddAccessList" CssClass="form-control form-control-sm"/>
                                 </div>
                                 <div class="form-group col-3 col-md-3">
                                     <asp:RadioButtonList runat="server" ID="radBtnAccessType" RepeatDirection="Vertical">
@@ -702,7 +705,7 @@
                                     </asp:RadioButtonList>
                                 </div>
                                 <div class="form-group col-1 col-md-1 mt-3 pt-1">
-                                    <asp:Button ID="imgBtnAccessListSave" runat="server" Text="<%$Resources:btnSaveTxt %>" CssClass="btn btn-sm btn-success" OnClick="imgBtnAccessListSave_OnClick" />
+                                    <asp:Button ID="imgBtnAccessListSave" runat="server" OnClientClick="dvProgressShow();" Text="<%$Resources:btnSaveTxt %>" CssClass="btn btn-sm btn-success" OnClick="imgBtnAccessListSave_OnClick" />
                                 </div>
                                 <div class="form-group col-1 col-md-1 mt-3 pt-1">
                                     <asp:Button ID="imgbtnClearList" runat="server" Text="Clear" ToolTip="Clear Player's List" CssClass="btn btn-sm btn-danger" OnClientClick="AlertModalPopup('CLEAR LIST');" />
@@ -803,6 +806,10 @@
                     </Triggers>
                 </asp:UpdatePanel>
             </div>
+        </div>
+
+        <div id="dvProgress" class="card" style="left: 45%; text-align: center; position: fixed; z-index: 1; top: 35%; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); transition: 0.3s; border-radius: 5px; display:none;">
+            <div class="spinner-border text-info"></div>
         </div>
     </div>
 
@@ -1094,6 +1101,6 @@
             setInterval(function () { Close(); }, 5000);
         }
 
-      
+
     </script>
 </asp:Content>

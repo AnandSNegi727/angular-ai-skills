@@ -1394,7 +1394,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                LoggingManager.WriteInfo("imgBtnAccessListSave_OnClick() Method Start");
+                LoggingManager.WriteInfo("BulkUploadPlayerToInvitationList:Method execution started");
                 bool _Archived = false, success = false, error = false;
                 ConcurrentDictionary<string, BlockAllocation> objDictionary = null;
 
@@ -1428,6 +1428,7 @@ namespace ATI.Loyalty.WebApp
                     PlayerManager objPM = new PlayerManager();
                     string createdByUser = _objGetSessionInfo.LoginName;
                     bool isBlackList = radBtnAccessType.SelectedValue != ONE;
+                    _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                     #region Populating a dictionary concurrently
 
                     Parallel.ForEach(universalIds, line =>
@@ -1441,7 +1442,7 @@ namespace ATI.Loyalty.WebApp
                             if (PlayerCounts == 0)
                             {
                                 PlayerValid validResult = _objManager.IsPlayerValid(PlayerID, universalId);
-                                PlayerRestriction playerRestriction = PlayerRestriction(PlayerID, PropertyId, Restrictions.IssueEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+                                PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(PropertyId, PlayerID, Restrictions.IssueEventBlockManagementReservations, DateTime.Now, _objGroupPermission.DAPOVERRIDE);                                
                                 bool _TempPlayer = objPM.IsTempPlayer(PlayerID);
                                 if (validResult.Archived)
                                 {
@@ -1514,7 +1515,7 @@ namespace ATI.Loyalty.WebApp
                     lblListMessage.Text = $"{UNSUPPORTED_FILE_TYPE}, only CSV is supported";
                 }
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
-                LoggingManager.WriteInfo("imgBtnAccessListSave_OnClick() Method End");
+                LoggingManager.WriteInfo("BulkUploadPlayerToInvitationList:Method execution completed");
             }
             catch (Exception ex)
             {
@@ -1710,16 +1711,16 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                LoggingManager.WriteInfo("BindGrid() Method Start");
+                LoggingManager.WriteInfo("Starting execution of BindGrid Method");
                 lblError.Text = string.Empty;
                 List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
                 lst = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]), searchtext);   
                 
                 Session["EventScheduleWaitList"] = null;
                 grdPatronGrid.DataSource = Session["EventScheduleWaitList"] = lst;
-                grdPatronGrid.DataBind();                
+                grdPatronGrid.DataBind();
 
-                LoggingManager.WriteInfo("BindGrid() Method End");
+                LoggingManager.WriteInfo("BindGrid Method execution completed");
             }
             catch (Exception ex)
             {

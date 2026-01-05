@@ -21,7 +21,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            LoggingManager.WriteInfo("EVTEventScheduleSummary Page_Load Method Start");
+            LoggingManager.WriteInfo("EVTEventScheduleSummary Page_Load Method initiated");
             if (Session["GROUPPERMISSIONS"] != null)
             {
                 groupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
@@ -39,7 +39,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 BindGrid(ConcatenateCheckBoxItems());
 
             }
-            LoggingManager.WriteInfo("EVTEventScheduleSummary Page_Load Method end");
+            LoggingManager.WriteInfo("EVTEventScheduleSummary Page_Load Method excution completed");
         }
         protected void CommonPopup_Cancel(object sender, EventArgs e)
         {
