@@ -467,7 +467,7 @@
     <value>Zip Code</value>
   </data>
   <data name="ZipCodeValidation" xml:space="preserve">
-    <value>Zip code +4 must be 4 digits</value>
+    <value>Invalid Zip Code</value>
   </data>
   <data name="Print" xml:space="preserve">
     <value>Print</value>

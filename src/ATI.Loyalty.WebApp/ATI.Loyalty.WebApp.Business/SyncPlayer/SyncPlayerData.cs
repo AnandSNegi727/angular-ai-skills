@@ -466,7 +466,7 @@ namespace BUSINESS.SyncPlayer
                             if (country != null)
                                 objPatronProfile.countryId = country.CountryCode;
 
-                            objPatronProfile.postCodeId = SafeDataUtil.SafeString(address.ZipCode.Trim());
+                            objPatronProfile.postCodeId = SafeDataUtil.SafeString(address.ZipCode?.Trim()) + SafeDataUtil.SafeString(address.ZipPlusFour?.Trim());
 
                             var state = playerBLL.GetPlayerStateWithCountryID(address.StateCodeID ?? 0);
                             if (state != null)
