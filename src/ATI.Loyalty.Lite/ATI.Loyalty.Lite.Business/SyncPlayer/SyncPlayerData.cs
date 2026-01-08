@@ -315,7 +315,7 @@ namespace BUSINESS.SyncPlayer
 
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, userId, universalPlayerId, true, (playerPin.First().PINActive.HasValue) ? playerPin.First().PINActive.Value : true);
+                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, userId, universalPlayerId, true, (playerPin.First().LastLockedDateTime.HasValue && playerPin.First().LastLockedDateTime.Value > DateTime.MinValue) ? false : true);
                         }
                     }
                 }
