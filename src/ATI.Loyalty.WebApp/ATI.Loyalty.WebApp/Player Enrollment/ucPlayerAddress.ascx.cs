@@ -370,10 +370,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 // For all other countries, the behavior remains the same with no impact.
 
                 string country = ddlCountry.SelectedItem.ToString().ToLower();
-                bool shouldValidateZip = AddressRequired || (country.ToLower() == UnitedStates || country.ToLower() == Canada);
-
-
-                if (shouldValidateZip)
+                if (AddressRequired)
                 {
                     if (!FormValidator.IsRequired(txtZipPostalCode, lbl, "Zip / Postal Code"))
                     {
@@ -417,6 +414,41 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     {
                         sb.Append(",Zip / Postal Code");
                         txtZipPostalCode.CssClass += $" {Validation_Error}";
+                    }
+                }
+                else
+                {
+                    if(country.ToLower() == UnitedStates || country.ToLower() == Canada)
+                    {
+                        if(string.IsNullOrEmpty(txtZipPostalCode.Text) && !string.IsNullOrEmpty(txtZipPlusFour.Text))
+                        {
+                            sb.Append("," + $"Invalid Zip Code for {ddlCountry.SelectedItem.Text}");
+                            txtZipPostalCode.CssClass += $" {Validation_Error}";
+                            txtZipPlusFour.CssClass += $" {Validation_Error}";
+                        }
+                        else if (!string.IsNullOrEmpty(txtZipPostalCode.Text))
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                            txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                            if (!chkBad.Checked)
+                            {
+                                string zipError;
+                                if (!IsValidZipByCountry(out zipError))
+                                {
+                                    sb.Append("," + zipError);
+                                    txtZipPostalCode.CssClass += $" {Validation_Error}";
+                                    txtZipPlusFour.CssClass += $" {Validation_Error}";
+                                }
+                                else
+                                {
+                                    sb.Append(string.Format("{0}", string.Empty));
+                                    txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                                    txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                                }
+
+                            }
+                        }
                     }
                 }
 
