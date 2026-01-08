@@ -23,6 +23,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
 using System.Globalization;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -39,6 +40,7 @@ namespace ATI.Loyalty.WebApp
         private const string DefaultDropDownItem = "- Select -";
         private const string Date_Format = "MM/dd/yyyy";
         private static readonly string[] formats = { "MM/dd/yyyy", "M/d/yyyy" };
+        private const string PlayerInfo = "PlayerInfo";
         private List<SeedingTypes> ListSeedingTypes
         {
             get => (ViewState["SeedingTypes"] != null)
@@ -835,6 +837,12 @@ namespace ATI.Loyalty.WebApp
                 else
                 {
                     lblMessage.Text = isUpdate ? Localize("ErrMsgExpRuleUpdateSuccess") : Localize("ErrMsgExpRuleSaveSuccess");
+                    if(isUpdate && Session["TierPointsBucketViewId"] != null && expirationRule.BucketViewId == Convert.ToInt16(Session["TierPointsBucketViewId"]))
+                    {
+                        Dictionary<string, bool> keys = new Dictionary<string, bool>();
+                        keys.Add("BucketTransaction.BalanceExpirationRule." + expirationRule.BalanceExpirationRuleId.ToString(), expirationRule.IsActive);
+                        InvalidateCache(keys);
+                    }
                     lblMessage.ForeColor = System.Drawing.Color.Green;
                     SearchExpirationRule();
                     if (expirationRule.BalanceExpirationRuleId != -1 && lstExpirationRule.Items.FindByValue(expirationRule.BalanceExpirationRuleId.ToString()) != null)
@@ -1018,6 +1026,27 @@ namespace ATI.Loyalty.WebApp
                     pnlTab3.Visible = true;
                     btnBcktSdng.AddCssClass("active");
                     break;
+            }
+        }
+        private void InvalidateCache(Dictionary<string, bool> objDictionary)
+        {
+            List<string> cacheKeys = new List<string>();
+            foreach (var key in objDictionary.Keys)
+            {
+                cacheKeys.Add(key.Trim());
+            }
+
+            if (cacheKeys != null && cacheKeys.Count > 0)
+            {
+                try
+                {
+                    ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PlayerInfo);
+                }
+                catch (Exception ex)
+                {
+                    LoggingManager.WriteError(ex);
+                }
+
             }
         }
         #endregion
