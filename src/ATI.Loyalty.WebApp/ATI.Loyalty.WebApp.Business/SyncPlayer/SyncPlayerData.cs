@@ -151,7 +151,7 @@ namespace BUSINESS.SyncPlayer
                         var playerPin = db.usp_UC_PL_PlayerPIN_GetAll(null, PlayerId);
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, (playerPin.First().PINActive.HasValue) ? playerPin.First().PINActive.Value : true);
+                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, (playerPin.First().LastLockedDateTime.HasValue && playerPin.First().LastLockedDateTime.Value > DateTime.MinValue) ? false : true);
                         }
                     }
                 }
