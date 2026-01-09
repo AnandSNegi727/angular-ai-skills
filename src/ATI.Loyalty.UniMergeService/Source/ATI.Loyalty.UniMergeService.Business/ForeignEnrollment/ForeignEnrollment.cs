@@ -437,7 +437,7 @@ namespace ATI.Loyalty.UniMergeService.Business.Foreign_Enrollment
             cardCreateUpdateObj.GamingDateTime = DateTime.Now;
             cardCreateUpdateObj.IsPinCreate = true;
             cardCreateUpdateObj.Pin = pin.PlayerPIN;
-            cardCreateUpdateObj.PinActive = (pin.PINActive.HasValue) ? pin.PINActive.Value : true;
+            cardCreateUpdateObj.PinActive = (pin.LastLockedDateTime.HasValue && pin.LastLockedDateTime.Value > DateTime.MinValue) ? false : true;
             cardCreateUpdateObj.PlayerID = PlayerId;
             cardCreateUpdateObj.PlayerMod = playerModValue;
             cardCreateUpdateObj.PropertyID = sourcePropertyId;
