@@ -2241,26 +2241,26 @@ namespace ATI.Loyalty.Test.Lite.Service
         {
             // Arrange
             DataSet dsResults = new DataSet();
-            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>())).Returns(dsResults);
+            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<List<int>>())).Returns(dsResults);
             _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
 
             // Act
-            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, 1, new List<int>() { 1, 2 }, true);
+            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, new List<int>() { 1, 2 });
 
             // Assert
             Assert.AreEqual(dsResults, response);
-            _dataAccessLayer.Verify(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>()), Times.Once);
+            _dataAccessLayer.Verify(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<List<int>>()), Times.Once);
         }
 
         [TestMethod]
         public void Test_GetPlayerEarnedTodayBalance_ExceptionThrown_ErrorInResult()
         {
             // Arrange
-            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<List<int>>())).Throws(new InvalidCastException());
             _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
 
             // Act
-            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, 1, new List<int>() { 1, 2 }, true);
+            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, new List<int>() { 1, 2 });
 
             // Assert
             _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);

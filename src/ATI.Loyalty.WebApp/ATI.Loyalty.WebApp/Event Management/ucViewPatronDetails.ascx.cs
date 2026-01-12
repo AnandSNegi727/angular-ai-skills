@@ -146,6 +146,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
             if (allocationStatus.Equals("Picked Up", StringComparison.InvariantCultureIgnoreCase))
             {
                 txtUniversalid.Enabled = false;
+                btnDelete.Enabled = false;
             }
             txtUniversalid.Text = objlist.UniversalPlayerID;
             txtPlayerName.Text = objlist.PlayerName;

@@ -383,10 +383,20 @@ namespace ATI.Loyalty.WebApp
             ddlInHouse.Items.Insert(2, new ListItem("No", "No"));
 
             DataSet ds = EnrollmentDAL.GetStateCodeList(null);
-            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+
+            if (ds?.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
             {
-                UIUtility.BindDropDown(ddlstate, ds.Tables[0], "StateCodeDesc", "StateCode", "Select State");
+                DataView dv = ds.Tables[0].DefaultView;
+                dv.Sort = "StateCodeDesc ASC";
+
+                UIUtility.BindDropDown(
+                    ddlstate,
+                    dv.ToTable(),
+                    "StateCodeDesc",
+                    "StateCode",
+                    "Select State");
             }
+
         }
 
         /// <summary>

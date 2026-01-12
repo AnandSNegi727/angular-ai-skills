@@ -54,6 +54,9 @@
         .table td, .table th {
             padding: .35rem !important;
         }
+        .select2-container {
+            width: 117.469px !important;
+        }
     </style>
 </head>
 
@@ -352,9 +355,10 @@
         </div>
 
         <asp:HiddenField ID="hidDateFormat" runat="server" />
-        <asp:HiddenField ID="hdnAllocationStatus" runat="server" />
+        <asp:HiddenField ID="hdnAllocationStatus" runat="server" ClientIDMode="Static" />
         <asp:HiddenField ID="hdnTranId" runat="server" />
         <asp:HiddenField ID="HiddenField1" runat="server" />
+
     </form>
 
  <!-- Bootstrap 4 -->

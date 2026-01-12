@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -32,6 +32,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         private const Int64 USA = 253;
         private const string Validation_Error = "ValidationError";
+        private const string UnitedStates = "united states";
+        private const string Canada = "canada";
+        private const string UnitedStatesRegex = @"^(?!00000)\d{5}(\d{4})?$";
+        private const string CanadaRegex = @"^(?![DFIOQU])[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\d[ABCEGHJ-NPRSTV-Z]\d$";
 
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
@@ -356,27 +360,95 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }
 
                 #endregion
+                // --------------Summary:-----------------
+                // Earlier there was no proper ZIP/Postal Code validation.
+                // System only checked the length (9 characters) and split the ZIP,
+                // otherwise it saved whatever value was entered into the database.
+                // Now, for US and Canada only, proper ZIP/Postal Code format validation is added so that only correct and valid ZIP codes are saved.
+                // Separate validation rules are used for US and Canada to ensure correct format.
+                // Because of this, the old generic alphanumeric validation is skipped for these two countries.
+                // For all other countries, the behavior remains the same with no impact.
 
-                if (AddressRequired == true)
+                string country = ddlCountry.SelectedItem.ToString().ToLower();
+                if (AddressRequired)
                 {
-                    if ((!FormValidator.IsRequired(txtZipPostalCode, lbl, "Zip / Postal Code")))
+                    if (!FormValidator.IsRequired(txtZipPostalCode, lbl, "Zip / Postal Code"))
                     {
-                        bool result = FormValidator.IsAlphaNumeric(txtZipPostalCode, lbl, "Zip / Postal Code");
-                        if (result)
+                        // ---------- UNITED STATES ----------
+                        if (country.ToLower() != UnitedStates && country.ToLower() != Canada)
                         {
-                            sb.Append(",Zip / Postal Code");
-                            txtZipPostalCode.CssClass += $" {Validation_Error}";
+                            bool result = FormValidator.IsAlphaNumeric(txtZipPostalCode, lbl, "Zip / Postal Code");
+                            if (result)
+                            {
+                                sb.Append(",Zip / Postal Code");
+                                txtZipPostalCode.CssClass += $" {Validation_Error}";
+                            }
+                            else
+                            {
+                                sb.Append(string.Format("{0}", string.Empty));
+                                txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                            }
                         }
                         else
                         {
-                            sb.Append(string.Format("{0}", string.Empty));
-                            txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                            if (!chkBad.Checked)
+                            {
+                                string zipError;
+                                if (!IsValidZipByCountry(out zipError))
+                                {
+                                    sb.Append("," + zipError);
+                                    txtZipPostalCode.CssClass += $" {Validation_Error}";
+                                    txtZipPlusFour.CssClass += $" {Validation_Error}";
+                                }
+                                else
+                                {
+                                    sb.Append(string.Format("{0}", string.Empty));
+                                    txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                                    txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                                }
+
+                            }
                         }
                     }
                     else
                     {
                         sb.Append(",Zip / Postal Code");
                         txtZipPostalCode.CssClass += $" {Validation_Error}";
+                    }
+                }
+                else
+                {
+                    if(country.ToLower() == UnitedStates || country.ToLower() == Canada)
+                    {
+                        if(string.IsNullOrEmpty(txtZipPostalCode.Text) && !string.IsNullOrEmpty(txtZipPlusFour.Text))
+                        {
+                            sb.Append("," + $"Invalid Zip Code for {ddlCountry.SelectedItem.Text}");
+                            txtZipPostalCode.CssClass += $" {Validation_Error}";
+                            txtZipPlusFour.CssClass += $" {Validation_Error}";
+                        }
+                        else if (!string.IsNullOrEmpty(txtZipPostalCode.Text))
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                            txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                            if (!chkBad.Checked)
+                            {
+                                string zipError;
+                                if (!IsValidZipByCountry(out zipError))
+                                {
+                                    sb.Append("," + zipError);
+                                    txtZipPostalCode.CssClass += $" {Validation_Error}";
+                                    txtZipPlusFour.CssClass += $" {Validation_Error}";
+                                }
+                                else
+                                {
+                                    sb.Append(string.Format("{0}", string.Empty));
+                                    txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                                    txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                                }
+
+                            }
+                        }
                     }
                 }
 
@@ -476,6 +548,68 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             return (_out.Length > 1 ? _out : string.Empty);
         }
+        private bool IsValidZipByCountry(out string errorMsg)
+        {
+            errorMsg = string.Empty;
+
+            string zip = txtZipPostalCode.Text.Trim();
+            string zipPlus = txtZipPlusFour.Text.Trim();
+            string country = ddlCountry.SelectedItem.ToString().ToLower();
+
+            // ---------- UNITED STATES ----------
+            if (country.ToLower() == UnitedStates)
+            {
+                // 5 digit only
+                if (zip.Length == 5 && string.IsNullOrEmpty(zipPlus))
+                {
+                    if (Regex.IsMatch(zip, UnitedStatesRegex))
+                        return true;
+                }
+
+                // 9 digit combined
+                if (zip.Length == 9 && string.IsNullOrEmpty(zipPlus))
+                {
+                    if (Regex.IsMatch(zip, UnitedStatesRegex))
+                        return true;
+                }
+
+                // 5 + 4 split
+                if (zip.Length == 5 && zipPlus.Length == 4)
+                {
+                    if (Regex.IsMatch(zip + zipPlus, UnitedStatesRegex))
+                        return true;
+                }
+
+
+                errorMsg = $"Invalid Zip Code for {ddlCountry.SelectedItem.Text}";
+                return false;
+            }
+
+            // ---------- CANADA ----------
+            if (country.ToLower() == Canada)
+            {
+                // 3 + 3 split
+                if (zip.Length == 3 && zipPlus.Length == 3)
+                {
+                    if (Regex.IsMatch((zip + zipPlus).ToUpper(), CanadaRegex))
+                        return true;
+                }
+
+                // 6 digit combined
+                if (zip.Length == 6 && string.IsNullOrEmpty(zipPlus))
+                {
+                    if (Regex.IsMatch(zip.ToUpper(), CanadaRegex))
+                        return true;
+                }
+
+                errorMsg = $"Invalid Zip Code for {ddlCountry.SelectedItem.Text}";
+                return false;
+            }
+
+            // No rule → valid
+            return true;
+        }
+
 
         private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
         {

@@ -15,6 +15,7 @@ using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -139,7 +140,7 @@ namespace ATI.Loyalty.WebApp
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
                     }
                 }
-                    
+
             }
             else
             {
@@ -182,7 +183,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnView_Click(object sender, EventArgs e)
         {
             PlayerRestriction playerRestriction = PlayerRestriction(_playerId, _propertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
-            if (!playerRestriction.IsRestricted && !_deceased && !_tempPlayer && !_IsMergeVictim && !archived)
+            if (!(playerRestriction.IsRestricted && playerRestriction.ExclusionPlan.ExclusionPlanName.IsIn("DAP", "Self-Exclusion")) && !_deceased && !_tempPlayer && !_IsMergeVictim && !archived)
             {
                 if (eventBlockGrid.Behaviors.Selection.SelectedRows.Count > 0)
                 {
@@ -201,7 +202,7 @@ namespace ATI.Loyalty.WebApp
                 }
             }
             else
-            {                
+            {
                 ShowInactivePlayerModal(playerRestriction, _IsMergeVictim, _deceased || _tempPlayer, archived, GlobalConstants.EVENT_BLOCK_HEADER);
             }
         }
