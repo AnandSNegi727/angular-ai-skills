@@ -1431,7 +1431,14 @@ namespace ATI.Loyalty.WebApp
                     _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
                     #region Populating a dictionary concurrently
 
-                    Parallel.ForEach(universalIds, line =>
+
+                    var options = new ParallelOptions
+                    {
+                        MaxDegreeOfParallelism = 4, // Limit concurrency                        
+                    };
+
+
+                    Parallel.ForEach(universalIds, options, line =>
                     {
                         string universalId = line.Trim();
                         long PlayerID = _dal.GetPlayerID(universalId);
