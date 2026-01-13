@@ -157,11 +157,14 @@ namespace BUSINESS.DAL
                         {
                             objSqlCon.Open();
                         }
+                        LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion started.");
                         saved = InsertEventInvitationsExecute(eventInvitations, objSqlCon, sqlTransaction);
+                        LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion ended.");
                     }
                     catch (Exception ex)
-                    {
+                    {                        
                         _logger.InsertLog("EventPlayerInvitationDAL", "InsertEventInvitations", ex);
+                        LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion ended with error", ex.ToString());
                     }
                     finally
                     {
@@ -173,11 +176,14 @@ namespace BUSINESS.DAL
             {
                 try
                 {
+                    LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion started.");
                     saved = InsertEventInvitationsExecute(eventInvitations, sqlConnectionObj, sqlTransaction);
+                    LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion ended.");
                 }
                 catch (Exception ex)
-                {
+                {                    
                     _logger.InsertLog("EventPlayerInvitationDAL", "InsertEventInvitations", ex);
+                    LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion ended with error",ex.ToString());
                 }
             }
 
@@ -191,6 +197,7 @@ namespace BUSINESS.DAL
             {
                 bulkCopy.BatchSize = eventInvitations.Count;
                 bulkCopy.DestinationTableName = "[EVT].[UC_PL_BlockAllocation]";
+                bulkCopy.BulkCopyTimeout = 300;
 
                 var table = new DataTable();
                 var props =
