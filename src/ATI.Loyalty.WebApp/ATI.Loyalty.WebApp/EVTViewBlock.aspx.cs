@@ -1397,6 +1397,7 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteInfo("BulkUploadPlayerToInvitationList:Method execution started");
                 bool _Archived = false, success = false, error = false;
                 ConcurrentDictionary<string, BlockAllocation> objDictionary = null;
+                int timeout = 300;
 
                 if (InvitedPlayers != null)
                 {
@@ -1449,7 +1450,7 @@ namespace ATI.Loyalty.WebApp
                             if (PlayerCounts == 0)
                             {
                                 PlayerValid validResult = _objManager.IsPlayerValid(PlayerID, universalId);
-                                PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(PropertyId, PlayerID, Restrictions.IssueEventBlockManagementReservations, DateTime.Now, _objGroupPermission.DAPOVERRIDE);                                
+                                PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(PropertyId, PlayerID, Restrictions.IssueEventBlockManagementReservations, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
                                 bool _TempPlayer = objPM.IsTempPlayer(PlayerID);
                                 if (validResult.Archived)
                                 {
@@ -1483,7 +1484,12 @@ namespace ATI.Loyalty.WebApp
 
                     if (universalIdWithBlockAllocation.Any())
                     {
-                        bool saved = _dal.InsertEventInvitations(universalIdWithBlockAllocation);
+                        if (ConfigurationManager.AppSettings["BulkConnectionTimeout"] != null)
+                        {
+                            int.TryParse(ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString(), out timeout);
+                        }
+
+                        bool saved = _dal.InsertEventInvitations(universalIdWithBlockAllocation, timeout: timeout);
                         if (!saved)
                         {
                             lblListMessage.Text = NOT_SAVED;
@@ -1721,8 +1727,8 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteInfo("Starting execution of BindGrid Method");
                 lblError.Text = string.Empty;
                 List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
-                lst = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]), searchtext);   
-                
+                lst = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]), searchtext);
+
                 Session["EventScheduleWaitList"] = null;
                 grdPatronGrid.DataSource = Session["EventScheduleWaitList"] = lst;
                 grdPatronGrid.DataBind();

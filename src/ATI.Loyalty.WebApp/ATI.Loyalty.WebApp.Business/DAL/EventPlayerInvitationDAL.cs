@@ -143,7 +143,7 @@ namespace BUSINESS.DAL
         /// <param name="sqlConnectionObj"></param>
         /// <param name="sqlTransaction"></param>
         /// <returns></returns>
-        public bool InsertEventInvitations(Dictionary<string, BlockAllocation> eventInvitations, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null)
+        public bool InsertEventInvitations(Dictionary<string, BlockAllocation> eventInvitations, SqlConnection sqlConnectionObj = null, SqlTransaction sqlTransaction = null,int timeout=300)
         {
             bool saved = false;
             string strConnectionString = WebConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
@@ -158,7 +158,7 @@ namespace BUSINESS.DAL
                             objSqlCon.Open();
                         }
                         LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion started.");
-                        saved = InsertEventInvitationsExecute(eventInvitations, objSqlCon, sqlTransaction);
+                        saved = InsertEventInvitationsExecute(eventInvitations, objSqlCon, sqlTransaction, timeout);
                         LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion ended.");
                     }
                     catch (Exception ex)
@@ -177,7 +177,7 @@ namespace BUSINESS.DAL
                 try
                 {
                     LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion started.");
-                    saved = InsertEventInvitationsExecute(eventInvitations, sqlConnectionObj, sqlTransaction);
+                    saved = InsertEventInvitationsExecute(eventInvitations, sqlConnectionObj, sqlTransaction, timeout);
                     LoggingManager.WriteInfo("BCP (UC_PL_BlockAllocation) insertion ended.");
                 }
                 catch (Exception ex)
@@ -190,14 +190,14 @@ namespace BUSINESS.DAL
             return saved;
         }
 
-        private bool InsertEventInvitationsExecute(Dictionary<string, BlockAllocation> eventInvitations, SqlConnection connection, SqlTransaction transaction)
+        private bool InsertEventInvitationsExecute(Dictionary<string, BlockAllocation> eventInvitations, SqlConnection connection, SqlTransaction transaction, int timeout = 300)
         {
             bool saved;
             using (var bulkCopy = new SqlBulkCopy(connection, SqlBulkCopyOptions.FireTriggers, transaction))
             {
                 bulkCopy.BatchSize = eventInvitations.Count;
                 bulkCopy.DestinationTableName = "[EVT].[UC_PL_BlockAllocation]";
-                bulkCopy.BulkCopyTimeout = 300;
+                bulkCopy.BulkCopyTimeout = timeout;
 
                 var table = new DataTable();
                 var props =
