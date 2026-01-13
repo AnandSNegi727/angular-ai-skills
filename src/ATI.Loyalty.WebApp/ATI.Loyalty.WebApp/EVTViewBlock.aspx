@@ -278,8 +278,9 @@
             parent.hideModalPopup(divId);
         }
 
-        function dvProgressShow() {
-            document.getElementById('dvProgress').style.display = "block";
+        function dvProgressShow() {            
+            document.getElementById("overlay").style.display = "block";
+
         }
 
 
@@ -808,9 +809,32 @@
             </div>
         </div>
 
-        <div id="dvProgress" class="card" style="left: 45%; text-align: center; position: fixed; z-index: 1; top: 35%; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); transition: 0.3s; border-radius: 5px; display:none;">
-            <div class="spinner-border text-info"></div>
-        </div>
+
+
+        <!-- Fullscreen overlay -->
+<div id="overlay" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* semi-transparent black */
+    z-index: 9999; /* above everything */
+    display: none; /* hidden by default */
+    text-align: center;
+">
+    <!-- Centered loader card -->
+    <div id="dvProgress" class="card" style="
+        display:inline-block;
+        margin-top:15%;
+        padding:20px;
+        background:#fff;
+        border-radius:5px;
+        box-shadow:0 4px 8px rgba(0,0,0,0.2);
+    ">
+        <div class="spinner-border text-info"></div>        
+    </div>
+</div>
     </div>
 
     <%-- Add/Remove Groups popup --%>
