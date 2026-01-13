@@ -1397,7 +1397,7 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteInfo("BulkUploadPlayerToInvitationList:Method execution started");
                 bool _Archived = false, success = false, error = false;
                 ConcurrentDictionary<string, BlockAllocation> objDictionary = null;
-                int timeout = 300;
+                int defaultTimeout = 300;
 
                 if (InvitedPlayers != null)
                 {
@@ -1486,10 +1486,10 @@ namespace ATI.Loyalty.WebApp
                     {
                         if (ConfigurationManager.AppSettings["BulkConnectionTimeout"] != null)
                         {
-                            int.TryParse(ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString(), out timeout);
+                            int.TryParse(ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString(), out defaultTimeout);
                         }
 
-                        bool saved = _dal.InsertEventInvitations(universalIdWithBlockAllocation, timeout: timeout);
+                        bool saved = _dal.InsertEventInvitations(universalIdWithBlockAllocation, timeout: defaultTimeout);
                         if (!saved)
                         {
                             lblListMessage.Text = NOT_SAVED;
