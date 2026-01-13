@@ -385,6 +385,6 @@
     <value>Select Groups</value>
   </data>
   <data name="EventBlockButtonsDisabledToolTipMessage" xml:space="preserve">
-    <value>Action restricted due to inactive block status.</value>
+    <value>Action restricted due to expired block status.</value>
   </data>
 </root>

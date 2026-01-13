@@ -821,7 +821,7 @@ namespace ATI.Loyalty.WebApp
                         objEventBlock.NotifyAvailableCount = Convert.ToInt32(txtNotifyAvailableCount.Text);
 
                     objEventBlock.CreatedBy = _objGetSessionInfo.LoginName;
-                    objEventBlock.Active = string.Equals(drpStatus.SelectedValue, "1") ? true : false;
+                    objEventBlock.Active = true;
                     objEventBlock.OfferID = OfferSearchId;
                     if (!string.IsNullOrEmpty(txtBlockOverage.Text))
                     {
@@ -1792,7 +1792,7 @@ namespace ATI.Loyalty.WebApp
 
                     txtBlockName.Text = lstBlockDetails[0].BlockName;
                     txtBlockCode.Text = lstBlockDetails[0].BlockCode;
-                    drpStatus.SelectedValue = lstBlockDetails[0].Active ? "1" : "0";
+                    drpStatus.SelectedValue = Convert.ToString(lstBlockDetails[0].Active);
                     txtBlockCount.Text = Convert.ToString(lstBlockDetails[0].BlockCount);
                     txtBlockOverage.Text = Convert.ToString(lstBlockDetails[0].BlockOverage);
                     drpBlockOverage.SelectedValue = Convert.ToString(lstBlockDetails[0].BlockOverageType);
@@ -1885,7 +1885,9 @@ namespace ATI.Loyalty.WebApp
 
         private void SetUpdateButtonsVisibility(List<EventBlockDetail> lstBlockDetails)
         {
-            if (lstBlockDetails.FirstOrDefault().Active)
+            var currentDateTimeOnEventProperty= WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["PropertyIdBasedOnEvent"]));
+
+            if (lstBlockDetails.FirstOrDefault()?.ScheduleEndTime >= currentDateTimeOnEventProperty)
             {
                 btnAddImport.Enabled = btnUpdateStatus.Enabled = btnClear.Enabled = true;
                 btnAddImport.ToolTip = btnUpdateStatus.ToolTip = btnClear.ToolTip = string.Empty;
