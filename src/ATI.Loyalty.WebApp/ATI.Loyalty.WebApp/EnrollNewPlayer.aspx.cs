@@ -5612,6 +5612,10 @@ namespace ATI.Loyalty.WebApp
 
         public void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add, string typeId, string identificationId)
         {
+            if(!DuplicateCriterias.IsIdentification)
+            {
+                typeId = string.Empty;
+            }
             EnrollmentManager objEnrollmentManager = new EnrollmentManager();
             Session["IsDupeCheckDone"] = true;
             Session["FirstNameInput"] = firstName;
