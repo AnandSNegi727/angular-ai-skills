@@ -270,10 +270,11 @@ namespace WebApp.UnitTest.Manager
         public void AssignExclusionToPatron_Success()
         {
             //Arrange
-            _exclusionDal.Setup(fake => fake.AssignExclusionToPatron(It.IsAny<ExclusionPlan>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>(), It.IsAny<bool>())).Returns(1);
+            //long output;
+            _exclusionDal.Setup(fake => fake.AssignExclusionToPatron(It.IsAny<ExclusionPlan>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<DateTime?>(), It.IsAny<bool>())).Returns((1,""));
 
             //Act
-            long output = _manager.AssignExclusionToPatron(new ExclusionPlan() { ExclusionPlanId = IDENTITY_ONE, ExclusionPlanName = EXCLUSION_PLAN_NAME }, IDENTITY_ONE, DateTime.Now, DateTime.Now, false);
+            (long output,string propName) = _manager.AssignExclusionToPatron(new ExclusionPlan() { ExclusionPlanId = IDENTITY_ONE, ExclusionPlanName = EXCLUSION_PLAN_NAME }, IDENTITY_ONE, DateTime.Now, DateTime.Now, false);
 
             //Assert
             Assert.AreEqual(IDENTITY_ONE, output);

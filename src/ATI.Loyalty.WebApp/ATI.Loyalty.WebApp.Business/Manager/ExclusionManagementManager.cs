@@ -116,7 +116,7 @@ namespace BUSINESS.Manager
         /// <param name="endDate">The end date.</param>
         /// <param name="isEdit">if set to <c>true</c> [is edit].</param>
         /// <returns></returns>
-        public long AssignExclusionToPatron(ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate, bool isEdit)
+        public (long,string) AssignExclusionToPatron(ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate, bool isEdit)
         {
             return _exclusionDal.AssignExclusionToPatron(exclusionPlan, patronId, startDate, endDate, isEdit);
         }
