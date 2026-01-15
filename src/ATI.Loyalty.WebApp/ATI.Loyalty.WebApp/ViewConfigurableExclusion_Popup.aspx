@@ -97,7 +97,7 @@
             <div class="col-12 col-md-12 col-sm-12">
                 <asp:UpdatePanel runat="server" ID="upExclusionGrid" UpdateMode="Conditional">
                     <ContentTemplate>
-                        <div id="dvContent" class="card-body" style="overflow-y:auto;">
+                        <div id="dvContent" class="card-body" style="overflow-y:auto;height:500px;">
                             <div class="row form-group" style="height: 480px">
                                 <div class="col-12 col-md-12" style="height: 440px">
                                     <asp:GridView runat="server" ID="configuredExclusionGrid" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
@@ -266,7 +266,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-12 text-right"  style="position:fixed; padding-right:20px;padding-top:4px;">                            
+                            <div class="col-12 text-right"  style="position:fixed; padding-right:30px;margin-top:3px;">                            
                                 <asp:Button ID="btnAddExclusion" runat="server" Text="<%$Resources:AddExclusion %>" CssClass="btn btn-sm btn-info" OnClick="btnAddExclusion_Click" />
                             </div>
                         </div>
