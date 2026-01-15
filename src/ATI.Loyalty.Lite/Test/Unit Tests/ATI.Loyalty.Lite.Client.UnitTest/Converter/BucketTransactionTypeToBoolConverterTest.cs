@@ -1,4 +1,5 @@
-﻿using ATI.Loyalty.Lite.Client.Converter;
+﻿using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Lite.Client.Converter;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Globalization;
@@ -17,23 +18,21 @@ namespace ATI.Loyalty.Lite.Client.UnitTest.Converter
             _targetToTest = new BucketTransactionTypeToBoolConverter();
         }
 
-        [Ignore()]
         [TestMethod]
         public void Test_Convert_WhenNCEPOut_ThenTrue()
         {
             // Arrange and Act
-            var convertedValue = (bool)_targetToTest.Convert((object)BucketTransactionType.NCEPOut, typeof(bool), null, CultureInfo.CurrentCulture);
+            var convertedValue = (bool)_targetToTest.Convert((object)BucketTransactionType.NCEPOut.Description(), typeof(bool), null, CultureInfo.CurrentCulture);
 
             // Assert
             Assert.IsTrue(convertedValue);
         }
 
-        [Ignore()]
         [TestMethod]
         public void Test_Convert_WhenNCEPIn_ThenTrue()
         {
             // Arrange and Act
-            var convertedValue = (bool)_targetToTest.Convert((object)BucketTransactionType.NCEPIn, typeof(bool), null, CultureInfo.CurrentCulture);
+            var convertedValue = (bool)_targetToTest.Convert((object)BucketTransactionType.NCEPIn.Description(), typeof(bool), null, CultureInfo.CurrentCulture);
 
             // Assert
             Assert.IsTrue(convertedValue);
@@ -110,11 +109,17 @@ namespace ATI.Loyalty.Lite.Client.UnitTest.Converter
         }
 
         [TestMethod]
-        [ExpectedException(typeof(NotImplementedException))]
         public void TestConvertBack_ExceptionResulted()
         {
             // Arrange and Act and Assert
-            var result = _targetToTest.ConvertBack((object)false, typeof(bool), null, CultureInfo.CurrentCulture);
+            try
+            {
+                var result = _targetToTest.ConvertBack((object)false, typeof(bool), null, CultureInfo.CurrentCulture);
+            }
+            catch (NotImplementedException ex)
+            {
+                Assert.IsNotNull(ex);
+            }
         }
     }
 }

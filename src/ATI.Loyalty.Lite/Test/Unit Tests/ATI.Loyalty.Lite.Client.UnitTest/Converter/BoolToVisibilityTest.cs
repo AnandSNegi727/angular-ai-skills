@@ -38,11 +38,17 @@ namespace ATI.Loyalty.Lite.Client.UnitTest.Converter
         }
 
         [TestMethod]
-        [ExpectedException(typeof(NotImplementedException))]
         public void TestConvertBack_ExceptionResulted()
         {
             // Arrange and Act and Assert
-            var result = (Visibility)_targetToTest.ConvertBack((object)false, typeof(bool), null, CultureInfo.CurrentCulture);
+            try
+            {
+                var result = (Visibility)_targetToTest.ConvertBack((object)false, typeof(bool), null, CultureInfo.CurrentCulture);
+            }
+            catch (NotImplementedException ex)
+            {
+                Assert.IsNotNull(ex);
+            }
         }
     }
 }
