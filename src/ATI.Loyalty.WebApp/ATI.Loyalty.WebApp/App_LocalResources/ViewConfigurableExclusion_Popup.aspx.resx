@@ -229,6 +229,6 @@
     <value>Transaction Date</value>
   </data>
 	<data name="ErrorProperties" xml:space="preserve">
-    <value>Operation was not performed because the player currently has an exclusion in transit for properties {0}.</value>
+    <value>Operation could not be performed because the player currently has an exclusion in transit for properties {0}.</value>
   </data>
 </root>

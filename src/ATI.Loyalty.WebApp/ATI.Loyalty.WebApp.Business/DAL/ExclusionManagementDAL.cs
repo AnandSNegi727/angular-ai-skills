@@ -391,7 +391,7 @@ namespace BUSINESS.DAL
             string outputProperty = string.Empty;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(XCCnnString);
-            var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCode_Mrg_sh");
+            var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCode_Mrg");
 
             db.AddInParameter(dbCommand, "PlayerId", DbType.Int64, patronId);
             db.AddInParameter(dbCommand, "StatusCodeId", DbType.Int64, exclusionPlan.ExclusionPlanId);
