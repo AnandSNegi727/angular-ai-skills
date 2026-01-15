@@ -2794,7 +2794,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.IsNotNull(result);
         }
-
+        [TestMethod]
         public void GetPlayerGroupParticipationFlags_Success()
         {
             //Arrange
