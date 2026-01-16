@@ -1053,7 +1053,7 @@ namespace BUSINESS.SyncPlayer
             result.s2sBody.playerInfo.transApproved = "";
             result.s2sBody.playerInfo.modifyPlayerPin.playerId = obj.UnivPlayerID.Trim();
             result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinNumber = SafeDataUtil.SafeString(obj.Pin);
-            result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinActive = true;
+            result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinActive = obj.PinActive;
             #endregion
 
             return result;
