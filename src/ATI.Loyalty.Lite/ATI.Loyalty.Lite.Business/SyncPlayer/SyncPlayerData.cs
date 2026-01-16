@@ -315,7 +315,7 @@ namespace BUSINESS.SyncPlayer
 
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, userId, universalPlayerId, true);
+                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, userId, universalPlayerId, true, (playerPin.First().LastLockedDateTime.HasValue && playerPin.First().LastLockedDateTime.Value > DateTime.MinValue) ? false : true);
                         }
                     }
                 }
@@ -946,7 +946,7 @@ namespace BUSINESS.SyncPlayer
         /// or
         /// Push Engine Player Mod config not found. PlayerID:  " + UniversalPlayerId
         /// </exception>
-        public void SyncPlayerPin(string pin, long sourcePropertyId, long userId, string universalPlayerId, bool isForeignEnrollment = false)
+        public void SyncPlayerPin(string pin, long sourcePropertyId, long userId, string universalPlayerId, bool isForeignEnrollment = false, bool isPinActive = true)
         {
             long messageId = 0;
 
@@ -983,7 +983,7 @@ namespace BUSINESS.SyncPlayer
             cardCreateUpdateObj.GamingDateTime = DateTime.Now;
             cardCreateUpdateObj.IsPinCreate = true;
             cardCreateUpdateObj.Pin = pin;
-            cardCreateUpdateObj.PinActive = true;
+            cardCreateUpdateObj.PinActive = (isForeignEnrollment) ? isPinActive : true;
             cardCreateUpdateObj.PlayerID = PlayerId;
             cardCreateUpdateObj.PlayerMod = playerModValue;
             cardCreateUpdateObj.PropertyID = sourcePropertyId;
@@ -1167,7 +1167,7 @@ namespace BUSINESS.SyncPlayer
             result.s2sBody.playerInfo.transApproved = "";
             result.s2sBody.playerInfo.modifyPlayerPin.playerId = obj.UnivPlayerID.Trim();
             result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinNumber = SafeDataUtil.SafeString(obj.Pin);
-            result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinActive = true;
+            result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinActive = obj.PinActive;
             #endregion
 
             return result;
