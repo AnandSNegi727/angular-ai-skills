@@ -97,12 +97,12 @@
             <div class="col-12 col-md-12 col-sm-12">
                 <asp:UpdatePanel runat="server" ID="upExclusionGrid" UpdateMode="Conditional">
                     <ContentTemplate>
-                        <div id="dvContent" class="card-body" style="overflow-y:auto;height:500px;">
+                        <div id="dvContent" class="card-body" style="overflow-y:auto; overflow-x:hidden;height:500px;">
                             <div class="row form-group" style="height: 480px">
                                 <div class="col-12 col-md-12" style="height: 440px">
                                     <asp:GridView runat="server" ID="configuredExclusionGrid" AllowSorting="true" ShowHeaderWhenEmpty="true" AutoGenerateColumns="False"
                                         PageSize="6" PagerSettings-Visible="True" PagerSettings-Mode="Numeric"
-                                        DataKeyNames="ExclusionPlanId" Height="100px" Width="100%" GridLines="None" CssClass="table table-head-fixed text-nowrap"
+                                        DataKeyNames="ExclusionPlanId" Height="100px" Width="100%" GridLines="None" CssClass="table text-nowrap"
                                         Font-Bold="False" HeaderStyle-Height="10%" PagerStyle-CssClass="pagination-ys" AllowPaging="True"
                                         OnPageIndexChanging="ConfiguredExclusionGrid_PageIndexChanging">
                                         <EmptyDataTemplate>
