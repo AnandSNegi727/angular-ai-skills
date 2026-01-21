@@ -2854,5 +2854,59 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.IsFalse(result);
         }
+
+        #region getStates Test Cases
+
+        /// <summary>
+        /// Test getStates returns valid list when countryCodeId is provided
+        /// </summary>
+        [TestMethod]
+        public void GetStates_WithCountryCodeId_ReturnsStatesList()
+        {
+            //Arrange - can't mock static methods, so only doing basic assertions
+            //Act
+            var result = _sideCarService.getStates(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        #endregion
+
+        #region getReasonAdjust Test Cases
+
+        /// <summary>
+        /// Test getReasonAdjust returns valid list
+        /// </summary>
+        [TestMethod]
+        public void GetReasonAdjust_ReturnsReasonCodeList()
+        {
+            //Arrange - can't mock static methods, so only doing basic assertions
+            //Act
+            var result = _sideCarService.getReasonAdjust();
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        #endregion
+
+        #region getMessages Test Cases
+
+        /// <summary>
+        /// Test getMessages returns valid list
+        /// </summary>
+        [TestMethod]
+        public void GetMessages_ReturnsAppMessagesList()
+        {
+            //Arrange - can't mock static methods, so only doing basic assertions
+            //Act
+            var result = _sideCarService.getMessages();
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        #endregion
     }
 }
