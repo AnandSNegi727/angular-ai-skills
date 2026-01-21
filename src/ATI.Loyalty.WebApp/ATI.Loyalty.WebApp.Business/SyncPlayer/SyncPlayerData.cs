@@ -151,7 +151,7 @@ namespace BUSINESS.SyncPlayer
                         var playerPin = db.usp_UC_PL_PlayerPIN_GetAll(null, PlayerId);
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, !(playerPin[0].LastLockedDateTime.HasValue && playerPin[0].LastLockedDateTime.Value > DateTime.MinValue));
+                            SyncPlayerPin(playerPin[0].PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, !(playerPin[0].LastLockedDateTime.HasValue && playerPin[0].LastLockedDateTime.Value > DateTime.MinValue));
                         }
                     }
                 }
@@ -264,7 +264,7 @@ namespace BUSINESS.SyncPlayer
 
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, !(playerPin[0].LastLockedDateTime.HasValue && playerPin[0].LastLockedDateTime.Value > DateTime.MinValue));
+                            SyncPlayerPin(playerPin[0].PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, !(playerPin[0].LastLockedDateTime.HasValue && playerPin[0].LastLockedDateTime.Value > DateTime.MinValue));
                         }
 
                     }
