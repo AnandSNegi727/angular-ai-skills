@@ -151,7 +151,7 @@ namespace BUSINESS.SyncPlayer
                         var playerPin = db.usp_UC_PL_PlayerPIN_GetAll(null, PlayerId);
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, (playerPin.First().LastLockedDateTime.HasValue && playerPin.First().LastLockedDateTime.Value > DateTime.MinValue) ? false : true);
+                            SyncPlayerPin(playerPin[0].PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, !(playerPin[0].LastLockedDateTime.HasValue && playerPin[0].LastLockedDateTime.Value > DateTime.MinValue));
                         }
                     }
                 }
@@ -264,7 +264,7 @@ namespace BUSINESS.SyncPlayer
 
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, (playerPin.First().LastLockedDateTime.HasValue && playerPin.First().LastLockedDateTime.Value > DateTime.MinValue) ? false : true);
+                            SyncPlayerPin(playerPin[0].PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, !(playerPin[0].LastLockedDateTime.HasValue && playerPin[0].LastLockedDateTime.Value > DateTime.MinValue));
                         }
 
                     }
@@ -887,7 +887,7 @@ namespace BUSINESS.SyncPlayer
             cardCreateUpdateObj.GamingDateTime = DateTime.Now;
             cardCreateUpdateObj.IsPinCreate = true;
             cardCreateUpdateObj.Pin = pin;
-            cardCreateUpdateObj.PinActive = (isForeignEnrollment) ? isPinActive : true;
+            cardCreateUpdateObj.PinActive = !isForeignEnrollment || isPinActive;
             cardCreateUpdateObj.PlayerID = PlayerId;
             cardCreateUpdateObj.PlayerMod = playerModValue;
             cardCreateUpdateObj.PropertyID = sourcePropertyId;
