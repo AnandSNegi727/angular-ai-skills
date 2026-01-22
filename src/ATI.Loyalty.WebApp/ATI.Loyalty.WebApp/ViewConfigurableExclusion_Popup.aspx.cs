@@ -68,6 +68,28 @@ namespace ATI.Loyalty.WebApp
         IExclusionManager _exclusionManager;
         #endregion
 
+        #region Parameter Classes
+        /// <summary>
+        /// Parameters for UpdateExclusionPlan method
+        /// </summary>
+        private class UpdateExclusionPlanParams
+        {
+            public long? ExclusionPlanId { get; set; }
+            public long? PropertyId { get; set; }
+            public long PatronId { get; set; }
+            public DateTime StartDate { get; set; }
+            public DateTime? EndDate { get; set; }
+            public DBAction DbAction { get; set; }
+            public bool Active { get; set; }
+            public string LoggedInUser { get; set; }
+            public string Authorizer { get; set; }
+            public bool IsEdit { get; set; }
+            public string PlanNameIds { get; set; }
+            public string Comment { get; set; }
+            public short? PlanNameId { get; set; }
+        }
+        #endregion
+
         #region Page Methods
         /// <summary>
         /// Handles the Load event of the Page control.
@@ -686,7 +708,23 @@ namespace ATI.Loyalty.WebApp
             string properyName = string.Empty;
             if (Session[IS_EDIT] != null)
                 bool.TryParse(Session[IS_EDIT].ToString(), out IsEdit);
-            (output, properyName) = this.UpdateExclusionPlan(exclusionPlanId, propertyId, patronId, startDate, endDate, DBAction.INSERT, true, _sessionInfo.LoginName, _sessionInfo.LoginName, IsEdit, planNameIds, comment, planNameId);
+            var updateParams = new UpdateExclusionPlanParams
+            {
+                ExclusionPlanId = exclusionPlanId,
+                PropertyId = propertyId,
+                PatronId = patronId,
+                StartDate = startDate,
+                EndDate = endDate,
+                DbAction = DBAction.INSERT,
+                Active = true,
+                LoggedInUser = _sessionInfo.LoginName,
+                Authorizer = _sessionInfo.LoginName,
+                IsEdit = IsEdit,
+                PlanNameIds = planNameIds,
+                Comment = comment,
+                PlanNameId = planNameId
+            };
+            (output, properyName) = this.UpdateExclusionPlan(updateParams);
             Session[IS_EDIT] = false;
             if ((ErrorCodes)output == ErrorCodes.Error && !string.IsNullOrWhiteSpace(properyName))
             {
@@ -817,25 +855,24 @@ namespace ATI.Loyalty.WebApp
         /// <param name="comment">The comment.</param>
         /// <param name="planNameId">The plan name identifier.</param>
         /// <returns></returns>
-        private (long, string) UpdateExclusionPlan(long? exclusionPlanId, long? propertyId, long patronId, DateTime startDate, DateTime? endDate, DBAction dbAction,
-                                         bool active, string loggedInUser, string authorizer, bool isEdit, string planNameIds, string comment, short? planNameId)
+        private (long, string) UpdateExclusionPlan(UpdateExclusionPlanParams updateParams)
         {
             ExclusionPlan plan = new ExclusionPlan()
             {
-                ExclusionPlanId = exclusionPlanId,
-                CreatedBy = loggedInUser,
-                UpdatedBy = loggedInUser,
-                Active = active,
-                CreatedPropertyID = propertyId,
+                ExclusionPlanId = updateParams.ExclusionPlanId,
+                CreatedBy = updateParams.LoggedInUser,
+                UpdatedBy = updateParams.LoggedInUser,
+                Active = updateParams.Active,
+                CreatedPropertyID = updateParams.PropertyId,
                 Source = GlobalConstants.WebApp,
-                Authorizer = authorizer,
-                Operation = ((char)dbAction).ToString(),
-                ExclusionPlanNameIds = planNameIds,
-                Comment = comment,
-                ExclusionPlanNameId = planNameId
+                Authorizer = updateParams.Authorizer,
+                Operation = ((char)updateParams.DbAction).ToString(),
+                ExclusionPlanNameIds = updateParams.PlanNameIds,
+                Comment = updateParams.Comment,
+                ExclusionPlanNameId = updateParams.PlanNameId
             };
             _manager = new ExclusionManagementManager();
-            return _manager.AssignExclusionToPatron(plan, patronId, startDate, endDate, isEdit);
+            return _manager.AssignExclusionToPatron(plan, updateParams.PatronId, updateParams.StartDate, updateParams.EndDate, updateParams.IsEdit);
         }
 
         /// <summary>
@@ -860,8 +897,23 @@ namespace ATI.Loyalty.WebApp
                         var expiryDate = DateTime.Now.Date;
                         long output; string propertyName = string.Empty;
 
-                        (output, propertyName) = this.UpdateExclusionPlan(exclusionPlanid, propertyId, patronId, DateTime.Now, expiryDate, DBAction.DELETE, false, _sessionInfo.LoginName, authorizer, false,
-                                                               planNameId.ToString(), isOverrideLog ? Convert.ToString(Session[GlobalConstants.AUTH_COMMENT]) : "", planNameId);
+                        var updateParams = new UpdateExclusionPlanParams
+                        {
+                            ExclusionPlanId = exclusionPlanid,
+                            PropertyId = propertyId,
+                            PatronId = patronId,
+                            StartDate = DateTime.Now,
+                            EndDate = expiryDate,
+                            DbAction = DBAction.DELETE,
+                            Active = false,
+                            LoggedInUser = _sessionInfo.LoginName,
+                            Authorizer = authorizer,
+                            IsEdit = false,
+                            PlanNameIds = planNameId.ToString(),
+                            Comment = isOverrideLog ? Convert.ToString(Session[GlobalConstants.AUTH_COMMENT]) : "",
+                            PlanNameId = planNameId
+                        };
+                        (output, propertyName) = this.UpdateExclusionPlan(updateParams);
                         if (output > Convert.ToInt64(ErrorCodes.Warning))
                         {
                             if (Session["str_UniversalPlayerID"] != null && propertyId.HasValue)
