@@ -687,7 +687,7 @@ namespace ATI.Loyalty.WebApp
             string properyName = string.Empty;
             if (Session[IS_EDIT] != null)
                 bool.TryParse(Session[IS_EDIT].ToString(), out IsEdit);
-            var updateParams = new ExclusionPlanUpdateRequest
+            var exclusionPlanUpdateRequest = new ExclusionPlanUpdateRequest
             {
                 ExclusionPlanId = exclusionPlanId,
                 PropertyId = propertyId,
@@ -703,7 +703,7 @@ namespace ATI.Loyalty.WebApp
                 Comment = comment,
                 PlanNameId = planNameId
             };
-            (output, properyName) = this.UpdateExclusionPlan(updateParams);
+            (output, properyName) = this.UpdateExclusionPlan(exclusionPlanUpdateRequest);
             Session[IS_EDIT] = false;
             if ((ErrorCodes)output == ErrorCodes.Error && !string.IsNullOrWhiteSpace(properyName))
             {
@@ -834,24 +834,24 @@ namespace ATI.Loyalty.WebApp
         /// <param name="comment">The comment.</param>
         /// <param name="planNameId">The plan name identifier.</param>
         /// <returns></returns>
-        private (long, string) UpdateExclusionPlan(ExclusionPlanUpdateRequest updateParams)
+        private (long, string) UpdateExclusionPlan(ExclusionPlanUpdateRequest Request)
         {
             ExclusionPlan plan = new ExclusionPlan()
             {
-                ExclusionPlanId = updateParams.ExclusionPlanId,
-                CreatedBy = updateParams.LoggedInUser,
-                UpdatedBy = updateParams.LoggedInUser,
-                Active = updateParams.Active,
-                CreatedPropertyID = updateParams.PropertyId,
+                ExclusionPlanId = Request.ExclusionPlanId,
+                CreatedBy = Request.LoggedInUser,
+                UpdatedBy = Request.LoggedInUser,
+                Active = Request.Active,
+                CreatedPropertyID = Request.PropertyId,
                 Source = GlobalConstants.WebApp,
-                Authorizer = updateParams.Authorizer,
-                Operation = ((char)updateParams.DbAction).ToString(),
-                ExclusionPlanNameIds = updateParams.PlanNameIds,
-                Comment = updateParams.Comment,
-                ExclusionPlanNameId = updateParams.PlanNameId
+                Authorizer = Request.Authorizer,
+                Operation = ((char)Request.DbAction).ToString(),
+                ExclusionPlanNameIds = Request.PlanNameIds,
+                Comment = Request.Comment,
+                ExclusionPlanNameId = Request.PlanNameId
             };
             _manager = new ExclusionManagementManager();
-            return _manager.AssignExclusionToPatron(plan, updateParams.PatronId, updateParams.StartDate, updateParams.EndDate, updateParams.IsEdit);
+            return _manager.AssignExclusionToPatron(plan, Request.PatronId, Request.StartDate, Request.EndDate, Request.IsEdit);
         }
 
         /// <summary>
@@ -876,7 +876,7 @@ namespace ATI.Loyalty.WebApp
                         var expiryDate = DateTime.Now.Date;
                         long output; string propertyName = string.Empty;
 
-                        var updateParams = new ExclusionPlanUpdateRequest
+                        var exclusionPlanUpdateRequest = new ExclusionPlanUpdateRequest
                         {
                             ExclusionPlanId = exclusionPlanid,
                             PropertyId = propertyId,
@@ -892,7 +892,7 @@ namespace ATI.Loyalty.WebApp
                             Comment = isOverrideLog ? Convert.ToString(Session[GlobalConstants.AUTH_COMMENT]) : "",
                             PlanNameId = planNameId
                         };
-                        (output, propertyName) = this.UpdateExclusionPlan(updateParams);
+                        (output, propertyName) = this.UpdateExclusionPlan(exclusionPlanUpdateRequest);
                         if (output > Convert.ToInt64(ErrorCodes.Warning))
                         {
                             if (Session["str_UniversalPlayerID"] != null && propertyId.HasValue)
