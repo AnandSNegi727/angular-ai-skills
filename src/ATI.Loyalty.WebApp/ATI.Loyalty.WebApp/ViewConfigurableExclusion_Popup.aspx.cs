@@ -708,7 +708,7 @@ namespace ATI.Loyalty.WebApp
             if ((ErrorCodes)output == ErrorCodes.Error && !string.IsNullOrWhiteSpace(properyName))
             {
                 //Error Encountered
-                ExclusionError(ModalType.Warning, string.Format(Localize("ErrorProperties"), properyName), true);
+                ExclusionError(ModalType.Warning, string.Format(Localize("ErrorProperties"), properyName), isModalError);
             }
             else if ((ErrorCodes)output == ErrorCodes.Error)
             {
