@@ -621,7 +621,7 @@
                                                     </div>
 
                                                     <div class="col col-md">
-                                                        <span>Occurances</span>
+                                                        <span>Occurrences</span>
                                                         <asp:TextBox ID="txtScheduleIntervalOccurrences" TextMode="SingleLine" CssClass="form-control form-control-sm numeric"
                                                             MaxLength="7" runat="server"></asp:TextBox>
                                                     </div>

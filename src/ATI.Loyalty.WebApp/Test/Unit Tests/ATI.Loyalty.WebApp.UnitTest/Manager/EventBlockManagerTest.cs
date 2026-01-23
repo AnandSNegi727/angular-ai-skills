@@ -263,10 +263,10 @@ namespace WebApp.UnitTest.Manager
         public void GetEventBlocksPlayerListSearch_Success()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerListSearch(It.IsAny<long>(), It.IsAny<string>())).Returns(new List<EventScheduleWaitList>() { new EventScheduleWaitList() { PlayerID = ONE } });
+            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerListSearch(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Returns(new List<EventScheduleWaitList>() { new EventScheduleWaitList() { PlayerID = ONE } });
 
             //Act
-            var actual = _eventBlockManager.GetEventBlocksPlayerListSearch(ONE);
+            var actual = _eventBlockManager.GetEventBlocksPlayerListSearch(ONE,ONE);
 
             //Assert
             Assert.IsNotNull(actual);
@@ -280,13 +280,13 @@ namespace WebApp.UnitTest.Manager
         public void GetEventBlocksPlayerListSearch_Error()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerListSearch(It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception(SQL_EXCEPTION));
+            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerListSearch(It.IsAny<long>(), It.IsAny<long>(),, It.IsAny<string>())).Throws(new Exception(SQL_EXCEPTION));
 
             List<EventScheduleWaitList> actual = null;
             try
             {
                 //Act
-                actual = _eventBlockManager.GetEventBlocksPlayerListSearch(ONE);
+                actual = _eventBlockManager.GetEventBlocksPlayerListSearch(ONE,ONE);
             }
             catch (Exception ex)
             {
