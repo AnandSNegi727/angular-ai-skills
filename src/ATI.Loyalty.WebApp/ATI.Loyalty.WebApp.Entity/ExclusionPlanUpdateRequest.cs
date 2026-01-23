@@ -7,7 +7,7 @@ using static ATI.Loyalty.Common.Shared.CoreCommonEnums;
 
 namespace ATI.Loyalty.WebApp.Entity
 {
-    public class UpdateExclusionPlanParams
+    public class ExclusionPlanUpdateRequest
     {
         public long? ExclusionPlanId { get; set; }
         public long? PropertyId { get; set; }

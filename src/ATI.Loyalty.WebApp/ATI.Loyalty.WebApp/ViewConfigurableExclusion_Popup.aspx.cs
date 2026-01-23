@@ -687,7 +687,7 @@ namespace ATI.Loyalty.WebApp
             string properyName = string.Empty;
             if (Session[IS_EDIT] != null)
                 bool.TryParse(Session[IS_EDIT].ToString(), out IsEdit);
-            var updateParams = new UpdateExclusionPlanParams
+            var updateParams = new ExclusionPlanUpdateRequest
             {
                 ExclusionPlanId = exclusionPlanId,
                 PropertyId = propertyId,
@@ -834,7 +834,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="comment">The comment.</param>
         /// <param name="planNameId">The plan name identifier.</param>
         /// <returns></returns>
-        private (long, string) UpdateExclusionPlan(UpdateExclusionPlanParams updateParams)
+        private (long, string) UpdateExclusionPlan(ExclusionPlanUpdateRequest updateParams)
         {
             ExclusionPlan plan = new ExclusionPlan()
             {
@@ -876,7 +876,7 @@ namespace ATI.Loyalty.WebApp
                         var expiryDate = DateTime.Now.Date;
                         long output; string propertyName = string.Empty;
 
-                        var updateParams = new UpdateExclusionPlanParams
+                        var updateParams = new ExclusionPlanUpdateRequest
                         {
                             ExclusionPlanId = exclusionPlanid,
                             PropertyId = propertyId,
