@@ -570,6 +570,7 @@
     <Compile Include="TripViewsEntities.cs" />
     <Compile Include="TypeInfo.cs" />
     <Compile Include="UC_PL_RatingSlotGameException.cs" />
+    <Compile Include="UpdateExclusionPlanParams.cs" />
     <Compile Include="UploadAssignmentEntity.cs" />
     <Compile Include="ProgressBarDetails.cs" />
     <Compile Include="UploadDetail.cs" />
