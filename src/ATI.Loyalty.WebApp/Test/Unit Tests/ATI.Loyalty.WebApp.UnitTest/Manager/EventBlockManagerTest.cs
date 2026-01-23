@@ -280,7 +280,7 @@ namespace WebApp.UnitTest.Manager
         public void GetEventBlocksPlayerListSearch_Error()
         {
             //Arrange
-            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerListSearch(It.IsAny<long>(), It.IsAny<long>(),, It.IsAny<string>())).Throws(new Exception(SQL_EXCEPTION));
+            _eventBlockDal.Setup(x => x.GetEventBlocksPlayerListSearch(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<string>())).Throws(new Exception(SQL_EXCEPTION));
 
             List<EventScheduleWaitList> actual = null;
             try
