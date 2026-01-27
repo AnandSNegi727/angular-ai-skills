@@ -375,6 +375,7 @@
     <Compile Include="Manager\OverflowEarningsManagerTest.cs" />
     <Compile Include="Manager\PeriodicAwardsManagerTest.cs" />
     <Compile Include="Manager\PlayerManagerTest.cs" />
+    <Compile Include="Manager\PointMultiplierManagerTest.cs" />
     <Compile Include="Manager\PropertyGroupManagerTest.cs" />
     <Compile Include="Manager\PropertyPlayManagerTest.cs" />
     <Compile Include="Manager\SoftwareVersionManagerTest.cs" />
