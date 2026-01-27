@@ -186,7 +186,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetTripTypeById_When_Valid_Data()
         {
             //Arrange
-            var expected = new List<TripType> { new TripType { TripTypeId = 1, Name = "Test Trip Type" } };
+            var expected = new List<TripType> { new TripType { TripTypeID = 1, TripTypeName = "Test Trip Type" } };
             _tripDal.Setup(temp => temp.GetTripTypeById(It.IsAny<long>())).Returns(expected);
 
             //Act
@@ -204,7 +204,7 @@ namespace WebApp.UnitTest.Manager
         public void Execute_GetTripPropertyGroupById_When_Valid_Data()
         {
             //Arrange
-            var expected = new List<TripPropertyGroup> { new TripPropertyGroup { TripPropertyGroupId = 1 } };
+            var expected = new List<TripPropertyGroup> { new TripPropertyGroup { TripPropertyGroupID = 1 } };
             _tripDal.Setup(temp => temp.GetTripPropertyGroupById(It.IsAny<long>())).Returns(expected);
 
             //Act
