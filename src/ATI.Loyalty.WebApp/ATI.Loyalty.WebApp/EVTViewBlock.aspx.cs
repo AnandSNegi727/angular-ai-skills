@@ -421,7 +421,16 @@ namespace ATI.Loyalty.WebApp
                                     if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased", "DAP", "Self-Exclusion"))  // these values are same as they are in DB
                                     {
                                         inactivePlayer = true;
-                                        break;
+                                        if (playerStatus.IsIn("DAP","Self-Exclusion"))
+                                        {
+                                            PlayerRestriction playerRestriction = PlayerRestriction(Convert.ToInt64(playerID), PropertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+                                            if (!playerRestriction.IsRestricted)
+                                            {
+                                                inactivePlayer = false;
+                                            }
+                                        }
+                                        if (inactivePlayer)
+                                            break;
                                     }
 
                                     lstplayerIDs.Add(playerID);
@@ -1210,6 +1219,12 @@ namespace ATI.Loyalty.WebApp
             {
                 message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerStatus);
                 inactivePlayer = true;
+                               
+                    PlayerRestriction playerRestriction = PlayerRestriction(Convert.ToInt64(commandArgs[0]), PropertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+                    if (!playerRestriction.IsRestricted)
+                        inactivePlayer = false;
+                
+
             }
             if (inactivePlayer)
             {
@@ -1750,7 +1765,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblError.Text = string.Empty;
                 List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
-                lst = _eventBlockManager.GetEventBlocksPlayerListSearch(eventScheduleBlockID, searchtext);
+                lst = _eventBlockManager.GetEventBlocksPlayerListSearch(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]),searchtext);
 
                 grdPatronGrid.ClearDataSource();
                 grdPatronGrid.DataSource = lst;
