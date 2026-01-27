@@ -406,6 +406,19 @@ namespace WebApp.UnitTest.Manager
             Assert.AreEqual(0, ds.Tables.Count);
         }
 
+        [TestMethod]
+        public void Execute_When_getConfigurationPropertyWithCasinoCode_Returns_ValidDataSet()
+        {
+            //Arrange
+            _configurationPropertyDAL.Setup(fake => fake.getConfigurationPropertyWithCasinoCode(It.IsAny<string>(),It.IsAny<bool>())).Returns(new DataSet { });
+            //Act
+            DataSet ds = null;
+            ds = _configurationPropertyManager.getConfigurationPropertyWithCasinoCode("PS",true);
+            //Assert
+            Assert.IsNotNull(ds);
+            Assert.AreEqual(0, ds.Tables.Count);
+        }
+
 
         [TestMethod]
         public void Execute_When_GetTimeZones_Returns_Empty_Dataset()
