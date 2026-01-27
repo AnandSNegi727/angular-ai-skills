@@ -596,6 +596,23 @@ namespace WebApp.UnitTest.Manager
                 Assert.AreEqual("System.Exception", ex.GetType().ToString());
             }
         }
+
+        /// <summary>
+        /// Executes the create update discount criteria when valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_CreateUpdateDiscountCriteria_When_Valid_Data()
+        {
+            //Arrange
+            _discountManagerDAL.Setup(x => x.CreateUpdateDiscountCriteria(It.IsAny<DiscountCriteriaInfo>(), It.IsAny<long>(), It.IsAny<string>())).Returns(1);
+
+            //Act
+            var actual = _discountManager.CreateUpdateDiscountCriteria(new DiscountCriteriaInfo(), 1234, "TestUser");
+
+            //Assert
+            Assert.AreEqual(1, actual);
+            _discountManagerDAL.Verify(x => x.CreateUpdateDiscountCriteria(It.IsAny<DiscountCriteriaInfo>(), It.IsAny<long>(), It.IsAny<string>()), Times.Once);
+        }
         #endregion
 
         #region Test CleanUp

@@ -179,6 +179,74 @@ namespace WebApp.UnitTest.Manager
             }
         }
 
+        /// <summary>
+        /// Executes the get trip type by id when valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetTripTypeById_When_Valid_Data()
+        {
+            //Arrange
+            var expected = new List<TripType> { new TripType { TripTypeId = 1, Name = "Test Trip Type" } };
+            _tripDal.Setup(temp => temp.GetTripTypeById(It.IsAny<long>())).Returns(expected);
+
+            //Act
+            var actual = _tripManager.GetTripTypeById(1);
+
+            //Assert
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(1, actual.Count);
+        }
+
+        /// <summary>
+        /// Executes the get trip property group by id when valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_GetTripPropertyGroupById_When_Valid_Data()
+        {
+            //Arrange
+            var expected = new List<TripPropertyGroup> { new TripPropertyGroup { TripPropertyGroupId = 1 } };
+            _tripDal.Setup(temp => temp.GetTripPropertyGroupById(It.IsAny<long>())).Returns(expected);
+
+            //Act
+            var actual = _tripManager.GetTripPropertyGroupById(1);
+
+            //Assert
+            Assert.IsNotNull(actual);
+            Assert.AreEqual(1, actual.Count);
+        }
+
+        /// <summary>
+        /// Executes the insert trip type when valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_InsertTripType_When_Valid_Data()
+        {
+            //Arrange
+            _tripDal.Setup(temp => temp.InsertTripType(It.IsAny<TripType>())).Returns(1);
+
+            //Act
+            var actual = _tripManager.InsertTripType(new TripType());
+
+            //Assert
+            Assert.AreEqual(1, actual);
+        }
+
+        /// <summary>
+        /// Executes the insert trip property group when valid data.
+        /// </summary>
+        [TestMethod]
+        public void Execute_InsertTripPropertyGroup_When_Valid_Data()
+        {
+            //Arrange
+            _tripDal.Setup(temp => temp.InsertTripPropertyGroup(It.IsAny<TripPropertyGroup>())).Returns(1);
+
+            //Act
+            var actual = _tripManager.InsertTripPropertyGroup(new TripPropertyGroup());
+
+            //Assert
+            Assert.AreEqual(1, actual);
+        }
+
         #endregion
     }
 }
