@@ -41,6 +41,7 @@ export class RewardruleformComponent implements OnInit {
   checkboxLabel: string = "Select All";
   scheduleLabel: string = "Add Daily Schedule";
   restrictLabel: string = "Add Restriction Period";
+  isUniverseValue:string='IsUniverseProperty';
   errorSnackbarConfig: any = {};
   editResponseData:RewardRule;
   cancelButtonPopUpLabel:string|undefined=undefined;
@@ -710,10 +711,12 @@ export class RewardruleformComponent implements OnInit {
       catchError(err => {
         return of([]);
       })
-    );
+    );    
     this.propertyProfiles.forEach(x => {
       x.forEach(y => {
-        if (y.propertyProfile.propertyName != "Loyalty Universe")
+        const isUniverseValues = y.extensions?.filter(item => item.name === this.isUniverseValue)?.map(item => item.value);   
+        const isUniverse: boolean = Boolean(isUniverseValues?.[0]);
+        if (!isUniverse)
           this.dropdownConfig.list?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
       })
     })
