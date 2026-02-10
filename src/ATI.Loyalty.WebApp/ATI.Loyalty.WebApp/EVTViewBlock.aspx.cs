@@ -7,12 +7,16 @@ using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.Utilities.TimeZoneWrapper;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BusinessObjects.S2S126.ATIOutboundAllMessages;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.BO.Group;
 using ATI.Loyalty.Models.BO.GroupsAndRewards;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Business.PlayerArchiveModels;
 using ATI.Loyalty.WebApp.Common;
@@ -27,8 +31,10 @@ using BUSINESS.DAL;
 using BUSINESS.Enums;
 using BUSINESS.Manager;
 using BUSINESS.Utility;
+using ClosedXML;
 using Entity;
 using Infragistics.Web.UI.GridControls;
+using SubSonic.Query;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -39,6 +45,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Configuration;
 using System.Web.UI;
@@ -168,7 +175,7 @@ namespace ATI.Loyalty.WebApp
         /// The tickets pickup access denied
         /// </summary>
         private const string TICKETS_PICKUP_ACCESS_DENIED = "Access Denied. You do not have appropriate permission.";
-        private const string INACTIVE_PLAYER_MESSAGE = "Action restricted for Player(s).";
+        private const string INACTIVE_PLAYER_MESSAGE = "Action restricted due to player(s) status.";
         #endregion
 
         IExclusionManager _exclusionManager;
@@ -207,8 +214,11 @@ namespace ATI.Loyalty.WebApp
 
         }
         DashBoardOfferManager _objOffer = new DashBoardOfferManager();
+        private readonly GroupManager _objManager = new GroupManager();
 
         PropertyGroupManager propGroupManager = null;
+        private readonly BucketPermissionDal _bucketPermissionDal = new BucketPermissionDal(LoggingManagerSerilog.Log, GlobalConstants.LOYALTYCONNSTRING);
+
         #endregion
 
         #region " Public Variables"
@@ -345,6 +355,8 @@ namespace ATI.Loyalty.WebApp
             {
                 uc_GroupSearchView.StartDate = lstBlockDetails?[0].ScheduleStartTime.ToString("d", CultureInfo.InvariantCulture);
                 uc_GroupSearchView.EndDate = lstBlockDetails?[0].ScheduleEndTime.ToString("d", CultureInfo.InvariantCulture);
+
+                SetUpdateButtonsVisibility(lstBlockDetails);
             }
 
             BindWaitingList();
@@ -388,16 +400,39 @@ namespace ATI.Loyalty.WebApp
                     List<string> lstplayerIDs = new List<string>();
                     int Count = 0;
                     string currentAllocationStatus = string.Empty;
+                    bool inactivePlayer = false;
+                    string playerStatus = string.Empty;
                     switch (btn.ID)
                     {
                         case "btnUpdateStatus":
                             btnHiddenVal.Value = "UpdateStatus";
+                            drpStatusList.Enabled = true;
+                            btnUpdateStatusSave.Visible = true;
                             foreach (GridRecord row in grdPatronGrid.Rows)
                             {
+                                playerStatus = string.Empty;
+                                inactivePlayer = false;
                                 string playerID = Convert.ToString(row.Items[0].Value);
-                                bool isSelected = Convert.ToBoolean(row.Items[8].Value);
+                                bool isSelected = Convert.ToBoolean(row.Items[9].Value);
                                 if (isSelected)
                                 {
+                                    playerStatus = Convert.ToString(row.Items[8].Value);
+
+                                    if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased", "DAP", "Self-Exclusion"))  // these values are same as they are in DB
+                                    {
+                                        inactivePlayer = true;
+                                        if (playerStatus.IsIn("DAP","Self-Exclusion"))
+                                        {
+                                            PlayerRestriction playerRestriction = PlayerRestriction(Convert.ToInt64(playerID), PropertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+                                            if (!playerRestriction.IsRestricted)
+                                            {
+                                                inactivePlayer = false;
+                                            }
+                                        }
+                                        if (inactivePlayer)
+                                            break;
+                                    }
+
                                     lstplayerIDs.Add(playerID);
                                     currentAllocationStatus = Convert.ToString(row.Items[6].Value);
                                     Count += 1;
@@ -419,7 +454,24 @@ namespace ATI.Loyalty.WebApp
                             break;
                     }
                     ViewState["UpdateStatusPlayerIDs"] = lstplayerIDs;
-                    if (lstplayerIDs.Count > 0)
+                    if (inactivePlayer)
+                    {
+                        List<BlockAllocationStatus> objList = new List<BlockAllocationStatus>();
+                        objList = _eventBlockManager.GetBlockAllocationStatus();
+
+                        drpStatusList.DataSource = objList;
+                        drpStatusList.DataTextField = "AllocationStatus";
+                        drpStatusList.DataValueField = "AllocationStatusID";
+                        drpStatusList.DataBind();
+                        drpStatusList.Items.Insert(0, new ListItem("--Select--", "0"));
+                        drpStatusList.Enabled = false;
+                        btnUpdateStatusSave.Visible = false;
+                        lblErorUpdateStatus.Text = INACTIVE_PLAYER_MESSAGE;
+                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "StatusChangePopup", "StatusChangePopup('Update Status');", true);
+                        upUpdateStatus.Update();
+
+                    }
+                    else if (lstplayerIDs.Count > 0)
                     {
                         List<BlockAllocationStatus> objList = new List<BlockAllocationStatus>();
                         objList = _eventBlockManager.GetBlockAllocationStatus();
@@ -434,7 +486,7 @@ namespace ATI.Loyalty.WebApp
                             drpStatusList.DataTextField = "AllocationStatus";
                             drpStatusList.DataValueField = "AllocationStatusID";
                             drpStatusList.DataBind();
-                            drpStatusList.Items.Insert(0, new ListItem("Select", "0"));
+                            drpStatusList.Items.Insert(0, new ListItem("--Select--", "0"));
                         }
                         if (!IsBucketExpiredOrValid())
                         {
@@ -471,7 +523,11 @@ namespace ATI.Loyalty.WebApp
         #region Is Bucket Valid
         private bool IsBucketExpiredOrValid()
         {
-            if (Session["BucketViewIdForCharge"] != null)
+            if (Session["BucketViewIdForCharge"] == null)
+            {
+                return true;
+            }
+            else
             {
                 List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> allBucketViews = BucketApiHandler.ApiAccess.GetAllBucketViews().Where(bv => bv.IsActive).ToList();
                 List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews().Where(bv => bv.Id.Equals(Convert.ToInt32(Session["BucketViewIdForCharge"]))).ToList();
@@ -759,9 +815,14 @@ namespace ATI.Loyalty.WebApp
                     if (!string.IsNullOrEmpty(txtCostToPatron.Text))
                         objEventBlock.CostToPlayer = Convert.ToDecimal(txtCostToPatron.Text);
 
-                    if (!string.IsNullOrEmpty(txtBucketToCharge.Text))
-                        objEventBlock.BucketViewID = Convert.ToInt64(Session["BucketViewIdForCharge"]);
+                    if (!string.IsNullOrEmpty(ddlBucketToCharge.Text))
+                    {
+                        if (Convert.ToInt64(ddlBucketToCharge.SelectedValue) == -1)
+                            objEventBlock.BucketViewID = null;
+                        else
+                            objEventBlock.BucketViewID = Convert.ToInt64(ddlBucketToCharge.SelectedValue);
 
+                    }
                     if (!string.IsNullOrEmpty(txtNotificationAddress.Text))
                         objEventBlock.NotificationEmailAddress = txtNotificationAddress.Text;
 
@@ -826,10 +887,12 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnCancelPatron_Click(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo("btnCancelPatron_Click() Method Start");
             lblMessage.Text = string.Empty;
             lblListMessage.Text = string.Empty;
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAddOrImportPopup');", true);
             BindData();
+            LoggingManager.WriteInfo("btnCancelPatron_Click() Method End");
         }
 
         /// <summary>
@@ -1132,24 +1195,53 @@ namespace ATI.Loyalty.WebApp
         {
             var lnk = (LinkButton)sender;
             _ = e.CommandName;
-            string[] one = Convert.ToString(e.CommandArgument).Split(';');
+            string[] commandArgs = Convert.ToString(e.CommandArgument).Split(';');
             Session["EventState"] = "view";
-            Session["PlayerId"] = Convert.ToString(one[0]);
+            Session["PlayerId"] = Convert.ToString(commandArgs[0]);
             Session["EventId_View"] = hdnEventID.Value.ToString();
-            Session["BlocationId"] = Convert.ToString(one[1]);
+            Session["BlocationId"] = Convert.ToString(commandArgs[1]);
             Session["Tag_ViewBlock"] = "ViewBlock";
-            Session["str_UniversalPlayerID"] = Convert.ToString(one[2]);
-            string header = lnk.Text + " - " + Convert.ToString(one[2]);
+            Session["str_UniversalPlayerID"] = Convert.ToString(commandArgs[2]);
+            string header = lnk.Text + " - " + Convert.ToString(commandArgs[2]);
             string popupHeaderTitle = header;
             string pageName = "ViewPatronDetails";
             string popupHeight = "580px";
+            bool inactivePlayer = false;
+            string playerStatus = Convert.ToString(commandArgs[3]);
 
-            StringBuilder jsScriptBuilder = new StringBuilder();
-            jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+            string message = string.Empty;
+            if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased"))  // these values are same as they are in DB
+            {
+                message = GlobalConstants.FUNCTIONNOTALLOWED;
+                inactivePlayer = true;
+            }
+            else if (playerStatus.IsIn("DAP", "Self-Exclusion"))
+            {
+                message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerStatus);
+                inactivePlayer = true;
+                               
+                    PlayerRestriction playerRestriction = PlayerRestriction(Convert.ToInt64(commandArgs[0]), PropertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+                    if (!playerRestriction.IsRestricted)
+                        inactivePlayer = false;
+                
 
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-            ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+            }
+            if (inactivePlayer)
+            {
+                message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+                string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, Globalize(GlobalResourceKeys.ALERT_KEY), message);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
+            }
+            else
 
+            {
+                StringBuilder jsScriptBuilder = new StringBuilder();
+                jsScriptBuilder.Append($"showModelPopup('{popupHeaderTitle}', '{pageName}.aspx?Child={0}','','','','{popupHeight}')");
+
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
+                ScriptManager.RegisterStartupScript(Page, this.GetType(), "CallPopUp", jsScriptBuilder.ToString(), true);
+
+            }
 
         }
 
@@ -1317,11 +1409,20 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                bool _Deceased = false, _MergeVictim = false, _TempPlayer = false, _Archived = false, success = false, error = false;
-                bool _IsPlayerTierValid = false;
-                long PlayerID = 0, PlayerCounts = -1;
+                LoggingManager.WriteInfo("BulkUploadPlayerToInvitationList:Method execution started");
+                bool _Archived = false, success = false, error = false;
+                ConcurrentDictionary<string, BlockAllocation> objDictionary = null;
+                int defaultTimeout = 300;
 
-                var objDictionary = InvitedPlayers;
+                if (InvitedPlayers != null)
+                {
+                    objDictionary = new ConcurrentDictionary<string, BlockAllocation>(InvitedPlayers);
+                }
+                else
+                {
+                    objDictionary = new ConcurrentDictionary<string, BlockAllocation>();
+                }
+
                 if (!fuAddAccessList.HasFile)
                 {
                     lblListMessage.Text = PLEASE_SELECT_CSV;
@@ -1339,84 +1440,78 @@ namespace ATI.Loyalty.WebApp
                     string filePath = UPLOADS + fuAddAccessList.FileName;
                     string path = Server.MapPath(filePath);
                     fuAddAccessList.SaveAs(path);
-                    string[] playerIds = File.ReadAllLines(path);
-                    if (objDictionary == null)
+                    string[] universalIds = File.ReadAllLines(path);
+                    PlayerManager objPM = new PlayerManager();
+                    string createdByUser = _objGetSessionInfo.LoginName;
+                    bool isBlackList = radBtnAccessType.SelectedValue != ONE;
+                    _exclusionManager = new ExclusionManager(GlobalConstants.LOYALTYCONNSTRING);
+                    #region Populating a dictionary concurrently
+
+
+                    var options = new ParallelOptions
                     {
-                        objDictionary = new Dictionary<string, BlockAllocation>();
-                    }
-                    foreach (var playerId in playerIds)
+                        MaxDegreeOfParallelism = 4, // Limit concurrency                        
+                    };
+
+
+                    Parallel.ForEach(universalIds, options, line =>
                     {
-                        PlayerID = _dal.GetPlayerID(playerId.Trim());
+                        string universalId = line.Trim();
+                        long PlayerID = _dal.GetPlayerID(universalId);
                         if (PlayerID != 0)
                         {
-                            _IsPlayerTierValid = IsPlayerTierValid(playerId.Trim());
-                            PlayerCounts = _dal.CheckPlayerCounts(playerId.Trim(), eventScheduleBlockID);
+                            bool _IsPlayerTierValid = IsPlayerTierValid(universalId);
+                            long PlayerCounts = _dal.CheckPlayerCounts(universalId, eventScheduleBlockID);
                             if (PlayerCounts == 0)
                             {
-                                PlayerManager objPM = new PlayerManager();
-                                PlayerRestriction playerRestriction = PlayerRestriction(PlayerID, PropertyId, Restrictions.IssueEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
-                                _Deceased = objPM.PlayerDeceased(PlayerID);
-                                _TempPlayer = objPM.IsTempPlayer(PlayerID);
-                                _Archived = objPM.PlayerArchived(PlayerID);
-                                MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
-                                _MergeVictim = objMergeInquiryMgr.IsPlayerMergeVictim(PlayerID);
-                                if (_Archived)
+                                PlayerValid validResult = _objManager.IsPlayerValid(PlayerID, universalId);
+                                PlayerRestriction playerRestriction = _exclusionManager.GetPlayerRestriction(PropertyId, PlayerID, Restrictions.IssueEventBlockManagementReservations, DateTime.Now, _objGroupPermission.DAPOVERRIDE);
+                                bool _TempPlayer = objPM.IsTempPlayer(PlayerID);
+                                if (validResult.Archived)
                                 {
-                                    error = true;
+                                    _Archived = error = true;
                                 }
-
-                                if (!_TempPlayer && !playerRestriction.IsRestricted && !_Deceased && !_MergeVictim && _IsPlayerTierValid && !_Archived)
+                                if (!validResult.Dap && !playerRestriction.IsRestricted && !validResult.Deceased && !validResult.Merged && !validResult.Archived && !_TempPlayer && _IsPlayerTierValid)
                                 {
-
-                                    if (!objDictionary.ContainsKey(playerId.Trim()))
+                                    BlockAllocation allocation = new BlockAllocation
+                                    {
+                                        Blacklist = isBlackList,
+                                        EventScheduleBlockID = eventScheduleBlockID,
+                                        UniversalPlayerID = universalId,
+                                        PlayerID = PlayerID,
+                                        CreatedBy = createdByUser,
+                                        AllocationStatusID = 6,
+                                        AllocationCount = 1
+                                    };
+                                    if (objDictionary.TryAdd(universalId, allocation))
                                     {
                                         success = true;
-                                        objDictionary.Add(playerId.Trim(), new BlockAllocation
-                                        {
-                                            Blacklist = radBtnAccessType.SelectedValue != ONE,
-                                            EventScheduleBlockID = eventScheduleBlockID,
-                                            UniversalPlayerID = playerId.Trim(),
-                                            PlayerID = PlayerID,
-                                            CreatedBy = _objGetSessionInfo.LoginName,
-                                            AllocationStatusID = 6,
-                                            AllocationCount = 1
-
-                                        });
-                                    }
-                                    else
-                                    {
-                                        objDictionary[playerId.Trim()] = new BlockAllocation
-                                        {
-                                            Blacklist = radBtnAccessType.SelectedValue != ONE,
-                                            EventScheduleBlockID = eventScheduleBlockID,
-                                            UniversalPlayerID = playerId.Trim(),
-                                            PlayerID = PlayerID,
-                                            CreatedBy = _objGetSessionInfo.LoginName,
-                                            AllocationStatusID = 6,
-                                            AllocationCount = 1
-                                        };
                                     }
                                 }
                             }
                         }
-                    }
+                    });
 
+                    #endregion
 
-                    if (objDictionary.Any())
+                    Dictionary<string, BlockAllocation> universalIdWithBlockAllocation = new Dictionary<string, BlockAllocation>();
+                    universalIdWithBlockAllocation = objDictionary.ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+
+                    if (universalIdWithBlockAllocation.Any())
                     {
-                        bool saved = _dal.InsertEventInvitations(objDictionary);
+                        if (ConfigurationManager.AppSettings["BulkConnectionTimeout"] != null)
+                        {
+                            int.TryParse(ConfigurationManager.AppSettings["BulkConnectionTimeout"].ToString(), out defaultTimeout);
+                        }
+
+                        bool saved = _dal.InsertEventInvitations(universalIdWithBlockAllocation, timeout: defaultTimeout);
                         if (!saved)
                         {
                             lblListMessage.Text = NOT_SAVED;
                         }
                         else
                         {
-                            if (success && _Archived)
-                            {
-                                lblListMessage.Text = Localize("UPLOAD_ERROR");
-                                lblListMessage.ForeColor = System.Drawing.Color.Red;
-                            }
-                            if (success && error)
+                            if (success && (_Archived || error))
                             {
                                 lblListMessage.Text = Localize("UPLOAD_ERROR");
                                 lblListMessage.ForeColor = System.Drawing.Color.Red;
@@ -1448,6 +1543,7 @@ namespace ATI.Loyalty.WebApp
                     lblListMessage.Text = $"{UNSUPPORTED_FILE_TYPE}, only CSV is supported";
                 }
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "LaunchAddOrImportPopUp", "LaunchAddOrImportPopUp('Add Patrons');", true);
+                LoggingManager.WriteInfo("BulkUploadPlayerToInvitationList:Method execution completed");
             }
             catch (Exception ex)
             {
@@ -1579,6 +1675,7 @@ namespace ATI.Loyalty.WebApp
             lblListMessage.Text = Localize("ListClearErrMsg");
             lblListMessage.ForeColor = System.Drawing.Color.Green;
             BindInvitedPlayers(eventScheduleBlockID);
+            BindGrid();
             ScriptManager.RegisterStartupScript(Page, GetType(), "CloseUpperLevelPopup", "CloseUpperLevelPopup();", true);
         }
 
@@ -1608,9 +1705,10 @@ namespace ATI.Loyalty.WebApp
         protected void grdPatronGrid_OnInitializeRow(object sender, RowEventArgs e)
         {
             var status = e.Row.Items[grdPatronGrid.Columns.FromKey("AllocationStatus").Index].Value.ToString();
+            // var playerStatus = e.Row.Items[grdPatronGrid.Columns.FromKey("PlayerStatus").Index].Value.ToString(); // undo this change will check back while disabling this for inactive players
             if (status == "Picked Up")
             {
-                e.Row.Items[8].CssClass = "chk-disabled";
+                e.Row.Items[9].CssClass = "chk-disabled";
             }
 
         }
@@ -1641,14 +1739,16 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                LoggingManager.WriteInfo("Starting execution of BindGrid Method");
                 lblError.Text = string.Empty;
                 List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
-                lst = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, searchtext);
+                lst = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]), searchtext);
 
-                grdPatronGrid.ClearDataSource();
                 Session["EventScheduleWaitList"] = null;
                 grdPatronGrid.DataSource = Session["EventScheduleWaitList"] = lst;
                 grdPatronGrid.DataBind();
+
+                LoggingManager.WriteInfo("BindGrid Method execution completed");
             }
             catch (Exception ex)
             {
@@ -1665,7 +1765,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblError.Text = string.Empty;
                 List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
-                lst = _eventBlockManager.GetEventBlocksPlayerListSearch(eventScheduleBlockID, searchtext);
+                lst = _eventBlockManager.GetEventBlocksPlayerListSearch(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]),searchtext);
 
                 grdPatronGrid.ClearDataSource();
                 grdPatronGrid.DataSource = lst;
@@ -1714,11 +1814,12 @@ namespace ATI.Loyalty.WebApp
                     txtMAxNoAllowed.Text = Convert.ToString(lstBlockDetails[0].MaxAllowedPerPlayer);
                     txtBlockValue.Text = lstBlockDetails[0].BlockValue > 0 ? String.Format("{0:0.##}", lstBlockDetails[0].BlockValue) : string.Empty;
                     txtCostToPatron.Text = lstBlockDetails[0].CostToPlayer > 0 ? String.Format("{0:0.##}", lstBlockDetails[0].CostToPlayer) : string.Empty;
+                    BindBucketToCharge();
                     if (lstBlockDetails[0].BucketViewID > 0)
                     {
                         BucketViewInfo bucketViewInfo = BucketApiHandler.ApiAccess.GetBucketViewById(lstBlockDetails[0].BucketViewID, false);
-                        txtBucketToCharge.Text = txtBucketToCharge.ToolTip = bucketViewInfo.DisplayName;
-                        Session["BucketViewIdForCharge"] = Convert.ToString(lstBlockDetails[0].BucketViewID);
+                        ddlBucketToCharge.ToolTip = bucketViewInfo.DisplayName;
+                        Session["BucketViewIdForCharge"] = ddlBucketToCharge.SelectedValue = Convert.ToString(lstBlockDetails[0].BucketViewID);
                     }
                     else
                     {
@@ -1785,6 +1886,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         btnAddChange.Enabled = false;
                     }
+
+                    SetUpdateButtonsVisibility(lstBlockDetails);
                     BindGrid();
                 }
             }
@@ -1793,6 +1896,22 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteError(ex.ToString());
             }
             return lstBlockDetails;
+        }
+
+        private void SetUpdateButtonsVisibility(List<EventBlockDetail> lstBlockDetails)
+        {
+            var currentDateTimeOnEventProperty= WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["PropertyIdBasedOnEvent"]));
+
+            if (lstBlockDetails.FirstOrDefault()?.ScheduleEndTime >= currentDateTimeOnEventProperty)
+            {
+                btnAddImport.Enabled = btnUpdateStatus.Enabled = btnClear.Enabled = true;
+                btnAddImport.ToolTip = btnUpdateStatus.ToolTip = btnClear.ToolTip = string.Empty;
+            }
+            else
+            {
+                btnAddImport.Enabled = btnUpdateStatus.Enabled = btnClear.Enabled = false;
+                btnAddImport.ToolTip = btnUpdateStatus.ToolTip = btnClear.ToolTip = Localize("EventBlockButtonsDisabledToolTipMessage");
+            }
         }
 
         /// <summary>
@@ -1895,7 +2014,7 @@ namespace ATI.Loyalty.WebApp
                         };
                         List<CompIssueReversal> voidRequest = new List<CompIssueReversal>();
                         voidRequest.Add(voidcomp);
-                        (bool isSuccess, string message, long transactionId) = BucketApiHandler.ApiAccess.VoidComp(playerId,voidRequest);
+                        (bool isSuccess, string message, long transactionId) = BucketApiHandler.ApiAccess.VoidComp(playerId, voidRequest);
 
                         if (isSuccess && string.IsNullOrEmpty(message) && !transactionId.Equals(0))
                         {
@@ -2486,6 +2605,48 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+
+        public void BindBucketToCharge()
+        {
+            List<Ati.Buckets.Models.BO.BucketView.BucketViewInfo> extendedBucketViewList = BucketApiHandler.ApiAccess.GetAllBucketViews()
+                                   ?.Where(x => (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0) &&
+                                   !x.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture) &&
+                                   !x.Name.Equals(AppConstants.SeededBucket_UniversalPoints, StringComparison.InvariantCulture)
+                                   )?.ToList();
+            List<long> adGroupIds = GetAdGroupList();
+            var bucketViewAdGroups = _bucketPermissionDal.GetAllBucketViewAdGroup(adGroupIds);
+
+            ValidateBucketViewRequest request = new ValidateBucketViewRequest()
+            {
+                BucketViewsToValidate = extendedBucketViewList,
+                Buckets = this.BucketInfoCollection,
+                BucketViewAdGroups = bucketViewAdGroups,
+                BucketStatuses = new[] { ATI.Loyalty.Common.Shared.BucketApiEnums.BucketStatus.Active },
+                CurrentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP])),
+                ExcludeDComp = true,
+                ExcludeFreePlayBuckets = true,
+                ExcludeTierPoint = true,
+                ExcludePromo = true
+            };
+
+
+            if (extendedBucketViewList != null)
+            {
+                var validatedBuckets = BucketViewsHelper.Instance().ValidateBucketViews(request);
+
+                extendedBucketViewList = validatedBuckets.ValidBucketViews;
+
+                ddlBucketToCharge.Items.Clear();
+                ddlBucketToCharge.AppendDataBoundItems = true;
+                ddlBucketToCharge.Items.Add(new ListItem("--Select--", "-1"));
+                ddlBucketToCharge.DataSource = extendedBucketViewList.OrderBy(x => x.DisplayName);
+                ddlBucketToCharge.DataTextField = "DisplayName";
+                ddlBucketToCharge.DataValueField = "Id";
+                ddlBucketToCharge.DataBind();
+            }
+        }
+
+
         #endregion
 
         #region " Public methods"
@@ -2539,20 +2700,84 @@ namespace ATI.Loyalty.WebApp
         protected new bool Validate()
         {
 
-            if (FormValidator.IsRequired(txtBlockName, lblMessage, "Block Name")) return false;
-            if (FormValidator.IsRequired(txtBlockCount, lblMessage, "Block Count")) return false;
+
+            if (FormValidator.IsRequired(txtBlockName, lblMessage, "Block Name"))
+            {
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
+            if (FormValidator.IsRequired(txtBlockCount, lblMessage, "Block Count"))
+            {
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+            }
             if (!string.IsNullOrEmpty(txtBlockCount.Text))
             {
                 if (Convert.ToInt32(txtBlockCount.Text) < (Convert.ToInt32(txtRSVP.Text) + Convert.ToInt32(txtPickedUp.Text) + Convert.ToInt32(txtNoShow.Text)))
                 {
                     lblMessage.Text = Localize("BlockCountErrMsg");
+                    lblMessage.ForeColor = System.Drawing.Color.Red;
+
                     return false;
                 }
             }
+
+            if (!txtCostToPatron.Text.IsNullOrEmpty() && Convert.ToInt16(txtCostToPatron.Text) <= 0)
+            {
+                lblMessage.Text = Globalize("EBMCostToPatron");
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+
+            }
+            if (Convert.ToInt16(ddlBucketToCharge.SelectedValue) > 0 && txtCostToPatron.Text.IsNullOrEmpty()) //making Cost to Patron mandtory if there exists a bucket 
+            {
+                lblMessage.Text = Globalize("EBMCostToPatronRequired");
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+
+            }
+
+
+            if (!txtCostToPatron.Text.IsNullOrEmpty() && Convert.ToInt16(txtCostToPatron.Text) > 0 && Convert.ToInt16(ddlBucketToCharge.SelectedValue) < 0) //making bucket mandtory if there exists a cost
+            {
+                lblMessage.Text = Globalize("EBMBucketRequired");
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return false;
+
+            }
+
             return true;
         }
 
-        #endregion
 
+        protected void btnClear_Click(object sender, EventArgs e)
+        {
+            List<long> lstplayerIDs = new List<long>();
+            lblMessage.Text = string.Empty;
+            foreach (GridRecord row in grdPatronGrid.Rows)
+            {
+                long playerID = Convert.ToInt64(row.Items[0].Value);
+                bool isSelected = Convert.ToBoolean(row.Items[9].Value);
+                if (isSelected)
+                {
+                    lstplayerIDs.Add(playerID);
+                }
+
+
+            }
+            if (lstplayerIDs.Count > 0)
+            {
+                _dal.DeleteAllEventInvitations(eventScheduleBlockID, lstplayerIDs);
+                BindInvitedPlayers(eventScheduleBlockID);
+                BindGrid();
+            }
+            else
+            {
+                lblMessage.Text = Localize("ClearPlayerErrMsg");
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+
+            }
+        }
+        #endregion
     }
 }

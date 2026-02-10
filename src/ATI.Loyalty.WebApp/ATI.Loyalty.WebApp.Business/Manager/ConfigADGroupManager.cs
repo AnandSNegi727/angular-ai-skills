@@ -146,5 +146,19 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
             return success;
         }
+
+        /// <summary>
+        ///  Gets the adjustment limits for all ADGroups
+        /// </summary>
+        /// <param name="adGroup"></param>
+        /// <returns></returns>
+        public List<Ati.Buckets.Models.BO.Cache.Limits.BucketAdjustmentLimit> GetADGroupAdjustmentLimits(int bucketViewId)
+        {
+            List<Ati.Buckets.Models.BO.Cache.Limits.BucketAdjustmentLimit> adGroupsAdjustmentLimits = new List<Ati.Buckets.Models.BO.Cache.Limits.BucketAdjustmentLimit>();
+
+            adGroupsAdjustmentLimits = configAdGroupDal.GetADGroupAdjustmentLimits(bucketViewId);
+
+            return adGroupsAdjustmentLimits;
+        }
     }
 }

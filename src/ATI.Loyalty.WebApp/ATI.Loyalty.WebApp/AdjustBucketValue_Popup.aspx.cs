@@ -268,6 +268,7 @@ namespace ATI.Loyalty.WebApp
         long playerID = 0;
         private AccessControlManager _accessControlManager = new AccessControlManager();
         private bool DAP = false;
+        private ConfigADGroupManager _adGroupManager = new ConfigADGroupManager();
 
 
         #endregion Variables
@@ -897,6 +898,8 @@ namespace ATI.Loyalty.WebApp
                 }
                 else
                 {
+                    long adGroupIdHavingMaxLimit = WebAppPageHelper.GetAdGroupIdTobeUsedForAdjustment(bucketViewId, bucketId, _adGroupManager);
+
                     string transactionMessage = string.Empty;
                     long? transactionId = null;
                     if (isUniversalPromo.Value == "true")
@@ -909,7 +912,7 @@ namespace ATI.Loyalty.WebApp
                             AdjustmentAmount = adjustmentValue,
                             UserId = SessionUserId,
                             TransactionTypeId = Ati.Buckets.Models.Enums.TransactionTypesEnum.Adjustment,
-                            AdGroupId = AdGroupId,
+                            AdGroupId = adGroupIdHavingMaxLimit,
                             PropertyID = propertyID,
                             InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
                             IsDefaultExpiration = chkDefaultExpiration.Checked,
@@ -936,7 +939,7 @@ namespace ATI.Loyalty.WebApp
                             Amount = adjustmentValue,
                             UserId = SessionUserId,
                             TransactionTypeId = Ati.Buckets.Models.Enums.TransactionTypesEnum.Adjustment,
-                            AdGroupId = BucketViewHelper.AdGroupBucketViewMapper.Where(x => x.Key.Id == bucketViewId) != null ? BucketViewHelper.AdGroupBucketViewMapper.Where(x => x.Key.Id == bucketViewId).FirstOrDefault().Value : -1,
+                            AdGroupId = adGroupIdHavingMaxLimit,
                             PropertyId = propertyID,
                             TransactionInitiatorId = Ati.Buckets.Models.Enums.TransactionInitiatorsEnum.Adjustment,
                             InterfaceId = Ati.Buckets.Models.Enums.InterfacesEnum.OasisLoyaltyWeb,
@@ -977,7 +980,7 @@ namespace ATI.Loyalty.WebApp
                 lblStatus.Text = Localize("PROCESS_DID_NOT_COMPLETE");
                 CompleteProcess();
             }
-        }
+        }       
 
         private DateTimeOffset? GetExpirationDate(decimal adjustmentValue)
         {

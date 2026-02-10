@@ -467,7 +467,7 @@
     <value>Zip Code</value>
   </data>
   <data name="ZipCodeValidation" xml:space="preserve">
-    <value>Zip code +4 must be 4 digits</value>
+    <value>Invalid Zip Code</value>
   </data>
   <data name="Print" xml:space="preserve">
     <value>Print</value>
@@ -547,4 +547,24 @@
   <data name="OFFER_DATE_FORMAT_WITH_TIME" xml:space="preserve">
     <value>MM/dd/yyyy h:mm:ss tt</value>
   </data>
+    <data name="PickedUpAlert" xml:space="preserve">
+    <value>The Event Block cannot be deleted because some tickets have already been Picked Up.</value>
+  </data>
+	<data name="CONFIRM_DELETE" xml:space="preserve">
+    <value>Are you sure, you want to delete?</value>
+  </data>
+	<data name="CONFIRMATION" xml:space="preserve">
+    <value>CONFIRMATION</value>
+  </data>	 	
+  <data name="EBMBucketRequired" xml:space="preserve">
+    <value>Select a bucket, as this block has an associated cost to patron.</value>
+  </data>
+
+    <data name="EBMCostToPatronRequired" xml:space="preserve">
+    <value>Add a cost to patron, as this block is associated with a bucket.</value>
+  </data> 
+  <data name="EBMCostToPatron" xml:space="preserve">
+    <value>Cost to patron must be greater than 0.</value>
+  </data>
+
 </root>

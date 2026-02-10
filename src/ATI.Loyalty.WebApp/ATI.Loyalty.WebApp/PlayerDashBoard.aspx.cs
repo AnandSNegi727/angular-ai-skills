@@ -494,7 +494,7 @@ namespace ATI.Loyalty.WebApp
                 List<CustomButtonConfigurationEntity> objCustomContent = _CustomButtonConfigManager.GetCustomButtonDetail(new CustomButtonConfigurationEntity { Active = true });
                 LoggingManager.WriteInfo("PlayerDashBoard.aspx GetCustomButtonDetail end");
 
-                LoggingManager.WriteInfo("singh:CustomButtonConfigurationManager end");
+                LoggingManager.WriteInfo("CustomButtonConfigurationManager end");
                 dvCustomContent1.InnerText = objCustomContent.Where(x => x.ID == 1 && x.Dashboard == true).Select(u => u.DisplayName).FirstOrDefault();
                 dvCustomContent1.Visible = objGroupPermissionInfo.VIEW_CUSTOMCONTENT1 == true ? (objCustomContent.Where(x => x.ID == 1 && x.Dashboard == true).Count() > 0) ? true : false : false;
 

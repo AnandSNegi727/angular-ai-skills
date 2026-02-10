@@ -65,13 +65,13 @@ namespace ATI.Loyalty.WebApp
 		/// <summary>
 		/// Binds the type of the bucket.
 		/// </summary>
-		private void BindBucketType()
+		private  void BindBucketType()
 		{
 			var bucketviews = BucketApiHandler.ApiAccess.GetAllBucketViews();
 			var defaultBucketView = bucketviews.Where(x => x.IsDefaultBucketView && x.IsActive).ToList<BucketViewInfo>();
 			var adGroupId = Convert.ToInt64(ddlUsergrp.SelectedValue);
 			var bucketAdjustmentLimits = BucketApiHandler.ApiAccess.GetBucketAdjustmentLimits();
-			var bucketlimits = bucketAdjustmentLimits.Where(x => x.ADGroupID == adGroupId && x.MaxAdjustment != 0);
+            var bucketlimits = bucketAdjustmentLimits.Where(x => x.ADGroupID == adGroupId);
 			List<long> adGroupList = GetAdGroupList();
 
 			defaultBucketView = bucketviews.CheckBucketViewPermission(defaultBucketView, adGroupList);
@@ -192,7 +192,7 @@ namespace ATI.Loyalty.WebApp
 			int.TryParse(cmbBucketView.SelectedValue, out bucketViewId);
 			decimal maxAdjustment;
 			decimal.TryParse(txtMaxAdjustment.Text, out maxAdjustment);
-			if (maxAdjustment <= 0)
+			if (maxAdjustment < 0)
 			{
 				lblMessageAdjustmentLimit.Text = "Max Adjustment is invalid";
 				return;

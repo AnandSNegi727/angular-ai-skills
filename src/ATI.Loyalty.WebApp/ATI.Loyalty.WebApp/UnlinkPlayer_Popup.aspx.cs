@@ -256,7 +256,7 @@ namespace ATI.Loyalty.WebApp
                     returnValue = Convert.ToInt64(dsPlayersToForward.Tables[0].Rows[0][0]);
                     if (returnValue > 0)
                     {
-                        FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, strUserName, strUserName, "", "", Convert.ToInt64(Session["PlayerId"]), propertyID, OverRideType.Linkplayer, strUserName, returnValue, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));
+                        FormDAL.InsertOverridingLog(Request.UserHostAddress, Session["AuthComments"] as string, strUserName, strUserName, "", "", Convert.ToInt64(Session["PlayerId"]), propertyID, OverRideType.Unlinkplayer, strUserName, returnValue, FormDAL.longornull(Session["AuthReason"]), FormDAL.longornull(Session["AuthPassword"]));
                         lblStatus.Text = "Processed Successfully";
                         Session["PlFunFlag"] = true;
                         if (dsPlayersToForward.Tables[1] != null && dsPlayersToForward.Tables[1].Rows.Count > 0)

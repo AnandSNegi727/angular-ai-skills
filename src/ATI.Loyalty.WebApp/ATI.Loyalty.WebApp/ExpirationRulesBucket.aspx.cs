@@ -23,6 +23,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using ATI.Loyalty.Common.Shared;
 using System.Globalization;
+using ATI.Loyalty.WebApp.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -39,6 +40,7 @@ namespace ATI.Loyalty.WebApp
         private const string DefaultDropDownItem = "- Select -";
         private const string Date_Format = "MM/dd/yyyy";
         private static readonly string[] formats = { "MM/dd/yyyy", "M/d/yyyy" };
+        private const string PlayerInfo = "PlayerInfo";
         private List<SeedingTypes> ListSeedingTypes
         {
             get => (ViewState["SeedingTypes"] != null)

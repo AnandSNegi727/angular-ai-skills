@@ -160,6 +160,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Atleast one Event Block required..
+        /// </summary>
+        internal static string EVENT_BLOCK_REQUIRED {
+            get {
+                return ResourceManager.GetString("EVENT_BLOCK_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Event Management.
         /// </summary>
         internal static string EVENT_MANAGEMENT {
@@ -210,6 +219,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         internal static string GUEST_LIMIT_REACHED {
             get {
                 return ResourceManager.GetString("GUEST_LIMIT_REACHED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total players and guests cannot exceed the added quantity..
+        /// </summary>
+        internal static string GUEST_NOT_ALLOWED {
+            get {
+                return ResourceManager.GetString("GUEST_NOT_ALLOWED", resourceCulture);
             }
         }
         
@@ -322,6 +340,24 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Please remove guest or quantity. MaxAllowed player is :-.
+        /// </summary>
+        internal static string MAX_ALLOWED_LIMIT {
+            get {
+                return ResourceManager.GetString("MAX_ALLOWED_LIMIT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please fill atleast one Block Event Values..
+        /// </summary>
+        internal static string MIN_BLOCK_EVENT {
+            get {
+                return ResourceManager.GetString("MIN_BLOCK_EVENT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MM/dd/yyyy.
         /// </summary>
         internal static string MM_DD_YYYY_FORMAT {
@@ -354,6 +390,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         internal static string NEGATIVE_LIMIT_REACHED {
             get {
                 return ResourceManager.GetString("NEGATIVE_LIMIT_REACHED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No data found..
+        /// </summary>
+        internal static string NO_DATA_FOUND {
+            get {
+                return ResourceManager.GetString("NO_DATA_FOUND", resourceCulture);
             }
         }
         
@@ -430,6 +475,15 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Seat is not available for player..
+        /// </summary>
+        internal static string SEAT_NOT_AVAILABLE {
+            get {
+                return ResourceManager.GetString("SEAT_NOT_AVAILABLE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The Limit has been reached. Secondary authorized user credentials are required to proceed..
         /// </summary>
         internal static string SECONDARY_AUTHORIZATION_MESSAGE {
@@ -489,6 +543,24 @@ namespace ATI.Loyalty.Lite.Client.Resources {
         internal static string TEMP_PLAYER_ERROR {
             get {
                 return ResourceManager.GetString("TEMP_PLAYER_ERROR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The ticket count exceeds the Max # Allowed..
+        /// </summary>
+        internal static string TICKET_AMOUNT_EXCEEDED {
+            get {
+                return ResourceManager.GetString("TICKET_AMOUNT_EXCEEDED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The ticket amount exceeds the Max # Allowed. Would you like to override?.
+        /// </summary>
+        internal static string TICKET_AMOUNT_OVERRIDE {
+            get {
+                return ResourceManager.GetString("TICKET_AMOUNT_OVERRIDE", resourceCulture);
             }
         }
         

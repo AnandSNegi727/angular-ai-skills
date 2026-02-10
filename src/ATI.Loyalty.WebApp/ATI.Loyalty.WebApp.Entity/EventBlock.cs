@@ -14,7 +14,7 @@ namespace Entity
         public string StartTime { get; set; }
         public string Status { get; set; }
         public long BlockAllocationID { get; set; }
-        public int BucketViewID { get; set; }
+        public int ? BucketViewID { get; set; }
         public long PropertyId { get; set; }
     }
 
@@ -177,8 +177,11 @@ namespace Entity
         public string TierName { get; set; }
         public string DateWaitList { get; set; }
         public string AllocationStatus { get; set; }
-        public bool Check { get; set; }
+    
         public string GroupName { get; set; }
+
+        public string PlayerStatus { get; set; } 
+        public bool Check { get; set; }
     }
 
     [Serializable]

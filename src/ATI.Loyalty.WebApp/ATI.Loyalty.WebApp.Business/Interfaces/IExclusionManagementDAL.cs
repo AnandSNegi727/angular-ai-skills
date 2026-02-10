@@ -44,7 +44,7 @@ namespace BUSINESS.Interfaces
         /// <param name="endDate">The end date.</param>
         /// <param name="isEdit">if set to <c>true</c> [is edit].</param>
         /// <returns></returns>
-        long AssignExclusionToPatron(ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate, bool isEdit);
+        (long,string) AssignExclusionToPatron(ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate, bool isEdit);
 
 
         /// <summary>

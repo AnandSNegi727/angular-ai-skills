@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -28,11 +28,15 @@ using static ATI.Loyalty.WebApp.App_Constants.AppConstants;
 namespace ATI.Loyalty.WebApp.Player_Enrollment
 {
     public partial class ucPlayerAddress : System.Web.UI.UserControl
-    {        
+    {
         private const string SECONDARY_AUTH_CONFIG_CODE = "SecondaryUserAuthorization";
         private const Int64 USA = 253;
         private const string Validation_Error = "ValidationError";
-        
+        private const string UnitedStates = "united states";
+        private const string Canada = "canada";
+        private const string UnitedStatesRegex = @"^(?!00000)\d{5}(\d{4})?$";
+        private const string CanadaRegex = @"^(?![DFIOQU])[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\d[ABCEGHJ-NPRSTV-Z]\d$";
+
         private SessionInfo _objSessionInfo = new SessionInfo();
         public RadioButton Prefered { get { return rbtPerferred; } }
         public CheckBox OptIn { get { return chkOptIn; } }
@@ -53,7 +57,8 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         public DropDownList State { get { return ddlState; } }
         public TextBox ZipCode { get { return txtZipPostalCode; } }
         public TextBox ZipPlusFour { get { return txtZipPlusFour; } }
-
+         
+             
         GroupPermissionInfo _objGroupPermission;
         IExclusionManager _exclusionManager;
         long _propertyId = 0;
@@ -91,14 +96,14 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     _playerId = Convert.ToInt64(Session[GlobalConstants.PLAYER_ID]);
                 }
                 //Restriction check on Temporary Address
-                if(_playerId > 0 && _objGroupPermission != null && _propertyId > 0)
+                if (_playerId > 0 && _objGroupPermission != null && _propertyId > 0)
                 {
                     PlayerRestriction playerRestriction = PlayerRestriction(_playerId, _propertyId, Restrictions.AddTemporaryAddress, _objGroupPermission.DAPOVERRIDE);
                     if (playerRestriction.IsRestricted)
                     {
                         chkTemporaryAddress.Enabled = false;
                     }
-                }                
+                }
             }
             catch (Exception ex)
             {
@@ -121,7 +126,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 BindDropDown(ddlCountry, ds.Tables[0], "CountryCodeID", "CountryName");
                 PlayerAddressFieldVisiblity();
                 var enroll = (EnrollNewPlayer)this.Page;
-                chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;                
+                chkOptIn.Checked = enroll.OtherCriterias.DefaultOptIn;
 
                 if (isEditMode)
                 {
@@ -129,10 +134,10 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
                     BindStateDropDown(ds, USA);
                 }
-                if (Session["PlayerID"] == null) 
+                if (Session["PlayerID"] == null)
                 {
                     BindDefaultsAddress();
-                }                
+                }
             }
             catch (Exception ex)
             {
@@ -160,11 +165,11 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                                     var SelectedValue = (from r in rowCol
                                                          where r.Field<System.Int64>(GlobalConstants.ADDRESS_TYPE_MASTER_ID) == enrollmentDefault.EnrollmentDefaultValue
                                                          select r).FirstOrDefault();
-                                    if(SelectedValue != null)
+                                    if (SelectedValue != null)
                                     {
                                         ddlAddressType.SelectedValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.ADDRESS_TYPE_ID]).ToString();
                                         ddlAddressType_SelectedIndexChanged(null, null);
-                                    }                                    
+                                    }
                                 }
                             }
                             break;
@@ -173,17 +178,17 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                             if (enrollmentDefault.Active)
                             {
                                 DataSet countryTypeDSet = (DataSet)ViewState[GlobalConstants.COUNTRY_TYPE];
-                                if (countryTypeDSet.HasData()) 
+                                if (countryTypeDSet.HasData())
                                 {
                                     var rowCol = countryTypeDSet.Tables[0].AsEnumerable();
                                     var SelectedValue = (from r in rowCol
                                                          where r.Field<System.Int64>(GlobalConstants.COUNTRY_CODE_MASTER_ID) == enrollmentDefault.EnrollmentDefaultValue
                                                          select r).FirstOrDefault();
-                                    if(SelectedValue != null)
+                                    if (SelectedValue != null)
                                     {
                                         ddlCountry.SelectedValue = DBUtil.Parse<Int64>(SelectedValue[GlobalConstants.COUNTRY_CODE_ID]).ToString();
                                         ddlCountry_SelectedIndexChanged(null, null);
-                                    }                                    
+                                    }
                                 }
                             }
                             break;
@@ -201,10 +206,21 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
 
         private void BindStateDropDown(DataSet countryCodes, Int64 countryCodeID)
         {
-            var rowCol = countryCodes.Tables[0].AsEnumerable();
-            var CountryCodeID = (from r in rowCol
+    
+            long CountryCodeID = 0;
+            if (Session[ClientID]!=null && Convert.ToInt64(Session[ClientID]) > 0)
+            {
+                CountryCodeID = Convert.ToInt64(Session[ClientID]);
+
+            }
+            else
+            {
+                var rowCol = countryCodes.Tables[0].AsEnumerable(); 
+                CountryCodeID = (from r in rowCol
                                  where r.Field<System.Int64>("CountryCodeMasterID") == countryCodeID
                                  select r.Field<System.Int64>("CountryCodeID")).FirstOrDefault<System.Int64>();
+            }
+           
             if (CountryCodeID != 0)
             {
                 ddlCountry.SelectedValue = Convert.ToString(CountryCodeID);
@@ -344,27 +360,95 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 }
 
                 #endregion
+                // --------------Summary:-----------------
+                // Earlier there was no proper ZIP/Postal Code validation.
+                // System only checked the length (9 characters) and split the ZIP,
+                // otherwise it saved whatever value was entered into the database.
+                // Now, for US and Canada only, proper ZIP/Postal Code format validation is added so that only correct and valid ZIP codes are saved.
+                // Separate validation rules are used for US and Canada to ensure correct format.
+                // Because of this, the old generic alphanumeric validation is skipped for these two countries.
+                // For all other countries, the behavior remains the same with no impact.
 
-                if (AddressRequired == true)
+                string country = ddlCountry.SelectedItem.ToString().ToLower();
+                if (AddressRequired)
                 {
-                    if ((!FormValidator.IsRequired(txtZipPostalCode, lbl, "Zip / Postal Code")))
+                    if (!FormValidator.IsRequired(txtZipPostalCode, lbl, "Zip / Postal Code"))
                     {
-                        bool result = FormValidator.IsAlphaNumeric(txtZipPostalCode, lbl, "Zip / Postal Code");
-                        if (result)
+                        // ---------- UNITED STATES ----------
+                        if (country.ToLower() != UnitedStates && country.ToLower() != Canada)
                         {
-                            sb.Append(",Zip / Postal Code");
-                            txtZipPostalCode.CssClass += $" {Validation_Error}";
+                            bool result = FormValidator.IsAlphaNumeric(txtZipPostalCode, lbl, "Zip / Postal Code");
+                            if (result)
+                            {
+                                sb.Append(",Zip / Postal Code");
+                                txtZipPostalCode.CssClass += $" {Validation_Error}";
+                            }
+                            else
+                            {
+                                sb.Append(string.Format("{0}", string.Empty));
+                                txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                            }
                         }
                         else
                         {
-                            sb.Append(string.Format("{0}", string.Empty));
-                            txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                            if (!chkBad.Checked)
+                            {
+                                string zipError;
+                                if (!IsValidZipByCountry(out zipError))
+                                {
+                                    sb.Append("," + zipError);
+                                    txtZipPostalCode.CssClass += $" {Validation_Error}";
+                                    txtZipPlusFour.CssClass += $" {Validation_Error}";
+                                }
+                                else
+                                {
+                                    sb.Append(string.Format("{0}", string.Empty));
+                                    txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                                    txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                                }
+
+                            }
                         }
                     }
                     else
                     {
                         sb.Append(",Zip / Postal Code");
                         txtZipPostalCode.CssClass += $" {Validation_Error}";
+                    }
+                }
+                else
+                {
+                    if(country.ToLower() == UnitedStates || country.ToLower() == Canada)
+                    {
+                        if(string.IsNullOrEmpty(txtZipPostalCode.Text) && !string.IsNullOrEmpty(txtZipPlusFour.Text))
+                        {
+                            sb.Append("," + $"Invalid Zip Code for {ddlCountry.SelectedItem.Text}");
+                            txtZipPostalCode.CssClass += $" {Validation_Error}";
+                            txtZipPlusFour.CssClass += $" {Validation_Error}";
+                        }
+                        else if (!string.IsNullOrEmpty(txtZipPostalCode.Text))
+                        {
+                            sb.Append(string.Format("{0}", string.Empty));
+                            txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                            txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                            if (!chkBad.Checked)
+                            {
+                                string zipError;
+                                if (!IsValidZipByCountry(out zipError))
+                                {
+                                    sb.Append("," + zipError);
+                                    txtZipPostalCode.CssClass += $" {Validation_Error}";
+                                    txtZipPlusFour.CssClass += $" {Validation_Error}";
+                                }
+                                else
+                                {
+                                    sb.Append(string.Format("{0}", string.Empty));
+                                    txtZipPostalCode.CssClass = txtZipPostalCode.CssClass.Replace(Validation_Error, "");
+                                    txtZipPlusFour.CssClass = txtZipPlusFour.CssClass.Replace(Validation_Error, "");
+                                }
+
+                            }
+                        }
                     }
                 }
 
@@ -464,6 +548,68 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             }
             return (_out.Length > 1 ? _out : string.Empty);
         }
+        private bool IsValidZipByCountry(out string errorMsg)
+        {
+            errorMsg = string.Empty;
+
+            string zip = txtZipPostalCode.Text.Trim();
+            string zipPlus = txtZipPlusFour.Text.Trim();
+            string country = ddlCountry.SelectedItem.ToString().ToLower();
+
+            // ---------- UNITED STATES ----------
+            if (country.ToLower() == UnitedStates)
+            {
+                // 5 digit only
+                if (zip.Length == 5 && string.IsNullOrEmpty(zipPlus))
+                {
+                    if (Regex.IsMatch(zip, UnitedStatesRegex))
+                        return true;
+                }
+
+                // 9 digit combined
+                if (zip.Length == 9 && string.IsNullOrEmpty(zipPlus))
+                {
+                    if (Regex.IsMatch(zip, UnitedStatesRegex))
+                        return true;
+                }
+
+                // 5 + 4 split
+                if (zip.Length == 5 && zipPlus.Length == 4)
+                {
+                    if (Regex.IsMatch(zip + zipPlus, UnitedStatesRegex))
+                        return true;
+                }
+
+
+                errorMsg = $"Invalid Zip Code for {ddlCountry.SelectedItem.Text}";
+                return false;
+            }
+
+            // ---------- CANADA ----------
+            if (country.ToLower() == Canada)
+            {
+                // 3 + 3 split
+                if (zip.Length == 3 && zipPlus.Length == 3)
+                {
+                    if (Regex.IsMatch((zip + zipPlus).ToUpper(), CanadaRegex))
+                        return true;
+                }
+
+                // 6 digit combined
+                if (zip.Length == 6 && string.IsNullOrEmpty(zipPlus))
+                {
+                    if (Regex.IsMatch(zip.ToUpper(), CanadaRegex))
+                        return true;
+                }
+
+                errorMsg = $"Invalid Zip Code for {ddlCountry.SelectedItem.Text}";
+                return false;
+            }
+
+            // No rule → valid
+            return true;
+        }
+
 
         private void BindDropDown(DropDownList drpObject, object dataBinder, string value, string text, string customSelectText = "-- Select --")
         {
@@ -500,7 +646,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
                 {
                     SetContactVerificationIconAddress();
-                }                    
+                }
 
                 DataSet ds = EnrollmentDAL.GetCountryCodeList(null, objAddress.CountryCodeID);
                 ddlCountry.Items.Clear();
@@ -543,7 +689,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
         }
 
         private void SetConatactVerificationOnPostbackBind()
-        {            
+        {
             if (StaticGlobalInfo.objConfigInfo.ENABLECONTACTVERIFICATION)
             {
                 var enroll = (EnrollNewPlayer)this.Page;
@@ -621,9 +767,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     hdnContactVerificationId.Value = Convert.ToByte(ContactVerificationStatusEnum.NOTVERIFIED).ToString();
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-               ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
             return isChanged;
         }
@@ -721,10 +867,12 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             try
             {
                 DataSet ds;
+
+                Session[ClientID] = ddlCountry.SelectedValue.ToString();
                 ds = EnrollmentDAL.GetStateCodeList(Convert.ToInt64(ddlCountry.SelectedValue));
                 if (ds != null && ds.Tables.Count > 0)
                 {
-                    BindDropDown(ddlState, ds.Tables[0], "StateCodeId", "StateCodeDesc");
+                                        BindDropDown(ddlState, ds.Tables[0], "StateCodeId", "StateCodeDesc");
                     if (!string.IsNullOrEmpty(hdnState.Value))
                     {
                         if (ddlState.Items.FindByValue(hdnState.Value) != null)
@@ -771,9 +919,9 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                 hdnControlId.Value = Convert.ToString(controlId);
                 btnDelete.Visible = true;
                 btnDelete.Attributes.Add("enabled", "true");
-                if (Session["CrLtPermission"] != null 
-                    && Session["IsCreditOrLimited"] != null 
-                    && !Convert.ToBoolean(Session["CrLtPermission"]) 
+                if (Session["CrLtPermission"] != null
+                    && Session["IsCreditOrLimited"] != null
+                    && !Convert.ToBoolean(Session["CrLtPermission"])
                     && Convert.ToBoolean(Session["IsCreditOrLimited"]))
                 {
                     btnDelete.Attributes.Add("disabled", "true");
@@ -839,7 +987,7 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
                     lblPoBoxMsg.Text = $"The {ddlAddressType.SelectedItem.Text} address cannot be a PO Box";
                 else
                     lblPoBoxMsg.Text = "";
-                
+
                 ddlAddressType.Focus();
             }
             catch (Exception ex)
@@ -864,20 +1012,20 @@ namespace ATI.Loyalty.WebApp.Player_Enrollment
             var enroll = (EnrollNewPlayer)this.Page;
             if (rbtPerferred.Checked)
             {
-                if(enroll.DuplicateCriterias.IsCity && txtCity.Text == string.Empty 
+                if (enroll.DuplicateCriterias.IsCity && txtCity.Text == string.Empty
                     || enroll.DuplicateCriterias.IsState && ddlState.SelectedIndex == -1
                     || (!enroll.DuplicateCriterias.IsState && !enroll.DuplicateCriterias.IsCity)
                     || !enroll.OtherCriterias.EnableDuplicateCheck)
                 {
                     return;
-                }               
-                enroll.CheckDuplicateCriteria(false,txtCity.Text,ddlState.SelectedValue,"Preferred");
+                }
+                enroll.CheckDuplicateCriteria(false, txtCity.Text, ddlState.SelectedValue, "Preferred");
             }
         }
 
         public bool IsValidAddress()
         {
-            return !DropDownType.SelectedValue.IsIn("-1")  
+            return !DropDownType.SelectedValue.IsIn("-1")
                 || !string.IsNullOrEmpty(AddressLine1.Text)
                 || !string.IsNullOrEmpty(AddressLine2.Text)
                 || !string.IsNullOrEmpty(City.Text)

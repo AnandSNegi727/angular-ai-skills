@@ -1742,12 +1742,12 @@ namespace ATI.Loyalty.Lite.Client.Manager
         /// <returns>
         /// List&lt;ReasonCodeInfo&gt;.
         /// </returns>
-        public List<ReasonCodeInfo> getLinkReasonCodes()
+        public List<ReasonCodeInfo> getLinkReasonCodes(string reasonType)
         {
             List<ReasonCodeInfo> objReasonCodeInfo = new List<ReasonCodeInfo>();
             try
             {
-                objReasonCodeInfo = ATILoyaltyLiteService.getLinkReasonCodes();
+                objReasonCodeInfo = ATILoyaltyLiteService.getLinkReasonCodes(reasonType);
                 logEvent(LogLevel.INFO, "Client Manager getLinkReasonCodes execution successful.");
             }
             catch (Exception ex)
@@ -2572,7 +2572,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
             List<StateDetails> objStates = new List<StateDetails>();
             try
             {
-                objStates = ATILoyaltyLiteService.getStates(countryCodeId).ToList();
+                objStates = ATILoyaltyLiteService.getStates(countryCodeId).OrderBy(s=>s.StateCodeDesc).ToList();
                 logEvent(LogLevel.INFO, "Client Manager getStates execution successful.");
             }
             catch (Exception ex)
@@ -4437,10 +4437,13 @@ namespace ATI.Loyalty.Lite.Client.Manager
             try
             {
                 objOffer = ATILoyaltyLiteService.GetOfferDetails(OfferMasterId, playerOfferId, App.AssignedPropertyIDs);
-                objOffer.AmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.Amount.GetValueOrDefault());
-                objOffer.AvailableAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.AvailableAmount.GetValueOrDefault());
-                objOffer.RedemptionAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.RedemptionAmount.GetValueOrDefault());
-                objOffer.IssuedAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.IssuedAmount.GetValueOrDefault());
+                if(objOffer != null)
+                {
+                    objOffer.AmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.Amount.GetValueOrDefault());
+                    objOffer.AvailableAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.AvailableAmount.GetValueOrDefault());
+                    objOffer.RedemptionAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.RedemptionAmount.GetValueOrDefault());
+                    objOffer.IssuedAmountPresentation = this.GetFormatedOfferBalance(objOffer.OfferType, objOffer.IssuedAmount.GetValueOrDefault());
+                }
             }
             catch (Exception ex)
             {
@@ -11216,7 +11219,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
                 if (primaryBucketViewId != 0) bucketViewIds.Add(primaryBucketViewId);
                 if (compOnOasisBucketViewId != 0) bucketViewIds.Add(compOnOasisBucketViewId);
 
-                var dsEarnedTodayBalances = ATILoyaltyLiteService.GetPlayerEarnedTodayBalance(playerId, propertyId, gamingDateTime, pointBucketId, promoBucketId, bucketViewIds, ClientManager.HasDapOverridePermissionGranted);
+                var dsEarnedTodayBalances = ATILoyaltyLiteService.GetPlayerEarnedTodayBalance(playerId, propertyId, gamingDateTime, promoBucketId, bucketViewIds);
                 if (bucketViewInfoCollection != null)
                 {
                     bucketViewIds.Clear();
@@ -11325,7 +11328,7 @@ namespace ATI.Loyalty.Lite.Client.Manager
 
                     totalAmount += playerBucketBalanceInfo.FirstOrDefault(b => b.BucketId == bucket.Id)?.BucketBalance ?? 0;
                     awardAmount += playerBucketBalanceInfo.FirstOrDefault(b => b.BucketId == bucket.Id)?.BucketAwardBalance ?? 0;
-                    var pointRow = dsEarnedTodayBucketsBalances.Tables[0].AsEnumerable().SingleOrDefault(row => row.Field<Int16>("BucketID") == bucket.Id);
+                    var pointRow = (dsEarnedTodayBucketsBalances.Tables.Count > 0) ? dsEarnedTodayBucketsBalances.Tables[0].AsEnumerable().SingleOrDefault(row => row.Field<Int16>("BucketID") == bucket.Id) : null;
                     earnedTodayAmount += pointRow != null ? Convert.ToDecimal(pointRow["BucketAmount"]) : 0;
                 }
             }

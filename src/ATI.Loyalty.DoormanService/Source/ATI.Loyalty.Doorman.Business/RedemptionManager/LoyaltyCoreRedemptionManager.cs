@@ -33,11 +33,11 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
                 return ATI.Loyalty.Common.Container.Unity.Resolve<IRepositoryHelper>();
             }
         }
-        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
+        public RedeemResponse RedeemDoormanEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp, List<ActiveDirectoryGroupInfo> groups)
         {
             var response = new RedeemResponse { Success = true };
 
-            long responseCode = Redeem(redeemRequest, adjustmentRequest, corpProp);
+            long responseCode = Redeem(redeemRequest, adjustmentRequest, corpProp, groups);
 
             if (responseCode == DoormanConstants.SingleTransactionLimitReached)
             {
@@ -65,7 +65,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             return response;
         }
 
-        public override long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
+        public override long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp, List<ActiveDirectoryGroupInfo> groups)
         {
             _logger.Information("Redeem Doorman Entry Called", redeemRequest.PlayerId, redeemRequest.DoormanId);
 
@@ -75,7 +75,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             {
                 if (!redeemRequest.IsFreeEntry && adjustmentRequest.BucketId > 0)
                 {
-                  var response = ReedemBucketEntry(redeemRequest, adjustmentRequest, corpProp);
+                  var response = ReedemBucketEntry(redeemRequest, adjustmentRequest, corpProp, groups);
                     
                     if (response == null) { return returnCode = -16; } else { TransactionId = response; }
                 }
@@ -132,28 +132,13 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             return returnCode;
         }
 
-        private Int64? ReedemBucketEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)        
+        private Int64? ReedemBucketEntry(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp, List<ActiveDirectoryGroupInfo> groups)        
         {
             var user = db.GetLoginDetails(adjustmentRequest.Domain, adjustmentRequest.UserId);
             var userId = Convert.ToInt64(user.Tables[0].Rows[0]["UserId"]);
 
             Config objConfig = new Config();
-            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);
-
-            ADSHelperFactory factory = new ADSHelperFactory(_helper.DbConnectionString);
-            var helper = factory.Create(adjustmentRequest.Domain);
-
-            UserLoginDataStore userLoginDataStore = new UserLoginDataStore();
-            userLoginDataStore.UserName = adjustmentRequest.UserId;
-            ActiveDirectoryHelper aDHelper = new ActiveDirectoryHelper(_logger);
-            aDHelper.ProcessDirectorySearch(userLoginDataStore, helper, adjustmentRequest.Password, adjustmentRequest.Domain);
-
-            List<ActiveDirectoryGroupInfo> groups = new List<ActiveDirectoryGroupInfo>();            
-            foreach (var usergroup in userLoginDataStore.UserGroups)
-            {
-                ActiveDirectoryGroupInfo activeDirectoryGroupInfo = new ActiveDirectoryGroupInfo() { GroupName = usergroup };
-                groups.Add(activeDirectoryGroupInfo);
-            }
+            UC_X_Property objProperty = objConfig.GetPropertyByCorpProp(corpProp);          
 
             string grpname = groups.FirstOrDefault().GroupName;
             long adGroupID = 0;

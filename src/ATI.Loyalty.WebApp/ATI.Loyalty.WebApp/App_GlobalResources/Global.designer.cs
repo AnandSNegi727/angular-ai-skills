@@ -322,11 +322,29 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to CONFIRMATION.
+        /// </summary>
+        internal static string CONFIRMATION {
+            get {
+                return ResourceManager.GetString("CONFIRMATION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Confirmation.
         /// </summary>
         internal static string ConfirmPopupHeader {
             get {
                 return ResourceManager.GetString("ConfirmPopupHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure, you want to delete?.
+        /// </summary>
+        internal static string CONFIRM_DELETE {
+            get {
+                return ResourceManager.GetString("CONFIRM_DELETE", resourceCulture);
             }
         }
         
@@ -462,6 +480,33 @@ namespace Resources {
         internal static string EB000504 {
             get {
                 return ResourceManager.GetString("EB000504", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a bucket, as this block has an associated cost to patron..
+        /// </summary>
+        internal static string EBMBucketRequired {
+            get {
+                return ResourceManager.GetString("EBMBucketRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cost to patron must be greater than 0..
+        /// </summary>
+        internal static string EBMCostToPatron {
+            get {
+                return ResourceManager.GetString("EBMCostToPatron", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a cost to patron, as this block is associated with a bucket..
+        /// </summary>
+        internal static string EBMCostToPatronRequired {
+            get {
+                return ResourceManager.GetString("EBMCostToPatronRequired", resourceCulture);
             }
         }
         
@@ -849,6 +894,15 @@ namespace Resources {
         internal static string PaymentMapping {
             get {
                 return ResourceManager.GetString("PaymentMapping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Event Block cannot be deleted because some tickets have already been Picked Up..
+        /// </summary>
+        internal static string PickedUpAlert {
+            get {
+                return ResourceManager.GetString("PickedUpAlert", resourceCulture);
             }
         }
         
@@ -1339,7 +1393,7 @@ namespace Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Zip code +4 must be 4 digits.
+        ///   Looks up a localized string similar to Invalid Zip Code.
         /// </summary>
         internal static string ZipCodeValidation {
             get {

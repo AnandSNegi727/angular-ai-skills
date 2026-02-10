@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using ATI.Loyalty.Common.Authentication;
 using ATI.Loyalty.Doorman.Common.Entity;
 using ATI.Loyalty.Doorman.Common.Interfaces;
 using ATI.Loyalty.Doorman.Data.DAL;
@@ -20,7 +22,7 @@ namespace ATI.Loyalty.Doorman.Business.RedemptionManager
             db = ContainerUnity.Resolve<IDoormanDAL>();
         }
 
-        public virtual long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp)
+        public virtual long Redeem(RedeemRequest redeemRequest, AdjustmentRequests adjustmentRequest, string corpProp, List<ActiveDirectoryGroupInfo> groups)
         {
             _logger.Information("Redeem Doorman Entry Called", redeemRequest.PlayerId, redeemRequest.DoormanId);
 

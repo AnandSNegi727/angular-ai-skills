@@ -44,6 +44,7 @@
                         <div class="col col-md" id="dvReason" runat="server">
                             <asp:Label ID="Label2" Text="Reason:" runat="server"></asp:Label>
                             <asp:DropDownList ID="ddlLinkReason" runat="server" CssClass="form-control form-control-sm" />
+                            <asp:DropDownList ID="ddlUnLinkReason" runat="server" CssClass="form-control form-control-sm" />
                             <asp:DropDownList ID="ddlTierReason" runat="server" CssClass="form-control form-control-sm" />
                             <asp:DropDownList ID="ddlAdjustChoiceCredit" runat="server" CssClass="form-control form-control-sm" />
                             <asp:DropDownList ID="ddlAdjustGift" runat="server" CssClass="form-control form-control-sm" />

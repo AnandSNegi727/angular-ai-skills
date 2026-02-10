@@ -126,7 +126,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                 if (PlayerSearchList.Count > 0)
                 {
                     objPlayerSearch = PlayerSearchList.First();
-                    PlayerNameTextBox.Text = PlayerInfo.Title.Trim() + " "+ objPlayerSearch.LastName.Trim()+", " + objPlayerSearch.FirstName.Trim();
+                    PlayerNameTextBox.Text = PlayerInfo.Title?.Trim() + " "+ objPlayerSearch.LastName.Trim()+", " + objPlayerSearch.FirstName.Trim();
                     PlayerStatusTextBox.Text = objPlayerSearch.TierName;
                 }
                 else
