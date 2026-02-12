@@ -166,7 +166,7 @@
     <value>Event Type:</value>
   </data>
   <data name="lblGuestNotAllowedErrMsg" xml:space="preserve">
-    <value>Guest are not allow to add more than Max Allowed No.</value>
+    <value>Total players and guests cannot exceed the added quantity.</value>
   </data>
   <data name="lblMaxAllowedErrMsg" xml:space="preserve">
     <value>Please remove guest or quantity. MaxAllowed player is :-</value>
@@ -187,7 +187,7 @@
     <value>Seat is not available for player.</value>
   </data>
   <data name="lblTicketAmtExceedErrMsg" xml:space="preserve">
-    <value>The ticket amount exceeds the Max # Allowed.</value>
+    <value>The ticket count exceeds the Max # Allowed.</value>
   </data>
   <data name="lblUniversalIDTxt" xml:space="preserve">
     <value>Universal ID</value>
@@ -214,7 +214,7 @@
     <value>Success</value>
   </data>
   <data name="TxtOverRideTxt" xml:space="preserve">
-    <value>The ticket amount exceeds the Max # Allowed. Would you like to override?</value>
+    <value>The ticket count exceeds the Max # Allowed. Would you like to override?</value>
   </data>
   <data name="TxtSaveSuccessTxt" xml:space="preserve">
     <value>Transaction is saved successfully.</value>
@@ -224,5 +224,8 @@
   </data>
   <data name="ViewTxt" xml:space="preserve">
     <value>view</value>
+  </data>
+	<data name="NoDataFound" xml:space="preserve">
+    <value>No data found.</value>
   </data>
 </root>

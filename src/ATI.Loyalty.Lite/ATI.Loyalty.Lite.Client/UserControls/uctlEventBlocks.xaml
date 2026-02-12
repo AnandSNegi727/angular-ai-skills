@@ -7,7 +7,7 @@
              xmlns:igDP="http://infragistics.com/DataPresenter"
              xmlns:acv="clr-namespace:ATI.Loyalty.Lite.Client.UserControls"  
              mc:Ignorable="d" 
-             Height="Auto" Width="700" Background="Transparent" Loaded="UctlEventBlocks_OnLoaded"  VerticalAlignment="Center" >
+             Height="Auto" Width="800" Background="Transparent" Loaded="UctlEventBlocks_OnLoaded"  VerticalAlignment="Center" HorizontalAlignment="Center" >
 
     <Grid>
         <Grid.Resources>
@@ -21,7 +21,7 @@
         </Grid.Resources>
 
         <Border Grid.Column="1" Name="DialogPanel" Height="auto" Width="auto"  VerticalAlignment="Top" 
-                BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
+             BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
             <StackPanel >
                 <StackPanel Grid.Row="1">
                     <Grid Background="{DynamicResource TitleBackGroundColor}">
@@ -32,21 +32,23 @@
                         </Button>
                     </Grid>
                 </StackPanel>
-                <StackPanel Grid.Row="2" Name="stkPatronEventBlocks">
-                    <Grid Background="GhostWhite" Height="40">
-                        <TextBlock Name="DialogLabelMessage" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="7,0,0,0" FontWeight="Bold" Text="Events Blocks Assigned to Patron" ></TextBlock>
-                        <CheckBox Name="ShowActive" Content="Active" VerticalAlignment="Center" IsChecked="True" Click="Filter_OnClick" Margin="220,0" ></CheckBox>
-                        <CheckBox Name="ShowRSVP" Content="RSVP" VerticalAlignment="Center" IsChecked="True" Click="Filter_OnClick" Margin="285,0" ></CheckBox>
-                        <CheckBox Name="ShowWaitlist" Content="Waitlist" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Filter_OnClick" IsChecked="True"  Margin="0,12,285,12" Width="69"  ></CheckBox>
-                        <CheckBox Name="ShowPickedUp" Content="Picked Up" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Filter_OnClick" Margin="0,12,204,12" IsChecked="True"  Width="76" ></CheckBox>
-                        <CheckBox Name="ShowNoShow" Content="No Show" HorizontalAlignment="Right" IsChecked="True" VerticalAlignment="Center" Click="Filter_OnClick" Margin="0,12,115,12" Width="70" ></CheckBox>
-                        <CheckBox Name="ShowCancelled" Content="Cancelled" HorizontalAlignment="Right" IsChecked="True" VerticalAlignment="Center" Click="Filter_OnClick" Margin="0,12,10,12" Width="100" ></CheckBox>
+                <StackPanel Grid.Row="2" x:Name="stkPatronEventBlocks">
+                    <Grid Background="GhostWhite" Height="40"  >
+                        <TextBlock x:Name="DialogLabelMessage" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" FontWeight="Bold" Text="Events Blocks Assigned to Patron" />
+                        <CheckBox x:Name="ShowInvited" Content="Invited" VerticalAlignment="Center" IsChecked="True" Click="Filter_OnClick" Margin="201,0,219,0" />
+                        <CheckBox x:Name="ShowRSVP" Content="RSVP" VerticalAlignment="Center" IsChecked="True" Click="Filter_OnClick" Margin="263,0,177,0" />
+                        <CheckBox x:Name="ShowAccepted" Content="Accepted" VerticalAlignment="Center" IsChecked="True" Click="Filter_OnClick" Margin="319,0,251,0" />
+                        <CheckBox x:Name="ShowWaitlist" Content="Waitlist" HorizontalAlignment="Left" VerticalAlignment="Center" Click="Filter_OnClick" IsChecked="True"  Margin="395,0,0,0" Width="69"  />
+                        <CheckBox x:Name="ShowPickedUp" Content="Picked Up" HorizontalAlignment="Left" VerticalAlignment="Center" Click="Filter_OnClick" Margin="461,0,0,0" IsChecked="True"  Width="76" />
+                        <CheckBox x:Name="ShowNoShow" Content="No Show" HorizontalAlignment="Left" IsChecked="True" VerticalAlignment="Center" Click="Filter_OnClick" Margin="543,0,0,0" Width="70" />
+                        <CheckBox x:Name="ShowCancelled" Content="Cancelled" HorizontalAlignment="Left" IsChecked="True" VerticalAlignment="Center" Click="Filter_OnClick" Margin="615,0,0,0" Width="100" />
+                        <CheckBox x:Name="ShowDeclined" Content="Declined" HorizontalAlignment="Left" IsChecked="True" VerticalAlignment="Center" Click="Filter_OnClick" Margin="698,0,0,0" Width="100" />
                     </Grid>
                 </StackPanel>
                 <StackPanel Grid.Row="3" Name="ViewEventsBlocksStackPanel" Margin="0,0,0,15">
-                    <Grid VerticalAlignment="Top" HorizontalAlignment="Center" Width="700">
-                        <ig:XamGrid Width="700" Height="375" Background="GhostWhite" IsAlternateRowsEnabled="False"  Name="eventsBlocksXamlGrid" AutoGenerateColumns="False" PreviewMouseLeftButtonUp="EventsBlocksXamlGrid_OnPreviewMouseLeftButtonUp">
-                            
+                    <Grid VerticalAlignment="Top" HorizontalAlignment="Center" Width="auto">
+                        <ig:XamGrid Width="auto" Height="375" Background="GhostWhite" IsAlternateRowsEnabled="False"  Name="eventsBlocksXamlGrid" AutoGenerateColumns="False" PreviewMouseLeftButtonUp="EventsBlocksXamlGrid_OnPreviewMouseLeftButtonUp">
+
                             <ig:XamGrid.Columns>
                                 <ig:TextColumn Key="EventName"  IsReadOnly="True" TextWrapping="Wrap" Width="1.8*">
                                     <ig:TextColumn.HeaderTemplate >
@@ -152,11 +154,11 @@
                     </Grid>
                 </StackPanel>
                 <StackPanel Name="ViewOfferDetailsStackPanel" Grid.Row="4" Height="50" Orientation="Horizontal" >
-                    <Button Name="btnAdd"  VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="Black" Content="Add" Height="30" Width="100" Margin="485 0 0 0"  HorizontalAlignment="Right" Click="BtnAdd_OnClick" ></Button>
-                    <Button x:Name="btnView" IsEnabled="False"  VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="Black" Content="View" Height="30" Width="100"  Margin="2,0" Click="BtnView_OnClick" />
+                    <Button Name="btnAdd"  VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="Black" Content="Add" Height="30" Width="100" Margin="580 0 0 0"  HorizontalAlignment="Right" Click="BtnAdd_OnClick" ></Button>
+                    <Button x:Name="btnView" IsEnabled="False" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="Black" Content="View" Height="30" Width="100"  Margin="2,0" Click="BtnView_OnClick" />
                 </StackPanel>
             </StackPanel>
-            
+
         </Border>
         <acv:uctlAddPatrontoEvent x:Name="PatrontoEvent" Visibility="Collapsed" />
         <acv:uctlActiveEventSchedules x:Name="PatrontoEventSchedule" Visibility="Hidden" />

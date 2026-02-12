@@ -218,5 +218,28 @@ namespace WebApp.UnitTest.Manager
             Assert.IsNotNull(dSetTelephoneType);
             Assert.IsTrue(dSetTelephoneType.Tables.Count >= 0);
         }
+
+        [TestMethod]
+        public void Execute_InsertOrUpdateEnrollmentDefault_WhenDALThrowsException_ThenExceptionPropagated()
+        {
+            //Arrange
+            var enrollmentDefaultsList = new List<EnrollmentDefault>();
+            _enrollmentConfigurationDAL.Setup(x => x.InsertOrUpdateEnrollmentDefaults(It.IsAny<List<EnrollmentDefault>>(), It.IsAny<long>(), It.IsAny<long>()))
+                .Throws(new Exception("SQL Exception"));
+
+            //Act
+            long result = -1;
+            try
+            {
+                result = _enrollmentConfigurationManager.InsertOrUpdateEnrollmentDefault(enrollmentDefaultsList, 1, 1);
+            }
+            catch (Exception ex)
+            {
+                //Assert
+                Assert.AreEqual(-1, result);
+                Assert.AreEqual("Moq", ex.Source);
+                Assert.AreEqual("System.Exception", ex.GetType().ToString());
+            }
+        }
     }
 }

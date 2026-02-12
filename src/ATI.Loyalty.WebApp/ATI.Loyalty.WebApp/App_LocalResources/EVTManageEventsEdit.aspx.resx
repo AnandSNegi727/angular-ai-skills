@@ -231,6 +231,9 @@
   <data name="OfferReqTxt" xml:space="preserve">
     <value>Offer is Required</value>
   </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
   <data name="PhotoSavedSuccessMsg" xml:space="preserve">
     <value>SuccessMessage('Event Photo saved successfully.',0);</value>
   </data>

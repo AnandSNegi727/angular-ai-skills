@@ -160,7 +160,7 @@
     <value>Change Status</value>
   </data>
   <data name="ClearInvtText" xml:space="preserve">
-    <value>Are you sure you want to clear the invitation list?</value>
+    <value>This will clear all players who have not picked up their tickets. Do you want to continue?</value>
   </data>
   <data name="drpBlockOverageValue1" xml:space="preserve">
     <value>%</value>
@@ -217,7 +217,7 @@
     <value>Block Value</value>
   </data>
   <data name="lblBucketToChargeTxt" xml:space="preserve">
-    <value>Bucket / Consolidated</value>
+    <value>Bucket To Charge</value>
   </data>
   <data name="lblCancelledTxt" xml:space="preserve">
     <value>Cancelled</value>
@@ -345,6 +345,9 @@
   <data name="UpdateWaitStatusErrMsg" xml:space="preserve">
     <value>Please select at least one Patron to change status.</value>
   </data>
+  <data name="ClearPlayerErrMsg" xml:space="preserve">
+    <value>Please select at least one Patron to clear.</value>
+  </data>
   <data name="ViewBlockSuccessErrMsg" xml:space="preserve">
     <value />
   </data>
@@ -380,5 +383,8 @@
   </data>
   <data name="SelectGroups" xml:space="preserve">
     <value>Select Groups</value>
+  </data>
+  <data name="EventBlockButtonsDisabledToolTipMessage" xml:space="preserve">
+    <value>Action restricted due to expired block status.</value>
   </data>
 </root>

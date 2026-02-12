@@ -21,6 +21,7 @@ namespace BUSINESS.DAL
         #region Member Variables
         private const string XCCnnString = "LoyaltyConnString";
         private const string OUTPUT_PARAM = "@Success";
+        private const string OUTPUT_PARAM_PROPERTY = "@PropertiesInTransit";
         private const int ExclusionTimeOut = 120; // set 2 minutes
         #endregion
 
@@ -384,9 +385,10 @@ namespace BUSINESS.DAL
         /// <param name="startDate">The start date.</param>
         /// <param name="endDate">The end date.</param>
         /// <returns></returns>
-        public long AssignExclusionToPatron(ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate, bool isEdit)
+        public (long,string) AssignExclusionToPatron(ExclusionPlan exclusionPlan, long patronId, DateTime startDate, DateTime? endDate, bool isEdit)
         {
             string output = string.Empty;
+            string outputProperty = string.Empty;
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(XCCnnString);
             var dbCommand = db.GetStoredProcCommand("dbo.usp_UC_PL_StatusCode_Mrg");
@@ -411,16 +413,18 @@ namespace BUSINESS.DAL
                 db.AddInParameter(dbCommand, "PlanNameId", DbType.Int16, exclusionPlan.ExclusionPlanNameId);
             }
             db.AddOutParameter(dbCommand, OUTPUT_PARAM, DbType.Int64, 0);
+            db.AddOutParameter(dbCommand, OUTPUT_PARAM_PROPERTY, DbType.String,int.MaxValue);
             try
             {
                 db.ExecuteScalar(dbCommand);
                 output = db.GetParameterValue(dbCommand, OUTPUT_PARAM).ToString();
+                outputProperty= db.GetParameterValue(dbCommand, OUTPUT_PARAM_PROPERTY).ToString();
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
-            return string.IsNullOrEmpty(output) ? -1 : Convert.ToInt64(output);
+            return string.IsNullOrEmpty(output) ? (-1, outputProperty): (Convert.ToInt64(output), outputProperty);
         }
 
 

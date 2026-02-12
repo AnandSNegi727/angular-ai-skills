@@ -369,6 +369,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <asp:HiddenField ID="hdnCardImageCapture" Value="" runat="server" />       
             <asp:HiddenField ID="hdnSelectedPrefferedTypeId" ClientIDMode="Static" Value="" runat="server" />
             <asp:LinkButton ID="hdnLinkButton" runat="server" ClientIDMode="Static" OnClick="hdnLinkButton_Click" Style="display: none;"></asp:LinkButton>
+            <asp:HiddenField ID="dupidentificationNumber" ClientIDMode="Static" Value="" runat="server" />
             <uc1:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
 
             <div class="row" id="dvScroll">
@@ -1122,10 +1123,17 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     removeTokeWorksCardSwipe();
                     return false;
                 }
-
+                function settingDupIden() {
+                    if (document.getElementById('<%=dupidentificationNumber.ClientID%>') != null && document.getElementById('<%=dupidentificationNumber.ClientID%>').value == '') {     
+                         document.getElementById('<%=dupidentificationNumber.ClientID%>').value = 'True';
+                     }
+                }
                 function ScanId() {
                     var myWindow, success = false;
                     stopIdImageScan = false;
+
+                    settingDupIden();//Setting value in dupidentification hidden field                    
+
                     var url = "ATI.Loyalty.Assist:PRN[" + document.getElementById('<%= hidkey.ClientID%>').value + "] [" + document.getElementById('<%= hidScanDataKey.ClientID%>').value + "] [S]";
 
                     RemoveATILoyaltyAssistIframeElement();   //Check whether iFrameATILoyaltyAssist already exist or not if yes then remove it.
@@ -1174,10 +1182,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 function ReScanId() {
                     if (document.getElementById('<%=rescanButtonClicked.ClientID%>') != null && document.getElementById('<%=rescanButtonClicked.ClientID%>').value == '') {
                         ScanId();
-                        document.getElementById('<%=rescanButtonClicked.ClientID%>').value = 'True';
+                        document.getElementById('<%=rescanButtonClicked.ClientID%>').value = 'True';                        
                     }
                     else {
-                        var dialog = $find("wdgConfiramationPopup");
+                        var dialog = $find("wdgConfiramationPopup");                       
                         dialog.show();
                     }
                 }

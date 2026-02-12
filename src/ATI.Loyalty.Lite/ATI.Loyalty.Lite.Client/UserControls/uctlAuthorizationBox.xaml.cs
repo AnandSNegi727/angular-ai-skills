@@ -364,8 +364,12 @@ namespace ATI.Loyalty.Lite.Client.UserControls
                     AuthReasonCodeComboBox.SelectedValuePath = REASONCODE_ID;
                     break;
                 case ClientManager.OverRideType.Linkplayer:
-                case ClientManager.OverRideType.Unlinkplayer:
                     AuthReasonCodeComboBox.ItemsSource = App.ReasonCodeLinkList;
+                    AuthReasonCodeComboBox.DisplayMemberPath = REASON_DESCRIPTION;
+                    AuthReasonCodeComboBox.SelectedValuePath = REASONCODE_ID;
+                    break;
+                case ClientManager.OverRideType.Unlinkplayer:
+                    AuthReasonCodeComboBox.ItemsSource = App.ReasonCodeUnLinkList;
                     AuthReasonCodeComboBox.DisplayMemberPath = REASON_DESCRIPTION;
                     AuthReasonCodeComboBox.SelectedValuePath = REASONCODE_ID;
                     break;

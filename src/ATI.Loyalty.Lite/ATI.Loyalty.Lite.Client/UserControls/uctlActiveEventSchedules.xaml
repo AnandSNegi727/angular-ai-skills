@@ -6,7 +6,7 @@
              xmlns:ig="clr-namespace:Infragistics.Controls.Grids;assembly=InfragisticsWPF4.Controls.Grids.XamGrid.v11.2"              
              xmlns:igDP="http://infragistics.com/DataPresenter" 
              mc:Ignorable="d" 
-            Height="auto" Width="700" Background="GhostWhite" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded" IsVisibleChanged="UserControl_IsVisibleChanged">
+            Height="auto" Width="800" Background="GhostWhite" Loaded="UserControl_Loaded" Unloaded="UserControl_Unloaded" IsVisibleChanged="UserControl_IsVisibleChanged">
 
     <Grid>
         <Grid.Resources>
@@ -19,7 +19,7 @@
 
         </Grid.Resources>
 
-        <Border Grid.Column="1" Name="DialogPanel" Height="550" Width="700"  VerticalAlignment="Top" 
+        <Border Grid.Column="1" Name="DialogPanel" Height="550" Width="auto"  VerticalAlignment="Top" 
                 BorderThickness="1,1,1,1" BorderBrush="Black" Grid.Row="0" Background="#FFD0D0D0"  Margin="0,0,0,0">
             <StackPanel >
                 <StackPanel Grid.Row="1">
@@ -31,21 +31,21 @@
                     </Grid>
                 </StackPanel>
                 <StackPanel Grid.Row="3" Name="ActiveEventSchedulesStackPanel" Margin="0,0,0,15">
-                    <Grid VerticalAlignment="Top" HorizontalAlignment="Center" Width="700">
+                    <Grid VerticalAlignment="Top" HorizontalAlignment="Center" Width="800">
                         <ig:XamGrid  Background="GhostWhite" 
                             Margin="0,0,0,0" x:Name="ActiveEventSchedulesxamGrid"  
-                            Width="700" Height="460" VerticalAlignment="Top" CellClicked="ActiveEventSchedulesxamGrid_OnCellClicked"  PreviewMouseLeftButtonUp="ActiveEventSchedulesxamGrid_OnPreviewMouseLeftButtonUp" AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" >
+                            Width="auto" Height="460" VerticalAlignment="Top" CellClicked="ActiveEventSchedulesxamGrid_OnCellClicked"  PreviewMouseLeftButtonUp="ActiveEventSchedulesxamGrid_OnPreviewMouseLeftButtonUp" AutoGenerateColumns="False" ItemsSource="{Binding}" ColumnWidth="*" RowHeight="40" >
                             <ig:XamGrid.SelectionSettings>
                                 <ig:SelectionSettings CellClickAction="SelectCell" CellSelection="None" ColumnSelection="None" RowSelection="None"></ig:SelectionSettings>
                             </ig:XamGrid.SelectionSettings>
                             <ig:XamGrid.Columns>
-                                <ig:TextColumn Key="Name" HeaderText="Name" Width="80" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="Name" HeaderText="Name" Width="110" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:TextColumn Key="StartDateTime" HeaderText="Start Date/Time" Width="128" IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="EndDateTime" HeaderText="End Date/Time" Width="125"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="EventType" HeaderText="Event Type" Width="95"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="Property" HeaderText="Property" Width="85"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="Code" HeaderText="Code" Width="70"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
-                                <ig:TextColumn Key="Status" HeaderText="Status" Width="75"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="EndDateTime" HeaderText="End Date/Time" Width="130"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="EventType" HeaderText="Event Type" Width="100"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="Property" HeaderText="Property" Width="100"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="Code" HeaderText="Code" Width="100"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
+                                <ig:TextColumn Key="Status" HeaderText="Status" Width="100"  IsReadOnly="True" HeaderStyle="{StaticResource ColumnColor}"></ig:TextColumn>
                                 <ig:ColumnLayout Key="Transactions" AutoGenerateColumns="False">
                                     <ig:ColumnLayout.Columns>
                                         <ig:TextColumn Key="BlockName" IsReadOnly="True" TextWrapping="Wrap" Width="2.2*">
@@ -110,8 +110,8 @@
                 </StackPanel>
                 <StackPanel Height="50" Orientation="Horizontal" >
                     <Label Name="lblMesage" FontWeight="Bold" Width="450" Margin="10,0" Foreground="#ff0000"></Label>
-                    <Button Name="btnEventDetails" IsEnabled="False" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="Black" Click="BtnEventDetails_OnClick" Content="Event Details" Height="30" Width="100" Margin="20 0 0 0"  HorizontalAlignment="Right"  ></Button>
-                    <Button x:Name="btnCancel"  VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="Black" Content="Cancel" Click="CloseButton_Click"  Height="30" Width="100"  Margin="2,0" />
+                    <Button Name="btnEventDetails" IsEnabled="False" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="Black" Click="BtnEventDetails_OnClick" Content="Event Details" Height="30" Width="100" Margin="120 0 0 0"  HorizontalAlignment="Right"  ></Button>
+                    <Button x:Name="btnCancel" HorizontalAlignment="Right" VerticalAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource TitleBackGroundColor}" Foreground="Black" Content="Cancel" Click="CloseButton_Click"  Height="30" Width="100"  Margin="2,0" />
                 </StackPanel>
             </StackPanel>
         </Border>

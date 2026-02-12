@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="DoormanService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="BasicHttpBinding_IDoormanService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+          </wsp:Policy>
+        </sp:TransportBinding>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Entity" />
+      <xsd:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Common.Authentication" />
+      <xsd:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/ATI.Loyalty.Doorman.Common.Enums" />
+      <xsd:import schemaLocation="https://localhost:5004/loyalty.doormanservice/?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IDoormanService_IsRegisteredClient_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsRegisteredClient" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_IsRegisteredClient_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsRegisteredClientResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetApplicationData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplicationData" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetApplicationData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetApplicationDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_IsNineDigitOn_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsNineDigitOn" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_IsNineDigitOn_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsNineDigitOnResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_Login_InputMessage">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_Login_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetPlayerInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerInfo" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetPlayerInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetGuestInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetGuestInfo" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetGuestInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetGuestInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_RedeemDoormanEntry_InputMessage">
+    <wsdl:part name="parameters" element="tns:RedeemDoormanEntry" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_RedeemDoormanEntry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RedeemDoormanEntryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetOVerrideType_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOVerrideType" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetOVerrideType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOVerrideTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_InsertOverridingLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertOverridingLog" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_InsertOverridingLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertOverridingLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_VoidTrip_InputMessage">
+    <wsdl:part name="parameters" element="tns:VoidTrip" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_VoidTrip_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VoidTripResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_DenyDoormanTrip_InputMessage">
+    <wsdl:part name="parameters" element="tns:DenyDoormanTrip" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_DenyDoormanTrip_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DenyDoormanTripResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_LogUserLogin_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogUserLogin" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_LogUserLogin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogUserLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_VoidDoormanEntry_InputMessage">
+    <wsdl:part name="parameters" element="tns:VoidDoormanEntry" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_VoidDoormanEntry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VoidDoormanEntryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetActiveDirectorySearcher_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveDirectorySearcher" />
+  </wsdl:message>
+  <wsdl:message name="IDoormanService_GetActiveDirectorySearcher_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveDirectorySearcherResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IDoormanService">
+    <wsdl:operation name="IsRegisteredClient">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/IsRegisteredClient" message="tns:IDoormanService_IsRegisteredClient_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/IsRegisteredClientResponse" message="tns:IDoormanService_IsRegisteredClient_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationData">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/GetApplicationData" message="tns:IDoormanService_GetApplicationData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/GetApplicationDataResponse" message="tns:IDoormanService_GetApplicationData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsNineDigitOn">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/IsNineDigitOn" message="tns:IDoormanService_IsNineDigitOn_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/IsNineDigitOnResponse" message="tns:IDoormanService_IsNineDigitOn_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/Login" message="tns:IDoormanService_Login_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/LoginResponse" message="tns:IDoormanService_Login_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/GetPlayerInfo" message="tns:IDoormanService_GetPlayerInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/GetPlayerInfoResponse" message="tns:IDoormanService_GetPlayerInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGuestInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/GetGuestInfo" message="tns:IDoormanService_GetGuestInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/GetGuestInfoResponse" message="tns:IDoormanService_GetGuestInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RedeemDoormanEntry">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/RedeemDoormanEntry" message="tns:IDoormanService_RedeemDoormanEntry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/RedeemDoormanEntryResponse" message="tns:IDoormanService_RedeemDoormanEntry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOVerrideType">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/GetOVerrideType" message="tns:IDoormanService_GetOVerrideType_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/GetOVerrideTypeResponse" message="tns:IDoormanService_GetOVerrideType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertOverridingLog">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/InsertOverridingLog" message="tns:IDoormanService_InsertOverridingLog_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/InsertOverridingLogResponse" message="tns:IDoormanService_InsertOverridingLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VoidTrip">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/VoidTrip" message="tns:IDoormanService_VoidTrip_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/VoidTripResponse" message="tns:IDoormanService_VoidTrip_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DenyDoormanTrip">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/DenyDoormanTrip" message="tns:IDoormanService_DenyDoormanTrip_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/DenyDoormanTripResponse" message="tns:IDoormanService_DenyDoormanTrip_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogUserLogin">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/LogUserLogin" message="tns:IDoormanService_LogUserLogin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/LogUserLoginResponse" message="tns:IDoormanService_LogUserLogin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VoidDoormanEntry">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/VoidDoormanEntry" message="tns:IDoormanService_VoidDoormanEntry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/VoidDoormanEntryResponse" message="tns:IDoormanService_VoidDoormanEntry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveDirectorySearcher">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDoormanService/GetActiveDirectorySearcher" message="tns:IDoormanService_GetActiveDirectorySearcher_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDoormanService/GetActiveDirectorySearcherResponse" message="tns:IDoormanService_GetActiveDirectorySearcher_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IDoormanService" type="tns:IDoormanService">
+    <wsp:PolicyReference URI="#BasicHttpBinding_IDoormanService_policy" />
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="IsRegisteredClient">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/IsRegisteredClient" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationData">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/GetApplicationData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsNineDigitOn">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/IsNineDigitOn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerInfo">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/GetPlayerInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGuestInfo">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/GetGuestInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RedeemDoormanEntry">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/RedeemDoormanEntry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOVerrideType">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/GetOVerrideType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertOverridingLog">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/InsertOverridingLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VoidTrip">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/VoidTrip" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DenyDoormanTrip">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/DenyDoormanTrip" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogUserLogin">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/LogUserLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VoidDoormanEntry">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/VoidDoormanEntry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveDirectorySearcher">
+      <soap:operation soapAction="http://tempuri.org/IDoormanService/GetActiveDirectorySearcher" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DoormanService">
+    <wsdl:port name="BasicHttpBinding_IDoormanService" binding="tns:BasicHttpBinding_IDoormanService">
+      <soap:address location="https://localhost:5004/loyalty.doormanservice/" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
