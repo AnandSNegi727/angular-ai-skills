@@ -20,7 +20,7 @@ namespace BUSINESS.Interfaces
         /// <param name="eventScheduleBlockId">The event schedule block identifier.</param>
         /// <param name="Searchtext">The searchtext.</param>
         /// <returns></returns>
-        List<EventScheduleWaitList> GetEventBlocksPlayerListSearch(long eventScheduleBlockId, String Searchtext = "");
+        List<EventScheduleWaitList> GetEventBlocksPlayerListSearch(long eventScheduleBlockId, long propertyId, String Searchtext = "");
 
         List<EventBlockDetailsEntity> GetEventBlockDetailsByBlockIds(List<long> scheduleBlockIds);
         /// <summary>
@@ -181,6 +181,6 @@ namespace BUSINESS.Interfaces
         /// <param name="eventScheduleBlockId"></param>
         /// <param name="Searchtext"></param>
         /// <returns></returns>
-        List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, String Searchtext = "");
+        List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, long propertyId,String Searchtext = "");
     }
 }

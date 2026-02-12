@@ -1706,11 +1706,12 @@ namespace ATI.Loyalty.BulkUpdateUtility.DAL
                     {
                         switch (reader["ProcessStatus"].ToString())
                             {
-                            case "T":
+                            case "P":
                                 processedCount = safeData.SafeInt(reader["RecordCount"], 0);
                                 break;
                             case "O":
-                                 openCount = safeData.SafeInt(reader["RecordCount"], 0);
+                            case "T":
+                                openCount = safeData.SafeInt(reader["RecordCount"], 0);
                                 break;
                             case "E":
                                 errorCount = safeData.SafeInt(reader["RecordCount"], 0);

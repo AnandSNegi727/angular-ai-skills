@@ -414,13 +414,16 @@
 		<row><td>ApplicationConfiguration</td><td>DlgDesc</td><td>Text</td><td>13</td><td>22</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT2_DESCRIPTION##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgLine</td><td>Line</td><td>48</td><td>278</td><td>325</td><td>0</td><td>1</td><td/><td/><td/><td/><td>0</td><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>DlgTitle</td><td>Text</td><td>13</td><td>6</td><td>292</td><td>25</td><td>65539</td><td/><td>##IDS_DIALOG_TEXT_DESCRIPTION_INTERIOR##</td><td/><td/><td>0</td><td>0</td><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit1</td><td>Edit</td><td>106</td><td>140</td><td>230</td><td>15</td><td>135</td><td>CORPPROP</td><td>##NEW_STRING37##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Edit4</td><td>Edit</td><td>106</td><td>82</td><td>230</td><td>15</td><td>7</td><td>EDIT_BACKEND_URL</td><td/><td>Edit5</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit5</td><td>Edit</td><td>106</td><td>103</td><td>230</td><td>15</td><td>7</td><td>EDIT_IDSERVER_URL</td><td/><td>Edit6</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Edit6</td><td>Edit</td><td>106</td><td>121</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_CLIENT_SECRET</td><td/><td>Text6</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit5</td><td>Edit</td><td>106</td><td>103</td><td>230</td><td>15</td><td>7</td><td>EDIT_IDSERVER_URL</td><td/><td>Edit1</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Edit6</td><td>Edit</td><td>106</td><td>121</td><td>230</td><td>15</td><td>2097159</td><td>EDIT_CLIENT_SECRET</td><td/><td>Text1</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>PushButton</td><td>227</td><td>283</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS_NEXT##</td><td>Cancel</td><td/><td>0</td><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text1</td><td>Text</td><td>22</td><td>143</td><td>75</td><td>15</td><td>65539</td><td>NewProperty26</td><td>##NEW_STRING36##</td><td>Text6</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text2</td><td>Text</td><td>110</td><td>171</td><td>226</td><td>10</td><td>65539</td><td>NewProperty27</td><td>##NEW_STRING38##</td><td>Back</td><td/><td/><td/><td/><td/></row>
 		<row><td>ApplicationConfiguration</td><td>Text6</td><td>Text</td><td>22</td><td>85</td><td>75</td><td>15</td><td>65539</td><td>NewProperty21</td><td>##NEW_STRING31##</td><td>Text7</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>22</td><td>103</td><td>75</td><td>15</td><td>65539</td><td>NewProperty22</td><td>##NEW_STRING32##</td><td>Text8</td><td/><td/><td/><td/><td/></row>
-		<row><td>ApplicationConfiguration</td><td>Text8</td><td>Text</td><td>22</td><td>124</td><td>75</td><td>15</td><td>65539</td><td>NewProperty23</td><td>##NEW_STRING33##</td><td>Back</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text7</td><td>Text</td><td>22</td><td>103</td><td>75</td><td>15</td><td>65539</td><td>NewProperty22</td><td>##NEW_STRING32##</td><td>Text2</td><td/><td/><td/><td/><td/></row>
+		<row><td>ApplicationConfiguration</td><td>Text8</td><td>Text</td><td>22</td><td>124</td><td>75</td><td>15</td><td>65539</td><td>NewProperty23</td><td>##NEW_STRING33##</td><td>Edit6</td><td/><td/><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Icon</td><td>Icon</td><td>15</td><td>15</td><td>24</td><td>24</td><td>5242881</td><td/><td/><td/><td/><td>0</td><td/><td/><td>NewBinary4</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>PushButton</td><td>135</td><td>57</td><td>66</td><td>17</td><td>3</td><td/><td>##IDS__IsCancelDlg_No##</td><td>Yes</td><td/><td>0</td><td/><td/><td/></row>
 		<row><td>CancelSetup</td><td>Text</td><td>Text</td><td>48</td><td>15</td><td>194</td><td>30</td><td>131075</td><td/><td>##IDS__IsCancelDlg_ConfirmCancel##</td><td/><td/><td>0</td><td/><td/><td/></row>
@@ -893,7 +896,7 @@
 		<row><td>AdminWelcome</td><td>Next</td><td>NewDialog</td><td>AdminNetworkLocation</td><td>1</td><td>0</td></row>
 		<row><td>ApplicationConfiguration</td><td>Back</td><td>NewDialog</td><td>DestinationFolder</td><td>1</td><td>1</td></row>
 		<row><td>ApplicationConfiguration</td><td>Cancel</td><td>SpawnDialog</td><td>CancelSetup</td><td>1</td><td>1</td></row>
-		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_BACKEND_URL= "" OR EDIT_IDSERVER_URL = "" OR EDIT_CLIENT_SECRET = ""</td><td>2</td></row>
+		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>HaltInstall</td><td>EDIT_BACKEND_URL= "" OR EDIT_IDSERVER_URL = "" OR EDIT_CLIENT_SECRET = "" OR CORPPROP = ""</td><td>2</td></row>
 		<row><td>ApplicationConfiguration</td><td>Next</td><td>NewDialog</td><td>ReadyToInstall</td><td>1</td><td>1</td></row>
 		<row><td>CancelSetup</td><td>No</td><td>EndDialog</td><td>Return</td><td>1</td><td>0</td></row>
 		<row><td>CancelSetup</td><td>Yes</td><td>EndDialog</td><td>Exit</td><td>1</td><td>2</td></row>
@@ -1083,7 +1086,7 @@ strText = objFile.ReadAll
 objFile.Close
 
 strUpdatedText=Replace(strText,"**CLIENTSECRET**", Session.Property("ENCRYPTED_CLIENT_SECRET"))
-
+strUpdatedText=Replace(strUpdatedText,"**CorpProp**", Session.Property("CORPPROP"))
 
 Set objFile = objFSO.OpenTextFile(strFileName, 2)
 objFile.Write strUpdatedText
@@ -7131,6 +7134,9 @@ Set objFSO = nothing</td><td/><td/></row>
 		<row><td>NEW_STRING33</td><td>1033</td><td>Client Secret</td><td>0</td><td/><td>1487652623</td></row>
 		<row><td>NEW_STRING34</td><td>1033</td><td>Loyalty DB Password</td><td>0</td><td/><td>-1406856757</td></row>
 		<row><td>NEW_STRING35</td><td>1033</td><td>Text</td><td>0</td><td/><td>866474895</td></row>
+		<row><td>NEW_STRING36</td><td>1033</td><td>CorpProp</td><td>0</td><td/><td>-1406308980</td></row>
+		<row><td>NEW_STRING37</td><td>1033</td><td>{2}</td><td>0</td><td/><td>-1406333556</td></row>
+		<row><td>NEW_STRING38</td><td>1033</td><td>Note: For the property where the application will be installed.</td><td>0</td><td/><td>-1406319188</td></row>
 		<row><td>NEW_STRING4</td><td>1033</td><td/><td>0</td><td/><td>2091029616</td></row>
 		<row><td>NEW_STRING5</td><td>1033</td><td>Service User's Password</td><td>0</td><td/><td>2091031664</td></row>
 		<row><td>NEW_STRING6</td><td>1033</td><td>Please enter the Passowrd of the above user.|</td><td>0</td><td/><td>2091031664</td></row>
@@ -9214,6 +9220,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ARPURLINFOABOUT</td><td>##ID_STRING4##</td><td/></row>
 		<row><td>AgreeToLicense</td><td>No</td><td/></row>
 		<row><td>ApplicationUsers</td><td>AllUsers</td><td/></row>
+		<row><td>CORPPROP</td><td/><td/></row>
 		<row><td>DWUSINTERVAL</td><td>30</td><td/></row>
 		<row><td>DWUSLINK</td><td>CE5C205FBE6B80DF89ACB78FC9DB978FFEFC808FCE1BF7E8CEAB809F9E5CC7C8AE7CF0F889AC</td><td/></row>
 		<row><td>DefaultUIFont</td><td>Tahoma8</td><td/></row>
@@ -9229,6 +9236,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>EDIT_ATIDB_USER</td><td/><td/></row>
 		<row><td>EDIT_BACKEND_URL</td><td/><td/></row>
 		<row><td>EDIT_CLIENT_SECRET</td><td/><td/></row>
+		<row><td>EDIT_CLIENT_SECRET1</td><td>0</td><td/></row>
 		<row><td>EDIT_COLOR</td><td>#91191D</td><td/></row>
 		<row><td>EDIT_CSIP</td><td>http://**CSIP**:8082/ConfigurationService</td><td/></row>
 		<row><td>EDIT_DB_INSTANCES</td><td>0</td><td/></row>
@@ -9292,6 +9300,8 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>NewProperty23</td><td>0</td><td/></row>
 		<row><td>NewProperty24</td><td>0</td><td/></row>
 		<row><td>NewProperty25</td><td>0</td><td/></row>
+		<row><td>NewProperty26</td><td>0</td><td/></row>
+		<row><td>NewProperty27</td><td>0</td><td/></row>
 		<row><td>NewProperty3</td><td>0</td><td/></row>
 		<row><td>NewProperty4</td><td>0</td><td/></row>
 		<row><td>NewProperty5</td><td>0</td><td/></row>
@@ -9336,7 +9346,7 @@ UwBpAG4AZwBsAGUAXwBFAHgAZQBfAEkAbQBhAGcAZQABAFAAcgBvAGoAZQBjAHQAXwBBAHMAcwBpAHMA
 		<row><td>ReinstallModeText</td><td>omus</td><td/></row>
 		<row><td>RestartManagerOption</td><td>CloseRestart</td><td/></row>
 		<row><td>SHOWLAUNCHPROGRAM</td><td>0</td><td/></row>
-		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;NEW_DIRECTORY1;EDIT_BACKEND_URL;EDIT_IDSERVER_URL;EDIT_CLIENT_SECRET</td><td/></row>
+		<row><td>SecureCustomProperties</td><td>ISFOUNDNEWERPRODUCTVERSION;USERNAME;COMPANYNAME;ISX_SERIALNUM;SUPPORTDIR;INSTALLDIR;NewProperty6;APPCONFIGMSG;CHKBOX_TC;NEW_DIRECTORY1;EDIT_BACKEND_URL;EDIT_IDSERVER_URL;EDIT_CLIENT_SECRET;CORPPROP</td><td/></row>
 		<row><td>SetupType</td><td>Typical</td><td/></row>
 		<row><td>UpgradeCode</td><td>{867DC70D-1A56-4174-BC21-BB2F8375CD3C}</td><td/></row>
 		<row><td>_IsMaintenance</td><td>Change</td><td/></row>

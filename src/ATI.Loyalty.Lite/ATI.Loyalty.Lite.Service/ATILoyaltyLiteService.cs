@@ -1045,12 +1045,12 @@ namespace ATI.Loyalty.Lite.Service
         /// </summary>
         /// <returns>List&lt;ReasonCodeInfo&gt;.</returns>
         [OperationBehavior]
-        public List<ReasonCodeInfo> getLinkReasonCodes()
+        public List<ReasonCodeInfo> getLinkReasonCodes(string reasonType)
         {
             List<ReasonCodeInfo> objReasonCodeInfo = new List<ReasonCodeInfo>();
             try
             {
-                objReasonCodeInfo = ATILoyaltyLiteDataAccess.getLinkReasonCodes();
+                objReasonCodeInfo = ATILoyaltyLiteDataAccess.getLinkReasonCodes(reasonType);
 
             }
             catch (Exception ex)
@@ -10550,12 +10550,12 @@ namespace ATI.Loyalty.Lite.Service
         }
 
         [OperationBehavior]
-        public DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, int tierBucketId, int promoBucketId, List<int> bucketViewIds, bool hasDapOverridePermission)
+        public DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, int promoBucketId, List<int> bucketViewIds)
         {
             DataSet dsResults = new DataSet();
             try
             {
-                dsResults = _dataAccessLayer.GetPlayerEarnedTodayBalance(playerId, propertyId, propertyDateTime, tierBucketId, promoBucketId, bucketViewIds, hasDapOverridePermission);
+                dsResults = _dataAccessLayer.GetPlayerEarnedTodayBalance(playerId, propertyId, propertyDateTime, promoBucketId, bucketViewIds);
             }
             catch (Exception ex)
             {

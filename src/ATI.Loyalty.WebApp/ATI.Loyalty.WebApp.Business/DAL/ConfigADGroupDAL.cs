@@ -1,18 +1,18 @@
-using System;
-using System.Collections.Generic;
-using ATI.Loyalty.WebApp.Entity;
-using System.Data.Common;
-using Microsoft.Practices.EnterpriseLibrary.Data;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Rewards.DAL;
-using System.Data;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Utitlity;
 using BUSINESS.Interfaces;
-using ATI.Loyalty.Common.Shared;
-using static System.Reflection.MethodBase;
-using ATI.Loyalty.WebApp.Business;
+using Microsoft.Practices.EnterpriseLibrary.Data;
 using Microsoft.Practices.EnterpriseLibrary.Data.Sql;
-using System.Transactions;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
 using System.Data.SqlClient;
+using System.Transactions;
+using static System.Reflection.MethodBase;
 
 namespace ATI.Loyalty.WebApp.BUSINESS
 {
@@ -368,6 +368,41 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             }
 
             return (ret > 0);
+        }
+
+        public List<Ati.Buckets.Models.BO.Cache.Limits.BucketAdjustmentLimit> GetADGroupAdjustmentLimits(int bucketViewId)
+        {
+            List<Ati.Buckets.Models.BO.Cache.Limits.BucketAdjustmentLimit> list = new List<Ati.Buckets.Models.BO.Cache.Limits.BucketAdjustmentLimit>();
+
+            DatabaseProviderFactory factory = new DatabaseProviderFactory();
+            db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
+            logger = new LogDAL();
+            DbCommand dbCommand = db.GetStoredProcCommand("dbo.usp_ADGroupLimits_sel");           
+            db.AddInParameter(dbCommand, "BucketViewID", DbType.Int32, bucketViewId);
+            
+            try
+            {
+                using (var reader = db.ExecuteReader(dbCommand))
+                {
+
+                    while (reader.Read())
+                    {
+                        var data = new Ati.Buckets.Models.BO.Cache.Limits.BucketAdjustmentLimit();
+                        data.ADGroupLimitID = reader.GetInt64(reader.GetOrdinal("ADGroupLimitID"));
+                        data.BucketViewID = reader.GetInt16(reader.GetOrdinal("BucketViewID"));
+                        data.MaxAdjustment = reader.GetDecimal(reader.GetOrdinal("MaxAdjustment"));
+                        data.ADGroupID = reader.GetInt64(reader.GetOrdinal("ADGroupID"));
+                        data.ADGroupName = reader.GetString(reader.GetOrdinal("ADGroupName"));
+                        list.Add(data);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.InsertLog("ConfigADGroupDAL", "GetADGroupAdjustmentLimits", ex);
+            }
+
+            return list;            
         }
 
     }

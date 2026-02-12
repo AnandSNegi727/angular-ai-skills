@@ -78,5 +78,11 @@ namespace BUSINESS.Interfaces
         /// <param name="adGroup">The ad group.</param>
         /// <returns></returns>
         bool SaveCompLimits(ADGroup adGroup);
+
+        /// <summary>
+        /// Gets the adjustment limits for all ADGroups
+        /// </summary>
+        /// <returns></returns>
+        List<Ati.Buckets.Models.BO.Cache.Limits.BucketAdjustmentLimit> GetADGroupAdjustmentLimits(int bucketViewId);
     }
 }

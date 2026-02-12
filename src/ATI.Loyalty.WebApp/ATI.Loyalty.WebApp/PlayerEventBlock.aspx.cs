@@ -15,6 +15,7 @@ using ATI.Loyalty.WebApp.Entity;
 using Infragistics.Web.UI.GridControls;
 using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -139,7 +140,7 @@ namespace ATI.Loyalty.WebApp
                         ScriptManager.RegisterStartupScript(Page, this.GetType(), "StopParent", "StopParent();", true);
                     }
                 }
-                    
+
             }
             else
             {
@@ -181,7 +182,8 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnView_Click(object sender, EventArgs e)
         {
-            if (!_deceased && !_tempPlayer && !_IsMergeVictim && !archived)
+            PlayerRestriction playerRestriction = PlayerRestriction(_playerId, _propertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+            if (!(playerRestriction.IsRestricted && playerRestriction.ExclusionPlan.ExclusionPlanName.IsIn("DAP", "Self-Exclusion")) && !_deceased && !_tempPlayer && !_IsMergeVictim && !archived)
             {
                 if (eventBlockGrid.Behaviors.Selection.SelectedRows.Count > 0)
                 {
@@ -201,7 +203,6 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                var playerRestriction = new PlayerRestriction() { IsRestricted = false };
                 ShowInactivePlayerModal(playerRestriction, _IsMergeVictim, _deceased || _tempPlayer, archived, GlobalConstants.EVENT_BLOCK_HEADER);
             }
         }
@@ -240,8 +241,6 @@ namespace ATI.Loyalty.WebApp
             {
                 var lstBlocks = EventBlockViewState = _objEventBlock.GetEventBlocks(playerId, ConcatenateCheckBoxItems());
                 Session["PlayerId"] = playerId;
-
-                eventBlockGrid.ClearDataSource();
                 eventBlockGrid.DataSource = lstBlocks;
                 eventBlockGrid.DataBind();
             }
@@ -278,17 +277,18 @@ namespace ATI.Loyalty.WebApp
 
         private string ConcatenateCheckBoxItems()
         {
-            string statusList = (bool)chkActive.Checked ? "6" : "";
+            string statusList = (bool)chkInvited.Checked ? "6" : "";
             statusList = (bool)chkRsvp.Checked ? statusList + ",1" : statusList;
             statusList = (bool)chkWaitlist.Checked ? statusList + ",5" : statusList;
             statusList = (bool)chkPickedUp.Checked ? statusList + ",2" : statusList;
             statusList = (bool)chkNoShow.Checked ? statusList + ",3" : statusList;
             statusList = (bool)chkCancelled.Checked ? statusList + ",4" : statusList;
+            statusList = (bool)chkAccepted.Checked ? statusList + ",7" : statusList;
+            statusList = (bool)chkDeclined.Checked ? statusList + ",8" : statusList;
             if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                 statusList = statusList.Substring(1, statusList.Length - 1);
             return statusList;
         }
-
         private void DisplayPlayerInfo()
         {
             string strUniversalPlayerId = Convert.ToString(Session["str_UniversalPlayerID"]);
@@ -384,6 +384,10 @@ namespace ATI.Loyalty.WebApp
         protected void grdActiveEventSchedules_OnPageIndexChanged(object sender, PagingEventArgs e)
         {
             BindGridSchedules(_playerId);
+        }
+        protected void eventBlockGrid_OnPageIndexChanged(object sender, PagingEventArgs e)
+        {
+            BindGrid(_playerId);
         }
 
         protected void grdActiveEventSchedules_DataFiltering(object sender, FilteringEventArgs e)

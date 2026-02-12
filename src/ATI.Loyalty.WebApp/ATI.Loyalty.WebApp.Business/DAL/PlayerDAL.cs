@@ -651,7 +651,7 @@ namespace ATI.Loyalty.WebApp.Business
 			if (str_City != "")
 				db.AddInParameter(dbCommand, "@City", DbType.String, str_City);
 			if (str_State != "")
-				db.AddInParameter(dbCommand, "@State", DbType.String, str_State);
+				db.AddInParameter(dbCommand, "@StateCode", DbType.String, str_State);
 			if (dt_DateofBirth != DateTime.MinValue)
 				db.AddInParameter(dbCommand, "@DateofBirth", DbType.DateTime, dt_DateofBirth);
 			if (ln_PropertyId != 0)
@@ -731,7 +731,7 @@ namespace ATI.Loyalty.WebApp.Business
             return ds;
         }
 
-        public static DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, bool isConfigValue, int tierBucketId, int promoBucketId, DataTable dtBucketViews, bool hasDapOverride)
+        public static DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, bool isConfigValue, int promoBucketId, DataTable dtBucketViews)
         {
             var ds = new DataSet();
             int timeout = 1200; // 20 minutes CommandTimeOut as bulkupload might take time.
@@ -742,11 +742,9 @@ namespace ATI.Loyalty.WebApp.Business
             db.AddInParameter(dbCommand, "@PlayerID", DbType.Int64, playerId);
             db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, propertyId);
             db.AddInParameter(dbCommand, "@Date", DbType.Date, propertyDateTime);
-            db.AddInParameter(dbCommand, "@ConfigValue", DbType.Boolean, isConfigValue);
-            db.AddInParameter(dbCommand, "@TierBucketID", DbType.Int32, tierBucketId);
+            db.AddInParameter(dbCommand, "@ConfigValue", DbType.Boolean, isConfigValue);            
             db.AddInParameter(dbCommand, "@PromoBucketID", DbType.Int32, promoBucketId);
-            db.AddInParameter(dbCommand, "@BucketViews", SqlDbType.Structured, dtBucketViews);
-            db.AddInParameter(dbCommand, "@IsDapOverrideGranted", DbType.Boolean, hasDapOverride);
+            db.AddInParameter(dbCommand, "@BucketViews", SqlDbType.Structured, dtBucketViews);            
             try
             {
                 ds = db.ExecuteDataSet(dbCommand);
@@ -2075,12 +2073,13 @@ namespace ATI.Loyalty.WebApp.Business
         /// Gets the link reason lookup.
         /// </summary>
         /// <returns></returns>
-        public static DataSet GetLinkReasonLookup()
+        public static DataSet GetLinkUnlinkReasonLookup(string linkOrUnlink)
         {
             DataSet ds = new DataSet();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(GlobalConstants.LOYALTYCONNSTRING);
             DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_X_LinkedPlayerReason_Get");
+            db.AddInParameter(dbCommand, "@ReasonType", DbType.String, linkOrUnlink);
             try
             {
                 ds = db.ExecuteDataSet(dbCommand);

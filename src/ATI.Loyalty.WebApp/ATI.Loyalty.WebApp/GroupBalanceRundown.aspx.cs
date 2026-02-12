@@ -1,39 +1,40 @@
-﻿using ATI.Loyalty.WebApp.Business;
+﻿using Ati.Buckets.Models.BO;
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.Comp;
+using Ati.Buckets.Models.BO.Earnings;
+using Ati.Buckets.Models.Enums;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Business.Manager.Class;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Enum;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Models.BO.Group;
+using ATI.Loyalty.Models.Enums.GroupsAndRewards;
+using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.DAL;
+using BUSINESS.Enums;
+using BUSINESS.Utility;
+using Entity;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
+using System.Globalization;
 using System.Linq;
+using System.Reflection;
+using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Group = ATI.Loyalty.Models.BO.Group.Group;
-using Ati.Buckets.Models.Enums;
-using ATI.Loyalty.WebApp.Utils;
-using ATI.Loyalty.Common.Shared.Utilities;
-using BUSINESS.Utility;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.Common.Authentication;
-using System.Text;
-using ATI.Loyalty.Rewards.DAL;
-using BUSINESS.Enums;
-using ATI.Loyalty.Common.Shared;
-using Entity;
-using ATI.Loyalty.Models.BO.Group;
-using ATI.Loyalty.WebApp.Common;
-using ATI.Loyalty.Models.Enums.GroupsAndRewards;
-using Ati.Buckets.Models.BO.BucketStore;
-using System.Drawing;
-using Ati.Buckets.Models.BO.Earnings;
-using System.Globalization;
-using Ati.Buckets.Models.BO;
-using Newtonsoft.Json;
-using System.Reflection;
-using Ati.Buckets.Models.BO.Comp;
-using BUSINESS.DAL;
-using ATI.Loyalty.Common.Business.Manager.Class;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Enum;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -139,6 +140,7 @@ namespace ATI.Loyalty.WebApp
 
         private GroupPermissionInfo groupPermission = null;
         PlayerManager objPlayerManager = new PlayerManager();
+        private ConfigADGroupManager _adGroupManager = new ConfigADGroupManager();
 
         private int SessionUserId
         {
@@ -716,6 +718,8 @@ namespace ATI.Loyalty.WebApp
             string errorCode = string.Empty;
             string errorMessage = string.Empty;
 
+            long adGroupIdHavingMaxLimit = WebAppPageHelper.GetAdGroupIdTobeUsedForAdjustment(bucketViewId, bucketId, _adGroupManager);
+            
             GroupBalanceAdjustmentRequest requestMessage = new GroupBalanceAdjustmentRequest()
             {
                 BucketId = bucketId,
@@ -723,7 +727,7 @@ namespace ATI.Loyalty.WebApp
                 Amount = adjustmentAmount,
                 UserId = SessionUserId,
                 TransactionTypeId = TransactionTypesEnum.Adjustment,
-                AdGroupId = BucketViewHelper.AdGroupBucketViewMapper.Where(x => x.Key.Id == bucketViewId) != null ? BucketViewHelper.AdGroupBucketViewMapper.Where(x => x.Key.Id == bucketViewId).FirstOrDefault().Value : -1,
+                AdGroupId = adGroupIdHavingMaxLimit,
                 PropertyId = propertyId,
                 TransactionInitiatorId = TransactionInitiatorsEnum.Adjustment,
                 InterfaceId = InterfacesEnum.OasisLoyaltyWeb,

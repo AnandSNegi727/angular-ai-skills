@@ -227,7 +227,11 @@
                         break;
                     case "ST":
                         document.getElementById('<%= ddlState.ClientID%>').value = keypair[1];
-                        document.getElementById('<%=hdnState.ClientID%>').value = keypair[1];
+                        document.getElementById('<%=hdnState.ClientID%>').value = keypair[1];      
+                        var isStateEnabled = document.getElementById('duplicateState') != null ? document.getElementById('duplicateState').value : 'False';
+                        if (isStateEnabled == 'True') {
+                            $('#hdnLinkButton')[0].click();
+                        }                        
                         break;
                     case "ZIP":
                         var zipCode = keypair[1];
