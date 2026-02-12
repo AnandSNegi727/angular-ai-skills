@@ -298,7 +298,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         /// </summary>
         /// <returns></returns>
         [OperationContract]
-        List<ReasonCodeInfo> getLinkReasonCodes();
+        List<ReasonCodeInfo> getLinkReasonCodes(string reasonType);
 
         /// <summary>
         /// Gets the override reason codes.
@@ -3118,7 +3118,7 @@ namespace ATI.Loyalty.Lite.Entity.ServiceInterface
         List<BucketViewAdGroup> GetAllBucketViewAdGroups(List<long> adGroupIds, bool isForceReload = false);
 
         [OperationContract]
-        DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, int tierBucketId, int promoBucketId, List<int> bucketViewIds, bool hasDapOverridePermission);
+        DataSet GetPlayerEarnedTodayBalance(long playerId, long propertyId, DateTime propertyDateTime, int promoBucketId, List<int> bucketViewIds);
 
         [OperationContract]
         List<PlayerBucketBalanceInfo> GetPlayerBucketBalances(long playerId, long propertyId, DateTime propertyDateTime, int tierBucketId, int promoBucketId, List<int> bucketViewIds, bool hasDapOverridePermission);

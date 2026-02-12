@@ -12,7 +12,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         [WebMethod]
-        public static void SetTimeZoneInSession(string clientTimeZone, string clientDateTime)
+        public static void SetTimeZoneInSession(string clientTimeZone, string clientDateTime, string otherTimeZone)
         {
             if (HttpContext.Current.Session["TimeZone"] == null && WebAppPageHelper.IsIDSLoginEnabled())
             {
@@ -20,7 +20,8 @@ namespace ATI.Loyalty.WebApp
                 double timeZoneOffset = 0;
                 Double.TryParse(clientTimeZone, out timeZoneOffset);
                 TimeZoneInfo tmZoneInfo = ATI.Loyalty.Common.Business.Utilities.TimeZoneHelper.Instance.GetTimeZoneFromClientCurrentDateTime(clientDateTime, -timeZoneOffset);
-                HttpContext.Current.Session["TimeZone"] = tmZoneInfo.StandardName;
+                string ianaTimeZone = WebAppPageHelper.ClientBrowserTimeZoneMapperWithWindowsId(otherTimeZone);
+                HttpContext.Current.Session["TimeZone"] = string.IsNullOrWhiteSpace(ianaTimeZone) ? tmZoneInfo.StandardName : ianaTimeZone;
                 HttpContext.Current.Session["TimeOffset"] = tmZoneInfo.BaseUtcOffset;
             }            
         }

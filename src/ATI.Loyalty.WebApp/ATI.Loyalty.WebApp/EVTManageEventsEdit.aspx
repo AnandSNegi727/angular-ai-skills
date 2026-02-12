@@ -217,7 +217,7 @@
                                             <div id="divHiraricalGrid" runat="server">
                                                 <ig:WebHierarchicalDataGrid ID="whdgEventScheduleGrid" runat="server" Width="100%"
                                                     Height="345px" InitialDataBindDepth="-1" AutoGenerateBands="False" AutoGenerateColumns="False"
-                                                    EnableAjax="false" DataKeyFields="EventID" Key="EventID" OnCellSelectionChanged="whdgEventScheduleGrid_CellSelectionChanged">
+                                                    EnableAjax="false" DataKeyFields="EventScheduleID" Key="EventScheduleID" OnCellSelectionChanged="whdgEventScheduleGrid_CellSelectionChanged">
                                                     <ExpandCollapseAnimation SlideCloseDirection="Auto" SlideCloseDuration="300" SlideOpenDirection="Auto"
                                                         SlideOpenDuration="300" />
                                                     <Columns>
@@ -249,7 +249,7 @@
                                                         <ig:TemplateDataField Key="EditItem" Width="40px">
                                                             <ItemTemplate>
                                                                 <asp:ImageButton ID="imgbtnAddEventBlock" runat="server" AlternateText="Add Block"
-                                                                    ToolTip="Add Block" CommandArgument='<%# Eval("EventID") %>' OnCommand="imgbtnAddEventBlock_OnCommand"
+                                                                    ToolTip="Add Block" CommandArgument='<%# Eval("EventID") + "|" + Eval("EventScheduleID") %>' OnCommand="imgbtnAddEventBlock_OnCommand"
                                                                     ImageUrl="~/Images/buttonAdd.png" />
                                                                 <asp:HiddenField ID="hdnEventScheduleID" runat="server" Value='<%# Eval("EventScheduleID")%>' />
                                                                 <asp:HiddenField ID="hdnRecur" runat="server" Value='<%# Eval("Recur")%>' />
@@ -283,8 +283,9 @@
                                                                 <ig:TemplateDataField Key="EventBlockID" Width="40px">
                                                                     <ItemTemplate>
                                                                         <asp:ImageButton ID="ImageButton1" runat="server" AlternateText="Delete Block" ToolTip="Delete Block" Visible='<%# Eval("FieldVisibilityEvent") %>'
-                                                                            CommandArgument='<%# Eval("EventBlockID") %>' OnCommand="ImageButton1_Command"
-                                                                            OnClientClick="showConfirm(this)" ImageUrl="~/Images/icon-clear.png" />
+                                                                            CommandArgument='<%# Eval("EventBlockID") %>' 
+                                                                          OnClick="ImageButton1_Click"
+                                                                            ImageUrl="~/Images/icon-clear.png" />
                                                                     </ItemTemplate>
                                                                 </ig:TemplateDataField>
                                                             </Columns>
@@ -525,6 +526,59 @@
         </div>
     </div>
 
+                    <div id="dvConfirmPopup" class="modal fade" role="dialog">
+                    <div class="modal-dialog ">
+                        <div class="modal-content">
+                            <div class="modal-header alert-info">
+                                <h4 class="modal-title"></h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true" class="h2">&times;</span>
+                                </button>
+                            </div>
+                            <asp:UpdatePanel runat="server" ID="upAlertPopup" UpdateMode="Conditional">
+                                <ContentTemplate>
+                                    <div class="modal-body">
+                                        <div class="row align-content-center">
+                                            <asp:Label ID="lblConfirmMessage"  runat="server" />
+                                        </div>
+                                        <div class="row pt-2" style="padding-left: 40px;">
+                                            <div class="col text-danger">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ContentTemplate>
+                            </asp:UpdatePanel>
+
+                            <div class="modal-footer justify-content-center">
+                                <asp:Button ID="Button1" CssClass="btn btn-secondary" runat="server"
+                                    Text="<%$Resources:btnCancelTxt %>" data-dismiss="modal" OnClick="btnCancel_Click" />
+                                <asp:Button ID="btnOK" CssClass="btn btn-success" Width="70px" runat="server" OnClick="btnOk_OnClick" UseSubmitBehavior="False" Text="<%$Resources:OK %>" />
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+        <%-- warn modal popup --%>
+    <div class="modal fade" id="warn-modal-default">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h4 class="modal-title" id="modelTitle3">Alert</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <asp:HiddenField runat="server" ID="hdnMasterEventId" />
     <asp:HiddenField ID="hdnRedirectionEnabled" Value="1" runat="server" />
     <script type="text/javascript" language="javascript">
@@ -557,6 +611,10 @@
             document.getElementById("<%=hdnRedirectionEnabled.ClientID%>").value = redirection;
             return false;
         }
+             function ShowConfirmPopup(title) {
+         $("#dvConfirmPopup .modal-title").html(title);
+         $("#dvConfirmPopup").modal({ backdrop: 'static', keyboard: false });
+     }
         function Close() {
             $("#dvDilog").addClass("displayNone");
             $("#dvDilog").css("z-index", "0");

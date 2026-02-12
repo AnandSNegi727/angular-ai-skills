@@ -490,21 +490,24 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else if (menuDetails.MenuName.ContainsCaseCompared("CaptureIDImageTwo_Popup"))
             {
-                if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName))
+                if (StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
                 {
-                    string message = RestrictedMessage(menuDetails.MenuName);
-                    var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
-                    menuBuilder.Append(popupMenuUrl);
-                }
-                else if (PlayerId.Equals(0))
-                {
-                    menuBuilder.Append($"<a class='nav-link' title='{childMenuToolTip}'>");
-                    //menuBuilder.Append("<i class='far fa-circle nav-icon'></i>");
-                    menuBuilder.Append($"<p>{childMenuName}</p></a> ");
-                }
-                else
-                {
-                    ArchivedMenuItem(menuDetails, childMenuToolTip, childMenuName, menuBuilder, isSubChild, "430px");
+                    if (IsMergeBlocked(menuDetails.MenuName) || _Deceased || IsMenuRestricted(menuDetails.MenuName))
+                    {
+                        string message = RestrictedMessage(menuDetails.MenuName);
+                        var popupMenuUrl = GetWarningModalPopupMenu(Globalize("Alert"), message, childMenuName, childMenuToolTip, isSubChild);
+                        menuBuilder.Append(popupMenuUrl);
+                    }
+                    else if (PlayerId.Equals(0))
+                    {
+                        menuBuilder.Append($"<a class='nav-link' title='{childMenuToolTip}'>");
+                        //menuBuilder.Append("<i class='far fa-circle nav-icon'></i>");
+                        menuBuilder.Append($"<p>{childMenuName}</p></a> ");
+                    }
+                    else
+                    {
+                        ArchivedMenuItem(menuDetails, childMenuToolTip, childMenuName, menuBuilder, isSubChild, "430px");
+                    }
                 }
             }
             else if (menuDetails.MenuName.ContainsCaseCompared("SelectPrintCardNumber_Popup"))

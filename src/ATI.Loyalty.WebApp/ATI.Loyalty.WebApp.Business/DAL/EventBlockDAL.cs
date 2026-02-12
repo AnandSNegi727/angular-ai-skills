@@ -46,9 +46,10 @@ namespace BUSINESS.DAL
                     {
                         EventBlocks data = new EventBlocks
                         {
+
                             EventID = DataParser.GetSafeLong(reader, "EventID", 0),
                             BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),
-                            BucketViewID = (int)DataParser.GetSafeInt16(reader, "BucketViewID", 0),
+                            BucketViewID = reader["BucketViewID"] as short ?,
                             PropertyId = DataParser.GetSafeLong(reader, "PropertyID", 0),
                             EventName = DataParser.GetSafeString(reader, "EventName", string.Empty),
                             EventBlockName = DataParser.GetSafeString(reader, "BlockName", string.Empty),
@@ -420,7 +421,9 @@ namespace BUSINESS.DAL
                     db.AddInParameter(dbCommand, "@AllocationCount", DbType.Int16, allocationCount);
                     db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, createdBy);
                     db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, defaultPropertyID);
-                    id = Convert.ToInt64(db.ExecuteNonQuery(dbCommand));
+                    object result = db.ExecuteScalar(dbCommand);
+                    if (result != null)
+                        id = Convert.ToInt64(result);
                     scope.Complete();
                 }
             }
@@ -605,17 +608,18 @@ namespace BUSINESS.DAL
         /// <param name="eventScheduleBlockId"></param>
         /// <param name="Searchtext"></param>
         /// <returns></returns>
-        public List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, String Searchtext = "")
+        public List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, long propertyId, String Searchtext = "")
         {
             List<EventScheduleWaitList> objList = new List<EventScheduleWaitList>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetBlockAllocationPlayerList");
             db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
+            db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
             try
             {
                 using (var reader = db.ExecuteReader(dbCommand))
-                {
+                {                   
                     #region Generate List
 
                     while (reader.Read())
@@ -624,27 +628,28 @@ namespace BUSINESS.DAL
                         {
                             BlockAllocationID = DataParser.GetSafeLong(reader, "BlockAllocationID", 0),
                             TransactionId = DataParser.GetSafeLong(reader, "TransactionID", 0),
-                            Name = $"{DataParser.GetSafeString(reader, "FirstName", string.Empty)} {DataParser.GetSafeString(reader, "LastName", string.Empty)}",
+                            Name = string.Concat($"{DataParser.GetSafeString(reader, "FirstName", string.Empty)}", " ", $"{DataParser.GetSafeString(reader, "LastName", string.Empty)}"),
                             PlayerID = DataParser.GetSafeLong(reader, "PlayerID", 0),
                             UniversalPlayerID = DataParser.GetSafeString(reader, "UniversalPlayerID", string.Empty),
                             TierName = DataParser.GetSafeString(reader, "TierName", string.Empty),
-                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),                            
+                            AllocationStatus = DataParser.GetSafeString(reader, "AllocationStatus", string.Empty),
                             City = DataParser.GetSafeString(reader, "City", string.Empty),
                             State = DataParser.GetSafeString(reader, "StateCodeDesc", string.Empty),
                             PhoneNumber = DataParser.GetSafeString(reader, "PhoneNumber", string.Empty),
                             Check = false,
-                            GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty)
+                            GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty),
+                            PlayerStatus= DataParser.GetSafeString(reader, "PlayerStatus", string.Empty)
                         };
-                        objList.Add(data);                        
+                        objList.Add(data);                     
                     }
                     #endregion
 
-                    reader.Close();                    
+                    reader.Close();
                 }
 
                 if (!objList.IsNullOrEmpty())
                 {
-                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
+                    objList = objList.OrderByDescending(x => x.BlockAllocationID).ToList<EventScheduleWaitList>();
                 }
             }
             catch (Exception ex)
@@ -665,14 +670,16 @@ namespace BUSINESS.DAL
         /// <param name="eventScheduleBlockId">The event schedule block identifier.</param>
         /// <param name="Searchtext">The searchtext.</param>
         /// <returns></returns>
-        public List<EventScheduleWaitList> GetEventBlocksPlayerListSearch(long eventScheduleBlockId, String searchtext = "")
+        public List<EventScheduleWaitList> GetEventBlocksPlayerListSearch(long eventScheduleBlockId, long propertyId,String searchtext = "")
         {
             List<EventScheduleWaitList> objList = new List<EventScheduleWaitList>();
             DatabaseProviderFactory factory = new DatabaseProviderFactory();
             Database db = factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
             DbCommand dbCommand = db.GetStoredProcCommand("EVT.USP_UC_X_GetBlockAllocationPlayerList_Search");
             db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockId);
-            db.AddInParameter(dbCommand, "@SearchTest", DbType.String, searchtext);
+            db.AddInParameter(dbCommand, "@SearchTest", DbType.String, searchtext); 
+            db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
+
             try
             {
                 using (var reader = db.ExecuteReader(dbCommand))
@@ -694,18 +701,19 @@ namespace BUSINESS.DAL
                             State = DataParser.GetSafeString(reader, "StateCodeDesc", string.Empty),
                             PhoneNumber = DataParser.GetSafeString(reader, "PhoneNumber", string.Empty),
                             GroupName = DataParser.GetSafeString(reader, "GroupName", string.Empty),
-                            Check = false,                            
+                            PlayerStatus= DataParser.GetSafeString(reader, "PlayerStatus", string.Empty),
+                            Check = false,
                         };
                         objList.Add(data);
                     }
                     #endregion
 
-                    reader.Close();                    
+                    reader.Close();
                 }
 
                 if (!objList.IsNullOrEmpty())
                 {
-                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>(); 
+                    objList = objList.OrderBy(x => x.BlockAllocationID).Reverse().ToList<EventScheduleWaitList>();
                 }
             }
             catch (Exception ex)
@@ -760,7 +768,7 @@ namespace BUSINESS.DAL
             {
                 LoggingManager.WriteError(ex.ToString(), "GetEventBlockDetailsByBlockIds");
             }
-                
+
             return blockDetails;
         }
         /// <summary>

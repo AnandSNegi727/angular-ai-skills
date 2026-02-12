@@ -26,7 +26,7 @@ namespace Lookup.DAL
         /// </summary>
         /// <param name="objRedeemCoupon"></param>
         /// <returns></returns>
-        public static RedeemCouponEntity GetOfferByBarCode(RedeemCouponEntity objRedeemCoupon)
+        public static RedeemCouponEntity GetOfferByBarCode(RedeemCouponEntity objRedeemCoupon,string CorpProp)
         {
             try
             {
@@ -34,6 +34,7 @@ namespace Lookup.DAL
 
                 Db.AddInParameter(dbCommand, "@barcode", DbType.String, objRedeemCoupon.BarCode);
                 Db.AddInParameter(dbCommand, "@requestorId", DbType.String, objRedeemCoupon.RequestorId);
+                Db.AddInParameter(dbCommand, "@corpProp", DbType.String, CorpProp);
 
                 var ds = Db.ExecuteDataSet(dbCommand);
 

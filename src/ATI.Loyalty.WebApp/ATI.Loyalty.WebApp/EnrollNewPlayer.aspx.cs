@@ -868,11 +868,10 @@ namespace ATI.Loyalty.WebApp
 
                         EnrollmentConfigurationManager manager = new EnrollmentConfigurationManager();
                         EnrollmentDefaultList = manager.GetEnrollmentDefault();
-                        if (!StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
-                        {
-                            ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
-                        }
-
+                    }
+                    if (!StaticGlobalInfo.objConfigInfo.DisplayCaptureIdImage)
+                    {
+                        ScriptManager.RegisterStartupScript(this.Page, GetType(), "hideCaptureImageBtn", "hideCaptureImageBtn();", true);
                     }
                     if (pnlSubSection.Visible)
                     {
@@ -3150,6 +3149,11 @@ namespace ATI.Loyalty.WebApp
                                     hexvalue = EncryptionUtil.Encrypt(ssn, encryptionKey);
                                 }
 
+                                if(!_objGroupPermission.VIEWSSN && !string.IsNullOrEmpty(ExistingSSNText) && !chkNonUsCitizen.Checked)
+                                {
+                                    hexvalue = EncryptionUtil.Encrypt(ExistingSSNText, StaticGlobalInfo.objConfigInfo.EncryptionKey);
+                                }
+                                
                                 PlayerIdentification playerIdentification = new PlayerIdentification();
                                 playerIdentification.PlayerId = PlayerId;
                                 playerIdentification.IdentificationTypeId = IdentificationTypeId;
@@ -5591,7 +5595,8 @@ namespace ATI.Loyalty.WebApp
                     //duplicate popup close via cross(X)
                     if (Session["IdentificationId"] != null
                         && !string.IsNullOrEmpty(hexValue.ToString())
-                        && Session["IdentificationId"].ToString().Trim() == hexValue.ToString().Trim())
+                        && Session["IdentificationId"].ToString().Trim() == hexValue.ToString().Trim()
+                        && string.IsNullOrWhiteSpace(dupidentificationNumber.Value))
                     {
                         return;
                     }
@@ -5607,7 +5612,10 @@ namespace ATI.Loyalty.WebApp
 
         public void DoDuplicateCheck(string firstName, string lastName, string gender, DateTime? birthDate, string city, string state, string add, string typeId, string identificationId)
         {
-
+            if(!DuplicateCriterias.IsIdentification)
+            {
+                typeId = string.Empty;
+            }
             EnrollmentManager objEnrollmentManager = new EnrollmentManager();
             Session["IsDupeCheckDone"] = true;
             Session["FirstNameInput"] = firstName;
@@ -5618,6 +5626,7 @@ namespace ATI.Loyalty.WebApp
             Session["StateInput"] = state;
             Session["IdentificationId"] = identificationId;
             Session["IdentificationTypeId"] = typeId;
+            dupidentificationNumber.Value = string.Empty;
             DataSet dsDuplicateAccount = objEnrollmentManager.GetDuplicateAccount(firstName, lastName, birthDate, gender, city, state, add, typeId, identificationId);
 
             //Add Account Status Column to Duplicate Account Dataset.

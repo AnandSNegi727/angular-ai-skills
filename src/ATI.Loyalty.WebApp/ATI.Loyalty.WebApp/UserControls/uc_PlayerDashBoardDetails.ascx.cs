@@ -4251,7 +4251,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 }
 
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerEarnedTodayBalanceAsync start");
-                Task<DataSet> dsEarnedToday = GetPlayerEarnedTodayBalanceAsync(playerID, propertyId, gamingDateTime, StaticGlobalInfo.objConfigInfo.TodaysTierPointEnables, pointBucketId, promoBucketId, dtBucketViews, objGroupPermission.DAPOVERRIDE);
+                Task<DataSet> dsEarnedToday = GetPlayerEarnedTodayBalanceAsync(playerID, propertyId, gamingDateTime, StaticGlobalInfo.objConfigInfo.TodaysTierPointEnables, promoBucketId, dtBucketViews);
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerEarnedTodayBalanceAsync start");
                 Task<List<PlayerBucketBalanceInfo>> playerBucketBalanceInfos = GetPlayerBucketBalancesAsync(playerID, propertyId, propertyDateTime, pointBucketId, promoBucketId, dtBucketViews, objGroupPermission.DAPOVERRIDE);
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerBucketBalancesAsync start");
@@ -4378,9 +4378,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private async Task<DataSet> GetPlayerEarnedTodayBalanceAsync(long playerId, long propertyId, DateTime propertyDateTime, bool isConfigValue, int tierBucketId, int promoBucketId, DataTable dtBucketViews, bool hasDapOverride)
+        private async Task<DataSet> GetPlayerEarnedTodayBalanceAsync(long playerId, long propertyId, DateTime propertyDateTime, bool isConfigValue, int promoBucketId, DataTable dtBucketViews)
         {
-            var result = await Task.Run(() => PlayerDAL.GetPlayerEarnedTodayBalance(playerID, propertyId, propertyDateTime, StaticGlobalInfo.objConfigInfo.TodaysTierPointEnables, tierBucketId, promoBucketId, dtBucketViews, objGroupPermission.DAPOVERRIDE)).ConfigureAwait(false);
+            var result = await Task.Run(() => PlayerDAL.GetPlayerEarnedTodayBalance(playerID, propertyId, propertyDateTime, StaticGlobalInfo.objConfigInfo.TodaysTierPointEnables, promoBucketId, dtBucketViews)).ConfigureAwait(false);
             return result;
         }
 

@@ -93,7 +93,7 @@ namespace ATI.Loyalty.Lite.Entity
         /// <value>
         /// The maximum allowed per player.
         /// </value>
-        public int MaxAllowedPerPlayer { get; set; }
+        public int? MaxAllowedPerPlayer { get; set; }
         /// <summary>
         /// Gets or sets the status.
         /// </summary>

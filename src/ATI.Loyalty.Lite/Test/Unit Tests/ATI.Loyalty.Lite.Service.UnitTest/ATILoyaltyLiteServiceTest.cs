@@ -2241,26 +2241,26 @@ namespace ATI.Loyalty.Test.Lite.Service
         {
             // Arrange
             DataSet dsResults = new DataSet();
-            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>())).Returns(dsResults);
+            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<List<int>>())).Returns(dsResults);
             _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
 
             // Act
-            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, 1, new List<int>() { 1, 2 }, true);
+            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, new List<int>() { 1, 2 });
 
             // Assert
             Assert.AreEqual(dsResults, response);
-            _dataAccessLayer.Verify(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>()), Times.Once);
+            _dataAccessLayer.Verify(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<List<int>>()), Times.Once);
         }
 
         [TestMethod]
         public void Test_GetPlayerEarnedTodayBalance_ExceptionThrown_ErrorInResult()
         {
             // Arrange
-            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<List<int>>(), It.IsAny<bool>())).Throws(new InvalidCastException());
+            _dataAccessLayer.Setup(x => x.GetPlayerEarnedTodayBalance(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<List<int>>())).Throws(new InvalidCastException());
             _dataAccessLayer.Setup(x => x.LogError(It.IsAny<ErrorLogInfo>())).Verifiable();
 
             // Act
-            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, 1, new List<int>() { 1, 2 }, true);
+            var response = _sideCarService.GetPlayerEarnedTodayBalance(1, 1, DateTime.Now, 1, new List<int>() { 1, 2 });
 
             // Assert
             _dataAccessLayer.Verify(x => x.LogError(It.IsAny<ErrorLogInfo>()), Times.Once);
@@ -2794,7 +2794,7 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.IsNotNull(result);
         }
-
+        [TestMethod]
         public void GetPlayerGroupParticipationFlags_Success()
         {
             //Arrange
@@ -2854,5 +2854,59 @@ namespace ATI.Loyalty.Test.Lite.Service
             //Assert
             Assert.IsFalse(result);
         }
+
+        #region getStates Test Cases
+
+        /// <summary>
+        /// Test getStates returns valid list when countryCodeId is provided
+        /// </summary>
+        [TestMethod]
+        public void GetStates_WithCountryCodeId_ReturnsStatesList()
+        {
+            //Arrange - can't mock static methods, so only doing basic assertions
+            //Act
+            var result = _sideCarService.getStates(1);
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        #endregion
+
+        #region getReasonAdjust Test Cases
+
+        /// <summary>
+        /// Test getReasonAdjust returns valid list
+        /// </summary>
+        [TestMethod]
+        public void GetReasonAdjust_ReturnsReasonCodeList()
+        {
+            //Arrange - can't mock static methods, so only doing basic assertions
+            //Act
+            var result = _sideCarService.getReasonAdjust();
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        #endregion
+
+        #region getMessages Test Cases
+
+        /// <summary>
+        /// Test getMessages returns valid list
+        /// </summary>
+        [TestMethod]
+        public void GetMessages_ReturnsAppMessagesList()
+        {
+            //Arrange - can't mock static methods, so only doing basic assertions
+            //Act
+            var result = _sideCarService.getMessages();
+
+            //Assert
+            Assert.IsNotNull(result);
+        }
+
+        #endregion
     }
 }

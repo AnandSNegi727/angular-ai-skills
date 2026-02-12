@@ -25,6 +25,8 @@ namespace ATI.Loyalty.Lite.Client
         /// </summary>
         private const string LOYALTYLITE = "LoyaltyLite";
         private const string SUCCESSFUL = "Successful";
+        private const string LINKED = "Linked";
+        private const string UNLINKED = "UnLinked";
         /// <summary>
         /// The client manager
         /// </summary>
@@ -64,6 +66,10 @@ namespace ATI.Loyalty.Lite.Client
         /// 
         /// </summary>
         public delegate void getReasonLinkdel();
+        /// <summary>
+        /// 
+        /// </summary>
+        public delegate void getReasonUnLinkdel();
         /// <summary>
         /// 
         /// </summary>
@@ -309,6 +315,13 @@ namespace ATI.Loyalty.Lite.Client
         /// The reason code link list.
         /// </value>
         public static List<ReasonCodeInfo> ReasonCodeLinkList { get; set; } = new List<ReasonCodeInfo>();
+        /// <summary>
+        /// Gets or sets the reason code un-link list.
+        /// </summary>
+        /// <value>
+        /// The reason code un-link list.
+        /// </value>
+        public static List<ReasonCodeInfo> ReasonCodeUnLinkList { get; set; } = new List<ReasonCodeInfo>();
         /// <summary>
         /// Gets or sets the reason code cashback points list.
         /// </summary>
@@ -812,6 +825,9 @@ namespace ATI.Loyalty.Lite.Client
                 IAsyncResult AsyncgetReasonLinkdelResult = objgetReasonLinkdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
                 objgetReasonLinkdel.EndInvoke(AsyncgetReasonLinkdelResult);
 
+                getReasonUnLinkdel objgetReasonUnLinkdel = new getReasonUnLinkdel(loadReasonUnLink);
+                IAsyncResult AsyncgetReasonUnLinkdelResult = objgetReasonUnLinkdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
+
                 getReasonCashbackPointdel objgetReasonCashbackPointdel = new getReasonCashbackPointdel(loadReasonCashbackPoints);
                 IAsyncResult AsyncgetReasonCashbackPointdelResult = objgetReasonCashbackPointdel.BeginInvoke(new AsyncCallback(LoadComplete), null);
                 objgetReasonCashbackPointdel.EndInvoke(AsyncgetReasonCashbackPointdelResult);
@@ -1084,7 +1100,22 @@ namespace ATI.Loyalty.Lite.Client
         {
             try
             {
-                ReasonCodeLinkList = clientManager.getLinkReasonCodes();
+                ReasonCodeLinkList = clientManager.getLinkReasonCodes(LINKED);
+            }
+            catch (Exception ex)
+            {
+                ClientManager.logEvent(LogLevel.ERROR, "Error in  App loadReasonLink :: " + ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Loads the reason un-link.
+        /// </summary>
+        private void loadReasonUnLink()
+        {
+            try
+            {
+                ReasonCodeUnLinkList = clientManager.getLinkReasonCodes(UNLINKED);
             }
             catch (Exception ex)
             {

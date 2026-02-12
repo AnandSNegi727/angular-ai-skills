@@ -215,10 +215,10 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="eventScheduleBlockId">The event schedule block identifier.</param>
         /// <param name="Searchtext">The searchtext.</param>
         /// <returns></returns>
-        public List<EventScheduleWaitList> GetEventBlocksPlayerListSearch(long eventScheduleBlockId, String Searchtext = "")
+        public List<EventScheduleWaitList> GetEventBlocksPlayerListSearch(long eventScheduleBlockId, long propertyId, String Searchtext = "")
         {
             List<EventScheduleWaitList> objList = new List<EventScheduleWaitList>();
-            objList = _eventBlockDal.GetEventBlocksPlayerListSearch(eventScheduleBlockId, Searchtext);
+            objList = _eventBlockDal.GetEventBlocksPlayerListSearch(eventScheduleBlockId, propertyId, Searchtext);
             return objList;
         }
 
@@ -229,10 +229,10 @@ namespace ATI.Loyalty.WebApp.Business
         /// <param name="eventScheduleBlockId">The event schedule block identifier.</param>
         /// <param name="Searchtext">The searchtext.</param>
         /// <returns></returns>
-        public List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, String Searchtext = "")
+        public List<EventScheduleWaitList> GetEventBlocksPlayerList(long eventScheduleBlockId, long propertyId, String Searchtext = "")
         {
             var objList = new List<EventScheduleWaitList>();
-            objList = _eventBlockDal.GetEventBlocksPlayerList(eventScheduleBlockId, Searchtext);
+            objList = _eventBlockDal.GetEventBlocksPlayerList(eventScheduleBlockId, propertyId,Searchtext);
             return objList;
         }
         /// <summary>

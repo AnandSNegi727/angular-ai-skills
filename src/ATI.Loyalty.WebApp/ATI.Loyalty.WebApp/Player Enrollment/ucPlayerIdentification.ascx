@@ -21,7 +21,7 @@
         }
     }
 
-    function CallTypeDropdownChange(sender) {
+    function CallTypeDropdownChange(sender) {        
         $('#hdnIdentificationButton')[0].click();
     }
 </script>
@@ -51,7 +51,7 @@
                     <div class="form-group row">
                         <div class="col-4 col-md-4">
                             <asp:Label ID="lblType" runat="server" Text="Type" CssClass="col-form-label" />
-                            <asp:DropDownList ID="ddlType" runat="server" CssClass="form-control form-control-sm searchable" AutoPostBack="true" OnSelectedIndexChanged="ddlType_SelectedIndexChanged" />
+                            <asp:DropDownList ID="ddlType" runat="server" CssClass="form-control form-control-sm searchable" AutoPostBack="true" OnSelectedIndexChanged="ddlType_SelectedIndexChanged" />                            
                             <asp:Label ID="reqIdentificationType" Text="Required" runat="server" Visible="false" CssClass="error" />
                         </div>
                         <div class="col-4 col-md-4" id="IDNumberFieldRow" runat="server">
@@ -317,7 +317,7 @@
         }
     }
 
-    function processIdentification(filedata) {
+    function processIdentification(filedata) {        
         try {
             var dd = document.getElementById('<%= ddlType.ClientID%>');
             for (var i = 0; i < dd.options.length; i++) {
@@ -332,6 +332,7 @@
                 switch (keypair[0]) {
                     case "DTYPE":
                         SetDocType(keypair[1]);
+                        CallTypeDropdownChange();
                         break;
                     case "DOB":
                         document.getElementById('<%= txtDOB.ClientID%>').value = keypair[1];
@@ -353,8 +354,7 @@
                         document.getElementById('<%= ddlCountry.ClientID%>').value = keypair[1];
                         break;
                 }
-            }
-            $('select[id$="ddlType"]').change();
+            }                       
         }
         catch (e) {
 

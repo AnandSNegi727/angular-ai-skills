@@ -147,7 +147,7 @@
                                 <ig:BoundDataField DataFieldName="City" Width="50px" Key="City" HtmlEncode="false">
                                     <Header Text="City" CssClass="grid-header"></Header>
                                 </ig:BoundDataField>
-                                <ig:BoundDataField DataFieldName="StateCode" Width="40px" Key="StateCode" HtmlEncode="false">
+                                <ig:BoundDataField DataFieldName="State" Width="40px" Key="State" HtmlEncode="false">
                                     <Header Text="State" CssClass="grid-header"></Header>
                                 </ig:BoundDataField>
                                 <ig:BoundDataField DataFieldName="BirthdayString" Width="100px" Key="BirthdayString" HtmlEncode="false">

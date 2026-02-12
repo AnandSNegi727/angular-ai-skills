@@ -268,5 +268,11 @@ namespace ATI.Loyalty.WebApp.App_Constants
             public const string UnVerifiedToolTip = "Not verified by external provider";
         }
 
+        #region Windows/IANATimeZoneId
+
+        public const string IANAARIZONATIMEZONE = "America/Phoenix";
+        public const string WINDOWSTIMEZONEID = "US Mountain Standard Time";
+
+        #endregion
     }
 }

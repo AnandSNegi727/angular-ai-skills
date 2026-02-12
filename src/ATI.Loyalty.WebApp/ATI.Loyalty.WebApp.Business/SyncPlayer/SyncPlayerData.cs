@@ -151,7 +151,7 @@ namespace BUSINESS.SyncPlayer
                         var playerPin = db.usp_UC_PL_PlayerPIN_GetAll(null, PlayerId);
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true);
+                            SyncPlayerPin(playerPin[0].PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, !(playerPin[0].LastLockedDateTime.HasValue && playerPin[0].LastLockedDateTime.Value > DateTime.MinValue));
                         }
                     }
                 }
@@ -236,7 +236,7 @@ namespace BUSINESS.SyncPlayer
                         }
 
                         var playerPin = db.usp_UC_PL_PlayerPIN_GetAll(null, PlayerId);
-                        string outBoundMessage = string.Empty;
+                        string outBoundMessage = string.Empty; 
                         if (propType == "ATI")
                         {
                             var s2smessage126Enroll = ToPlayerEnrollmentS2SMessage126(playerObj, out messageID, playerObj.PropertyIDCode);
@@ -264,7 +264,7 @@ namespace BUSINESS.SyncPlayer
 
                         if (playerPin != null && playerPin.Count > 0)
                         {
-                            SyncPlayerPin(playerPin.First().PlayerPIN, playerObj.PropertyID, loginUserId, true);
+                            SyncPlayerPin(playerPin[0].PlayerPIN, deliveryEnrollmentPropertyId, loginUserId, true, !(playerPin[0].LastLockedDateTime.HasValue && playerPin[0].LastLockedDateTime.Value > DateTime.MinValue));
                         }
 
                     }
@@ -466,7 +466,7 @@ namespace BUSINESS.SyncPlayer
                             if (country != null)
                                 objPatronProfile.countryId = country.CountryCode;
 
-                            objPatronProfile.postCodeId = SafeDataUtil.SafeString(address.ZipCode.Trim());
+                            objPatronProfile.postCodeId = SafeDataUtil.SafeString(address.ZipCode?.Trim()) + SafeDataUtil.SafeString(address.ZipPlusFour?.Trim());
 
                             var state = playerBLL.GetPlayerStateWithCountryID(address.StateCodeID ?? 0);
                             if (state != null)
@@ -851,7 +851,7 @@ namespace BUSINESS.SyncPlayer
             return (int)propertyID % DeliveryEngineTotalPropertyMOD;
         }
 
-        public void SyncPlayerPin(string pin, long sourcePropertyId, long loginUserId, bool isForeignEnrollment = false)
+        public void SyncPlayerPin(string pin, long sourcePropertyId, long loginUserId, bool isForeignEnrollment = false, bool isPinActive = true)
         {
             long messageId = 0;
             PublishHelper publishHelper = new PublishHelper();
@@ -887,7 +887,7 @@ namespace BUSINESS.SyncPlayer
             cardCreateUpdateObj.GamingDateTime = DateTime.Now;
             cardCreateUpdateObj.IsPinCreate = true;
             cardCreateUpdateObj.Pin = pin;
-            cardCreateUpdateObj.PinActive = true;
+            cardCreateUpdateObj.PinActive = !isForeignEnrollment || isPinActive;
             cardCreateUpdateObj.PlayerID = PlayerId;
             cardCreateUpdateObj.PlayerMod = playerModValue;
             cardCreateUpdateObj.PropertyID = sourcePropertyId;
@@ -1053,7 +1053,7 @@ namespace BUSINESS.SyncPlayer
             result.s2sBody.playerInfo.transApproved = "";
             result.s2sBody.playerInfo.modifyPlayerPin.playerId = obj.UnivPlayerID.Trim();
             result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinNumber = SafeDataUtil.SafeString(obj.Pin);
-            result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinActive = true;
+            result.s2sBody.playerInfo.modifyPlayerPin.playerPin.pinActive = obj.PinActive;
             #endregion
 
             return result;

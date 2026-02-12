@@ -1973,8 +1973,10 @@ namespace ATI.Loyalty.WebApp
                         BindPlayerBasicDetails(uvPlayerId);
                         PlayerManager objPM = new PlayerManager();
                         _Archived = objPM.PlayerArchived(PlayerId);
+                        MergeAccountInquiryManager objMergeInquiryMgr = new MergeAccountInquiryManager();
+                        var _IsMergeVictim = objMergeInquiryMgr.IsPlayerMergeVictim(PlayerId);
                         ConfigurationBLL obj = new ConfigurationBLL();
-                        if ((!_objGroupPermission.DAPOVERRIDE && obj.usp_UC_IsPlayerDAP(uvPlayerId) == 1) || _Archived)
+                        if ((!_objGroupPermission.DAPOVERRIDE && obj.usp_UC_IsPlayerDAP(uvPlayerId) == 1) || _Archived || _IsMergeVictim)
                         {
                             ShowAlertMessage(FUNCTION_NOT_ALLOWED, false);
                             lstEvents.Items.Clear();

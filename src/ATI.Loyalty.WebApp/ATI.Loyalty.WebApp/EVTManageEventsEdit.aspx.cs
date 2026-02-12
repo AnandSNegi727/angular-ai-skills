@@ -1,4 +1,13 @@
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using BUSINESS.DAL;
+using Entity;
+using Infragistics.Web.UI.GridControls;
 using System;
+using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Web.UI;
@@ -31,6 +40,11 @@ namespace ATI.Loyalty.WebApp.Event_Management
         {
             get { return (long)ViewState["MasterEventId"]; }
             set { ViewState["MasterEventId"] = value; }
+        }
+        public long EventBlockID
+        {
+            get { return (long)ViewState["EventBlockID"]; }
+            set { ViewState["EventBlockID"] = value; }
         }
 
         public long OfferSearchId
@@ -218,10 +232,10 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 if (ds != null && ds.Tables.Count > 0)
                 {
                     DsEventSchedule = ds.Copy();
-                    var dRelation = new DataRelation("ParentChild", ds.Tables[0].Columns["EventID"],
-                        ds.Tables[1].Columns["EventID"]);
+                    var dRelation = new DataRelation("ParentChild", ds.Tables[0].Columns["EventScheduleID"],
+                        ds.Tables[1].Columns["EventScheduleID"]);
                     ds.Relations.Add(dRelation);
-                    ds.Tables[0].PrimaryKey = new DataColumn[] { ds.Tables[0].Columns["EventID"] };
+                    ds.Tables[0].PrimaryKey = new DataColumn[] { ds.Tables[0].Columns["EventScheduleID"] };
 
                     if (ds.Tables[0] != null)
                     {
@@ -312,7 +326,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
             try
             {
                 if (sender == null)
-                {                   
+                {
                     ucEventOfferSearch.Contorl = Localize("UcBlock");
                 }
                 else
@@ -335,10 +349,13 @@ namespace ATI.Loyalty.WebApp.Event_Management
         {
             try
             {
+                string[] args = e.CommandArgument.ToString().Split('|');
+                int eventId = int.Parse(args[0]);
+                int eventScheduleId = int.Parse(args[1]);
                 if (_groupPermission.EBM_EVENTBLOCKEDIT)
                 {
-                    ucEventBlock.EventScheduleId = 0;
-                    ucEventBlock.EventId = Convert.ToInt64(e.CommandArgument);
+                    ucEventBlock.EventScheduleId = eventScheduleId;
+                    ucEventBlock.EventId = eventId;
                     ucEventBlock.BlockMasterEventID = MasterEventId;
                     ucEventBlock.ResetControlls();
                     ucEventBlock.BindEventScheduleByEventID();
@@ -428,7 +445,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                     #region Get Offer Level ID
                     if (rdMasterEvent.Checked)
                     {
-                        foreach (DataRow row in dt.Rows.Cast<DataRow>().Where(row => row["OfferLevel"].ToString().Equals(Localize("OfferlevelMasterEvent"), StringComparison.InvariantCultureIgnoreCase))) 
+                        foreach (DataRow row in dt.Rows.Cast<DataRow>().Where(row => row["OfferLevel"].ToString().Equals(Localize("OfferlevelMasterEvent"), StringComparison.InvariantCultureIgnoreCase)))
                         {
                             _objEntity.OfferLevelID = int.Parse(row["OfferLevelID"].ToString());
                         }
@@ -455,8 +472,8 @@ namespace ATI.Loyalty.WebApp.Event_Management
                         MasterEventId = _objDal.UpdateMasterEventDetails(_objEntity);
                         if (MasterEventId == -1)
                         {
-                            lblMessage.Text = Localize("EventNameExistMsg"); 
-                             MasterEventId = _objEntity.MasterEventID;
+                            lblMessage.Text = Localize("EventNameExistMsg");
+                            MasterEventId = _objEntity.MasterEventID;
                         }
                         else
                         {
@@ -512,7 +529,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 if (!_groupPermission.EBM_EVENTBLOCKVIEW)
                 {
                     string Msg = Localize("UserPermissionMsg");
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), Localize("MasterEventPopUpText"), "alert('" + Msg + "','"+ Localize("MasterEventPopUpText") + "' );", true);
+                    ScriptManager.RegisterStartupScript(Page, this.GetType(), Localize("MasterEventPopUpText"), "alert('" + Msg + "','" + Localize("MasterEventPopUpText") + "' );", true);
                     return;
                 }
                 Response.Redirect("EVTViewBlock.aspx?EventScheduleBlockID=" + e.CommandArgument.ToString() + "&MasterEventId=" + MasterEventId, false);
@@ -643,7 +660,7 @@ namespace ATI.Loyalty.WebApp.Event_Management
                 }
                 message += Localize("ValidatePhotoImageMsg");
                 res = true;
-            }            
+            }
             lblPhotoErrorMsg.Text = message + Localize("RequiredMsg");
             lblPhotoErrorMsg.Visible = true;
             return res;
@@ -871,5 +888,52 @@ namespace ATI.Loyalty.WebApp.Event_Management
 
         #endregion
 
+        protected void ImageButton1_Click(object sender, ImageClickEventArgs e)
+        {
+            var btn = (ImageButton)sender;
+            string header = Globalize("CONFIRMATION");
+            EventBlockID = Convert.ToInt64(btn.CommandArgument);
+            lblConfirmMessage.Text = Globalize("CONFIRM_DELETE");
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowConfirmPopup", "ShowConfirmPopup('" + header.ToUpper() + "');", true);
+        }
+        protected void btnOk_OnClick(object sender, EventArgs e)
+        {
+            try
+            {
+                if (DsEventSchedule != null && DsEventSchedule.Tables[1].Rows.Count > 0)
+                {
+                    int? pickedUp = DsEventSchedule.Tables[1]
+                         .AsEnumerable()
+                         .Where(r => r.Field<long>("EventBlockID") == EventBlockID)
+                         .Select(r => r.Field<int?>("PickedUp"))
+                         .FirstOrDefault();
+
+                    if (pickedUp != null && pickedUp > 0)
+                    {
+                        //do not allow to delete
+                        string message = Globalize("PickedUpAlert");
+                        string method = string.Format(GlobalConstants.INACTIVE_PLAYER_ERROR_MODAL, GlobalResourceKeys.ALERT_KEY, message);
+
+                        ScriptManager.RegisterStartupScript(this.Page, this.GetType(), GlobalResourceKeys.ALERT_KEY, method, true);
+
+                    }
+                    else
+                    {
+                        new EventManagementDal().DeleteEventBlock(new EventSheduleBlock { EventScheduleBlockID = EventBlockID, Active = false }); // if this returns -1 that means there are picked up tickets  
+
+                        var dsMasterEventDetails = _objDal.GetMasterEventDetailsByMasterEventId(MasterEventId, 0);
+                        if (dsMasterEventDetails.Tables.Count > 2)
+                        {
+                            Response.Redirect("EVTManageEventsEdit.aspx?MasterEventId=" + MasterEventId, false);
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog("btnOk_OnClick", "ManageCampaignEdit", ex.ToString());
+            }
+        }
     }
 }

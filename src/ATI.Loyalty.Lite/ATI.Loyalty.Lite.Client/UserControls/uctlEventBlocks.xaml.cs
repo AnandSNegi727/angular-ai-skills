@@ -1,3 +1,5 @@
+using ATI.Loyalty.Common.Shared.BusinessObjects.Exclusion;
+using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Enum;
 using ATI.Loyalty.Lite.Client.Manager;
 using ATI.Loyalty.Lite.Client.Utilities;
@@ -22,7 +24,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             InitializeComponent();
         }
-
+     
         private void CloseButton_OnClick(object sender, RoutedEventArgs e)
         {
             try
@@ -48,7 +50,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
-                if (UIHelper.ValidatePlayerRestriction(Restrictions.IssueEventBlockManagementReservations, this.Parent))
+               
+                if (ClientManager.objPlayerSearch.IsPlayerMerged ||  ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId) || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
+                {
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                    return;
+                }// check for exclusions and restrictions                 
+                else if (UIHelper.ValidatePlayerRestriction(Restrictions.IssueEventBlockManagementReservations, this.Parent))
                 {
                     return;
                 }
@@ -66,6 +75,18 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         {
             try
             {
+
+                if (ClientManager.objPlayerSearch.IsPlayerMerged || ClientManager.CheckDeceasedFlag(ClientManager.AccountDetails.PlayerId) || ClientManager.IsTempPlayer(ClientManager.AccountDetails.PlayerId) || ClientManager.IsArchivedPlayer(ClientManager.AccountDetails.PlayerId))
+                {
+                    ClientManager.Message = ATI.Loyalty.Lite.Client.Resources.Resource.FUNCTION_NOT_ALLOWED;
+                    UIHelper.LoadComponent(this.Parent, UIHelper.MESSAGEBOX);
+                    return;
+                }// check for exclusions and restrictions                 
+                else if (UIHelper.ValidatePlayerRestriction(Restrictions.RsvpEventBlockManagementReservations, this.Parent))
+                {
+                    return;
+                }
+
                 EventBlocks selectedEvent = (EventBlocks)this.eventsBlocksXamlGrid.ActiveItem;
                 ClientManager.EventID = selectedEvent.EventID;
                 ClientManager.BlockAllocationID = selectedEvent.BlockAllocationID;
@@ -105,12 +126,14 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 string statusList = string.Empty;
 
-                statusList = (bool)ShowActive.IsChecked ? "6" : "";
+                statusList = (bool)ShowInvited.IsChecked ? "6" : "";
                 statusList = (bool)ShowRSVP.IsChecked ? statusList + ",1" : statusList;
                 statusList = (bool)ShowWaitlist.IsChecked ? statusList + ",5" : statusList;
                 statusList = (bool)ShowPickedUp.IsChecked ? statusList + ",2" : statusList;
                 statusList = (bool)ShowNoShow.IsChecked ? statusList + ",3" : statusList;
                 statusList = (bool)ShowCancelled.IsChecked ? statusList + ",4" : statusList;
+                statusList = (bool)ShowAccepted.IsChecked ? statusList + ",7" : statusList;
+                statusList = (bool)ShowDeclined.IsChecked ? statusList + ",8" : statusList;
                 if (statusList.Length > 0 && statusList.Substring(0, 1) == ",")
                     statusList = statusList.Substring(1, statusList.Length - 1);
 

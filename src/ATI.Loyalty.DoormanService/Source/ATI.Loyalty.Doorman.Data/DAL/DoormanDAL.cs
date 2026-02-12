@@ -133,7 +133,7 @@ namespace ATI.Loyalty.Doorman.Data.DAL
 
             using (IDbConnection connection = _repositoryHelper.CreateDbConnection())
             {
-                config = _repositoryHelper.QueryFirst<UC_X_Config>(connection, "dbo.USP_UC_X_Config_Get", dynamicParameters);
+                config = _repositoryHelper.QueryFirst<UC_X_Config>(connection, "dbo.USP_UC_X_Config_Get", dynamicParameters, commandType: CommandType.StoredProcedure);
             }
             return config;
         }

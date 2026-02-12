@@ -50,6 +50,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
         private const string YES = "Y";
         #region Variable
         public bool IsCreditOrLimited { get; set; } = false;
+        public bool IsCaptureIdImageEnabled { get; set; } = false;
         private string ScandataKey = string.Empty;
         private long PlayerId = 0;
         private bool _rescanButtonWasClicked;
@@ -163,8 +164,13 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             //Hide capture id image button if DISPLAYCAPTUREIDIMAGE='N'
             var DisplayCaptureIdImageConfig = ClientManager.AllConfigurations.FirstOrDefault(x => x.ConfigCode.ToUpper().Equals(DISPLAYCAPTUREIDIMAGE));
             if (DisplayCaptureIdImageConfig != null && !DisplayCaptureIdImageConfig.ConfigValue1.Equals("Y", StringComparison.InvariantCultureIgnoreCase))
+            {
                 BtnCaptureIDImage.Visibility = Visibility.Hidden;
-
+            }
+            else
+            {
+                IsCaptureIdImageEnabled = true;
+            }
             if (ClientManager.EnrollmentMode == EditMode)
             {
                 PlayerId = ClientManager.AccountDetails.PlayerId;
@@ -2602,6 +2608,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 TotalPanel.Visibility = Visibility.Visible;
                 BtnClearRescan.Visibility = Visibility.Visible;
+                BtnCaptureIDImage.Visibility = IsCaptureIdImageEnabled ? Visibility.Visible : Visibility.Collapsed;
                 if (ClientManager.EnrollmentMode == EditMode)
                 {
                     if (ClientManager.allowedPermissions.Find(a => a.ADGroupFunctionDesc.ToUpper() == "SC_EDITCREDITACCOUNT") == null && IsCreditOrLimited)
@@ -2618,6 +2625,7 @@ namespace ATI.Loyalty.Lite.Client.UserControls
             {
                 TotalPanel.Visibility = Visibility.Collapsed;
                 BtnClearRescan.Visibility = Visibility.Collapsed;
+                BtnCaptureIDImage.Visibility = Visibility.Collapsed;
             }
 
             if (ClientManager.EnrollmentMode == EditMode && ((Convert.ToInt64(EnrollmentTypeComboBox.SelectedValue) != 0 && ClientManager.EnrollTypeID != 0)))
