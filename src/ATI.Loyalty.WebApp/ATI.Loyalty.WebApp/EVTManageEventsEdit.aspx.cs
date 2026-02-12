@@ -12,6 +12,14 @@ using System.Globalization;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Entity;
+using System.Data;
+using BUSINESS.DAL;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utitlity;
+using ATI.Loyalty.WebApp.CommonBase;
+using System.Net;
 
 namespace ATI.Loyalty.WebApp.Event_Management
 {
