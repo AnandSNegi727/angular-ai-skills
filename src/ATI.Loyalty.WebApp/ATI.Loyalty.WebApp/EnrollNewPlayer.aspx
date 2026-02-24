@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" MaintainScrollPositionOnPostback="true" AutoEventWireup="true" CodeBehind="EnrollNewPlayer.aspx.cs" Inherits="ATI.Loyalty.WebApp.EnrollNewPlayer" %>
+<%@ Page Language="C#" MasterPageFile="~/ATI.Loyalty.WebApp.Master" MaintainScrollPositionOnPostback="true" AutoEventWireup="true" CodeBehind="EnrollNewPlayer.aspx.cs" Inherits="ATI.Loyalty.WebApp.EnrollNewPlayer" %>
 
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb"
     Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
@@ -613,13 +613,13 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         </asp:DataList>
                                     </div>
                                 </div>
-                                <div class="col-12 col-md-12 text-center">
+                                <div class="col-12 col-md-12 text-center" style="margin-top: -40px;">
                                     <asp:Button runat="server" ID="btnOk" CssClass="btn btn-sm btn-info"
                                         Text="OK" OnClientClick="return HideDialog();" OnClick="btnOk_Click" />
-                                    <asp:Button runat="server" ID="btnNo" CssClass="btn btn-sm btn-secondary"
-                                        Text="No" OnClick="btnNo_Click" />
                                     <asp:Button runat="server" ID="btnYes" CssClass="btn btn-sm btn-info"
                                         Text="Yes" OnClick="btnYes_Click" />
+                                    <asp:Button runat="server" ID="btnNo" CssClass="btn btn-sm btn-secondary"
+                                        Text="No" OnClick="btnNo_Click" />
                                 </div>
                             </asp:Panel>
                         </Template>
@@ -674,7 +674,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                     </Header>
                     <ContentPane>
                         <Template>
-                            <asp:Panel ID="PanelScan" runat="server" ClientIDMode="Static">
+                            <asp:Panel ID="PanelScan" runat="server" ClientIDMode="Static" Style="background-color: #fff;">
                                 <div style="margin-top: 100px; height: 230px;">
                                     <div class="clear" style="text-align: center">
                                         <asp:Label ID="Label1" runat="server" CssClass="clear" Style="font-weight: bold"
@@ -683,8 +683,10 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         <br />
                                     </div>
                                 </div>
-                                <a id="CancelButton" class="GoRight btn large-btn"
-                                    style="margin-right: 10px; padding-top: 8px; font-weight: bold;" onclick="HideScanDataPopup();">Cancel</a>
+                                <div style="padding-bottom: 20px; padding-left: 10px;">
+                                    <input type="button" id="CancelButton" class="btn btn-sm btn-secondary"
+                                        value="Cancel" onclick="HideScanDataPopup();" />
+                                </div>
                             </asp:Panel>
                         </Template>
                     </ContentPane>
@@ -775,11 +777,11 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                                         <br />
                                     </div>
                                 </div>
-                                <asp:Panel ID="Panel4" runat="server" class="clear" Style="float: right;">
-                                    <input id="btnConfirm" type="button" value=" Yes " onclick="ConfirmationPopupYes()"
-                                        class="btn large-btn btn-info" />
-                                    <input id="btnCancelConfirmationPopup" type="button" value=" No " onclick="ConfirmationPopupNo()"
-                                        class="btn large-btn btn-info" />
+                                <asp:Panel ID="Panel4" runat="server" class="clear" Style="text-align: center; margin-top: -40px;">
+                                    <input id="btnConfirm" type="button" value="Yes" onclick="ConfirmationPopupYes()"
+                                        class="btn btn-sm btn-info" />
+                                    <input id="btnCancelConfirmationPopup" type="button" value="No" onclick="ConfirmationPopupNo()"
+                                        class="btn btn-sm btn-secondary" />
                                 </asp:Panel>
                             </asp:Panel>
                         </Template>
