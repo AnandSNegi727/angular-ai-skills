@@ -735,15 +735,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnOk;
 
         /// <summary>
-        /// btnNo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnNo;
-
-        /// <summary>
         /// btnYes control.
         /// </summary>
         /// <remarks>
@@ -751,6 +742,15 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnYes;
+
+        /// <summary>
+        /// btnNo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnNo;
 
         /// <summary>
         /// hdnPlayer control.

@@ -67,13 +67,13 @@
                         Width="80">
                         <Header Text="<%$Resources:Global, DOB %>" CssClass="grid-header header"></Header>
                     </ig:BoundDataField>  
-                    <ig:TemplateDataField Key="AccountStatus">
+                    <ig:TemplateDataField Key="AccountStatus" Width="80">
                         <ItemTemplate>
                             <asp:Label ID="lblAccountStatus" runat="server" Text='<%#Eval("AccountStatus")%>' ToolTip='<%#Eval("AccountStatus")%>'></asp:Label>
                         </ItemTemplate>
                         <Header Text="<%$Resources:Global, AccountStatus %>" CssClass="grid-header header"></Header>
                     </ig:TemplateDataField>  
-                    <ig:BoundDataField DataFieldName="Gender" Key="Gender" Header-Text="Gender" Width="70">
+                    <ig:BoundDataField DataFieldName="Gender" Key="Gender" Header-Text="Gender" Width="60">
                         <Header Text="<%$Resources:Global, Gender %>" CssClass="grid-header header"></Header>
                     </ig:BoundDataField>
                     <ig:TemplateDataField Key="City" Width="80">
@@ -82,16 +82,18 @@
                         </ItemTemplate>
                         <Header Text="<%$Resources:Global, City %>" CssClass="grid-header header"></Header>
                     </ig:TemplateDataField>
-                    <ig:TemplateDataField Key="StateCode" Width="60">
+                    <ig:TemplateDataField Key="StateCode" Width="50">
                         <ItemTemplate>
                             <asp:Label ID="lblStateCode" runat="server" Text='<%#Eval("StateCode")%>' ToolTip='<%#Eval("StateCode")%>'></asp:Label>
                         </ItemTemplate>
                         <Header Text="<%$Resources:Global, State %>" CssClass="grid-header header"></Header>
                     </ig:TemplateDataField>
-                    <ig:BoundDataField DataFieldName="TierName" Key="TierName" Header-Text="TierName"
-                         Width="70">
+                    <ig:TemplateDataField Key="TierName" Width="60">
+                        <ItemTemplate>
+                            <asp:Label ID="lblTierName" runat="server" Text='<%#Eval("TierName")%>' ToolTip='<%#Eval("TierName")%>'></asp:Label>
+                        </ItemTemplate>
                         <Header Text="<%$Resources:Global, TierName %>" CssClass="grid-header header"></Header>
-                    </ig:BoundDataField>
+                    </ig:TemplateDataField>
                     <ig:TemplateDataField Key="IDNumber" Width="120">
                         <ItemTemplate>
                             <asp:Label ID="lblIDNumber" runat="server" Text='<%#Eval("IDNumber")%>' ToolTip='<%#Eval("IDNumber")%>'></asp:Label>

@@ -624,7 +624,7 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                             </asp:Panel>
                         </Template>
                     </ContentPane>
-                    <Header CaptionText="Notification" Height="40px">
+                    <Header CaptionText="Notification" Height="30px">
                     </Header>
                     <AutoPostBackFlags WindowStateChange="On" />
                 </ig:WebDialogWindow>
@@ -670,7 +670,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
             <div class="ig-dialog openpopup" id="divScanData" runat="server" style="overflow: auto;">
                 <ig:WebDialogWindow ID="dialogScanData" runat="server" ClientIDMode="Static" Modal="True" Width="600px" Moveable="false"
                     WindowState="Hidden" InitialLocation="Centered" CssClass="customHeight scanPopup">
-                    <Header CaptionAlignment="Left" CaptionText="NOTIFICATION">
+                    <ClientEvents WindowStateChanging="OnScanWindowStateChanging" />
+                    <Header CaptionAlignment="Left" CaptionText="NOTIFICATION" Height="30px">
                     </Header>
                     <ContentPane>
                         <Template>
@@ -764,8 +765,8 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
                 <ig:WebDialogWindow ID="wdgConfiramationPopup" runat="server" ClientIDMode="Static" Modal="True"
                     Moveable="false" WindowState="Hidden" Width="520px" InitialLocation="Centered" CssClass="scanPopup"
                     Style="top: 150px!important; position: fixed !important;" Height="250px">
-                    <Header CaptionAlignment="Left" CaptionText="WARNING POPUP">
-                    </Header>
+                    <Header CaptionAlignment="Left" CaptionText="WARNING" Height="30px">
+                    </Header> 
                     <ContentPane>
                         <Template>
                             <asp:Panel ID="Panel2" runat="server" ClientIDMode="Static">
@@ -1117,13 +1118,19 @@ state = $('#' + sender.firstChild.id.replace('_rbtPerferred','_ddlState'))[0].va
 
                 }
                 function HideScanDataPopup() {
+                    HideScanDataPopupCore();
+                    var dialog = $find("dialogScanData");
+                    dialog.hide();           
+                    return false;
+                }
+                function HideScanDataPopupCore() {
                     $('#btnClearRescan').removeAttr('disabled');
                     infomationfound = true;
-                    var dialog = $find("dialogScanData");
-                    dialog.hide();
                     stopIdImageScan = true;
                     removeTokeWorksCardSwipe();
-                    return false;
+                }
+                function OnScanWindowStateChanging(sender, args) {
+                    HideScanDataPopupCore()
                 }
                 function settingDupIden() {
                     if (document.getElementById('<%=dupidentificationNumber.ClientID%>') != null && document.getElementById('<%=dupidentificationNumber.ClientID%>').value == '') {     
