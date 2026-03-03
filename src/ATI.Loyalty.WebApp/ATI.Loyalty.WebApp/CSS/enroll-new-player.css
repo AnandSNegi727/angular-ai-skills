@@ -65,18 +65,19 @@
     background-image: none !important;
     background-color: #17a2b8 !important;
     position: relative !important;
-    cursor: pointer !important;
-    width: 30px !important;
+    width: 15px !important;
 }
 
 .ig-dialog.openpopup .igdw_HeaderContent:nth-child(3) img {
     opacity: 0 !important;
     cursor: pointer !important;
     position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
+    top: 50% !important;
+    left: auto !important;
+    right: -2px !important;
+    width: 16px !important;
+    height: 16px !important;
+    transform: translateY(-50%);
     z-index: 1 !important;
 }
 
@@ -84,8 +85,9 @@
     content: "\00D7";
     position: absolute;
     top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    right: 0;
+    left: auto;
+    transform: translateY(-50%);
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1;
