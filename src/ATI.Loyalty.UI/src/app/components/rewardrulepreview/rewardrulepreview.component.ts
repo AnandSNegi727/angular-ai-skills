@@ -385,15 +385,15 @@ export class RewardrulepreviewComponent implements OnInit {
     }
 
     if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.rewards != undefined
-      && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.multiplier != undefined && this.previewerewardruledata.rewards.multiplier != null) {
+      && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.MULTIPLIER) {
       this.previewMultiplierData = this.previewerewardruledata.rewards.multiplier.multiplierPlainText
 
       if (this.isMultiplierTierEarningValid(this.previewerewardruledata.rewards.multiplier.multiplierTierEarning)) {
         this.previewMultiplierTierData = this.previewerewardruledata.rewards.multiplier.multiplierTierEarning;
       }
     }
-    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata?.rewards.bucketEarning != undefined
-      && this.previewerewardruledata?.rewards.bucketEarning != null && !this.previewerewardruledata?.rewards.bucketEarning.isCustomFormula) {
+    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.BUCKETEARNING
+       && !this.previewerewardruledata?.rewards.bucketEarning.isCustomFormula) {
       let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
 
       if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING && this.previewerewardruledata.rewards.bucketEarning.excluding != null && this.previewerewardruledata.rewards.bucketEarning.excluding.length > 0) {
@@ -432,12 +432,12 @@ export class RewardrulepreviewComponent implements OnInit {
       }
 
     }
-    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata?.rewards?.bucketEarning != undefined
-      && this.previewerewardruledata?.rewards?.bucketEarning != null && this.previewerewardruledata?.rewards?.bucketEarning.isCustomFormula) {
+    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.BUCKETEARNING
+       && this.previewerewardruledata?.rewards?.bucketEarning.isCustomFormula) {
       this.plainTextbucketearning = this.previewerewardruledata?.rewards?.bucketEarning.customFormula.trim();
     }
 
-    if (this.previewerewardruledata?.rewards?.periodicAward != null && this.previewerewardruledata?.rewards?.periodicAward != undefined) {
+    if (this.previewerewardruledata?.rewards?.periodicAward != null && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.PERIODICAWARD) {
       this.periodicAwardData = this.previewerewardruledata?.rewards?.periodicAward;
       this.getBucketViewList();
     }
