@@ -818,7 +818,7 @@ export class RewardRuleEligibilityComponent {
         } else if (controlItem.controlType === 'TextBox') {
           textBoxValues.push(control.value);
         } else if (controlItem.controlType === 'DateTime') {
-          const dateStr = this.datePipe.transform(control.value, 'yyyy-MM-dd') ?? "";
+          const dateStr = this.datePipe.transform(control.value, RewardRuleConstant.DATEFORMAT) ?? "";
           dateValues.push(dateStr);
         }
       });
@@ -837,8 +837,8 @@ export class RewardRuleEligibilityComponent {
           }
         }
         if (dateValues.length === 2) {
-          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
-          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
+          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], RewardRuleConstant.DATEFORMAT)}`;
           const combinedCond = `${cond1} AND ${cond2}`;
           if (!addedConditions.has(combinedCond)) {
             conditions.push(combinedCond);
@@ -854,7 +854,7 @@ export class RewardRuleEligibilityComponent {
           }
         }
         if (dateValues.length === 1) {
-          const cond = `${fieldName} ${operator} ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
+          const cond = `${fieldName} ${operator} ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
           if (!addedConditions.has(cond)) {
             conditions.push(cond);
             addedConditions.add(cond);
@@ -868,8 +868,8 @@ export class RewardRuleEligibilityComponent {
           }
         }
         if (dateValues.length === 2) {
-          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
-          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
+          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], RewardRuleConstant.DATEFORMAT)}`;
           const combinedCond = `${cond1} AND ${cond2}`;
           if (!addedConditions.has(combinedCond)) {
             conditions.push(combinedCond);
@@ -887,8 +887,8 @@ export class RewardRuleEligibilityComponent {
         }
       }
       if (!operator && dateValues.length === 2) {
-        const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
-        const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+        const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
+        const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], RewardRuleConstant.DATEFORMAT)}`;
         const combinedCond = `${cond1} AND ${cond2}`;
         if (!addedConditions.has(combinedCond)) {
           conditions.push(combinedCond);
