@@ -159,6 +159,9 @@
   <data name="FILFILLMENT_TYPE" xml:space="preserve">
     <value>Fulfillment Type</value>
   </data>
+  <data name="CAN_RETURN" xml:space="preserve">
+    <value>Return</value>
+  </data>
   <data name="FIND_PLAYER" xml:space="preserve">
     <value>Find Player</value>
   </data>

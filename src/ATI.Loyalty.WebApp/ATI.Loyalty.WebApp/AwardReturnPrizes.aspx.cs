@@ -936,19 +936,46 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                string lstPrize = ViewState[PRIZE_LIST] != null ? ViewState[PRIZE_LIST].ToString() : string.Empty;
-                if (!string.IsNullOrEmpty(lstPrize))
+                bool anyChecked = false;
+                bool hasNonReturnable = false;
+
+                foreach (GridViewRow row in grdReturnDetail.Rows)
                 {
-                    btnReturn.Enabled = true;
+                    CheckBox chk = (CheckBox)row.FindControl("chkPrize");
+
+                    if (chk != null && chk.Checked)
+                    {
+                        anyChecked = true;
+
+                        bool canReturn = Convert.ToBoolean(
+                            grdReturnDetail.DataKeys[row.RowIndex].Values["CanReturn"]);
+
+                        if (!canReturn)
+                        {
+                            hasNonReturnable = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (!anyChecked)
+                {
+                    btnReturn.Enabled = false;
+                    btnReturn.ToolTip = "";
+                }
+                else if (hasNonReturnable)
+                {
+                    btnReturn.Enabled = false;
+                    btnReturn.ToolTip = "One or more selected prizes are non-returnable.";
                 }
                 else
                 {
-                    btnReturn.Enabled = false;
+                    btnReturn.Enabled = true;
+                    btnReturn.ToolTip = "";
                 }
             }
             catch (Exception ex)
             {
-
                 throw ex;
             }
 
