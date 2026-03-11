@@ -1423,7 +1423,7 @@ export class RewardRuleCriteriaComponent {
               const filteredVariable = allCategoryDetails.flat().filter(item => item.name === varaibleName)
               filteredVariable.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
               if (filteredVariable != undefined) {
-                for (let index = 0; index < filteredVariable.length; index++) {
+                for (let index = 0; index < filteredVariable.length; index++) {                 
                   const controlDetail = filteredVariable[index];
                   let ctrlName: string = `${controlDetail.name + '_' + controlDetail.controlSortOrder}`
                   const result = this.getCategoryTitlesByLabel(this.filteredCategories, controlDetail.displayName);
@@ -1436,7 +1436,7 @@ export class RewardRuleCriteriaComponent {
                   if (element.includes('@RatingTypeID')) {
                     this.categoryForm.get(ctrlName)?.setValue(element.split('=')[1].trim())
                   }
-                  else if ((element.includes('>') || element.includes('<') || element.includes('=')) && !element.includes('OR') && !element.includes('AND')) {
+                  else if ((element.includes('>') || element.includes('<') || element.includes('=')) && !element.includes('OR') && !element.includes('AND') && parseInt(controlDetail.controlSortOrder) < RewardRuleConstant.MAXSORTORDER) {
                     let operatorValue: string = '';
                     operatorValue = element.includes('>') ? '>' : element.includes('<') ? '<' : element.includes('=') ? '=' : '';
                     this.toggleDisplayName(controlDetail.displayName, true);
@@ -1498,7 +1498,7 @@ export class RewardRuleCriteriaComponent {
           }
           this.categoryForm.markAsPristine();
           this.categoryForm.markAsUntouched();
-          this.categoryForm.updateValueAndValidity();
+          this.categoryForm.updateValueAndValidity();  
         }
       }
     } catch (error) {

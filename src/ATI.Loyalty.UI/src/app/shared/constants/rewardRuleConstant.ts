@@ -76,7 +76,8 @@ export const RewardRuleConstant = {
   PERIODICAWARD: 'Periodic Award',
   TIMEFORMAT:'24',
   REWARDRULEUPDATEDMESSAGE: 'Rule have been updated successfully.',
-  DATEFORMAT: 'yyyy-MM-dd'
+  DATEFORMAT: 'yyyy-MM-dd',
+  MAXSORTORDER: 4
 }
 
 export enum EnumRewardType{
