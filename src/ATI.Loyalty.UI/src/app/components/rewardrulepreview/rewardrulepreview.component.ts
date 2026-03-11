@@ -210,36 +210,50 @@ export class RewardrulepreviewComponent implements OnInit {
       if (this.rewardRuleData?.ruleId > 0)
         this.loadPreviewData(this.rewardRuleData.ruleId);
     }
-  }  
+  }
+  isBlank(value?: string | null): boolean {
+  return !value || value.trim() === "";
+}
+  
   /**
    * Fetches the reward rule status based on the current reward rule data.   
    */
   getRewardRuleStatus(ruleName:string|null=null,ruleid:number|null=null) {//TODO: Need to refactor this function in Edit reward rule process
-    let urlname: string = `${environment.web_marketingapi_url}rewardrule?$search=rulename=${ruleName ?? this.rewardRuleData.ruleName},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
-    this.externalService.GetAllData(urlname).subscribe({
-      next: (response: any) => {
-        let resultDataForStatus = response?.result?.single[0]?.right;
+    let modifiedRuleName: string = '';
+    if (ruleName != null) {
+      modifiedRuleName = ruleName;
+    }
+    else {
+      modifiedRuleName = this.rewardRuleData.ruleName;
+    }     
+
+    if (!this.isBlank(modifiedRuleName)) {
+      let urlname: string = `${environment.web_marketingapi_url}rewardrule?$search=rulename=${encodeURIComponent(modifiedRuleName)},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
+      this.externalService.GetAllData(urlname).subscribe({
+        next: (response: any) => {
+          let resultDataForStatus = response?.result?.single[0]?.right;
         let filteredById: any = resultDataForStatus.filter((item: any) => item.ruleId === (ruleid?? this.rewardRuleData.ruleId));
 
-        if (this.isEditMode()) {
-          this.defaultDraftButtonText = this.rewardruleHelper.draftButtonTextModify(filteredById[0].ruleStatus)
-          this.defaultApprovalText = this.approvedbuttontextmodify(filteredById[0].ruleStatus)
-        }
+          if (this.isEditMode()) {
+            this.defaultDraftButtonText = this.rewardruleHelper.draftButtonTextModify(filteredById[0].ruleStatus)
+            this.defaultApprovalText = this.approvedbuttontextmodify(filteredById[0].ruleStatus)
+          }
 
         if (filteredById!=undefined && filteredById!=null && filteredById[0].ruleStatus === RewardRuleConstant.DRAFT 
             || filteredById[0].ruleStatus == RewardRuleConstant.AWAITINGAPPROVAL) {
-          this.disabledsubmitaction = false;
+            this.disabledsubmitaction = false;
+          }
+          else {
+            this.disabledsubmitaction = false;
+          }
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
         }
-        else {
-          this.disabledsubmitaction = false;
-        }
-      },
-      error: (err: any) => {
-        if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
-        }
-      }
-    });
+      });
+    }
   }   
   /**
    * Fetches the preview data for the reward rule based on the rule ID.
