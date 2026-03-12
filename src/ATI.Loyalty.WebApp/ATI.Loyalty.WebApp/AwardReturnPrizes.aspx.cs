@@ -966,7 +966,7 @@ namespace ATI.Loyalty.WebApp
                 else if (hasNonReturnable)
                 {
                     btnReturn.Enabled = false;
-                    btnReturn.ToolTip = "One or more selected prizes are non-returnable.";
+                    btnReturn.ToolTip = Localize("NON_RETURNABLE");
                 }
                 else
                 {
