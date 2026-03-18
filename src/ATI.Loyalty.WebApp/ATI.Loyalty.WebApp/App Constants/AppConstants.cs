@@ -196,6 +196,7 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const int MaxTripCountAllowed = 999;
         public const int MaxDaysAllowed = 2600;
         public const int MaxMonthAllowed = 84;
+        public const int MaxMonthAllowedOnSummary = 18;
         public const int UniversalPropertyId = 21;
         public const string ManTableRatingType = "Man.Table";
         public const string ManSlotRatingType = "Man.Slot";
