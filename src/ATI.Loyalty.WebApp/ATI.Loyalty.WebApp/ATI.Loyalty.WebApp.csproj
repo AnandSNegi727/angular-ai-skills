@@ -8576,7 +8576,9 @@
     <Content Include="App_LocalResources\AwardAdjustInventory.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
-    <Content Include="App_LocalResources\AwardRedeemPrizes.aspx.resx" />
+    <Content Include="App_LocalResources\AwardRedeemPrizes.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="App_LocalResources\ConfigPlayerArchiveSettings.aspx.resx">
       <SubType>Designer</SubType>
     </Content>
@@ -8673,7 +8675,9 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\UpdateContactInformationMail_PopUp.aspx.resx" />
-    <Content Include="App_LocalResources\ManageSocialNetworkType.aspx.resx" />
+    <Content Include="App_LocalResources\ManageSocialNetworkType.aspx.resx">
+      <SubType>Designer</SubType>
+    </Content>
     <Content Include="Player Enrollment Configuration\App_LocalResources\ucIdentification.ascx.resx" />
     <Content Include="App_LocalResources\ManageDoormanCalendar.aspx.resx" />
     <Content Include="App_LocalResources\ManageGroupDefinition.aspx.resx">

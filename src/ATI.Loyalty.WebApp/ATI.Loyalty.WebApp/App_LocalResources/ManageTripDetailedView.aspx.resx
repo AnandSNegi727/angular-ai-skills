@@ -142,7 +142,7 @@
     <value>Please enter Date Range Input value.</value>
   </data>
   <data name="DayRange_IsValidMsg" xml:space="preserve">
-    <value>Date Range Input allowed : 1-550.</value>
+    <value>Date Range Input allowed : 1-2600.</value>
   </data>
   <data name="Display" xml:space="preserve">
     <value>Display</value>
@@ -160,7 +160,7 @@
     <value>Manage Trip Definition</value>
   </data>
   <data name="MonthRange_IsValidMsg" xml:space="preserve">
-    <value>Date Range Input allowed : 1-18.</value>
+    <value>Date Range Input allowed : 1-84.</value>
   </data>
   <data name="NoChangeTo_Save" xml:space="preserve">
     <value>There are no changes to save.</value>

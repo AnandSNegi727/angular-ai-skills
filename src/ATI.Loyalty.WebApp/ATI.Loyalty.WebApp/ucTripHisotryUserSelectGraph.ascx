@@ -53,7 +53,15 @@
             RenderMultiSelectDropDownRating();
             RenderMultiSelectDropDownProperty();
             SetMultiselectDropdown();
+            DdldbTripsDateRange_OnChange();
         });
+        $('#dvFromDate').show();
+        $('#dvToDate').show();
+        var selectedText = $("#ddldbTripsDateRange option:selected").text();
+        if (selectedText != 'Custom') {
+            $('#dvFromDate').hide();
+            $('#dvToDate').hide();
+        }
 
         $(".numeric").limitkeypress({ rexp: /^[0-9]\d*$/ });
 
@@ -137,10 +145,18 @@
 
     function ShowWaitAnimation() {
         document.getElementById("pageSpinner").style.display = "block";
+        var selectedText = $("#ddldbTripsDateRange option:selected").text();
+
+        if (selectedText != 'Custom') {
+            $('#dvFromDate').hide();
+            $('#dvToDate').hide();
+        }
     }
 
     function DdldbTripsDateRange_OnChange() {
         $('#dvTripPeriod').hide();
+        $('#dvFromDate').hide();
+        $('#dvToDate').hide();
      
         var selectedText = $("#ddldbTripsDateRange option:selected").text();
 
@@ -153,6 +169,10 @@
                 case 'Last Trip':
                     $('#dvTripPeriod').show();    
                     break;
+                case 'Custom':
+                    $('#dvFromDate').show();
+                    $('#dvToDate').show();
+                    break;
                 default:
                     break;
             }
@@ -163,12 +183,12 @@
         if (selectedText == "Last Days")
         {
             $("#txtTripPeriodValue").attr("maxlength", "4");
-            $("#txtTripPeriodValue").attr("placeholder", "Range 1-1825");
+            $("#txtTripPeriodValue").attr("placeholder", "Range 1-2600");
         }
         else if (selectedText == "Last Month")
         {
             $("#txtTripPeriodValue").attr("maxlength", "2");
-            $("#txtTripPeriodValue").attr("placeholder", "Range 1-18");
+            $("#txtTripPeriodValue").attr("placeholder", "Range 1-84");
         }
         else if (selectedText == "Last Trip")
         {
@@ -199,26 +219,45 @@
                                 <asp:DropDownList ID="ddldbTripsDateRange" runat="server" ClientIDMode="Static" CssClass="form-control form-control-sm" onchange="DdldbTripsDateRange_OnChange();">
                                 </asp:DropDownList>
                             </div>
+                            <div class="col-2 col-md-2" id="dvFromDate" runat="server">
+                                <span><%= Localize("From_Date")%></span>
+                                <div class="input-group date datePicker" id="FrmDate" data-target-input="nearest">
+                                    <asp:TextBox ID="txtFromDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#FrmDate" />
+                                    <div class="input-group-append" data-target="#FrmDate" data-toggle="datetimepicker">
+                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-2 col-md-2" id="dvToDate" runat="server">
+                                <span><%= Localize("To_Date")%></span>
+                                <div class="input-group date datePicker" id="ToDate" data-target-input="nearest">
+                                    <asp:TextBox ID="txtToDate" runat="server" CssClass="form-control form-control-sm datetimepicker-input" onpaste="return false;" MaxLength="10" AutoPostBack="false" data-target="#ToDate" />
+                                    <div class="input-group-append" data-target="#ToDate" data-toggle="datetimepicker">
+                                        <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                    </div>
+                                </div>
+                            </div>
 
-                            <div class="col-1 col-md-1" id="dvTripPeriod" style="display: none" runat="server">
+
+                            <div class="col-2 col-md-2" id="dvTripPeriod" style="display: none" runat="server">
                                 <%= Localize("VALUE") %>
                                 <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm txtTripPeriodValue" MaxLength="3" />
                             </div>
 
-                            <div class="col-3 col-md-3">
+                            <div class="col-2 col-md-2">
                                 <asp:Label ID="lblRatingType" runat="server" Text="<%$Resources:RATING_TYPE%>"></asp:Label>
                                 <asp:ListBox ID="ddlTripRatingType" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
 
-                            <div class="col-3 col-md-3">
+                            <div class="col-2 col-md-2">
                                 <asp:Label ID="lblProperty" runat="server" Text="<%$Resources:PROPERTY%>"></asp:Label>
                                 <asp:ListBox ID="ddlProperty" runat="server" SelectionMode="Multiple" Height="0%" CssClass="multiselect dropdown-toggle custom-select form-control-sm-width" Width="0%" />
                             </div>
 
                             <div class="col col-md col col-md mt-3 pt-1">
-                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="<%$Resources:SEARCH%>" CssClass="btn btn-sm btn-info" OnClick="BtnTripHistorySearch_Click" OnClientClick="ShowWaitAnimation();"></asp:Button>
-                                <asp:Button ID="BtnTripData" runat="server" CssClass="btn btn-sm btn-info" Text="Trip Data" OnClick="BtnTripData_Click" />
-                                <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" ToolTip="This will save the settings selected and display the trip information in this format every time a player's trip is accessed." />
+                                <asp:Button ID="btnTripHistorySearch" runat="server" Text="<%$Resources:SEARCH%>" CssClass="btn btn-sm btn-info mb-1" OnClick="BtnTripHistorySearch_Click" OnClientClick="ShowWaitAnimation();"></asp:Button>
+                                <asp:Button ID="BtnTripData" runat="server" CssClass="btn btn-sm btn-info mb-1" Text="Trip Data" OnClick="BtnTripData_Click" />
+                               <asp:Button ID="btnTripSave" runat="server" CssClass="btn btn-sm btn-info mb-1" OnClick="BtnTripSave_click" Text="<%$Resources:TRIP_SAVE_SETTING%>" ToolTip="This will save the settings selected and display the trip information in this format every time a player's trip is accessed." />
                             </div>
                         </div>
 
