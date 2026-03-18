@@ -208,12 +208,12 @@ namespace ATI.Loyalty.WebApp
             if (ddlSelectedItemText.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
                 dvDteRnge.Visible = true;
-                txtDateRngInput.Attributes.Add("placeholder", "Range 1-550");
+                txtDateRngInput.Attributes.Add("placeholder", "Range 1-2600");
             }
             else if (ddlSelectedItemText.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
                 dvDteRnge.Visible = true;
-                txtDateRngInput.Attributes.Add("placeholder", "Range 1-18");
+                txtDateRngInput.Attributes.Add("placeholder", "Range 1-84");
             }
             else if (ddlSelectedItemText.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
@@ -349,8 +349,8 @@ namespace ATI.Loyalty.WebApp
                 ddlDateRange.Items.Clear();
                 if (periodAttributes != null && periodAttributes.Count != 0)
                 {
-                    periodAttributes = periodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD,AppConstants.Custom });
-                    ddlDateRange.DataSource = periodAttributes.OrderBy(p => p.TripPeriodAttributeDisplayName);
+                    //   periodAttributes = periodAttributes;//.ExcludeDateRange(new List<string> { AppConstants.LTD,AppConstants.Custom });
+                    ddlDateRange.DataSource = periodAttributes;//.OrderBy(p => p.TripPeriodAttributeDisplayName);
                     ddlDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                     ddlDateRange.DataValueField = "TripPeriodAttributeID";
                     ddlDateRange.DataBind();
@@ -369,7 +369,7 @@ namespace ATI.Loyalty.WebApp
                             break;
                         }
                     }
-                    ddlDateRange.SelectedValue = dateRangeValue;
+                    ddlDateRange.SelectedValue = tripPeriodMappings.FirstOrDefault()?.TripPeriodAttributeID.ToString();
                     SetDateRangeInputFieldAttributes(ddlDateRange.SelectedItem.Text);
                     txtDateRngInput.Text = dateRangeInputValue;
                 }
@@ -834,7 +834,7 @@ namespace ATI.Loyalty.WebApp
             if (!string.IsNullOrEmpty(dateRangeVlue))
             {
                 int dateRangeVal = Convert.ToInt16(dateRangeVlue);
-                //Last trips(Range 1 - 999), Last days(Range 1 - 550), Last months(Range 1 - 18)
+                //Last trips(Range 1 - 999), Last days(Range 1 - 2600), Last months(Range 1 - 84)
                 if (ddlDateRange.SelectedItem.Text.Equals(AppConstants.LastDaysPeriodAttribute)
                     && dateRangeVal > AppConstants.DetailViewMaxLastDaysAllowed)
                 {
