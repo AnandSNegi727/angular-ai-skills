@@ -350,6 +350,31 @@ namespace WebApp.UnitTest.Manager
             }
         }
         #endregion
+
+        #region MarkTourAsArrived Test Cases
+
+        /// <summary>
+        /// Test MarkTourAsArrived when GetAgreementOffer throws exception then returns false.
+        /// Note: Success paths cannot be unit tested because BucketApiAccessLayer is a concrete class 
+        /// instantiated inside the method requiring ConfigurationManager.
+        /// </summary>
+        [TestMethod]
+        public void Test_MarkTourAsArrived_WhenGetAgreementOfferThrowsException_ThenReturnsFalse()
+        {
+            // Arrange
+            bool isAnyException = false;
+            this._agreementDal.Setup(x => x.GetAgreementOffer(tourId)).Throws(new Exception("SQL Exception"));
+
+            // Act
+            bool result = _tourManager.MarkTourAsArrived(
+                tourId, loginName, 1, 1, 1, 0, null, 0, 1, "127.0.0.1", null, 1, ref isAnyException);
+
+            // Assert
+            Assert.IsFalse(result);
+        }
+
+        #endregion
+
         #endregion
     }
 }

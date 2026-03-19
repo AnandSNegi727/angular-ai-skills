@@ -15,7 +15,7 @@
         prm.add_endRequest(function () {
             RenderMultiSelectDropDownRating();
             RenderMultiSelectDropDownProperty();
-
+            DdldbTripsDateRange_OnChange();
             SetMultiselectDropdown();
         });
 
@@ -101,11 +101,11 @@
 
         if (selectedText == "Last Days") {
             $("#txtTripPeriodValue").attr("maxlength", "4");
-            $("#txtTripPeriodValue").attr("placeholder", "Range 1-1825");
+            $("#txtTripPeriodValue").attr("placeholder", "Range 1-2600");
         }
         else if (selectedText == "Last Month") {
             $("#txtTripPeriodValue").attr("maxlength", "2");
-            $("#txtTripPeriodValue").attr("placeholder", "Range 1-18");
+            $("#txtTripPeriodValue").attr("placeholder", "Range 1-84");
         }
         else if (selectedText == "Last Trip") {
             $("#txtTripPeriodValue").attr("placeholder", "Range 1-999");
