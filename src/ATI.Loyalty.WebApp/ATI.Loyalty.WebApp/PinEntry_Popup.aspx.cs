@@ -268,7 +268,6 @@ namespace ATI.Loyalty.WebApp
                                 }
                             }
                         }
-                        Session["UnlockPin"] = null;
                     }
                     else
                     {

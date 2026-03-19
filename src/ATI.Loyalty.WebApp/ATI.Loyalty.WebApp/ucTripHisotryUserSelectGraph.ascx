@@ -159,7 +159,6 @@
         $('#dvToDate').hide();
      
         var selectedText = $("#ddldbTripsDateRange option:selected").text();
-        console.log(selectedText);
 
         if (selectedText != null && selectedText != '')
         {   
@@ -178,12 +177,10 @@
                     break;
             }
         }
-        console.log(selectedText);
         $("#txtTripPeriodValue").attr("maxlength", "4");
 
         if (selectedText == "Last Days")
         {
-            console.log("Last Days");
             $("#txtTripPeriodValue").attr("maxlength", "4");
             $("#txtTripPeriodValue").attr("placeholder", "Range 1-2600");
         }
