@@ -1012,7 +1012,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case AppConstants.LTD:
                 case AppConstants.CURRENT_TRIP:
                 case AppConstants.LastTripPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowedOnSummary);
+                    startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
                     startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue));
