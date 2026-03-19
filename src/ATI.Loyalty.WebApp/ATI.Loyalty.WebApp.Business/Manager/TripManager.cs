@@ -53,20 +53,7 @@ namespace ATI.Loyalty.WebApp.Business
         {
             return _tripDal.USP_UC_PL_TripHistory_TripRatingList(IsRatingCards,playerID, tripnumber, ratingId, gamingDate,useGameDate, propertyIds, dataPoints);
         }
-        /// <summary>
-        /// Gets the trip history details.
-        /// </summary>
-        /// <param name="propertyId">The property identifier.</param>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="fromDate">From date.</param>
-        /// <param name="toDate">To date.</param>
-        /// <param name="presetParameter">The preset parameter.</param>
-        /// <param name="presetValue">The preset value.</param>
-        /// <returns></returns>
-        public DataSet GetTripHistoryDetails(long propertyId, long playerID, DateTime fromDate, DateTime toDate, int tierPointBucketViewID, int presetValue, DataTable dtBucketViews)
-        {
-            return _tripDal.GetTripHistoryDetails(propertyId, playerID, fromDate, toDate, tierPointBucketViewID, presetValue, dtBucketViews);
-        }
+        
         /// <summary>
         /// Usps the uc x property get by key.
         /// </summary>
