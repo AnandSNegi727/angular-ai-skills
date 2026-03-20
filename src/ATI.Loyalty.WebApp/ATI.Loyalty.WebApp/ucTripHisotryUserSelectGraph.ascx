@@ -160,7 +160,7 @@
      
         var selectedText = $("#ddldbTripsDateRange option:selected").text();
 
-        if (selectedText != null || selectedText != '')
+        if (selectedText != null && selectedText != '')
         {   
             switch (selectedText)
             {
@@ -177,8 +177,7 @@
                     break;
             }
         }
-
-        $("#txtTripPeriodValue").attr("maxlength", "3");
+        $("#txtTripPeriodValue").attr("maxlength", "4");
 
         if (selectedText == "Last Days")
         {
@@ -192,13 +191,21 @@
         }
         else if (selectedText == "Last Trip")
         {
+            $("#txtTripPeriodValue").attr("maxlength", "3");
             $("#txtTripPeriodValue").attr("placeholder", "Range 1-999");
         }
-        
-        $('#txtTripPeriodValue').val('');
-        $('#lblMessage').val('');
     }
 
+    $(document).on('change', '#ddldbTripsDateRange', function () {
+        DdldbTripsDateRange_OnChange();
+        ResetTripPeriodValue();
+    });
+
+    function ResetTripPeriodValue() {
+        $('#txtTripPeriodValue').val('');
+        $('#lblMessage').val('');
+        document.getElementById("lblMessage").innerHTML = '';
+    }
 
 </script>
 <asp:UpdatePanel ID="updTrips" runat="server">
@@ -241,7 +248,7 @@
 
                             <div class="col-2 col-md-2" id="dvTripPeriod" style="display: none" runat="server">
                                 <%= Localize("VALUE") %>
-                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm txtTripPeriodValue" MaxLength="3" />
+                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm txtTripPeriodValue" MaxLength="4" />
                             </div>
 
                             <div class="col-2 col-md-2">

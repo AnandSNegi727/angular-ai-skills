@@ -110,7 +110,14 @@
         else if (selectedText == "Last Trip") {
             $("#txtTripPeriodValue").attr("placeholder", "Range 1-999");
         }
+    }
 
+    $(document).on('change', '#ddldbTripsDateRange', function () {
+        DdldbTripsDateRange_OnChange();
+        ResetTripPeriodValue();
+    });
+
+    function ResetTripPeriodValue() {
         $('#txtTripPeriodValue').val('');
         $('#lblMessage').val('');
         document.getElementById("lblMessage").innerHTML = '';
@@ -159,7 +166,7 @@
 
                             <div class="col-1 col-md-1" id="dvTripPeriod" runat="server">
                                 <span><%= Localize("VALUE") %> </span>
-                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm txtTripPeriodValue" MaxLength="3" />
+                                <asp:TextBox ID="txtTripPeriodValue" runat="server" CssClass="numeric form-control form-control-sm txtTripPeriodValue" MaxLength="4" />
                             </div>
 
                             <div class="col col-md" id="dvFromDate" runat="server">

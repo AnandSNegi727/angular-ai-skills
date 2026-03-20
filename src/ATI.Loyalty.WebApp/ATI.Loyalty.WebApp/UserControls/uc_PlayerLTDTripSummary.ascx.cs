@@ -698,7 +698,7 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void SetDateRangeInputFieldAttributes(string ddlSelectedItemText)
         {
-            txtTripPeriodValue.MaxLength = 3;
+            txtTripPeriodValue.MaxLength = 4;
             //Last trips(Range 1 - 999), Last days(Range 1 - 2600), Last months(Range 1 - 84), MTD, YTD, LTD
             if (ddlSelectedItemText.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
@@ -707,10 +707,12 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
             else if (ddlSelectedItemText.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
+                txtTripPeriodValue.MaxLength = 2;
                 txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-84");
             }
             else if (ddlSelectedItemText.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
+                txtTripPeriodValue.MaxLength = 3;
                 txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-999");
             }
         }
