@@ -54,6 +54,8 @@
         width: 404px !important;
     }
 </style>
+<asp:UpdatePanel ID="updPlayerDashboardTabs" runat="server" UpdateMode="Conditional">
+    <ContentTemplate>
 <asp:UpdateProgress ID="UpdateProgress1" runat="server" AssociatedUpdatePanelID=""
     ClientIDMode="Predictable" ViewStateMode="Inherit">
     <ProgressTemplate>
@@ -74,16 +76,21 @@
             <div class="card-header p-0 pt-1 border-bottom-0">
                 <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
                     <li class="nav-item">
-                        <a class="nav-link active" id="custom-tabs-three-home-tab" data-toggle="pill" href="#custom-tabs-three-home" role="tab" aria-controls="custom-tabs-three-home" aria-selected="true"><%=Localize("LBL_PLAYER")%></a>
+                        <a class="nav-link active" id="custom-tabs-three-home-tab" data-toggle="pill" href="#custom-tabs-three-home" role="tab" aria-controls="custom-tabs-three-home" 
+                            aria-selected="true" onclick="setActiveDashTab('#custom-tabs-three-home');"><%=Localize("LBL_PLAYER")%></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" id="custom-tabs-three-profile-tab" data-toggle="pill" href="#custom-tabs-three-profile" role="tab" aria-controls="custom-tabs-three-profile" aria-selected="false"><%=Localize("LBL_BALANCES")%></a>
+                        <a class="nav-link" id="custom-tabs-three-profile-tab" data-toggle="pill" href="#custom-tabs-three-profile" role="tab" 
+                            onclick="setActiveDashTab('#custom-tabs-three-profile');"aria-controls="custom-tabs-three-profile" aria-selected="false"><%=Localize("LBL_BALANCES")%></a>
                     </li>
                     <li class="nav-item" id="lnkPlayerTripHistory" runat="server">
-                        <a class="nav-link" id="custom-tabs-three-messages-tab" data-toggle="pill" href="#custom-tabs-three-messages" role="tab" aria-controls="custom-tabs-three-messages" aria-selected="false"><%=Localize("LBL_TRIP_DETAILS")%></a>
+                        <a class="nav-link" id="custom-tabs-three-messages-tab" data-toggle="pill" href="#custom-tabs-three-messages" role="tab" 
+                            aria-controls="custom-tabs-three-messages" aria-selected="false"
+                            onclick="setActiveDashTab('#custom-tabs-three-messages');if (typeof(ShowWaitAnimation)==='function') { ShowWaitAnimation(); } document.getElementById('<%= btnLoadTripHistory.ClientID %>').click();return false;"><%=Localize("LBL_TRIP_DETAILS")%></a>
                     </li>
                 </ul>
-            </div>
+                <asp:Button ID="btnLoadTripHistory" runat="server" CssClass="displayNone" OnClick="btnLoadTripHistory_Click" UseSubmitBehavior="false" />
+                 </div>
             <div class="card-body">
                 <div class="tab-content" id="custom-tabs-three-tabContent">
                     <div class="tab-pane fade show active" id="custom-tabs-three-home" role="tabpanel" aria-labelledby="custom-tabs-three-home-tab">
@@ -1245,6 +1252,13 @@
         </div>
     </div>
 </div>
+    </ContentTemplate>
+
+    <Triggers>
+        <asp:AsyncPostBackTrigger ControlID="btnLoadTripHistory" EventName="Click" />
+        <asp:AsyncPostBackTrigger ControlID="btnRefreshBalanceTab" EventName="Click" />
+    </Triggers>
+</asp:UpdatePanel>
 
 <%-- Alert Frozen buckets model popup --%>
 <div id="divModalPopup" class="modal fade">
@@ -2219,6 +2233,35 @@ function showBucketExpirationModelPopup(title) {
     function iframeclick() { }
 
 </script>
+<script type="text/javascript">
+    function setActiveDashTab(tabSelector) {
+        var hdn = document.getElementById('hdnActiveTab');
+        if (hdn) hdn.value = tabSelector;
+    }
+
+    function restoreActiveDashTab() {
+        var hdn = document.getElementById('hdnActiveTab');
+        if (!hdn || !hdn.value) return;
+
+        // Bootstrap 4 tabs
+        var $link = $('a[data-toggle="pill"][href="' + hdn.value + '"]');
+        if ($link.length) {
+            $link.tab('show');
+        }
+    }
+
+    // Initial load
+    $(document).ready(function () {
+        restoreActiveDashTab();
+    });
+
+    // After every UpdatePanel async postback
+    if (typeof (Sys) !== "undefined" && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(function () {
+            restoreActiveDashTab();
+        });
+    }
+</script>
 <asp:HiddenField ID="hdnPlayerID" runat="server" />
 <asp:HiddenField ID="hdnIsCommentEnabled" runat="server" />
 <asp:HiddenField ID="hdnDAPPlayer" runat="server" />
@@ -2233,4 +2276,5 @@ function showBucketExpirationModelPopup(title) {
 <asp:HiddenField ID="BrowserDateTime" runat="server" />
 <asp:LinkButton ID="lnkTheoWindow" Style="display: none;" OnClick="lnkTheoWindow_Click"
     runat="server"></asp:LinkButton>
+<asp:HiddenField ID="hdnActiveTab" runat="server" ClientIDMode="Static" Value="#custom-tabs-three-home" />
 <script src="Scripts/webapp-playerDashboardDetails.js"></script>
