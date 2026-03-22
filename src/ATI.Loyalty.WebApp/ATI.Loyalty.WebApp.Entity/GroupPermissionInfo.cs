@@ -1621,20 +1621,6 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </value>
         public bool UPDATEPLAYERPRIMARYINFORMATION { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is updateplayeraddress.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if updateplayeraddress; otherwise, <c>false</c>.
-        /// </value>
-        public bool UPDATEPLAYERADDRESS { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is updateplayeremail.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if updateplayeremail; otherwise, <c>false</c>.
-        /// </value>
-        public bool UPDATEPLAYEREMAIL { get; set; }
-        /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is updateplayerphone.
         /// </summary>
         /// <value>
