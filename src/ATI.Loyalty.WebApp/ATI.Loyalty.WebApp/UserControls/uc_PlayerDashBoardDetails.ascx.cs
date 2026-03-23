@@ -5133,6 +5133,15 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         }
 
+        protected void btnLoadTripHistory_Click(object sender, EventArgs e)
+        {
+            // Load trip history only when the Trip Details tab is clicked.
+            if (ucUserSeletedGraph != null)
+            {
+                ucUserSeletedGraph.LoadTrips();
+            }
+        }
+
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)
         {
             var resultset = new List<PopupBucketBalanceInfo>();

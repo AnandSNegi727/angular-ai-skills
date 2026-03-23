@@ -144,13 +144,13 @@
     }
 
     function ShowWaitAnimation() {
-        document.getElementById("pageSpinner").style.display = "block";
-        var selectedText = $("#ddldbTripsDateRange option:selected").text();
+        $('#pageSpinner').show();
+        $('#divdbTripGraph').hide();  // hide previous content while loading
+    }
 
-        if (selectedText != 'Custom') {
-            $('#dvFromDate').hide();
-            $('#dvToDate').hide();
-        }
+    function HideWaitAnimation() {
+        $('#pageSpinner').hide();
+        $('#divdbTripGraph').show();  // show content after load
     }
 
     function DdldbTripsDateRange_OnChange() {
@@ -277,7 +277,7 @@
                             </div>
                         </div>
 
-                        <div id="divdbTripGraph">
+                        <div id="divdbTripGraph" style="display:none;">
                             <div style="overflow: auto; max-height: 510px;" id="tdTripsTheGraph">
                                 <table class="table table-head-fixed text-nowrap" cellspacing="0" border="0" id="gvPlayerTripHistory" style="border-collapse: collapse;">
                                     <thead>
@@ -438,6 +438,14 @@
     }
 
     $(document).ready(function () {
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        prm.add_beginRequest(function () {
+            // optional: only for this panel, but OK to run always
+            ShowWaitAnimation();
+        });
+        prm.add_endRequest(function () {
+            HideWaitAnimation();
+        });    
         $('#dbTripSetGraph').click(function () {
             if ($('#divdbTripDropDown').is(":visible")) {
                 expandChart(true);
