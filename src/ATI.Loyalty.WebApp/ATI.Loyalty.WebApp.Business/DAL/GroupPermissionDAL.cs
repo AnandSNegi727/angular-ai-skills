@@ -840,14 +840,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         {
                             ObjGroupPermissionInfo.UPDATEPLAYERPRIMARYINFORMATION = true;
                         }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATEPLAYERADDRESS")
-                        {
-                            ObjGroupPermissionInfo.UPDATEPLAYERADDRESS = true;
-                        }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATEPLAYEREMAIL")
-                        {
-                            ObjGroupPermissionInfo.UPDATEPLAYEREMAIL = true;
-                        }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATEPLAYERPHONE")
                         {
                             ObjGroupPermissionInfo.UPDATEPLAYERPHONE = true;
@@ -1503,8 +1495,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWTODAYSCOMP = false;
             objGroupPermissionInfo.VIEWHOTELRESERVATION = false;
             objGroupPermissionInfo.UPDATEPLAYERPRIMARYINFORMATION = false;
-            objGroupPermissionInfo.UPDATEPLAYERADDRESS = false;
-            objGroupPermissionInfo.UPDATEPLAYEREMAIL = false;
             objGroupPermissionInfo.UPDATEPLAYERPHONE = false;
             objGroupPermissionInfo.UPDATEPLAYERIDENTIFICATION = false;
             objGroupPermissionInfo.UPDATEPLAYEROTHERINFORMATION = false;
