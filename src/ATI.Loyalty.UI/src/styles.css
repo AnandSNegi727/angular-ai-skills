@@ -1,4 +1,391 @@
-@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+:root {
+  --font-family: 'Plus Jakarta Sans', sans-serif !important;  
+}
+#custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  height: 40px !important;
+}
+
+  #custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex {
+    height: 40px !important;
+    width: 100% !important;
+  }
+
+#custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  color: #37474f !important;
+  background: #eceff1 !important;
+  height: 40px !important;
+  box-sizing: border-box !important;
+  border-radius: 8px !important;
+}
+
+  #custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline {
+    border: 1px solid #B0BEC5;
+    border-radius: 8px !important;
+  }
+
+#custom-date-field.invalid-border .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline {
+  border: 1px solid #EF0000;
+}
+
+#custom-date-field .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mat-mdc-notch-piece {
+  border: none;
+}
+
+#custom-date-field .mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field .mdc-notched-outline__notch {
+  border: none;
+}
+
+#custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-infix {
+  min-height: 32px;
+  order: 2;
+  display: block;
+  align-items: center;
+  padding: 7px 8px !important;
+  width: 100%;
+}
+
+#custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-icon-suffix {
+  order: 3;
+  padding: 0px 0px 10px 0px;
+  height: 38px;
+}
+
+#custom-accordion .at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel > .mat-expansion-panel-header > .mat-content > .mat-expansion-panel-header-title .at-accordion-title {
+  color: #37474F !important;
+  font-weight: 600 !important;
+  font-family: var(--font-family) !important;
+  letter-spacing: 0px !important;
+  line-height: 24px !important;
+  vertical-align: middle !important;
+  white-space: normal !important;
+  display: contents !important;
+}
+
+#custom-accordion .at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content {
+  padding: 16px !important;
+  border-top: none !important;
+  margin-bottom: -33px !important;
+}
+
+#custom-accordion .at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel > .mat-expansion-panel-header {
+  gap: 12px !important;
+  padding: 0px 0px 8px 8px !important;
+  height: auto !important;
+}
+
+#custom-accordion .at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel {
+  margin-bottom: 0px !important;
+}
+
+#custom-accordion .mat-accordion .mat-expansion-panel, .mat-accordion .mat-expansion-panel:not(.mat-expansion-panel-spacing) {
+  padding: 0px 4px 0px 4px !important;
+}
+
+.at-container-fluid.at-shell.with-nav .app-container .main-content.viewport-height {
+  overflow-y: hidden !important;
+}
+
+
+#custom-radio-button .at-radio-button .mdc-label {
+  color: #37474F !important;
+  font-family: var(--font-family) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  padding-top: 6px !important;
+  letter-spacing: 0px !important;
+  line-height: 100% !important;
+}
+
+#custom-radio-button .at-radio-button .radio-button-container {
+  margin-right: 50px !important;
+  display: contents !important;
+  align-items: center !important;
+}
+
+#custom-radio-button .mat-mdc-radio-button .mdc-radio__native-control:enabled:not(:checked) + .mdc-radio__background .mdc-radio__outer-circle {
+  border-color: #CFD8DC !important;
+}
+
+#custom-radio-button .mat-mdc-radio-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 24px !important;
+}
+
+#custom-radio-button .mat-mdc-radio-button .mdc-radio__outer-circle {
+  width: 24px !important;
+  height: 24px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+}
+
+#custom-radio-button .mat-mdc-radio-button .mdc-radio__native-control:enabled:checked + .mdc-radio__background .mdc-radio__inner-circle {
+  border-color: #5577FF !important;
+}
+
+#custom-radio-button .mat-mdc-radio-button .mdc-radio__inner-circle {
+  width: 24px !important;
+  height: 24px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  background: #5577FF !important;
+}
+
+#custom-radio-button .mat-mdc-radio-button.mat-mdc-radio-checked .mat-ripple-element, .mat-mdc-radio-button.mat-mdc-radio-checked .mdc-radio__background::before {
+  display: none !important;
+}
+
+#custom-radio-button .mat-mdc-radio-button .mat-ripple-element, .mat-mdc-radio-button .mdc-radio__background::before {
+  display: none !important;
+}
+
+#custom-radio-button .mat-mdc-radio-button .mdc-radio__native-control:checked + .mdc-radio__background .mdc-radio__inner-circle {
+  transform: scale(0.6) !important;
+}
+
+#custom-radio-button .peridic-radio-btn-gap .mat-mdc-radio-group {
+  margin-left: -9px !important;
+  gap: 16px !important;
+}
+
+#custom-input-field.invalid-border .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined:not(.mdc-text-field--disabled) .mat-mdc-notch-piece {
+  border-color: #EF0000;
+}
+
+#custom-search-bar .at-search-bar--cta .mat-mdc-form-field.searchbar-small {
+  width: 100% !important;
+}
+
+#cutom-small-button .at-button .btn-small {
+  width: 100% !important;
+  height: 34px !important;
+  white-space: nowrap !important;
+}
+
+#cutom-table .at-custom-table tr {
+  color: #37474F !important;
+  font-size: 13px !important;
+  font-family: var(--font-family) !important;
+  font-weight: 400 !important;
+  vertical-align: middle !important;
+  height: 48px !important;
+  justify-content: space-between !important;
+}
+
+#cutom-table .at-custom-table .link {
+  font-family: var(--font-family) !important;
+  color: #5577FF !important;
+  font-weight: 400 !important;
+  letter-spacing: 0px !important;
+  text-decoration: none !important;
+}
+
+#cutom-table .at-custom-table td {
+  vertical-align: middle !important;
+}
+
+#cutom-table .p-datatable .p-datatable-tbody > tr > td {
+  font-family: var(--font-family) !important;
+  letter-spacing: 2% !important;
+}
+
+#cutom-table .mat-mdc-standard-chip .mdc-evolution-chip__text-label {
+  font-family: var(--font-family) !important;
+  font-size: 8px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0px !important;
+}
+
+#cutom-small-button .at-button .btn-medium {
+  white-space: nowrap !important;
+}
+
+#cutom-small-button .at-button .mat-secondary:not(.btn-secondary-danger):focus {
+  border: 1px solid var(--color-primary);
+  background-color: transparent;
+}
+
+#cutom-small-button .at-button .mat-secondary:not(.btn-secondary-danger):hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+#cutom-small-button .at-button .mat-primary:not(.btn-primary-danger):focus {
+  border: none;
+  background-color: var(--color-primary);
+}
+
+#cutom-small-button .at-button .mat-primary:not(.btn-primary-danger):hover {
+  border: none;
+  background-color: var(--color-primary);
+}
+
+#cutom-small-button .at-button .btn-medium:not(.mat-tertiary):focus {
+  padding: var(--sizing-400, 1rem) var(--sizing-500, 1.25rem) !important;
+}
+
+#cutom-small-button .at-button .btn-small:not(.mat-tertiary):focus {
+  padding: var(--sizing-200, .75rem) var(--sizing-400, 1rem) !important;
+}
+
+.at-header .app-logo {
+  height: auto !important;
+  width: auto !important;
+}
+
+.cdk-overlay-pane .mat-mdc-menu-panel .mat-mdc-menu-item .mat-mdc-menu-item-text {
+  display: block !important;
+  font-family: var(--font-family) !important;
+  font-size: 16px !important;
+  line-height: 100% !important;
+  vertical-align: middle !important;
+  font-weight: 400 !important;
+}
+
+.cdk-overlay-connected-position-bounding-box .cdk-overlay-pane .mat-mdc-menu-panel {
+  width: 180px !important;
+}
+
+.spandisablemessage {
+  font-size: 10px !important;
+  line-height: 100%;
+  display: block;
+  font-family: var(--font-family) !important;
+}
+
+
+#weekdays-button .at-button .btn-small {
+  min-width: 54px !important;
+  height: 34px !important;
+  letter-spacing: 0px;
+  padding: 12px !important;
+  word-wrap: break-word;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  font-family: var(--font-family) !important;
+  vertical-align: middle !important;
+  width: 100% !important;
+}
+
+.at-checkbox.medium > label {
+  font-size: 13px !important;
+  font-family: var(--font-family) !important;
+  font-weight: 400 !important;
+  color: #37474F !important;
+  letter-spacing: 0px !important;
+}
+
+input[type="time"] {
+  font-family: var(--font-family) !important;
+  color: #37474F !important;
+  font-weight: 400;
+  background: #ECEFF1 !important;
+  border-radius: 8px !important;
+  border: 1px solid #B0BEC5 !important;
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+  height: 40px !important;
+}
+
+  input[type="time"]:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+
+.at-button .btn-icon:focus, .at-button .mat-underlined:focus {
+  display: none !important;
+}
+
+#custom-footer .at-footer {
+  justify-content: flex-start !important;
+}
+
+  #custom-footer .at-footer at-button:first-child {
+    margin-right: auto !important;
+  }
+
+#custom-date-time-field.invalid-border .custom-date-input input:focus {
+  border-color: #EF0000 !important;
+  background-color: #ECEFF1 !important;
+}
+
+#custom-date-time-field .custom-date-input input {
+  background-color: #ECEFF1 !important;
+}
+
+#custom-date-time-field.invalid-border .custom-date-input input {
+  border-color: #EF0000 !important;
+  background-color: #ECEFF1 !important;
+}
+
+#custom-date-time-field .calendar-open {
+  border: 1px solid #B0BEC5 !important;
+}
+
+#custom-date-time-field.invalid-border .calendar-open {
+  border: 1px solid #EF0000 !important;
+}
+#custom-dropdown .at-dropdown .mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  height: 44px !important;
+}
+
+app-bucketearning .columncustomformula {
+  padding: 10px 10px 10px 17px;
+  flex: 1;
+  max-width: 40%;
+}
+.mat-mdc-dialog-content {
+  overflow: hidden !important;
+}
+.mat-mdc-dialog-inner-container .mdc-dialog__content {
+  width: auto !important;
+}
+
+
+#stepperWrapper .mat-step-header:hover:not([aria-disabled]) {
+  background: none !important;
+}
+
+#stepperWrapper .mat-step-header.cdk-program-focused {
+  background: none !important;
+}
+
+#stepperWrapper .mat-step-header .mat-step-header-ripple {
+  display: none !important;
+}
+
+#stepperWrapper .at-progress-stepper .mat-step-header:nth-child(1) {
+  margin-left: -21px;
+  margin-right: -21px;
+}
+
+#stepperWrapper .at-progress-stepper .mat-step-header:nth-child(3) {
+  margin-left: -14px;
+  margin-right: -15px;
+}
+.mat-accordion .mat-expansion-panel, .mat-accordion .mat-expansion-panel:not(.mat-expansion-panel-spacing) {
+  padding-top: 5px !important;
+}
+
+.at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel > .mat-expansion-panel-header {
+  height: auto !important;
+}
+
+.at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content {
+  border: none !important;
+  padding: 7px !important;
+}
+  .at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel.mat-expanded > .mat-expansion-panel-content > .mat-expansion-panel-body {
+    padding: 0px !important;
+  }
+.at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel {
+   margin-bottom: 0px !important; 
+}
+/*@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
 
 .example-card {
   max-width: 800px;
@@ -46,7 +433,7 @@
   outline: 0;
   width: 100% !important;
   height: 100% !important;
-}
+}*/
 
 
 
@@ -60,7 +447,7 @@
   padding-top: 0px !important;
 }*/
 
-#txtsearchbar .searchbar-medium {
+/*#txtsearchbar .searchbar-medium {
   width: 260px !important;
   height: 34px !important;
 }
@@ -118,7 +505,7 @@ div.mat-mdc-select-panel {
 
 #ate-dropdown-ddlstatus1-panel .mat-mdc-option .mdc-list-item__primary-text {
   font-size: 13px !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: 'var(--font-family)', sans-serif !important;
 }
 
 
@@ -212,7 +599,7 @@ div.mat-mdc-select-panel {
 }
 
 #btnbulkaction .mat-mdc-button .mdc-button__label {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: 'var(--font-family)', sans-serif !important;
   font-weight: 600;
   font-size: 13px;
   line-height: 100%;
@@ -220,11 +607,11 @@ div.mat-mdc-select-panel {
   height: 10px;
   width: 72px;
   letter-spacing: 0%;
-}
+}*/
 
 /*#btnCreateRule .mat-mdc-button .mdc-button__label
 {
-  font-family: "Plus Jakarta Sans";
+  font-family: "var(--font-family)";
   font-weight: 600;
   font-size: 16px;
   line-height: 100%;
@@ -238,7 +625,7 @@ div.mat-mdc-select-panel {
 */
 
 
-#btnCreateRule .btn-medium {
+/*#btnCreateRule .btn-medium {
   padding: 16px 20px 16px 20px !important;
   border-radius: 8px !important;
   color: #5577FF;
@@ -248,12 +635,12 @@ div.mat-mdc-select-panel {
 #ddlStatus1 .mat-mdc-form-field.pagination-select {
   border-radius: 6px !important;
   border: 1px solid rgba(176, 190, 197, 1) !important;
-}
+}*/
 
 /*.at-shell.with-nav .app-container .main-content.viewport-height-with-header {
   margin-top: 30px !important;
 }*/
-body.light-mode .mat-drawer-container {
+/*body.light-mode .mat-drawer-container {
   background: transparent !important;
 }
 
@@ -268,13 +655,13 @@ body.light-mode .mat-drawer-container {
 }
 
 .mat-mdc-dialog-container .ng-star-inserted .mdc-dialog__title {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: 'var(--font-family)', sans-serif !important;
   font-weight: 600 !important;
   font-size: 19px !important;
 }
 
 .mat-mdc-dialog-container .ng-star-inserted .mdc-dialog__content {
-  font-family: 'Plus Jakarta Sans' sans-serif !important;
+  font-family: 'var(--font-family)' sans-serif !important;
   font-size: 16px !important;
   font-weight: 400 !important;
 }
@@ -283,7 +670,7 @@ body.light-mode .mat-drawer-container {
   font-weight: bold;
   padding-top: 10px;
   padding-bottom: 10px;
-  font-family: 'Plus Jakarta Sans' sans-serif;
+  font-family: 'var(--font-family)' sans-serif;
 }
 
 #ddlrulepagination .mat-mdc-form-field {
@@ -294,20 +681,20 @@ body.light-mode .mat-drawer-container {
   font-size: 10px !important;
   line-height: 16px;
   display: block;
-  font-family: 'Plus Jakarta Sans' !important;
+  font-family: 'var(--font-family)' !important;
 }
 
 .spandisablemessage {
   font-size: 10px !important;
   line-height: 100%;
   display: block;
-  font-family: 'Plus Jakarta Sans' !important;
-}
+  font-family: 'var(--font-family)' !important;
+}*/
 
 /* .mat-mdc-menu-content,
 .mat-mdc-menu-content .mat-mdc-menu-item  */
-.mat-mdc-menu-item-text {
-  font-family: 'Plus Jakarta Sans' !important;
+/*.mat-mdc-menu-item-text {
+  font-family: 'var(--font-family)' !important;
   font-size: 16px !important;
   line-height: 100% !important;
   vertical-align: middle !important;
@@ -377,10 +764,10 @@ body.light-mode .mat-drawer-container {
   top: 10px !important;
   left: 10px !important;
   z-index: 2 !important;
-}
+}*/
 
 /*-----------------------------------------------------*/
-#custom-input-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex {
+/*#custom-input-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex {
   border-radius: 8px !important;
   border: 1px solid #B0BEC5;
   background: #ECEFF1 !important;
@@ -397,7 +784,7 @@ body.light-mode .mat-drawer-container {
 }
 
 #custom-input-field .at-inputfield .mat-mdc-form-field-infix .input-text-large {
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-size: 16px !important;
   font-weight: 400 !important;
   color: #37474F !important;
@@ -432,7 +819,7 @@ body.light-mode .mat-drawer-container {
   padding: 8px 10px !important;
   color: #37474F !important;
   font-weight: 400 !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-size: 16px !important;
 }
 
@@ -443,14 +830,14 @@ body.light-mode .mat-drawer-container {
 #custom-dropdown-field .mat-mdc-select-value-text {
   color: #37474F !important;
   font-weight: 400 !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-size: 16px !important;
   letter-spacing: 0px !important;
 }
 
 #custom-dropdown-field .mat-mdc-select-placeholder {
   font-size: 16px !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   letter-spacing: 0px !important;
 }
 
@@ -466,7 +853,7 @@ body.light-mode .mat-drawer-container {
 
 .custom-panel:not(.pagination) .mat-mdc-option .mdc-list-item__primary-text {
   font-size: 16px !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-weight: 400 !important;
   color: #37474F !important;
   font-style: normal !important;
@@ -487,7 +874,7 @@ body.light-mode .mat-drawer-container {
   width: 100% !important;
   color: #37474F !important;
   font-weight: 400 !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-size: 16px !important;
   box-sizing: border-box !important;
 }
@@ -523,7 +910,7 @@ body.light-mode .mat-drawer-container {
 }
 
 .at-main-content .at-body-1 {
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-style: normal !important;
   font-size: 16px !important;
   font-weight: 400 !important;
@@ -536,7 +923,7 @@ body.light-mode .mat-drawer-container {
 }
 
 input[type="time"] {
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   color: #37474F !important;
   font-weight: 400;
   background: #ECEFF1 !important;
@@ -563,7 +950,7 @@ input[type="time"] {
   word-wrap: break-word;
   font-size: 13px !important;
   font-weight: 600 !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   vertical-align: middle !important;
   width: 100% !important;
 }
@@ -577,11 +964,11 @@ input[type="time"] {
 
 .mat-mdc-checkbox label {
   font-size: 13px !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-weight: 400 !important;
-  color: #37474F !important;
+  color: #37474F !important;*/
   /*line-height: 100% !important;*/
-  letter-spacing: 0px !important;
+  /*letter-spacing: 0px !important;
 }
 
 .mat-mdc-checkbox:hover .mdc-checkbox__ripple,
@@ -637,17 +1024,17 @@ input[type="time"] {
 .eligibility-page-container .at-button .btn-icon {
   min-width: 32px !important;
   width: 32px !important;
-  height: 32px !important;
+  height: 32px !important;*/
   /*padding: 12px !important;*/
-}
+/*}
 
 #custom-dropdown-field .mat-mdc-select-min-line {
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   line-height: 100% !important;
   font-size: 16px !important;
-  letter-spacing: 0px !important;
+  letter-spacing: 0px !important;*/
   /*  color: #37474F !important;*/
-  font-weight: 400 !important;
+  /*font-weight: 400 !important;
 }
 
 #custom-date-field .mat-mdc-input-element:not(:placeholder-shown) {
@@ -661,7 +1048,7 @@ input[type="time"] {
 .custom-panel .at-search-bar .mat-mdc-form-field.searchbar-small .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
   font-size: 16px !important;
   color: #37474F !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   line-height: 100% !important;
   letter-spacing: 0px !important;
   font-weight: 400 !important;
@@ -701,7 +1088,7 @@ input[type="time"] {
 }
 
 .fixed-buttons .at-button {
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   vertical-align: top;
   width: 100%;
 }
@@ -740,7 +1127,7 @@ input[type="time"] {
 
 #custom-radio-button .at-radio-button .mdc-label {
   color: #37474F !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-size: 13px !important;
   font-weight: 400 !important;
   padding-top: 6px !important;
@@ -797,7 +1184,7 @@ input[type="time"] {
 }
 
 #btnCreateRule .at-button {
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   vertical-align: middle !important;
   width: 100% !important;
 }
@@ -899,11 +1286,11 @@ input[type="time"] {
 #btnCreateRule .at-button .mat-primary:not(.btn-primary-danger):disabled {
   background-color: #90A4AE;
   color: var(--text-icons-text-disabled);
-}
+}*/
 /*.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__text-label {
   color: red;
 }*/
-.at-label .mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled).approved .mdc-evolution-chip__text-label {
+/*.at-label .mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled).approved .mdc-evolution-chip__text-label {
   color: var(--semantic-success) !important
 }
 
@@ -922,13 +1309,13 @@ input[type="time"] {
 .at-custom-table tr {
   color: #37474F !important;
   font-size: 13px !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-weight: 400 !important;
   vertical-align: middle !important;
 }
 
 .mat-mdc-standard-chip .mdc-evolution-chip__text-label {
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   line-height: 100% !important;
   font-size: 8px !important;
   font-weight: 600 !important;
@@ -959,7 +1346,7 @@ input[type="time"] {
 #custom-accordion .at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel > .mat-expansion-panel-header > .mat-content > .mat-expansion-panel-header-title .at-accordion-title {
   color: #37474F !important;
   font-weight: 600 !important;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   letter-spacing: 0px !important;
   line-height: 24px !important;
   vertical-align: middle !important;
@@ -1008,18 +1395,14 @@ app-bucketearning .columnninputfieldnew {
   max-width: 96px;
 }
 
-app-bucketearning .columncustomformula {
-  padding: 10px 10px 10px 17px;
-  flex: 1;
-  max-width: 40%;
-}
+
 
 #custom-input-textareafield .at-inputfield .mat-mdc-form-field .mat-mdc-form-field-infix {
   padding: 8px 10px !important;
 }
 
 #custom-input-textareafield .at-inputfield .mat-mdc-form-field-infix .input-text-large {
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-size: 16px !important;
   font-weight: 400 !important;
   color: #37474F !important;
@@ -1032,28 +1415,6 @@ app-bucketearning .columncustomformula {
   border: none !important;
 }
 
-
-#stepperWrapper .mat-step-header:hover:not([aria-disabled]) {
-  background: none !important;
-}
- 
-#stepperWrapper .mat-step-header.cdk-program-focused {
-  background: none !important;
-}
- 
-#stepperWrapper .mat-step-header .mat-step-header-ripple {
-  display: none !important;
-}
- 
-#stepperWrapper .at-progress-stepper .mat-step-header:nth-child(1) {
-  margin-left: -21px;
-  margin-right: -21px;
-}
- 
-#stepperWrapper .at-progress-stepper .mat-step-header:nth-child(3) {
-  margin-left: -14px;
-  margin-right: -15px;
-}
 
 #tertiary-btn .mdc-button__label {
   display: flex;
@@ -1088,7 +1449,7 @@ app-bucketearning .columncustomformula {
   padding: 8px 16px !important;
 }
 .mat-mdc-form-field .mat-mdc-form-field-text-prefix {
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: 'var(--font-family)', sans-serif !important;
   font-size: 16px !important;
   font-weight: 400 !important;
   color: #37474F !important;
@@ -1114,7 +1475,7 @@ app-bucketearning .columncustomformula {
 }
 
 #RewardInputFiledAmount .at-inputfield .mat-mdc-form-field-infix .input-text-large {
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   font-size: 16px !important;
   font-weight: 400 !important;
   color: #37474F !important;
@@ -1236,4 +1597,4 @@ app-bucketearning .columncustomformula {
 
   .mat-mdc-snack-bar-container.success-with-error-snackbar .mat-mdc-snackbar-surface {
     height: 39px !important;
-  }
+  }*/

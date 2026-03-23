@@ -1,26 +1,31 @@
-<h3 class="section-title-eligibility">Player Eligibility</h3>
-<div class="eligibility-page-container" style="margin-top:17px">
-  <div class="eligibility-container1">
-    <div class="form-section">
-      <at-search-bar class="custom-panel" [searchBarConfig]="eligibilitySearchBarConfig" (handleSearchEvent)="onSearch($event)">
-      </at-search-bar>
+<div class="eligibility-page">
+  <div class="eligibility-header">
+    <h2>Player Eligiblity</h2>
+  </div>
+  <div class="eligibility-content">
+    <div class="card">
+      <at-search-bar id="custom-search-bar" [searchBarConfig]="eligibilitySearchBarConfig"
+                     (handleSearchEvent)="onSearch($event)"></at-search-bar>
       <div class="section-title1" *ngFor="let category of filteredCategories">
         {{category.category.title}}
         <div style="margin-top:15px">
-          <div *ngFor="let displayName of category.uniqueDisplayNames">
-            <at-checkbox id="eligibility-checkbox" [checked]="displayName.isChecked" [label]="displayName.label" [indeterminate]="false" (checkboxChange)="displayName.isChecked = $event;toggleDisplayName(displayName.label,$event)"></at-checkbox>
+          <div style="display: flex; flex-direction: column; gap: 12px;min-height:0;">
+            <at-checkbox *ngFor="let displayName of category.uniqueDisplayNames"
+                         [label]="displayName.label"
+                         [checked]="displayName.isChecked"
+                         [indeterminate]="false"
+                         (checkboxChange)="displayName.isChecked = $event;toggleDisplayName(displayName.label,$event)">
+            </at-checkbox>
           </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="eligibility-container2">
-    <div class="form-section">
-      <div class="row">
+    <div class="card">
+      <div style="padding-left:11px">
         <at-radio-button id="custom-radio-button" [formControl]="selectedRadioControl" [options]="customOptions" (selectedValueChange)="changesRadioOption($event)"></at-radio-button>
 
       </div>
-      <div class="customlabel" style="margin-top:16px">
+      <div class="customlabel" style="margin-top:9px">
         <label>Select the eligibility & conditions  you want to use from the left panel</label>
       </div>
       <form [formGroup]="eligibilityForm">
@@ -35,18 +40,8 @@
                       <div *ngIf="control.controlType === 'TextBox' && shouldShowControl(group.displayName, control.controlName, 'TextBox')"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
                            style="padding:0px 0px 20px 9px">
-                        <at-input-field (input)="group.displayName != tripCountDisplayName ? handleInputChange(control.controlName, $event, control.dataType) : ''"
-                                        id="custom-input-field"
-                                        [ngClass]="{
-                                          'invalid-border': control.config.control.touched && (
-                                          control.config.control.hasError('required') ||
-                                          control.config.control.hasError('minValue') ||
-                                          control.config.control.hasError('min') ||
-                                          isPartOfInvalidRange(group.displayName, control.controlName)
-                                          )
-                                          }"
-                                        class="criteria-margin"
-                                        [config]="control.config">
+                        <at-input-field [config]="control.config"
+                                        [formControlName]="control.controlName">
                         </at-input-field>
                         <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('required') && (control.config.control.touched || control.config.control.dirty)">
                           Trip Count is required.
@@ -58,14 +53,9 @@
                       <div *ngIf="control.controlType === 'DropDown'"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
                            style="padding:0px 0px 20px 9px">
-                        <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)"
-                                     (handleDropDownSearchEvent)="searchDropdownItems($event,control.controlName)"
-                                     id="custom-dropdown-field"
-                                     [ngClass]="{
-                              'invalid-border': control.config.dropdownControl.touched &&
-                              control.config.dropdownControl.hasError('required')
-                              }"
-                                     [config]="control.config">
+                        <at-dropdown [formControlName]="control.controlName"
+                                     [options]="dropdownOriginalLists[control.controlName]"
+                                     [config]="control.config" (handleEvents)="onOperatorChange(group.displayName, $event)">
                         </at-dropdown>
                         <div class="trip-msg" *ngIf="!isGroupInvalid(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
                           Minimum value must be less than maximum value.
@@ -125,22 +115,14 @@
   </div>
 
 </div>
-<div id="error-eligibility-snackbar-wrapper">
-  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
-</div>
-<div class="eligibility-fixed-buttons">
-  <div class="left-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="backFromEligibility()">Back</at-button>
-  </div>
-
-  <div class="right-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="cancelFromEligibility()">Cancel</at-button>
-    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="submitEligibilityForm()">Save & Next</at-button>
-  </div>
-</div>
+<at-footer id="custom-footer" [footerConfig]="footerConfig"
+           (handleFooterEvent)="handleEligibilityFooterClick($event)"></at-footer>
 <div id="eligibility-cancel-button-modal">
   <at-modal-dialog [popUpConfig]="eligibilityCancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="cancelEligibilityConfirmation($event)"></at-modal-dialog>
 </div>
 <div id="eligibility-back-button-modal">
   <at-modal-dialog [popUpConfig]="eligibilityBackPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="backEligibilityConfirmation($event)"></at-modal-dialog>
+</div>
+<div id="error-eligibility-snackbar-wrapper">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
 </div>

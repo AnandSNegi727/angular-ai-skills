@@ -58,8 +58,36 @@ export class RewardRuleHelper {
         }
 
         return rleStatus;
+  }
+
+  getDefaultSearbarConfig(): ISearchBarConfig {
+    let searchBarConfig: ISearchBarConfig = {
+      id: "search-bar",
+      placeholder: "Search",
+      type: "text",
+      size: "small",
+      disabled: false,
+      color: "white",
+      cta: true,
+      control: new FormControl()
     }
-    getDefaultSearbarConfig(): ISearchBarConfig {
+    return searchBarConfig;
+  }
+  getDefaultDropDownConfig(): IDropdownConfig {
+    let defaultDropDownConfig: IDropdownConfig = {
+      id: "configdropdown",
+      placeholder: "Select",
+      valueSelector: {
+        viewValue: 'label',
+        value: 'value',
+      },
+      colorVariation: "default",
+      size: "small",
+      suffixIcon: "dropdown-icon"
+    };
+    return defaultDropDownConfig;
+  }
+  /*  getDefaultSearbarConfig(): ISearchBarConfig {
         let searchBarConfig: ISearchBarConfig = {
             id: "search-bar",
             placeholder: "Search",
@@ -72,7 +100,8 @@ export class RewardRuleHelper {
         return searchBarConfig;
     }
     getDefaultDropDownConfig(): IDropdownConfig {
-        let defaultDropDownConfig: IDropdownConfig = {
+      let defaultDropDownConfig: IDropdownConfig = {
+          id:"",
             suffixIcon: 'at-down',
             placeholder: 'Select',
             pagination: true,
@@ -87,7 +116,7 @@ export class RewardRuleHelper {
             list: [...this.getDefaultStatusList()]
         };
         return defaultDropDownConfig;
-    }
+    }*/
     getDefaultPaginationConfig(): IPaginationConfig {
       let defaultDropDownConfig: IPaginationConfig = {
         paginationPlacement: 'bottom',
@@ -186,7 +215,17 @@ export class RewardRuleHelper {
             popupTitleIcon: "at-popup-danger",
             title: "Are you sure you want to cancel?",
             body: "All your progress will be lost.",
-            buttons: [
+          buttons: [
+            {
+              label: "Save as Draft",
+              disabled: false,
+              color: "secondary",
+              show: true,
+              actionType: "saveasdraft",
+              id: "saveasdraft",
+              type: "secondary",
+              size: "medium"
+            },
                 {
                     label: "Yes",
                     disabled: false,
@@ -195,15 +234,6 @@ export class RewardRuleHelper {
                     actionType: "cancel",
                     id: "cancel",
                     type: "primary",
-                    size: "medium"
-                }, {
-                    label: "Save as Draft",
-                    disabled: false,
-                    color: "secondary",
-                    show: true,
-                    actionType: "saveasdraft",
-                    id: "saveasdraft",
-                    type: "secondary",
                     size: "medium"
                 }
             ],
@@ -219,7 +249,17 @@ export class RewardRuleHelper {
             popupTitleIcon: "at-popup-danger",
             title: "Save your changes?",
             body: "Your changes will be lost if you don’t save them.",
-            buttons: [
+          buttons: [
+            {
+              label: "Don't Save",
+              disabled: false,
+              color: "secondary",
+              show: true,
+              actionType: "discard",
+              id: "discard",
+              type: "secondary",
+              size: "medium"
+            },
                 {
                     label: "Save",
                     disabled: false,
@@ -228,15 +268,6 @@ export class RewardRuleHelper {
                     actionType: "save",
                     id: "save",
                     type: "primary",
-                    size: "medium"
-                }, {
-                    label: "Don't Save",
-                    disabled: false,
-                    color: "secondary",
-                    show: true,
-                    actionType: "discard",
-                    id: "discard",
-                    type: "secondary",
                     size: "medium"
                 }
             ],
@@ -345,32 +376,39 @@ export class RewardRuleHelper {
 
     isInvalid(value: any):boolean {
     return value==undefined || value==null || value=='';
-  }  
-    getDefaultDropDownConfigWithParam(dataValue:any[]=[],multipleselection:boolean=false,showSearchInput:boolean=false): IDropdownConfig {
+  }
+  getDefaultDropDownConfigWithParam(label:string,isRequired: boolean, multipleselection: boolean, showSearchInput: boolean, viewValue:string, value:string): IDropdownConfig {
       let defaultDropDownConfig: IDropdownConfig = {
-          suffixIcon: "at-down",
-          placeholder: "Select",
-          dropdownControl: new FormControl(),
-          multiple:multipleselection,
-          showSearchInput:showSearchInput,
-          valueSelector: {
-              viewValue: "label",
-              value: "value"
-          },
-          list: [...dataValue],
+        id: "",
+        placeholder: "Select",
+        label: label,
+        multiple: multipleselection,
+        extraLabel: isRequired ? "required" : "",
+        valueSelector: {
+          viewValue: viewValue,
+          value: value
+        },
+        showSearch: showSearchInput,
+        colorVariation: "gray",
+        size: "medium",
+        noResultFoundMessage: "No result found.",
+        suffixIcon: "dropdown-icon"
       };
         return defaultDropDownConfig;
     }
-    getDefaultInputConfig(prefixTextValue: string|undefined, textAreaValue: boolean|undefined): IInputFieldConfig {
+    getDefaultInputConfig(label:string, isRequired:boolean, prefixTextValue: string|undefined): IInputFieldConfig {
         let defaultValue: IInputFieldConfig =
         {
-            id: "inputField",
-            size: "small",
-            disabled: false,
-            showError: false,
-            prefixText: prefixTextValue,
-            textArea: textAreaValue,
-            control: new FormControl()
+          id: "",
+          label: label,
+          extraLabel: isRequired ? "required" : "",
+          width: "100%",
+          height: "44px",
+          type: 'text',
+          prefixText: prefixTextValue,
+          value: '',
+          size: 'medium',
+          bgcolor: 'gray'
         }
         return defaultValue;
     }

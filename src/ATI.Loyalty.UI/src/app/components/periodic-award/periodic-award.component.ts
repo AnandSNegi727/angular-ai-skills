@@ -6,12 +6,13 @@ import { PeriodicAward, Reward, RewardRule, RewardRuleResponse } from '../../mod
 import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
 import { AuthService } from '@aristocrat/components/auth';
-import { catchError, throwError } from 'rxjs';
+import { catchError, lastValueFrom, throwError } from 'rxjs';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { ExternalService } from '../../services/external.service';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-periodic-award',
@@ -38,10 +39,21 @@ export class PeriodicAwardComponent {
   @Output() backPeriodicAward = new EventEmitter<any>();
   rewardRuleObj: RewardRule = {} as RewardRule;
   isShowPreviewText: boolean = false;
+  labelForAmount: string = "Amount";
+  labelForThreshold: string = "Threshold";
+  labelForMaxAwardCountPerDay: string = "Max Award Count Per Day";
+  labelForMaxAwardCountPerPromotion: string = "Max Award Count Per Promotion";
+  labelForBucketType: string = "Bucket";
+  bucketTypeErrorMessages: { [key: string]: any } = {};
+  amountErrorMessages: { [key: string]: any } = {};
+  thresholdPointErrorMessages: { [key: string]: any } = {};
   constructor(private rewardRuleService: RewardruleService, private externalService: ExternalService,
     private router: Router, public authService: AuthService, public rewardruleHelper: RewardRuleHelper, private fb: FormBuilder) { }
 
   ngOnInit() {
+    if (!(this.bucketTypeList && this.bucketTypeList?.length > 0)) {
+      this.getBucketTypeList();
+    }
     this.periodicAwardForm = this.fb.group({
       limits: this.fb.group(
         {
@@ -55,33 +67,49 @@ export class PeriodicAwardComponent {
       amount: [null, [Validators.required, Validators.min(0)]],
       threshold: [null, Validators.required]
     });
-    this.maxCountPerPromotionConfig = this.getInputFieldConfig(this.periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion') as FormControl);
-    this.maxAwardCountPerDay = this.getInputFieldConfig(this.periodicAwardForm.get('limits')?.get('maxAwardCountPerDay') as FormControl);
-    this.thresholdPointConfig = this.getInputFieldConfig(this.periodicAwardForm.get('threshold') as FormControl);
-    this.amountConfig = this.getAmountInputFieldConfig(this.periodicAwardForm.get('amount') as FormControl);
-    this.bucketTypeConfig = this.getDropdownConfig(this.periodicAwardForm.get('accountName') as FormControl);
-    this.bucketTypeConfig.list = this.bucketTypeList;
+    this.maxCountPerPromotionConfig = this.getInputFieldConfig(this.labelForMaxAwardCountPerPromotion, false);
+    this.maxAwardCountPerDay = this.getInputFieldConfig(this.labelForMaxAwardCountPerDay, false);
+    this.thresholdPointConfig = this.getInputFieldConfig(this.labelForThreshold, true);
+    this.amountConfig = this.getAmountInputFieldConfig();
+    this.bucketTypeConfig = this.getDropdownConfig(this.labelForBucketType);
     if (this.rewardRuleData?.ruleId > 0 && this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD && this.rewardRuleService.isEditOrCopyModeEnable()) {
       this.patchPeriodicFormData();
     }
-    this.maxCountPerPromotionConfig.control?.valueChanges.subscribe(value => {
+    this.periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion')?.valueChanges.subscribe(value => {
       this.previewText = "";
     });
-    this.maxAwardCountPerDay.control?.valueChanges.subscribe(value => {
+    this.periodicAwardForm.get('limits')?.get('maxAwardCountPerDay')?.valueChanges.subscribe(value => {
       this.previewText = "";
     });
-    this.thresholdPointConfig.control?.valueChanges.subscribe(value => {
+    this.periodicAwardForm.get('threshold')?.valueChanges.subscribe(value => {
       this.previewText = "";
     });
-    this.amountConfig.control?.valueChanges.subscribe(value => {
+    this.periodicAwardForm.get('amount')?.valueChanges.subscribe(value => {
       this.previewText = "";
     });
-    this.bucketTypeConfig.dropdownControl?.valueChanges.subscribe(value => {
+    this.periodicAwardForm.get('accountName')?.valueChanges.subscribe(value => {
       this.previewText = "";
     });
     this.periodicAwardForm.get('isBucketEarningFixed')?.valueChanges.subscribe(value => {
       this.previewText = "";
     });
+    this.bucketTypeErrorMessages = {
+      required: 'Bucket Type is required.'
+    };
+    this.amountErrorMessages = {
+      required: 'Amount is required.'
+    };
+    this.thresholdPointErrorMessages = {
+      required: 'Threshold is required.'
+    };
+  }
+  private async getBucketTypeList() {
+    let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=MultiplierEarningTimeframe,BucketView`;
+    const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    if (getallResponse.result.single != undefined) {
+      this.bucketTypeList = getallResponse.result.single.baseBucketViewList;
+    }
   }
 
   patchPeriodicFormData() {
@@ -98,43 +126,52 @@ export class PeriodicAwardComponent {
     });
   }
 
-  getInputFieldConfig(control: FormControl) {
+
+  getInputFieldConfig(label: string, isRequired: boolean): IInputFieldConfig {
     return {
       id: "inputField",
-      size: "large",
-      disabled: false,
-      showError: false,
-      control: control,
+      label: label,
+      extraLabel: isRequired ? "required" : "",
+      width: "100%",
+      height: "44px",
+      type: 'text',
+      value: '',
+      size: 'medium',
+      bgcolor: 'gray'
     };
   }
 
 
-  getAmountInputFieldConfig(control: FormControl) {
+  getAmountInputFieldConfig(): IInputFieldConfig {
     return {
       id: "inputField",
-      size: "large",
+      label: "Amount",
+      extraLabel: "required",
+      width: "100%",
+      height: "44px",
+      type: 'text',
       prefixText: "",
-      disabled: false,
-      showError: false,
-      control: control,
+      value: '',
+      size: 'medium',
+      bgcolor: 'gray'
     };
   }
 
-  getDropdownConfig(control: FormControl) {
+  getDropdownConfig(label: string): IDropdownConfig {
     return {
       id: "dropdownField",
-      suffixIcon: "at-down",
       placeholder: "Select",
-      dropdownControl: control,
-      multiple: false,
-      showSearch: false,
-      showSelectAll: false,
-      showSearchInput: true,
+      label: label,
+      extraLabel: "required",
       valueSelector: {
-        viewValue: "label",
-        value: "value"
+        viewValue: "bucketViewDisplayName",
+        value: "accountName"
       },
-      list: []
+      showSearch: true,
+      colorVariation: "gray",
+      size: "medium",
+      noResultFoundMessage: "No result found.",
+      suffixIcon: "dropdown-icon"
     };
   }
 
@@ -245,7 +282,7 @@ export class PeriodicAwardComponent {
     this.setDataForSave();
     if (this.rewardRuleObj?.ruleId > 0 && this.isShowPreviewText) {
       if (this.rewardRuleObj?.reward?.periodicAward?.accountName != "") {
-        this.rewardRuleObj.reward.periodicAward.accountName = this.bucketTypeList?.find(x => x.value == this.rewardRuleObj?.reward?.periodicAward.accountName)?.label;
+        this.rewardRuleObj.reward.periodicAward.accountName = this.bucketTypeList?.find(x => x.accountName == this.rewardRuleObj?.reward?.periodicAward.accountName)?.bucketViewDisplayName;
         var accountType = this.bucketTypeMasterList?.find(x => x.bucketViewDisplayName == this.rewardRuleObj.reward.periodicAward.accountName)?.accountType;
         this.previewText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.rewardRuleObj?.reward?.periodicAward, accountType, true);
       }
@@ -284,7 +321,7 @@ export class PeriodicAwardComponent {
     };
   }
 
-  searchDropdownItems(searchTerm: any, control: any) {
+/*  searchDropdownItems(searchTerm: any, control: any) {
     const searchText = searchTerm?.data?.trim().toLowerCase() || '';
     if (searchText != '') {
       const filteredList = this.bucketTypeList?.filter(item =>
@@ -302,7 +339,7 @@ export class PeriodicAwardComponent {
     } else {
       this.bucketTypeConfig.list = this.bucketTypeList;
     }
-  }
+  }*/
 
   validateLabelsAgainstList(value: string, fullList: { label: string, value: string }[]): boolean {
     const labelSet = new Set(fullList.map(item => item.value));
@@ -311,32 +348,25 @@ export class PeriodicAwardComponent {
   }
 
   hasDirtyOrInvalidPeriodicAwardControls(): boolean {
-    const checks = [
-      this.bucketTypeConfig.dropdownControl,
-      this.amountConfig.control,
-      this.thresholdPointConfig.control,
-      this.maxAwardCountPerDay.control,
-      this.maxCountPerPromotionConfig.control
-    ];
-    if (this.periodicAwardForm.dirty && this.periodicAwardForm.touched) {
-      return true;
-    }
-    if (checks.some(ctrl => ctrl?.dirty || ctrl?.invalid)) {
-      return true;
-    }
-
-    return false;
+    return Object.keys(this.periodicAwardForm.controls).some(controlName => {
+      const control = this.periodicAwardForm.get(controlName);
+      if (control) {
+        return control.dirty || control.invalid;
+      }
+      return false;
+    });
   }
 
   resetPeriodicAwardForm() {
     this.periodicAwardForm.reset();
-    this.bucketTypeConfig.dropdownControl?.reset();
-    this.amountConfig.control?.reset();
-    this.thresholdPointConfig.control?.reset();
-    this.maxAwardCountPerDay.control?.reset();
-    this.maxCountPerPromotionConfig.control?.reset();
     this.selectedRadioOption = true;
     this.previewText = "";
     this.isShowPreviewText = false;
+  }
+  get maxAwardCountPerDayControl(): FormControl {
+    return this.periodicAwardForm.get('limits.maxAwardCountPerDay') as FormControl;
+  }
+  get maxAwardCountPerPromotionControl(): FormControl {
+    return this.periodicAwardForm.get('limits.maxAwardCountPerPromotion') as FormControl;
   }
 }
