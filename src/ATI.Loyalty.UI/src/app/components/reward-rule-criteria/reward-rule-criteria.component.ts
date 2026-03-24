@@ -933,7 +933,7 @@ export class RewardRuleCriteriaComponent {
         } else if (controlItem.controlType === 'TextBox') {
           textBoxValues.push(control.value);
         } else if (controlItem.controlType === 'DateTime') {
-          const dateStr = this.datePipe.transform(control.value, 'yyyy-MM-dd') ?? "";
+          const dateStr = this.datePipe.transform(control.value, RewardRuleConstant.DATEFORMAT) ?? "";
           dateValues.push(dateStr);
         }
       });
@@ -951,8 +951,8 @@ export class RewardRuleCriteriaComponent {
             addedConditions.add(combinedCond);
           }
         } else if (dateValues.length === 2) {
-          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
-          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
+          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], RewardRuleConstant.DATEFORMAT)}`;
           const combinedCond = `${cond1} AND ${cond2}`;
           if (!addedConditions.has(combinedCond)) {
             conditions.push(combinedCond);
@@ -979,7 +979,7 @@ export class RewardRuleCriteriaComponent {
           }
         }
         if (dateValues.length === 1) {
-          const cond = `${fieldName} ${operator} ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
+          const cond = `${fieldName} ${operator} ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
           if (!addedConditions.has(cond)) {
             conditions.push(cond);
             addedConditions.add(cond);
@@ -1017,7 +1017,7 @@ export class RewardRuleCriteriaComponent {
           }
         }
         if (dateValues.length === 1) {
-          const cond = `${fieldName} = ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
+          const cond = `${fieldName} = ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
           if (!addedConditions.has(cond)) {
             conditions.push(cond);
             addedConditions.add(cond);
@@ -1423,7 +1423,7 @@ export class RewardRuleCriteriaComponent {
               const filteredVariable = allCategoryDetails.flat().filter(item => item.name === varaibleName)
               filteredVariable.sort((a, b) => Number(a.controlSortOrder) - Number(b.controlSortOrder));
               if (filteredVariable != undefined) {
-                for (let index = 0; index < filteredVariable.length; index++) {
+                for (let index = 0; index < filteredVariable.length; index++) {                 
                   const controlDetail = filteredVariable[index];
                   let ctrlName: string = `${controlDetail.name + '_' + controlDetail.controlSortOrder}`
                   const result = this.getCategoryTitlesByLabel(this.filteredCategories, controlDetail.displayName);
@@ -1436,7 +1436,7 @@ export class RewardRuleCriteriaComponent {
                   if (element.includes('@RatingTypeID')) {
                     this.categoryForm.get(ctrlName)?.setValue(element.split('=')[1].trim())
                   }
-                  else if ((element.includes('>') || element.includes('<') || element.includes('=')) && !element.includes('OR') && !element.includes('AND')) {
+                  else if ((element.includes('>') || element.includes('<') || element.includes('=')) && !element.includes('OR') && !element.includes('AND') && parseInt(controlDetail.controlSortOrder) < RewardRuleConstant.MAXSORTORDER) {
                     let operatorValue: string = '';
                     operatorValue = element.includes('>') ? '>' : element.includes('<') ? '<' : element.includes('=') ? '=' : '';
                     this.toggleDisplayName(controlDetail.displayName, true);
@@ -1498,7 +1498,7 @@ export class RewardRuleCriteriaComponent {
           }
           this.categoryForm.markAsPristine();
           this.categoryForm.markAsUntouched();
-          this.categoryForm.updateValueAndValidity();
+          this.categoryForm.updateValueAndValidity();  
         }
       }
     } catch (error) {
