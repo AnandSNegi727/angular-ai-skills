@@ -77,8 +77,7 @@
                 <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
                     <li class="nav-item">
                         <a class="nav-link active" id="custom-tabs-three-home-tab" data-toggle="pill" href="#custom-tabs-three-home" role="tab" aria-controls="custom-tabs-three-home" 
-                            aria-selected="true" onclick="setActiveDashTab('#custom-tabs-three-home');
-                            document.getElementById('<%= btnRefreshTripSummary.ClientID %>').click(); return false;"><%=Localize("LBL_PLAYER")%></a>
+                            aria-selected="true" onclick="RefreshTripSummary()"><%=Localize("LBL_PLAYER")%></a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" id="custom-tabs-three-profile-tab" data-toggle="pill" href="#custom-tabs-three-profile" role="tab" 
@@ -87,7 +86,7 @@
                     <li class="nav-item" id="lnkPlayerTripHistory" runat="server">
                         <a class="nav-link" id="custom-tabs-three-messages-tab" data-toggle="pill" href="#custom-tabs-three-messages" role="tab" 
                             aria-controls="custom-tabs-three-messages" aria-selected="false"
-                            onclick="RefreshTripSummary()"><%=Localize("LBL_TRIP_DETAILS")%></a>
+                            onclick="LoadTripHistory()"><%=Localize("LBL_TRIP_DETAILS")%></a>
                     </li>
                 </ul>
                 <asp:Button ID="btnLoadTripHistory" runat="server" CssClass="displayNone" OnClick="btnLoadTripHistory_Click" UseSubmitBehavior="false" />
@@ -2130,7 +2129,7 @@
         self.parent.location = PlayerDashBoardUrl;
     }
 
-    function RefreshTripSummary() {
+    function LoadTripHistory() {
 
         setActiveDashTab('#custom-tabs-three-messages');
 
@@ -2140,6 +2139,13 @@
         }
         document.getElementById('<%= btnLoadTripHistory.ClientID %>').click();
 
+        return false;
+    }
+
+    function RefreshTripSummary() {
+
+        setActiveDashTab('#custom-tabs-three-home');
+        document.getElementById('<%= btnRefreshTripSummary.ClientID %>').click();
         return false;
     }
 
