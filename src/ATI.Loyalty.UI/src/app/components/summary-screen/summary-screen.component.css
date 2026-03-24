@@ -1,39 +1,46 @@
- .side-panel .section-previewmaintitle {
-    color: #37474F;
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 24px;
-    color: #37474F !important;
-  }
+/* ================================
+   SIDE PANEL - PREVIEW TEXT
+================================ */
+.side-panel .section-previewmaintitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #37474F !important;
+}
 
-  .side-panel .section-previewtitle {
-    padding: 10px 0px 8px 0px;
-    font-family: var(--font-family) !important;
-    font-weight: 400;
-    font-size: 10px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    vertical-align: middle;
-    color: rgba(84, 110, 122, 1);
-  }
+.side-panel .section-previewtitle {
+  padding: 10px 0 8px;
+  font-family: var(--font-family) !important;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  vertical-align: middle;
+  color: rgba(84, 110, 122, 1);
+}
 
-  .side-panel .section-previewvalue {
-    padding: 0px 0px 8px 0px;
-    font-family: var(--font-family) !important;
-    font-weight: 600;
-    font-size: 13px;
-    line-height: 1.2;
-    letter-spacing: 0%;
-    vertical-align: middle;
-    font-style: semi-bold;
-    color: rgba(55, 71, 79, 1);
-    margin-top: -4px;
-  }
+.side-panel .section-previewvalue {
+  padding: 0 0 8px;
+  margin-top: -4px;
+  font-family: var(--font-family) !important;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  vertical-align: middle;
+  color: rgba(55, 71, 79, 1);
+}
 
+/* ================================
+   FORM SECTION
+================================ */
 .side-panel .form-section {
   margin-right: 8px;
 }
 
+/* ================================
+   TABLE (DAYS)
+================================ */
 .days-table {
   display: table;
   width: 100%;
@@ -43,98 +50,101 @@
 .table-row {
   display: table-row;
   font-family: var(--font-family) !important;
-  font-weight: 600;
   font-size: 13px;
+  font-weight: 600;
   line-height: 100%;
-  letter-spacing: 0%;
+  letter-spacing: 0;
   vertical-align: middle;
-  color: rgba(55, 71, 79, 1)
+  color: rgba(55, 71, 79, 1);
 }
 
 .table-cell {
   display: table-cell;
-  padding: 0px 0px 8px 0px;
+  padding: 0 0 8px;
   font-family: var(--font-family) !important;
-  font-weight: 400;
   font-size: 10px;
+  font-weight: 400;
   line-height: 100%;
-  letter-spacing: 0%;
+  letter-spacing: 0;
   vertical-align: middle;
   color: rgba(84, 110, 122, 1);
 }
 
 .table-header .table-cell {
-  padding: 0px 0px 8px 0px;
+  padding: 0 0 8px;
   font-family: var(--font-family) !important;
-  font-weight: 600;
   font-size: 13px;
+  font-weight: 600;
   line-height: 100%;
-  letter-spacing: 0%;
+  letter-spacing: 0;
   vertical-align: middle;
-  color: rgba(55, 71, 79, 1)
+  color: rgba(55, 71, 79, 1);
 }
 
+/* ================================
+   LOADING INDICATOR (SIDE PANEL)
+================================ */
 .side-panel .loading-previewindicator {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
   z-index: 9999;
 }
 
-  .side-panel .loading-previewindicator:before {
-    content: '';
-    display: block;
+  .side-panel .loading-previewindicator::before {
+    content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background-color: rgba(0, 0, 0, 0.3);
   }
 
+/* ================================
+   ACTION LINK
+================================ */
 .section-previewactionlink {
   text-align: right;
   font-family: var(--font-family) !important;
-  font-weight: 600;
   font-size: 13px;
+  font-weight: 600;
   line-height: 100%;
-  letter-spacing: 0%;
+  letter-spacing: 0;
   vertical-align: middle;
-  font-style: semi-bold;
-  color: rgba(85, 119, 255, 1);
+  color: #5577FF;
 }
 
+/* ================================
+   MULTIPLIER TEXT
+================================ */
 .side-panel .section-previewvaluemultiplier {
-  padding: 0px 0px 8px 0px;
+  padding: 0 0 8px;
+  margin-top: -4px;
   font-family: var(--font-family) !important;
-  font-weight: 400;
   font-size: 13px;
+  font-weight: 400;
   line-height: 1.5;
-  letter-spacing: 0%;
+  letter-spacing: 0;
   vertical-align: middle;
   color: rgba(55, 71, 79, 1);
-  margin-top: -4px;
-}
-
-.bold-text {
-  font-weight: bold;
 }
 
 .side-panel .section-previewtitlemultiplier {
-  padding: 10px 0px 8px 0px;
-  font-family: var(--font-family) !important;
-  font-weight: 600;
-  font-size: 13px;
-  line-height: 1.2;
-  letter-spacing: 0%;
-  vertical-align: middle;
-  font-style: semi-bold;
-  color: rgba(55, 71, 79, 1);
+  padding: 10px 0 8px;
   margin-top: -4px;
+  font-family: var(--font-family) !important;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  vertical-align: middle;
+  color: rgba(55, 71, 79, 1);
+}
+
+/* ================================
+   UTILITIES
+================================ */
+.bold-text {
+  font-weight: bold;
 }

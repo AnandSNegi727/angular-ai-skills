@@ -127,6 +127,8 @@
   display: flex;
   gap: 15px;
 }
+
+/* Tooltip - Active Days */
 .active-tooltip-wrapper {
   position: relative;
   display: inline-block;
@@ -164,7 +166,7 @@
     left: 50%;
     transform: translateX(-50%);
     border-style: solid;
-    border-width: 6px 6px 6px 6px;
+    border-width: 6px;
     border-color: transparent transparent #263238CC transparent;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -176,6 +178,7 @@
     opacity: 1;
   }
 
+/* Tooltip - Restriction */
 .restriction-tooltip-wrapper {
   position: relative;
   display: inline-block;
@@ -213,7 +216,7 @@
     left: 50%;
     transform: translateX(-50%);
     border-style: solid;
-    border-width: 6px 6px 6px 6px;
+    border-width: 6px;
     border-color: transparent transparent #263238CC transparent;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -242,74 +245,81 @@
     color: #5577FF;
   }
 
-   .overview-page .loading-previewindicator {
-   position: fixed;
-   top: 0;
-   left: 0;
-   right: 0;
-   bottom: 0;
-   background-color: rgba(0, 0, 0, 0.5);
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   z-index: 9999;
- }
- .overview-page .loading-previewindicator:before {
-   content: '';
-   display: block;
-   position: fixed;
-   top: 0;
-   left: 0;
-   width: 100%;
-   height: 100%;
-   background-color: rgba(0, 0, 0, 0.3);
- }
+/* Loader Overlay */
+.overview-page .loading-previewindicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
 
+  .overview-page .loading-previewindicator:before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+
+/* Tooltip - Scheduling */
 .scheduling-tooltip-wrapper {
   position: relative;
   display: inline-block;
   overflow: visible;
 }
 
-.scheduling-tooltip-wrapper[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: #263238CC;
-  color: #fff;
-  padding: 6px 6px;
-  font-size: 14px;
-  font-family: var(--font-family);
-  border-radius: 6px;
-  white-space: normal;
-  word-wrap: break-word;
-  min-width: 180px;
-  max-width: 180px;
-  text-align: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 9999;
-  pointer-events: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
+  .scheduling-tooltip-wrapper[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #263238CC;
+    color: #fff;
+    padding: 6px 6px;
+    font-size: 14px;
+    font-family: var(--font-family);
+    border-radius: 6px;
+    white-space: normal;
+    word-wrap: break-word;
+    min-width: 180px;
+    max-width: 180px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 9999;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
 
-.scheduling-tooltip-wrapper[data-tooltip]::before {
-  content: "";
-  position: absolute;
-  top: calc(77% + 2px);
-  left: 50%;
-  transform: translateX(-50%);
-  border-style: solid;
-  border-width: 6px 6px 6px 6px;
-  border-color: transparent transparent #263238CC transparent;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 9998;
-}
+  .scheduling-tooltip-wrapper[data-tooltip]::before {
+    content: "";
+    position: absolute;
+    top: calc(77% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    border-style: solid;
+    border-width: 6px;
+    border-color: transparent transparent #263238CC transparent;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 9998;
+  }
 
-.scheduling-tooltip-wrapper[data-tooltip]:hover::after,
-.scheduling-tooltip-wrapper[data-tooltip]:hover::before {
-  opacity: 1;
+  .scheduling-tooltip-wrapper[data-tooltip]:hover::after,
+  .scheduling-tooltip-wrapper[data-tooltip]:hover::before {
+    opacity: 1;
+  }
+
+.overview-page .form-control.is-invalid {
+  border: 1px solid #EF0000 !important;
 }

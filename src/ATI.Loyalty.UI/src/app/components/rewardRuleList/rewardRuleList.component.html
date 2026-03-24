@@ -15,7 +15,6 @@
     </div>
   </div>
   <div class="custom-row">
-    <!--(keyup.enter)="onInputEvent(searchBarConfig.control?.value)"-->
     <div class="custom-col flex-1">
       <at-search-bar id="custom-search-bar" [searchBarConfig]="searchBarConfig"
                      (handleSearchEvent)="handleSearchEventEmit($event)">
@@ -50,7 +49,6 @@
     </div>
   </div>
   <div class="list-container mt-3">
-   <!-- [isBlueHighlightRequired]="isBlueHighlightRequired"-->
     <at-custom-table id="cutom-table" [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
                      [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
                      [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
