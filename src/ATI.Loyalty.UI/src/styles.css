@@ -413,3 +413,9 @@ app-bucketearning .columncustomformula {
 #custom-search-bar .at-search-bar--cta .mat-mdc-form-field.mat-focused at-icon.search-icon mat-icon, .at-search-bar--cta .mat-mdc-form-field:focus-within at-icon.search-icon mat-icon {
   color: #B0BEC5 !important;
 }
+#cutom-table .at-custom-table .pt-1 {
+  padding-top: 0px !important;
+}
+#cutom-table .p-button {
+  font-size: 0px !important;
+}
