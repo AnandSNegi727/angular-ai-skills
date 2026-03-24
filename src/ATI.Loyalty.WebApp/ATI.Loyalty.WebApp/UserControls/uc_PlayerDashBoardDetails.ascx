@@ -77,7 +77,7 @@
                 <ul class="nav nav-tabs" id="custom-tabs-three-tab" role="tablist">
                     <li class="nav-item">
                         <a class="nav-link active" id="custom-tabs-three-home-tab" data-toggle="pill" href="#custom-tabs-three-home" role="tab" aria-controls="custom-tabs-three-home" 
-                            aria-selected="true" onclick="setActiveDashTab('#custom-tabs-three-home');"><%=Localize("LBL_PLAYER")%></a>
+                            aria-selected="true" onclick="RefreshTripSummary()"><%=Localize("LBL_PLAYER")%></a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" id="custom-tabs-three-profile-tab" data-toggle="pill" href="#custom-tabs-three-profile" role="tab" 
@@ -86,11 +86,12 @@
                     <li class="nav-item" id="lnkPlayerTripHistory" runat="server">
                         <a class="nav-link" id="custom-tabs-three-messages-tab" data-toggle="pill" href="#custom-tabs-three-messages" role="tab" 
                             aria-controls="custom-tabs-three-messages" aria-selected="false"
-                            onclick="setActiveDashTab('#custom-tabs-three-messages');if (typeof(ShowWaitAnimation)==='function') { ShowWaitAnimation(); } document.getElementById('<%= btnLoadTripHistory.ClientID %>').click();return false;"><%=Localize("LBL_TRIP_DETAILS")%></a>
+                            onclick="LoadTripHistory()"><%=Localize("LBL_TRIP_DETAILS")%></a>
                     </li>
                 </ul>
                 <asp:Button ID="btnLoadTripHistory" runat="server" CssClass="displayNone" OnClick="btnLoadTripHistory_Click" UseSubmitBehavior="false" />
-                 </div>
+                <asp:Button ID="btnRefreshTripSummary" runat="server" CssClass="displayNone" OnClick="btnRefreshTripSummary_Click" UseSubmitBehavior="false" /> 
+            </div>
             <div class="card-body">
                 <div class="tab-content" id="custom-tabs-three-tabContent">
                     <div class="tab-pane fade show active" id="custom-tabs-three-home" role="tabpanel" aria-labelledby="custom-tabs-three-home-tab">
@@ -1257,6 +1258,7 @@
     <Triggers>
         <asp:AsyncPostBackTrigger ControlID="btnLoadTripHistory" EventName="Click" />
         <asp:AsyncPostBackTrigger ControlID="btnRefreshBalanceTab" EventName="Click" />
+        <asp:AsyncPostBackTrigger ControlID="btnRefreshTripSummary" EventName="Click" />
     </Triggers>
 </asp:UpdatePanel>
 
@@ -2125,6 +2127,26 @@
     function LoadPlayerDashBoard() {
         var PlayerDashBoardUrl = parent.document.URL;
         self.parent.location = PlayerDashBoardUrl;
+    }
+
+    function LoadTripHistory() {
+
+        setActiveDashTab('#custom-tabs-three-messages');
+
+        if (typeof (ShowWaitAnimation) === 'function')
+        {
+            ShowWaitAnimation();
+        }
+        document.getElementById('<%= btnLoadTripHistory.ClientID %>').click();
+
+        return false;
+    }
+
+    function RefreshTripSummary() {
+
+        setActiveDashTab('#custom-tabs-three-home');
+        document.getElementById('<%= btnRefreshTripSummary.ClientID %>').click();
+        return false;
     }
 
     function ShowModalPopup(type, title) {

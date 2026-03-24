@@ -34,7 +34,7 @@ namespace ATI.Loyalty.WebApp
     {
         #region Variable 
 
-        private const string DATE_FORMAT = "MM/dd/yyyy";
+        private const string DATE_FORMAT = "M/d/yyyy";
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
 
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
@@ -99,8 +99,10 @@ namespace ATI.Loyalty.WebApp
             {
                 string DateFormat = string.Empty;
                 HiddenField hdnDateFormat = (HiddenField)(this.Parent.Page.Master as PUMA).FindControl("hdnDateFormat");
-                if (hdnDateFormat != null)
+                if (!string.IsNullOrEmpty(hdnDateFormat.Value))
                     DateFormat = hdnDateFormat.Value.Replace('D', 'd');
+                else
+                        DateFormat = DATE_FORMAT;
                 return DateFormat;
             }
         }
