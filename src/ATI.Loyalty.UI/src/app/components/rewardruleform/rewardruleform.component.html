@@ -18,16 +18,16 @@
       <div class="card" style="margin-bottom:16px">
 
         <!-- Row 1 -->
-        <div class="row">
+        <div class="row" style="margin-top:5px">
           <div class="column">
-            <at-input-field [config]="ruleNameConfig"
+            <at-input-field id="custom-input-field" [config]="ruleNameConfig"
                             [formControl]="getRuleNameFormControl()"
                             [errorMessages]="ruleNameErrorMessages">
             </at-input-field>
           </div>
 
           <div class="column">
-            <at-dropdown *ngIf="properties.length > 0"
+            <at-dropdown id="custom-dropdown" *ngIf="properties.length > 0"
                          [config]="propertyDdConfig"
                          [formControl]="getPropertiesFormControl()"
                          [errors]="propertyErrorMessages"
@@ -113,7 +113,7 @@
         </div>
 
         <!-- Day-wise Schedule -->
-        <div class="row" *ngIf="atLeastOneDaySelected()">
+        <div class="row" style="margin-top:10px;" *ngIf="atLeastOneDaySelected()">
           <div class="column">
 
             <div style="display:flex">
@@ -196,7 +196,7 @@
 
       <!-- Card 2 -->
       <div class="card">
-        <div class="row">
+        <div class="row" style="margin-top:5px">
 
           <div class="column">
 
@@ -218,7 +218,7 @@
                  *ngIf="rewardRuleRestrictions && rewardRuleRestrictions.length > 0"
                  style="margin-top:-10px">
 
-              <div class="row"
+              <div class="row" [ngStyle]="{ 'margin-top': i === 0 ? '15px' : '0px' }"
                    *ngFor="let row of restrictionRows; let i = index"
                    [formGroup]="row.formGroup">
 
@@ -280,20 +280,20 @@
                 </div>
 
                 <!-- Errors -->
-                <div class="error-msg" *ngIf="row.formGroup.errors?.['endBeforeStart']">
+                <div class="error-msg-restrict" *ngIf="row.formGroup.errors?.['endBeforeStart']">
                   Restriction Start Date Time must be lesser than Restriction End Date Time.
                 </div>
 
-                <div class="error-msg" *ngIf="row.formGroup.errors?.['outOfParentRange']">
+                <div class="error-msg-restrict" *ngIf="row.formGroup.errors?.['outOfParentRange']">
                   This date is outside the rule period.
                 </div>
 
-                <div class="error-msg"
+                <div class="error-msg-restrict"
                      *ngIf="row.formGroup.errors?.['startRuleOutsidePeriod'] || row.formGroup.errors?.['endRuleOutsidePeriod']">
                   This date is falling out of selected active days.
                 </div>
 
-                <div class="error-msg" *ngIf="row.formGroup.errors?.['overlapWithAnother']">
+                <div class="error-msg-restrict" *ngIf="row.formGroup.errors?.['overlapWithAnother']">
                   There should not be Overlapping between Reward Rule Restriction Dates.
                 </div>
 
@@ -309,7 +309,7 @@
 </div>
 
 <!-- Footer -->
-<at-footer *ngIf="isBuildRewardRulePermission"
+<at-footer id="overview-footer" *ngIf="isBuildRewardRulePermission"
            [footerConfig]="footerConfig"
            (handleFooterEvent)="handleFooterClick($event)">
 </at-footer>

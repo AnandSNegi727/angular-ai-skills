@@ -419,3 +419,55 @@ app-bucketearning .columncustomformula {
 #cutom-table .p-button {
   font-size: 0px !important;
 }
+.at-button .mat-secondary:not(.btn-secondary-danger):focus {
+  border: 1px solid var(--color-primary) !important;
+  background-color: transparent !important;
+}
+.at-button .mat-secondary:not(.btn-secondary-danger):hover {
+  border: 1px solid var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+.at-button .mat-primary:not(.btn-primary-danger):focus {
+  border: none !important;
+  background-color: var(--color-primary);
+}
+
+.at-button .mat-primary:not(.btn-primary-danger):hover {
+  border: none !important;
+}
+.at-button .mat-primary:not(.btn-primary-danger):hover {
+  background-color: var(--color-primary) !important;
+}
+#overview-footer .at-button .btn-medium:not(.mat-tertiary):focus {
+  padding: var(--sizing-400, 1rem) var(--sizing-500, 1.25rem) !important;
+}
+#custom-input-field .at-inputfield .error-message {
+  margin-top: .2rem !important;
+  font-family: var(--font-family) !important;
+}
+#custom-input-field .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mat-mdc-notch-piece {
+  border-color: var(--mdc-outlined-text-field-outline-color, var(--mat-app-outline)) !important;
+}
+#custom-input-field .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--invalid.mdc-text-field--focused .mat-mdc-notch-piece {
+  border-color: var(--mdc-outlined-text-field-error-focus-outline-color, var(--mat-app-error)) !important;
+}
+#custom-dropdown .at-dropdown .mat-mdc-form-field-error, .at-dropdown .mat-mdc-form-field-bottom-align {
+  margin-top: .2rem !important;
+  font-family: var(--font-family) !important;
+}
+#custom-dropdown .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mat-mdc-notch-piece {
+  border-color: var(--mdc-outlined-text-field-hover-outline-color, var(--mat-app-on-surface));
+}
+#custom-date-time-field .error {
+  padding-top: .2rem !important;
+  font-family: var(--font-family) !important;
+}
+.mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mat-mdc-notch-piece {
+  border-color: var(--mdc-outlined-text-field-outline-color, var(--mat-app-outline)) !important;
+}
+.mat-mdc-select-panel .mat-mdc-option.select-all-option::after {
+  content: none !important;
+}
+.restriction-btn-spacing .at-button .btn-icon {
+  padding: 15px !important;
+}

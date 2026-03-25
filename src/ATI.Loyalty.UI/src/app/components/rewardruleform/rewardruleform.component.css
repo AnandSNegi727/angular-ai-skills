@@ -1,5 +1,5 @@
 .overview-page {
-  height: calc(100vh - 200px); /* footer space reserve */
+  height: calc(100vh - 290px); /* footer space reserve */
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -21,7 +21,6 @@
   min-height: 0;
   border-radius: 10px;
   scrollbar-width: none;
-  padding-bottom: 55px;
 }
 
   .overview-content::-webkit-scrollbar {
@@ -91,7 +90,6 @@
 .overview-page .selected {
   background: #5577FF !important;
   border-radius: 17px !important;
-  height: 34px !important;
 }
 
 .overview-page .unSelected {
@@ -109,9 +107,17 @@
 }
 
 .overview-page .error-msg {
-  padding-top: 5px;
+  padding-top: .2rem;
   font-size: 10px;
   color: #EF0000;
+  font-family: var(--font-family);
+  font-weight: 400;
+}
+.overview-page .error-msg-restrict {
+  margin-top:-15px;
+  font-size: 10px;
+  color: #EF0000;
+  font-family: var(--font-family);
   font-weight: 400;
 }
 
@@ -125,10 +131,8 @@
 
 .restriction-btn-spacing {
   display: flex;
-  gap: 15px;
 }
 
-/* Tooltip - Active Days */
 .active-tooltip-wrapper {
   position: relative;
   display: inline-block;

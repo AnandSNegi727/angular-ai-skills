@@ -74,7 +74,7 @@ body {
 ================================ */
 .list-page-container {
   position: relative;
-  height: calc(100vh - var(--header-height));
+  height: calc(100vh - 150px); /* footer space reserve */
   overflow: hidden;
   display: flex;
   flex-direction: column;
