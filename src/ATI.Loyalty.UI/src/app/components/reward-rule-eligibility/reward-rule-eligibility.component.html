@@ -44,10 +44,10 @@
                                         'invalid-border': eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]}"
                                         [formControlName]="control.controlName">
                         </at-input-field>
-                        <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('required') && (control.config.control.touched || control.config.control.dirty)">
+                        <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && eligibilityForm.get(control.controlName)?.hasError('required') && (eligibilityForm.get(control.controlName)?.touched || eligibilityForm.get(control.controlName)?.dirty)">
                           Trip Count is required.
                         </div>
-                        <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('min') && (control.config.control.touched || control.config.control.dirty)">
+                        <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && eligibilityForm.get(control.controlName)?.hasError('min') && (eligibilityForm.get(control.controlName)?.touched || eligibilityForm.get(control.controlName)?.dirty)">
                           {{getTripCountValidationMsg(group) == '<' ? 'For less than, trip count must be 2 or more' : 'Trip count should be greater than 0'}}.
                         </div>
                       </div>

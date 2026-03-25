@@ -17,7 +17,6 @@ import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { IAccordionPanelData } from '@aristocrat/components/molecules/accordion';
 import { ExternalService } from 'src/app/services/external.service';
-import { Rewardrule } from 'src/app/configurationsheet/rewardrule';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
 
@@ -1254,17 +1253,6 @@ export class RewardRuleEligibilityComponent {
       this.confirmNavigation.emit(true);
       return true;
     }
-
-    /*const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
-    if (hasUnsavedChanges || this.eligibilityForm.touched) {
-      (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
-      this.isStepperClick = true;
-      this.confirmNavigation.emit(false);
-      return false;
-    } else {
-      this.confirmNavigation.emit(true);
-      return true;
-    }*/
   }
 
   private hasVisibleDirtyOrInvalidControls(): boolean {
@@ -1426,9 +1414,7 @@ export class RewardRuleEligibilityComponent {
                         let d5: any = elementnew.split(op1)[1].trim();
                         this.eligibilityForm.get(element123.controlName)?.setValue(d5);
                       }
-                    }
-                    //this.toggleDisplayName(dname, true)
-                    //this.shouldShowControl(dname, element123.controlName, element123.controlType)                 
+                    }               
                   }
                   
                 }

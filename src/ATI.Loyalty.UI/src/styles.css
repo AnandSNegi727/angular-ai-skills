@@ -478,3 +478,7 @@ app-bucketearning .columncustomformula {
 #custom-input-field .invalid-border .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--invalid .mat-mdc-notch-piece {
   border-color: var(--mdc-outlined-text-field-outline-color, var(--mat-app-outline));
 }
+.mdc-checkbox .mdc-checkbox__native-control:enabled ~ .mdc-checkbox__background .mdc-checkbox__checkmark {
+  padding: 4px !important;
+  width: auto !important;
+}
