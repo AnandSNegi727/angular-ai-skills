@@ -336,27 +336,6 @@ export class RewardRuleEligibilityComponent {
     this.eligibilityForm.updateValueAndValidity();
   }
 
-
-  searchDropdownItems(event: any, controlName: string): void {
-    const searchText = event?.data?.trim().toLowerCase() || '';
-    const originalList = this.dropdownOriginalLists[controlName];
-
-    const group = this.groupedEligibilityDetails.find(g =>
-      g.controls.some((c: any) => c.controlName === controlName)
-    );
-
-    const controlItem = group?.controls.find((c: any) => c.controlName === controlName);
-    if (!controlItem) return;   
-
-    if (searchText === '') {
-      controlItem.config.list = [...originalList];
-    } else {
-      controlItem.config.list = originalList.filter(item =>
-        item.Value.toLowerCase().includes(searchText)
-      );
-    }
-  }
-
   onOperatorChange(displayName: string, selectedValue: any): void {
     if (this.operatorValues.find(x => x.UniqueID == selectedValue?.data?.value)?.UniqueID) {
       const selectedOperator = selectedValue?.data?.value;
@@ -667,7 +646,7 @@ export class RewardRuleEligibilityComponent {
       ['TextBox', 'DateTime', 'Dropdown'].includes(c.controlType)
     );
     const hasOperatorDropdown = group.controls.some((c: any) =>
-      c.controlType === 'DropDown' && this.isOperator(c.config?.list || [])
+      c.controlType === 'DropDown' && this.isOperator(this.dropdownOriginalLists[c.controlName] || [])
     );
     const isOperatorControlled = hasOperatorDropdown && dependentControls.some((c: any) => c.controlName === controlName);
 
@@ -816,14 +795,14 @@ export class RewardRuleEligibilityComponent {
       const operatorDropdownControlNames = new Set<string>();
       if (dropdownControls.length > 1 && operator) {
         dropdownControls.forEach((c: any) => {
-          if (c.config?.list?.some((item: any) => item.Value?.toLowerCase() === operator.toLowerCase())) {
+          if (this.dropdownOriginalLists[c.controlName]?.some((item: any) => item.Value?.toLowerCase() === operator.toLowerCase())) {
             operatorDropdownControlNames.add(c.controlName);
           }
         });
       }
       if (dropdownControls.length == 1 && operator) {
         dropdownControls.forEach((c: any) => {
-          if (c.config?.list?.some((item: DataValue) => item.UniqueID?.toLowerCase() === operator.toLowerCase())) {
+          if (this.dropdownOriginalLists[c.controlName]?.some((item: DataValue) => item.UniqueID?.toLowerCase() === operator.toLowerCase())) {
             operatorDropdownControlNames.add(c.controlName);
           }
         });
@@ -1473,9 +1452,9 @@ export class RewardRuleEligibilityComponent {
               }
               else {
                 let op23 = element.includes('>') ? '>' : element.includes('<') ? '<' : '=';
-                if (element123.config.list != undefined && element123.controlType == 'DropDown') {
+                if (this.dropdownOriginalLists[element123.controlName] != undefined && element123.controlType == 'DropDown') {
                   let t = this.operatorValues.filter(x => x.UniqueID === op23);
-                  let d45 = element123.config.list.some((display: any) => display.Value === 'in between');
+                  let d45 = this.dropdownOriginalLists[element123.controlName]?.some((display: any) => display.Value === 'in between');
                   if (d45 == true) {
                     this.eligibilityForm.get(element123.controlName)?.setValue(t[0].UniqueID)
                     let d2: any = { data: { value: op23 }, type: 'SELECT' }

@@ -1,5 +1,5 @@
 .criteria-page {
-  height: calc(100vh - 200px);
+  height: calc(100vh - 240px);
   display: flex;
   flex-direction: column;
   overflow: hidden;

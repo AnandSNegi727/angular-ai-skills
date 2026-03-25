@@ -296,10 +296,9 @@ export class RewardRuleCriteriaComponent {
           }
           this.dropdownOriginalLists[controlName] = originalList;
           config = {
-            id: "",
             multiple: (detail.displayName != RewardRuleConstant.RATINGTYPE) && !isOperator,
             showSearch: !isOperator,
-            showSelectAll: !isOperator,
+            selectAll: !isOperator,
             placeholder: 'Select',
             colorVariation: "gray",
             valueSelector: {
@@ -380,35 +379,6 @@ export class RewardRuleCriteriaComponent {
     this.categoryForm = new FormGroup(formControls);
     this.categoryForm.setValidators(this.combinedFormValidator());
     this.categoryForm.updateValueAndValidity();
-  }
-
-  searchDropdownItems(event: any, controlName: string): void {
-    const searchText = event?.data?.trim().toLowerCase() || '';
-    const originalList = this.dropdownOriginalLists[controlName];
-
-    const group = this.groupedCategoryDetails.find(g =>
-      g.controls.some((c: any) => c.controlName === controlName)
-    );
-
-    const controlItem = group?.controls.find((c: any) => c.controlName === controlName);
-    if (!controlItem) return;
-
-    if (searchText === '') {
-      controlItem.config.list = [...originalList];
-    } else {
-      controlItem.config.list= originalList.filter(item =>
-        item.Value.toLowerCase().includes(searchText)
-      );
-      if (controlItem.config.list.length === 0) {
-        var blankObject: DataValue = { UniqueID: '', Value: 'No results found' };
-        controlItem.config.list?.push(blankObject);
-      }
-    }
-    if (controlItem.controlType === "DropDown") {
-      if (!this.validateLabelsAgainstList(controlItem?.config?.dropdownControl?.value, controlItem.config.list)) {
-        controlItem?.config?.dropdownControl?.setValue('');
-      }
-    }
   }
 
   onOperatorChange(displayName: string, selectedValue: any): void {
@@ -756,7 +726,7 @@ export class RewardRuleCriteriaComponent {
       ['TextBox', 'DateTime', 'Dropdown'].includes(c.controlType)
     );
     const hasOperatorDropdown = group.controls.some((c: any) =>
-      c.controlType === 'DropDown' && this.isOperator(c.config?.list || [])
+      c.controlType === 'DropDown' && this.isOperator(this.dropdownOriginalLists[c.controlName] || [])
     );
     const isOperatorControlled = hasOperatorDropdown && dependentControls.some((c: any) => c.controlName === controlName);
     if (!isOperatorControlled) {
@@ -915,6 +885,7 @@ export class RewardRuleCriteriaComponent {
     };
   }
 
+
   buildEligibilityPayload(): string[] {
     const criteriaList: string[] = [];
 
@@ -936,14 +907,14 @@ export class RewardRuleCriteriaComponent {
       const operatorDropdownControlNames = new Set<string>();
       if (dropdownControls.length > 1 && operator) {
         dropdownControls.forEach((c: any) => {
-          if (c.config?.list?.some((item: any) => item.Value?.toLowerCase() === operator.toLowerCase())) {
+          if (this.dropdownOriginalLists[c.controlName]?.some((item: any) => item.Value?.toLowerCase() === operator.toLowerCase())) {
             operatorDropdownControlNames.add(c.controlName);
           }
         });
       }
       if (dropdownControls.length == 1 && operator) {
         dropdownControls.forEach((c: any) => {
-          if (c.config?.list?.some((item: DataValue) => item.UniqueID?.toLowerCase() === operator.toLowerCase())) {
+          if (this.dropdownOriginalLists[c.controlName]?.some((item: DataValue) => item.UniqueID?.toLowerCase() === operator.toLowerCase())) {
             operatorDropdownControlNames.add(c.controlName);
           }
         });
@@ -1070,6 +1041,7 @@ export class RewardRuleCriteriaComponent {
     });
     return criteriaList;
   }
+
 
   SavePlayerCriteria(data: string[], isFromCancelButton: boolean = false, isFromBackButton: boolean = false) {
     var rewardRuleObj: RewardRule = {} as RewardRule;   
