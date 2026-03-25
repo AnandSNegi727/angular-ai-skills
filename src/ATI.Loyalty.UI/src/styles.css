@@ -43,7 +43,7 @@
   order: 2;
   display: block;
   align-items: center;
-  padding: 7px 8px !important;
+  padding: 8px 13px !important;
   width: 100%;
 }
 
@@ -470,4 +470,11 @@ app-bucketearning .columncustomformula {
 }
 .restriction-btn-spacing .at-button .btn-icon {
   padding: 15px !important;
+}
+.mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--invalid .mat-mdc-notch-piece {
+  border-color: var(--mdc-outlined-text-field-error-outline-color, var(--mat-app-error));
+}
+
+#custom-input-field .invalid-border .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--invalid .mat-mdc-notch-piece {
+  border-color: var(--mdc-outlined-text-field-outline-color, var(--mat-app-outline));
 }

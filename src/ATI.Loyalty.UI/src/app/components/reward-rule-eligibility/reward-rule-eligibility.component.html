@@ -40,7 +40,8 @@
                       <div *ngIf="control.controlType === 'TextBox' && shouldShowControl(group.displayName, control.controlName, 'TextBox')"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
                            style="padding:0px 0px 20px 9px">
-                        <at-input-field [config]="control.config"
+                        <at-input-field id="custom-input-field" [config]="control.config" [ngClass]="{
+                                        'invalid-border': eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]}"
                                         [formControlName]="control.controlName">
                         </at-input-field>
                         <div class="trip-msg" *ngIf="group.displayName === tripCountDisplayName && control.config.control.hasError('required') && (control.config.control.touched || control.config.control.dirty)">

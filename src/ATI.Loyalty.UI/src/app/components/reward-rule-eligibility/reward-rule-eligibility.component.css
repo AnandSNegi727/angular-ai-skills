@@ -1,5 +1,5 @@
 .eligibility-page {
-  height: calc(100vh - 200px);
+  height: calc(100vh - 290px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -26,7 +26,7 @@
   gap: 10px;
   overflow: hidden;
   min-height: 0;
-  padding-bottom: 72px;
+  padding-bottom: 20px;
 }
 
   .eligibility-content .card {
