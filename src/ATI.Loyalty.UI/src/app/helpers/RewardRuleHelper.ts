@@ -87,36 +87,6 @@ export class RewardRuleHelper {
     };
     return defaultDropDownConfig;
   }
-  /*  getDefaultSearbarConfig(): ISearchBarConfig {
-        let searchBarConfig: ISearchBarConfig = {
-            id: "search-bar",
-            placeholder: "Search",
-            type: "text",
-            size: "medium",
-            color: "grey",
-            disabled: false,
-            control: new FormControl()
-        }
-        return searchBarConfig;
-    }
-    getDefaultDropDownConfig(): IDropdownConfig {
-      let defaultDropDownConfig: IDropdownConfig = {
-          id:"",
-            suffixIcon: 'at-down',
-            placeholder: 'Select',
-            pagination: true,
-            defaultValue: 'active',
-            dropdownControl: new FormControl(''),
-            showSearch: false,
-            multiple: false,
-            valueSelector: {
-                viewValue: 'label',
-                value: 'value',
-            },
-            list: [...this.getDefaultStatusList()]
-        };
-        return defaultDropDownConfig;
-    }*/
     getDefaultPaginationConfig(): IPaginationConfig {
       let defaultDropDownConfig: IPaginationConfig = {
         paginationPlacement: 'bottom',
