@@ -128,19 +128,6 @@
 
 <at-footer id="custom-footer" [footerConfig]="footerConfig"
            (handleFooterEvent)="handleRewardsFooterClick($event)"></at-footer>
-<!--<div class="multiplier-fixed-buttons">
-  <div class="left-buttons">
-    <at-button type="secondary" class="outline-cancel-button" size="medium"
-               (handleClick)="backFromEligibility()">Back</at-button>
-  </div>
-
-  <div class="right-buttons">
-    <at-button type="secondary" class="outline-cancel-button" size="medium"
-               (handleClick)="cancelFromEligibility()">Cancel</at-button>
-    <at-button type="primary" class="outline-save-button" size="medium"
-               (handleClick)="onSubmit(false,false)">Save & Next</at-button>
-  </div>
-</div>-->
 
 <div id="save-multiplier-snackbar-wrapper">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
