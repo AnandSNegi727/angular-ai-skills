@@ -11,6 +11,7 @@ import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant'
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
+import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
 
 @Component({
   selector: 'app-rewardrulepreview',
@@ -72,7 +73,59 @@ export class RewardrulepreviewComponent implements OnInit {
    * Initializes the component and sets up any necessary data or state.
    */
   editResponseData: RewardRule;
-  ngOnInit() {       
+  footerConfig: IFooter = {
+    buttons: [
+      {
+        label: "Back",
+        ariaLabel: "Back Form",
+        disabled: false,
+        color: "secondary",
+        show: true,
+        actionType: "preview-back",
+        form: "form",
+        id: "preview-back",
+        type: "secondary",
+        size: "medium"
+      },
+      {
+        label: "Cancel",
+        ariaLabel: "Cancel Form",
+        disabled: false,
+        color: "secondary",
+        show: true,
+        actionType: "preview-cancel",
+        form: "form",
+        id: "preview-cancel",
+        type: "secondary",
+        size: "medium"
+      },
+      {
+        label: this.defaultDraftButtonText,
+        ariaLabel: this.defaultDraftButtonText,
+        color: "secondary",
+        show: true,
+        actionType: this.defaultDraftButtonText,
+        form: "form",
+        id: this.defaultDraftButtonText,
+        type: "secondary",
+        size: "medium",
+        disabled: this.disabledsubmitaction
+      },
+      {
+        label: this.defaultApprovalText,
+        ariaLabel: this.defaultApprovalText,
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: this.defaultApprovalText,
+        form: "form",
+        id: this.defaultApprovalText,
+        type: "primary",
+        size: "medium"
+      }
+    ]
+  };
+  ngOnInit() {
     this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();   
     this.snackbarConfig=this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULECREATEDMESSAGE,4000);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);
@@ -656,6 +709,22 @@ export class RewardrulepreviewComponent implements OnInit {
   getCriteriaByEligibilityName(name:string) : any {
     if (this.criteriaValueKeyValuePair[name]?.length > 0) {
       return this.criteriaValueKeyValuePair[name][1];
+    }
+  }
+  handlePreviewFooterClick(event: IFooterEvent) {
+    switch (event?.button?.actionType) {
+      case 'preview-back':
+        this.backFromPreviewRewardRule();
+        break;
+      case 'preview-cancel':
+        this.cancelFromPreviewRewardRule();
+        break;
+      case this.defaultDraftButtonText:
+        this.updatePlayerStatusInPreview(this.defaultDraftButtonText);
+        break;
+      case this.defaultApprovalText:
+        this.updatePlayerStatusInPreview(this.defaultApprovalText);
+        break;
     }
   }
 }

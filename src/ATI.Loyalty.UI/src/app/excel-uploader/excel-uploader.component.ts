@@ -33,7 +33,7 @@ export class ExcelUploaderComponent {
     this.fileUploaderConfig = {
       backgroundColor: this.ddlconfgiList.backgroundColor,
       fileUploadText: this.ddlconfgiList.fileUploadText,
-      seperatorText: "",
+      separatorText: "",
       supportedFiles: this.ddlconfgiList.supportedFiles,
       supportedFileText: this.ddlconfgiList.supportedFileText,
       uploadBtnText: this.ddlconfgiList.uploadBtnText,

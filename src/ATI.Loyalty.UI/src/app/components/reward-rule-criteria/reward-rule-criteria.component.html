@@ -1,63 +1,63 @@
 
-<h3 class="section-title-criteria">Select Criteria</h3>
-<div class="criteria-page-container" style="margin-top:17px">
-  <div class="criteria-container1">
-    <div class="form-section">
-      <at-search-bar class="custom-panel" [searchBarConfig]="criteriaSearchBarConfig" (handleSearchEvent)="onSearch($event)">
+<div class="criteria-page">
+  <div class="criteria-header">
+    <h2>Select Criteria</h2>
+  </div>
+  <div class="criteria-content">
+    <div class="card">
+      <at-search-bar id="custom-search-bar" [searchBarConfig]="criteriaSearchBarConfig" (handleSearchEvent)="onSearch($event)">
       </at-search-bar>
-      <at-accordion id="custom-accordion" [accordionConfig]="criteriaAccordionConfig">
+      <at-accordion id="custom-accordion" *ngIf="accordionVisible && filteredCategories?.length" [accordionConfig]="criteriaAccordionConfig">
         <at-accordion-panel *ngFor="let category of filteredCategories"
                             [config]="category.config"
                             [data]="category.category">
-          <div style="margin-top:-23px">
-            <div *ngFor="let displayName of category.uniqueDisplayNames" style="margin-top:-15px;margin-left:-34px">
-              <at-checkbox id="custom-checkbox" [checked]="displayName.isChecked" [label]="displayName.label" [indeterminate]="false" (checkboxChange)="displayName.isChecked = $event;toggleDisplayName(displayName.label,$event)"></at-checkbox>
-            </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <at-checkbox *ngFor="let displayName of category.uniqueDisplayNames"
+                         [label]="displayName.label"
+                         [checked]="displayName.isChecked"
+                         [indeterminate]="false"
+                         (checkboxChange)="displayName.isChecked = $event;toggleDisplayName(displayName.label,$event)">
+            </at-checkbox>
           </div>
         </at-accordion-panel>
       </at-accordion>
     </div>
-  </div>
-  <div class="criteria-container2">
-    <div class="form-section">
-      <div class="row" style="margin-top:14px">
-        <ng-container *ngFor="let displayName of singleDisplayCategories">
-          <ng-container *ngFor="let group of groupedCategoryDetails">
-            <ng-container *ngIf="group.displayName === displayName">
-              <label class="form-label control-label" style="padding:0px 0px 0px 25px">{{ group.displayName }}</label>
-              <div class="row" style="margin-left:4px;">
-                <ng-container *ngFor="let control of group.controls">
-                  <div *ngIf="control.controlType === 'DropDown'"
-                       [ngClass]="getColumnClass(control.displayName, control.controlType)"
-                       style="padding:0px 0px 20px 9px">
-                    <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)"
-                                 (handleDropDownSearchEvent)="searchDropdownItems($event, control.controlName)"
-                                 id="custom-dropdown-field"
-                                 [config]="control.config"
-                                 [ngClass]="{
-                'invalid-border': control.config.dropdownControl.touched &&
-                control.config.dropdownControl.hasError('required')
-              }">
-                    </at-dropdown>
-                  </div>
-                </ng-container>
-              </div>
+    <div class="card">
+      <form [formGroup]="categoryForm">
 
-              <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group)">
-                {{ group.displayName }} is required.
-              </div>
+        <div class="row" style="margin-top:14px">
+          <ng-container *ngFor="let displayName of singleDisplayCategories">
+            <ng-container *ngFor="let group of groupedCategoryDetails">
+              <ng-container *ngIf="group.displayName === displayName">
+                <label class="form-label control-label" style="padding:0px 0px 0px 25px">{{ group.displayName }}</label>
+                <div class="row" style="margin-left:3px;margin-top:-3px">
+                  <ng-container *ngFor="let control of group.controls">
+                    <div *ngIf="control.controlType === 'DropDown'"
+                         [ngClass]="getColumnClass(control.displayName, control.controlType)"
+                         style="padding:0px 0px 20px 9px">
+                      <at-dropdown id="custom-dropdown" [formControlName]="control.controlName"
+                                   [options]="dropdownOriginalLists[control.controlName]"
+                                   [config]="control.config" (handleEvents)="onOperatorChange(group.displayName, $event)">
+                      </at-dropdown>
+                    </div>
+                  </ng-container>
+                </div>
+
+                <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group)">
+                  {{ group.displayName }} is required.
+                </div>
+              </ng-container>
             </ng-container>
           </ng-container>
-        </ng-container>
-      </div>
+        </div>
 
-      <div class="row" style="margin-top:-9px">
-        <at-radio-button id="custom-radio-button" [formControl]="selectedRadioControl" [options]="customOptions" (selectedValueChange)="changesRadioOption($event)"></at-radio-button>
-      </div>
-      <div class="customlabel" style="margin-top:10px">
-        <label>Select the criteria & conditions you want to use from the left panel</label>
-      </div>
-      <form [formGroup]="categoryForm">
+        <div class="row" style="margin-left:3px;margin-top:-10px">
+          <at-radio-button id="custom-radio-button" [formControl]="selectedRadioControl" [options]="customOptions" (selectedValueChange)="changesRadioOption($event)"></at-radio-button>
+        </div>
+        <div class="customlabel" style="margin-top:10px">
+          <label>Select the criteria & conditions you want to use from the left panel</label>
+        </div>
+
         <div style="margin-top:19px">
           <ng-container *ngFor="let displayName of checkedDisplayNamesInOrder">
             <ng-container *ngIf="selectedDisplayNames.has(displayName)">
@@ -69,30 +69,21 @@
                       <div *ngIf="control.controlType === 'TextBox' && shouldShowControl(group.displayName, control.controlName, 'TextBox')"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
                            style="padding:0px 0px 20px 9px">
-                        <at-input-field (input)="handleInputChange(control.controlName, $event, control.dataType)"
-                                        id="custom-input-field"
-                                        [ngClass]="{
-                                          'invalid-border': control.config.control.touched &&
-                                          (control.config.control.hasError('required') || control.config.control?.errors?.min || categoryForm.errors?.['numericOrderInvalid_' + group.displayName])
-                                          }"
-                                        class="criteria-margin"
-                                        [config]="control.config">
+                        <at-input-field id="custom-input-field" [ngClass]="{
+                                        'invalid-border': categoryForm.errors?.['numericOrderInvalid_' + group.displayName]}"
+                                        (input)="handleInputChange(control.controlName, $event, control.dataType)" [config]="control.config"
+                                        [formControlName]="control.controlName">
                         </at-input-field>
-                        <div class="trip-msg" *ngIf="control.config.control?.errors?.min && (control.config.control.touched || control.config.control.dirty)">
+                        <div class="trip-msg" *ngIf="categoryForm?.get(control.controlName)?.errors?.['min'] && (categoryForm?.get(control.controlName)?.touched || categoryForm?.get(control.controlName)?.dirty)">
                           {{displayName}} must be greater than or equal to {{control.dataType == 'Decimal' ? '0.0001' : '1'}}
                         </div>
                       </div>
                       <div *ngIf="control.controlType === 'DropDown'"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
                            style="padding:0px 0px 20px 9px">
-                        <at-dropdown (handleEvents)="onOperatorChange(group.displayName, $event)"
-                                     (handleDropDownSearchEvent)="searchDropdownItems($event,control.controlName)"
-                                     id="custom-dropdown-field"
-                                     [ngClass]="{
-                                       'invalid-border': control.config.dropdownControl.touched &&
-                                       control.config.dropdownControl.hasError('required')
-                                       }"
-                                     [config]="control.config">
+                        <at-dropdown id="custom-dropdown" [formControlName]="control.controlName"
+                                     [options]="dropdownOriginalLists[control.controlName]"
+                                     [config]="control.config" (handleEvents)="onOperatorChange(group.displayName, $event)">
                         </at-dropdown>
                       </div>
                       <div *ngIf="control.controlType === 'DateTime' && shouldShowControl(group.displayName, control.controlName, 'DateTime')"
@@ -139,21 +130,15 @@
           </ng-container>
         </div>
       </form>
+
     </div>
   </div>
 </div>
+<at-footer id="custom-footer" [footerConfig]="footerConfig"
+           (handleFooterEvent)="handleCriteriaFooterClick($event)"></at-footer>
+
 <div id="error-criteria-snackbar-wrapper">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
-</div>
-<div class="criteria-fixed-buttons">
-  <div class="left-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="backFromCriteria()">Back</at-button>
-  </div>
-
-  <div class="right-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="medium" (handleClick)="cancelFromCriteria()">Cancel</at-button>
-    <at-button type="primary" class="outline-save-button" size="medium" (handleClick)="submitCriteriaForm()">Save & Next</at-button>
-  </div>
 </div>
 <div id="criteria-cancel-button-modal">
   <at-modal-dialog [popUpConfig]="criteriaCancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="cancelCriteriaConfirmation($event)"></at-modal-dialog>
@@ -164,6 +149,12 @@
 
 
 <div id="criteria-back-RatingType-modal">
-  <at-modal-dialog [popUpConfig]="criteriaRatingTypeChnageModelConfig" style="visibility: hidden;" 
-  (handlePopUpEvent)="criteriaRatingTypeChangeConfirmation($event)"></at-modal-dialog>
+  <at-modal-dialog [popUpConfig]="criteriaRatingTypeChnageModelConfig" style="visibility: hidden;"
+                   (handlePopUpEvent)="criteriaRatingTypeChangeConfirmation($event)"></at-modal-dialog>
+</div>
+
+
+<div id="criteria-back-RatingType-modal">
+  <at-modal-dialog [popUpConfig]="criteriaRatingTypeChnageModelConfig" style="visibility: hidden;"
+                   (handlePopUpEvent)="criteriaRatingTypeChangeConfirmation($event)"></at-modal-dialog>
 </div>

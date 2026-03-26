@@ -42,7 +42,8 @@
         </div>
 
         <div *ngIf="previewerewardruledata.overviewSchedule.restrictionPeriods!=null" class="section-previewtitle">
-          Restriction period</div>
+          Restriction period
+        </div>
         <div *ngIf="previewerewardruledata.overviewSchedule.restrictionPeriods!=null" class="days-table">
           <div class="table-header">
             <div class="table-cell">Start Date & time</div>
@@ -54,7 +55,7 @@
           </div>
         </div>
         <div *ngIf="restrictionResult!=undefined && restrictionResult!=null && restrictionResult.length>2"
-          class="section-previewactionlink">
+             class="section-previewactionlink">
           <a href="javascript:void(0)" (click)="viewAllRestriction()">
             View All
           </a>
@@ -69,16 +70,16 @@
         Loading...
       </div>
       <div class="form-section"
-        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.playerEligibilities!=undefined 
+           *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.playerEligibilities!=undefined
         && previewerewardruledata.playerEligibilities!=null">
 
         <div class="section-previewvalue" style="padding-top: 15px;">{{meetEligibilityonditionText}}</div>
         <div *ngFor="let item of previewerewardruledata.playerEligibilities">
           <div class="section-previewtitle">{{item.eligibilityName}}</div>
           <div class="section-previewvalue">{{getCriteriaByEligibilityName(item.eligibilityName)}}</div>
-          <div
-            *ngIf="item.eligibilityValue!=undefined && item.eligibilityValue!=null 
-            && item.eligibilityValue.length>getLength(item.eligibilityValue) 
+          <div *ngIf="item.eligibilityValue!=undefined && item.eligibilityValue!=null
+               && item.eligibilityValue.length>
+            getLength(item.eligibilityValue)
             && this.criteriaValueKeyValuePair[item.eligibilityName][1].includes('...')"
             class="section-previewactionlink">
             <a href="javascript:void(0)" (click)="showViewAllLink(item.eligibilityName)">
@@ -95,15 +96,15 @@
         Loading...
       </div>
       <div class="form-section"
-        *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.criterias!=undefined 
+           *ngIf="previewerewardruledata!=undefined && previewerewardruledata!=null && previewerewardruledata.criterias!=undefined
         && previewerewardruledata.criterias!=null">
         <div class="section-previewvalue" style="padding-top: 15px;">{{meetCriteriaConditionText}}</div>
         <div *ngFor="let item of criteriaData">
           <div class="section-previewtitle">{{item.criterianame}}</div>
           <div class="section-previewvalue">{{this.criteriaValueKeyValuePair[item.criterianame][1]}} </div>
-          <div
-            *ngIf="item.criteriavalue!=undefined && item.criteriavalue!=null && 
-            item.criteriavalue.length>getLength(item.criteriavalue)
+          <div *ngIf="item.criteriavalue!=undefined && item.criteriavalue!=null &&
+               item.criteriavalue.length>
+            getLength(item.criteriavalue)
             && this.criteriaValueKeyValuePair[item.criterianame][1].includes('...')"
             class="section-previewactionlink">
             <a href="javascript:void(0)" (click)="showViewAllLink(item.criterianame)">
@@ -168,22 +169,8 @@
 
 <div id="preview-cancel-button-modal">
   <at-modal-dialog [popUpConfig]="cancelPopupModelConfig" style="visibility: hidden;"
-    (handlePopUpEvent)="cancelConfirmation($event)"></at-modal-dialog>
+                   (handlePopUpEvent)="cancelConfirmation($event)"></at-modal-dialog>
 </div>
 
-<div class="preview-fixed-buttons">
-  <div class="left-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="medium"
-      (handleClick)="backFromPreviewRewardRule()">Back</at-button>
-  </div>
-
-  <div class="right-buttons">
-    <at-button type="primary" class="outline-cancel-button" size="medium"
-      (handleClick)="cancelFromPreviewRewardRule()">Cancel</at-button>
-
-    <at-button type="primary" class="outline-cancel-button" size="medium" [isDisabled]="disabledsubmitaction"
-      (handleClick)="updatePlayerStatusInPreview(defaultDraftButtonText)">{{defaultDraftButtonText}}</at-button>
-    <at-button type="primary" class="outline-save-button" size="medium"
-      (handleClick)="updatePlayerStatusInPreview(defaultApprovalText)">{{defaultApprovalText}}</at-button>
-  </div>
-</div>
+<at-footer id="custom-footer" [footerConfig]="footerConfig"
+           (handleFooterEvent)="handlePreviewFooterClick($event)"></at-footer>

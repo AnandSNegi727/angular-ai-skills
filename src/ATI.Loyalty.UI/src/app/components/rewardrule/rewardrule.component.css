@@ -82,6 +82,16 @@
   box-shadow: none !important;  
 }
 
+.main-heading {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  font-family: var(--font-family);
+  color: #37474f;
+  margin-bottom:13px;
+}
 
 
 

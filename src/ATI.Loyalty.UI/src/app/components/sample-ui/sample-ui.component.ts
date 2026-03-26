@@ -95,6 +95,7 @@ previewcompslip() {
 
   public ngOnInit(): void {
     this.locationDropdownConfig = {
+      id:"",
       placeholder: 'Configuration',
       valueSelector: {
         viewValue: 'name',
@@ -106,7 +107,7 @@ previewcompslip() {
     this.fileUploaderConfig = {
       backgroundColor: this.ddlconfgiList.backgroundColor,
       fileUploadText: this.ddlconfgiList.fileUploadText,
-      seperatorText: "",
+      separatorText: "",
       supportedFiles: this.ddlconfgiList.supportedFiles,
       supportedFileText: this.ddlconfgiList.supportedFileText,
       uploadBtnText: this.ddlconfgiList.uploadBtnText,
