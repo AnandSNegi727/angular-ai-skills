@@ -2,7 +2,7 @@
    position: relative;
    height: calc(100vh - 260px);
    /* height: 500px; */
-   overflow-y: auto;
+   overflow: hidden;
  }
  /* Target the scrollbar track */
  .preview-page-container ::-webkit-scrollbar {
@@ -55,14 +55,14 @@
    color: rgba(55, 71, 79, 1);
    margin-top: -4px;
  }
- .preview-page-container .preview-container {
-   overflow-y: auto;
-   height: 68vh;
-   width: 40%;
-   background: #ffffff;
-   border-radius: 10px;
-   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
- }
+  .preview-page-container .preview-container {
+    overflow-y: auto;
+    height: calc(100vh - 320px);
+    width: 40%;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
  .preview-container ::-webkit-scrollbar {
    width: 8px;
    background-color: white
@@ -75,7 +75,7 @@
  .preview-page-container .form-section {
    padding: 7px;
    height: 59vh;
-   overflow-y: auto;
+   overflow: hidden;
    margin-right: 8px;
  }
  .preview-fixed-buttons {
