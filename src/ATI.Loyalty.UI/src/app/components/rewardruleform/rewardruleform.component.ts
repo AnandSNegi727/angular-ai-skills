@@ -175,35 +175,7 @@ export class RewardruleformComponent implements OnInit {
     popUpType: "Message"
   }
   isBuildRewardRulePermission: boolean = false;
-  footerConfig: IFooter =
-    {
-      buttons: [
-        {
-          label: "Cancel",
-          ariaLabel: "Cancel Form",
-          disabled: false,
-          color: "secondary",
-          show: true,
-          actionType: "overview-cancel",
-          form: "myForm",
-          id: "overview-cancel",
-          type: "secondary",
-          size: "medium"
-        },
-        {
-          label: "Save & Next",
-          ariaLabel: "Submit Form",
-          disabled: false,
-          color: "primary",
-          show: true,
-          actionType: "overview-submit",
-          form: "myForm",
-          id: "overview-submit",
-          type: "primary",
-          size: "medium"
-        }
-      ]
-    };
+  footerConfig: IFooter;
   isload: boolean=false;
   showLoader: boolean=false;
   isStepperClick: boolean | undefined = undefined;
@@ -277,6 +249,7 @@ export class RewardruleformComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.footerConfig = this.rewardruleHelper.createFooterConfig("rewardRuleOverviewForm", "overview", false);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.isBuildRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     if (this.isBuildRewardRulePermission) {      
@@ -321,8 +294,6 @@ export class RewardruleformComponent implements OnInit {
         this.propertyProfiles.subscribe((x: any[]) => {
           if (x != undefined && x.length > 0) {
             this.isload = false;
-            console.log("touched:", this.rewardRuleOverviewForm.touched);
-            console.log("dirty:", this.rewardRuleOverviewForm.dirty);
             this.editModeProcessInOverviewForm();            
           }
         })
@@ -663,7 +634,6 @@ export class RewardruleformComponent implements OnInit {
       this.updateActivationDays();
     });
     this.activationSchedule.valueChanges.subscribe(val => {
-      console.log('valueChanges fired', val);
       this.disableWeekDaysForRestrictionCalender();
       this.revalidateAllRestrictions();
     });
@@ -1066,10 +1036,10 @@ export class RewardruleformComponent implements OnInit {
   }
 
   setRewardRuleStartDate(value: any) {
-    this.rewardRuleOverviewForm.controls['rewardRuleStartDateTime'].setValue(this.datePipe.transform(value, 'MM/dd/yyyy hh:mm a'));
+    this.rewardRuleOverviewForm.controls['rewardRuleStartDateTime'].setValue(this.datePipe.transform(value, RewardRuleConstant.DATETIMEFORMAT));
   }
   setRewardRuleEndDate(value: any) {
-    this.rewardRuleOverviewForm.controls['rewardRuleEndDateTime'].setValue(this.datePipe.transform(value, 'MM/dd/yyyy hh:mm a'));
+    this.rewardRuleOverviewForm.controls['rewardRuleEndDateTime'].setValue(this.datePipe.transform(value, RewardRuleConstant.DATETIMEFORMAT));
   }
   onSubmit(isFromCancelButton: boolean = false) {
     this.rewardRuleOverviewForm.markAllAsTouched();
@@ -1256,8 +1226,6 @@ export class RewardruleformComponent implements OnInit {
   }
 
   public checkDirtyAndConfirmNavigation() {
-    console.log("touched:", this.rewardRuleOverviewForm.touched);
-    console.log("dirty:", this.rewardRuleOverviewForm.dirty);
     if (this.rewardRuleOverviewForm.dirty) {
       (document.querySelector('#overview-back-button-modal button') as HTMLElement).click();
       this.isStepperClick=true;
@@ -1365,8 +1333,6 @@ export class RewardruleformComponent implements OnInit {
           const element = this.editResponseData.properties[0].split(',')[index];
           output.push(element.trim())
         }
-        console.log("touched:", this.rewardRuleOverviewForm.touched);
-        console.log("dirty:", this.rewardRuleOverviewForm.dirty);
         this.rewardRuleOverviewForm.get('corprop')?.setValue(output);
         this.rewardRuleOverviewForm.get('ruleName')?.setValue(this.editResponseData.ruleName);
         this.setRewardRuleStartDate(this.editResponseData.rewardRuleStartDateTime)
@@ -1437,8 +1403,8 @@ export class RewardruleformComponent implements OnInit {
       const endConfig = this.getEndDateConfig(endCtrl);
 
       // ✅ VALUE SET
-      startCtrl.setValue(this.datePipe.transform(item.restrictionStartDateTime, 'MM/dd/yyyy hh:mm a'));
-      endCtrl.setValue(this.datePipe.transform(item.restrictionEndDateTime, 'MM/dd/yyyy hh:mm a'));
+      startCtrl.setValue(this.datePipe.transform(item.restrictionStartDateTime, RewardRuleConstant.DATETIMEFORMAT));
+      endCtrl.setValue(this.datePipe.transform(item.restrictionEndDateTime, RewardRuleConstant.DATETIMEFORMAT));
       blackOutIdCtrl.setValue(item.ruleBlackOutId);
 
       this.restrictionRows.push({

@@ -131,50 +131,12 @@ export class RewardRuleEligibilityComponent {
   editResponseData:RewardRule;
   isBackRoute:boolean=false;
   isStepperClick: boolean | undefined = undefined;
-  footerConfig: IFooter = {
-    buttons: [
-      {
-        label: "Back",
-        ariaLabel: "Back Form",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "eligibility-back",
-        form: "eligibilityForm",
-        id: "eligibility-back",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Cancel",
-        ariaLabel: "Cancel Form",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "eligibility-cancel",
-        form: "eligibilityForm",
-        id: "eligibility-cancel",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Save & Next",
-        ariaLabel: "Submit Form",
-        disabled: false,
-        color: "primary",
-        show: true,
-        actionType: "eligibility-submit",
-        form: "eligibilityForm",
-        id: "eligibility-submit",
-        type: "primary",
-        size: "medium"
-      }
-    ]
-  };
+  footerConfig: IFooter;
   constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, 
     private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService,private externalService: ExternalService) {
   }
   ngOnInit() {
+    this.footerConfig = this.rewardruleHelper.createFooterConfig("eligibilityForm", "eligibility", true);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.eligibilityWithUniqueDisplayNames = [];
     this.getEligibilityControls();
@@ -1311,8 +1273,6 @@ export class RewardRuleEligibilityComponent {
             this.eligibilityForm.markAsUntouched();
             this.eligibilityForm.updateValueAndValidity({ emitEvent: false });
           }, 0);
-          console.log("this.eligibilityForm-touched:", this.eligibilityForm.touched);
-          console.log("this.eligibilityForm-dirty:", this.eligibilityForm.dirty);
         }
       }
     } catch (error) {

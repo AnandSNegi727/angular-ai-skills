@@ -125,7 +125,7 @@ export class RewardrulepreviewComponent implements OnInit {
       }
     ]
   };
-  ngOnInit() {       
+  ngOnInit() {
     this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();   
     this.snackbarConfig=this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULECREATEDMESSAGE,4000);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);

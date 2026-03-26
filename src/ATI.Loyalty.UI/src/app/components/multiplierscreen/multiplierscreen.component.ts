@@ -124,46 +124,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   @ViewChild(PeriodicAwardComponent) periodicAwardChildComponent!: PeriodicAwardComponent;
   multiplierplaintext: string = '';
 
-  footerConfig: IFooter = {
-    buttons: [
-      {
-        label: "Back",
-        ariaLabel: "Back Form",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "rewards-back",
-        form: "form",
-        id: "rewards-back",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Cancel",
-        ariaLabel: "Cancel Form",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "rewards-cancel",
-        form: "form",
-        id: "rewards-cancel",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Save & Next",
-        ariaLabel: "Submit Form",
-        disabled: false,
-        color: "primary",
-        show: true,
-        actionType: "rewards-submit",
-        form: "form",
-        id: "rewards-submit",
-        type: "primary",
-        size: "medium"
-      }
-    ]
-  };
+  footerConfig: IFooter;
   // #endregion
 
   // #region constructor
@@ -175,6 +136,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
 
   //#region ngOnint and ngOnChanges
   ngOnInit() {
+    this.footerConfig = this.rewardruleHelper.createFooterConfig("form", "rewards", true); 
     this.snackbarConfig = this.rewardruleHelper.getDefaultSuccessSnabarConfig('Reward rule updated successfully !!!', 4000);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();

@@ -7,6 +7,7 @@ import { IPaginationConfig } from "@aristocrat/components/molecules/pagination";
 import { ColumnDefinition } from "@aristocrat/components/molecules/customtable";
 import { BucketEarningReward, MultiPlierReward, PeriodicAward, PreviewRewardRuleSingle } from "../models/rewardrule";
 import { IInputFieldConfig } from "@aristocrat/components/atoms/input-field";
+import { IFooter } from "@aristocrat/components/organisms/shell/footer";
 
 export class RewardRuleHelper {
     permissionList: any = environment.usergroupPermission;
@@ -466,4 +467,52 @@ export class RewardRuleHelper {
     else
       return "";
   }
+
+  createFooterConfig(formName: string, prefix: string, showBack = false): IFooter {
+  const buttons = [];
+
+  if (showBack) {
+    buttons.push({
+      label: "Back",
+      ariaLabel: "Back Form",
+      disabled: false,
+      color: "secondary",
+      show: true,
+      actionType: `${prefix}-back`,
+      form: formName,
+      id: `${prefix}-back`,
+      type: "secondary",
+      size: "medium"
+    });
+  }
+
+  buttons.push(
+    {
+      label: "Cancel",
+      ariaLabel: "Cancel Form",
+      disabled: false,
+      color: "secondary",
+      show: true,
+      actionType: `${prefix}-cancel`,
+      form: formName,
+      id: `${prefix}-cancel`,
+      type: "secondary",
+      size: "medium"
+    },
+    {
+      label: "Save & Next",
+      ariaLabel: "Submit Form",
+      disabled: false,
+      color: "primary",
+      show: true,
+      actionType: `${prefix}-submit`,
+      form: formName,
+      id: `${prefix}-submit`,
+      type: "primary",
+      size: "medium"
+    }
+  );
+
+  return { buttons };
+}
 }

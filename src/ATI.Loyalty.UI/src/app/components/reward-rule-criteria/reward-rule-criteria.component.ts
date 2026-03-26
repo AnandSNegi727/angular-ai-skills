@@ -181,46 +181,7 @@ export class RewardRuleCriteriaComponent {
   }
 
 
-  footerConfig: IFooter = {
-    buttons: [
-      {
-        label: "Back",
-        ariaLabel: "Back Form",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "criteria-back",
-        form: "categoryForm",
-        id: "criteria-back",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Cancel",
-        ariaLabel: "Cancel Form",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "criteria-cancel",
-        form: "categoryForm",
-        id: "criteria-cancel",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Save & Next",
-        ariaLabel: "Submit Form",
-        disabled: false,
-        color: "primary",
-        show: true,
-        actionType: "criteria-submit",
-        form: "categoryForm",
-        id: "criteria-submit",
-        type: "primary",
-        size: "medium"
-      }
-    ]
-  };
+  footerConfig: IFooter;
   accordionVisible = true;
   constructor(public rewardruleHelper: RewardRuleHelper, private datePipe: DatePipe, private router: Router, private rewardRuleService: RewardruleService, 
     public authService: AuthService,private externalService: ExternalService) {
@@ -230,7 +191,8 @@ export class RewardRuleCriteriaComponent {
     this.initializeComponent();
   }
 
-  private initializeComponent() {   
+  private initializeComponent() {
+    this.footerConfig = this.rewardruleHelper.createFooterConfig("categoryForm", "criteria", true); 
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.categoriesWithUniqueDisplayNames = [];
     this.singleDisplayCategories = [];
