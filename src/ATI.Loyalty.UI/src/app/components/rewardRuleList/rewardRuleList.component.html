@@ -49,7 +49,7 @@
     </div>
   </div>
   <div class="list-container mt-3">
-    <at-custom-table id="cutom-table" [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
+    <at-custom-table id="custom-table" [ngClass]="isBlueHighlightRequired ? 'blue-highlighted' : 'yellow-highlighted'" [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
                      [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
                      [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
                      (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox"

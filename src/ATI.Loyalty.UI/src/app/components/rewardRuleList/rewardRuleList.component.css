@@ -130,12 +130,6 @@ body {
     text-decoration: none;
     cursor: pointer;
   }
-
-/* Highlight row */
-.highlighted-row {
-  background-color: rgba(254, 198, 0, 0.1) !important;
-}
-
 /* ================================
    LOADER
 ================================ */
