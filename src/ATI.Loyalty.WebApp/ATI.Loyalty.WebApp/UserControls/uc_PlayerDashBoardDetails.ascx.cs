@@ -73,7 +73,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         private List<BucketPromoBalanceDataStore> BucketBalancePromo = new List<BucketPromoBalanceDataStore>();
         List<Color> colors = new List<Color>();
         List<string> StringLabel = new List<string>();
-        List<string> SelectedParameters = null;
         List<BucketViewInfo> validatedBucketViews = null;
 
         bool RetrieveCompBalanceLocally = StaticGlobalInfo.objConfigInfo.RetrieveCompBalanceLocally;
@@ -1265,7 +1264,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerImage start");
                 GetPlayerImage();
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerImage end");
-                checkAllParameter();
                 BindDateRange();
 
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindProperty start");
@@ -1857,22 +1855,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        protected void chkBoxListParameters_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-            //string value = string.Empty;
-            //string result = Request.Form["__EVENTTARGET"];
-            //string[] checkedBox = result.Split('$'); ;
-            //int index = int.Parse(checkedBox[checkedBox.Length - 1]);
-            //if (chkBoxListParameters.Items[index].Selected && chkBoxListParameters.Items[index].Value == "All")
-            //{
-            //    checkAllParameter();
-            //}
-            //else if (chkBoxListParameters.Items[index].Selected == false && chkBoxListParameters.Items[index].Value == "All")
-            //{
-            //    unCheckAllParameter();
-            //}
-        }
+
 
         protected void BtnPrintCard_Click(object sender, EventArgs e)
         {
@@ -1906,7 +1889,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (ATI.Loyalty.WebApp.Utitlity.FormValidator.ValidToFromDateValidate(txtTo.Text, txtfrom.Text, lblPlayerMessage, "To Time "))
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-                checkAllParameter();
             }
         }
 
@@ -3265,9 +3247,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             // To Polulate Labels for CheckBoxList
             populateLabelsForCheckBoxList();
-            chkBoxListParameters.DataSource = StringLabel;
-            chkBoxListParameters.DataBind();
-
             BindBucketsForTripChart();
 
         }
@@ -3326,69 +3305,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             return rowIndex;
-        }
-
-        void GetSelectedParameters()
-        {
-            SelectedParameters = new List<string>();
-            for (int i = 0; i < chkBoxListParameters.Items.Count; i++)
-            {
-                if (chkBoxListParameters.Items[i].Selected == true)
-                {
-                    SelectedParameters.Add(chkBoxListParameters.Items[i].Value.Replace(" ", string.Empty));
-
-                    switch (chkBoxListParameters.Items[i].Value.Replace(" ", string.Empty))
-                    {
-                        case "TotalTheo":
-                            colors.Add(Color.Red);
-                            break;
-
-                        case "Earned":
-                            colors.Add(Color.Green);
-                            break;
-
-                        case "Issued":
-                            colors.Add(Color.Orange);
-                            break;
-
-                        case "DaysPlayed":
-                            colors.Add(Color.Blue);
-                            break;
-
-                        case "TotalActual":
-                            colors.Add(Color.Violet);
-                            break;
-
-                        case "TierPointsEarned":
-                            colors.Add(Color.Gray);
-                            break;
-
-                        case "Redeemed":
-                            colors.Add(Color.Brown);
-                            break;
-
-                        case "TimePlayed":
-                            colors.Add(Color.Cyan);
-                            break;
-                    }
-                }
-            }
-        }
-
-        void checkAllParameter()
-        {
-            for (int i = 0; i < chkBoxListParameters.Items.Count; i++)
-            {
-                chkBoxListParameters.Items[i].Selected = true;
-            }
-        }
-
-        void unCheckAllParameter()
-        {
-            for (int i = 0; i < chkBoxListParameters.Items.Count; i++)
-            {
-                chkBoxListParameters.Items[i].Selected = false;
-            }
         }
 
         private void HideRefreshGraphButton()
