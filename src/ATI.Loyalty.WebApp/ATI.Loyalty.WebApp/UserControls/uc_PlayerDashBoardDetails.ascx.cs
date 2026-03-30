@@ -73,7 +73,6 @@ namespace ATI.Loyalty.WebApp.UserControls
         private List<BucketPromoBalanceDataStore> BucketBalancePromo = new List<BucketPromoBalanceDataStore>();
         List<Color> colors = new List<Color>();
         List<string> StringLabel = new List<string>();
-        List<string> SelectedParameters = null;
         List<BucketViewInfo> validatedBucketViews = null;
 
         bool RetrieveCompBalanceLocally = StaticGlobalInfo.objConfigInfo.RetrieveCompBalanceLocally;
@@ -1265,7 +1264,6 @@ namespace ATI.Loyalty.WebApp.UserControls
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerImage start");
                 GetPlayerImage();
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails GetPlayerImage end");
-                checkAllParameter();
                 BindDateRange();
 
                 LoggingManager.WriteInfo("uc_PlayerDashBoardDetails BindProperty start");
@@ -1328,18 +1326,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             hdnDAPPlayer.Value = playerCardPrintRestricted != null && playerCardPrintRestricted.IsRestricted ? "true" : "false";
             hdnExclusionMessage.Value = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerCardPrintRestricted.ExclusionPlan != null ? playerCardPrintRestricted.ExclusionPlan.ExclusionPlanName : string.Empty);
             ScriptManager.RegisterStartupScript(Page, this.GetType(), STOP_PARENT, STOP_PARENT_SCRIPT, true);
-
-            if (!Page.IsPostBack)
-            {
-                if (!objGroupPermission.DATADISPLAYVIEW
-                    && !objGroupPermission.DATADISPLAYCUSTOMVIEW)
-                {
-                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getGraph start");
-                    getGraph();
-
-                    LoggingManager.WriteInfo("uc_PlayerDashBoardDetails getGraph end");
-                }
-            }
 
             #region PlayePBTCash_Flag
             if (playerID > 0)
@@ -1869,24 +1855,7 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        protected void chkBoxListParameters_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            //ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-            //string value = string.Empty;
-            //string result = Request.Form["__EVENTTARGET"];
-            //string[] checkedBox = result.Split('$'); ;
-            //int index = int.Parse(checkedBox[checkedBox.Length - 1]);
-            //if (chkBoxListParameters.Items[index].Selected && chkBoxListParameters.Items[index].Value == "All")
-            //{
-            //    checkAllParameter();
-            //}
-            //else if (chkBoxListParameters.Items[index].Selected == false && chkBoxListParameters.Items[index].Value == "All")
-            //{
-            //    unCheckAllParameter();
-            //}
 
-            getGraph();
-        }
 
         protected void BtnPrintCard_Click(object sender, EventArgs e)
         {
@@ -1920,8 +1889,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             if (ATI.Loyalty.WebApp.Utitlity.FormValidator.ValidToFromDateValidate(txtTo.Text, txtfrom.Text, lblPlayerMessage, "To Time "))
             {
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "SetTimer", "SetTimer();", true);
-                checkAllParameter();
-                getGraph();
             }
         }
 
@@ -1930,12 +1897,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             //ScriptManager.RegisterStartupScript(Page, this.GetType(), "changeDisplay", "DisplayRefresh();", true);
             dvCustomStrtDateChart.Visible = dvCustomEndDateChart.Visible = ddlPreSetView.SelectedItem.Text.Trim().Equals(DateFilter.Custom.ToString(), StringComparison.InvariantCultureIgnoreCase);
 
-            if (!objGroupPermission.DATADISPLAYVIEW
-                   && !objGroupPermission.DATADISPLAYCUSTOMVIEW)
-            {
-                getGraph();
-            }
-
         }
 
         protected void ddlProperty_SelectedIndexChanged(object sender, EventArgs e)
@@ -1943,11 +1904,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             Session["TripProperty"] = ddlProperty.SelectedValue;
             SetProperty();
             ScriptManager.RegisterStartupScript(Page, this.GetType(), "changeDisplay", "DisplayRefresh();", true);
-            if (!objGroupPermission.DATADISPLAYVIEW
-                    && !objGroupPermission.DATADISPLAYCUSTOMVIEW)
-            {
-                getGraph();
-            }
 
         }
 
@@ -3291,9 +3247,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
             // To Polulate Labels for CheckBoxList
             populateLabelsForCheckBoxList();
-            chkBoxListParameters.DataSource = StringLabel;
-            chkBoxListParameters.DataBind();
-
             BindBucketsForTripChart();
 
         }
@@ -3308,146 +3261,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             StringLabel.Add("TierPointsEarned");
             StringLabel.Add("Redeemed");
             StringLabel.Add("TimePlayed");
-        }
-
-        private void getGraph()
-        {
-            try
-            {
-                UltraChart1.Visible = false;
-                UltraChart1.Series.Clear();
-                long ddlPropId = 0;
-                List<BucketIds> bucketIds;
-
-                GetSelectedParameters();
-
-
-                bucketIds = GetSelectedBuckets();
-                var dtBucketViews = new DataTable();
-                dtBucketViews.Columns.Add("BucketViewID", typeof(long));
-
-                if (!ddlBuckets.SelectedValue.Equals("0")
-                    && int.TryParse(ddlBuckets.SelectedValue, out int bucketId))
-                {
-                    dtBucketViews.Rows.Add(bucketId);
-                }
-                else
-                {
-                    if (bucketIds != null) { bucketIds.ForEach(bv => { dtBucketViews.Rows.Add(bv.BucketId); }); }
-                }
-
-                var tierPointBucketViewID = BucketViewCollection.FirstOrDefault(bv => bv.Name.Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCulture))?.Id ?? 0;
-
-                if (SelectedParameters.Count > 0)
-                {
-                    UltraChart1.Visible = true;
-                }
-                DataSet dsChart = new DataSet();
-
-                TripManager objTripManager = new TripManager();
-                if (ddlProperty.SelectedValue == "")
-                {
-                    ddlPropId = Convert.ToInt64(Session["DefaultProp"]);
-                }
-                else
-                {
-                    ddlPropId = Convert.ToInt64(ddlProperty.SelectedValue);
-                }
-                playerID = Convert.ToInt64(Session["PlayerId"]);
-
-                (DateTime dtfrom, DateTime dtto) = GetStartEndDateTime(Convert.ToInt32(ddlPreSetView.SelectedValue));
-                dsChart = objTripManager.GetTripHistoryDetails(ddlPropId, playerID, dtfrom, dtto, tierPointBucketViewID, 0, dtBucketViews);
-
-
-                List<int> LabelValues = new List<int>();
-                List<int> LabelValuesSorted = new List<int>();
-
-                Color[] chartColors = colors.ToArray<Color>();
-                if (dsChart.Tables.Count > 0 && dsChart.Tables[0].Rows.Count > 0)
-                {
-                    chkBoxListParameters.Visible = true;
-                    UltraChart1.Visible = true;
-                    foreach (DataRow r in dsChart.Tables[0].Rows)
-                    {
-                        LabelValues.Add(Convert.ToInt32(r[0]));
-                    }
-
-
-                    LabelValuesSorted = LabelValues.Distinct().OrderBy(t => t).ToList<int>();
-                    if (SelectedParameters.Count > 0)
-                    {
-                        foreach (string strParameter in SelectedParameters)
-                        {
-                            if (strParameter != "All")
-                            {
-                                if (dsChart.Tables.Count > 0)
-                                {
-                                    Infragistics.UltraChart.Resources.Appearance.NumericSeries gwElevSeries = new Infragistics.UltraChart.Resources.Appearance.NumericSeries();
-                                    gwElevSeries.Key = strParameter;
-                                    gwElevSeries.Label = strParameter;
-                                    int rowIndex = GetRowIndex(strParameter);
-
-                                    foreach (int Label in LabelValuesSorted)
-                                    {
-                                        dsChart.Tables[0].DefaultView.RowFilter = $"TripNumber=" + Label;
-                                        DataView dv = dsChart.Tables[0].DefaultView;
-                                        if (dv.Count > 0)
-                                        {
-                                            var chartValues = !string.IsNullOrEmpty(dv[0].Row[rowIndex].ToString()) ? dv[0].Row[rowIndex] : 0;
-                                            if (strParameter.Equals("TierPointsEarned"))
-                                            {
-                                                var tierPointBucketId = BucketViewCollection?.FirstOrDefault(x => x.Id.Equals(tierPointBucketViewID))?.BucketInfo.FirstOrDefault().Id;
-                                                var dataPrecision = _bucketInfoCollection.FirstOrDefault(buck => buck.ID.Equals(tierPointBucketId))?.DataPrecision ?? 0;
-
-                                                var tierPointValues = GetFormatedBalance(Convert.ToDecimal(chartValues), dataPrecision, string.Empty);
-                                                gwElevSeries.Points.Add(new Infragistics.UltraChart.Resources.Appearance.NumericDataPoint(Convert.ToInt64(tierPointValues), Convert.ToString(dv[0].Row[0]), false));
-                                            }
-                                            else
-                                            {
-                                                var points = Convert.ToInt64(Math.Round(Convert.ToDecimal(chartValues), 1));
-                                                gwElevSeries.Points.Add(new Infragistics.UltraChart.Resources.Appearance.NumericDataPoint(points, Convert.ToString(dv[0].Row[0]), false));
-                                            }
-                                        }
-                                        else
-                                        {
-                                            gwElevSeries.Points.Add(new Infragistics.UltraChart.Resources.Appearance.NumericDataPoint(0, Convert.ToString(Label), false));
-                                        }
-                                    }
-                                    UltraChart1.Series.Add(gwElevSeries);
-                                }
-                            }
-
-                            UltraChart1.ColorModel.ModelStyle = Infragistics.UltraChart.Shared.Styles.ColorModels.CustomLinear;
-                            UltraChart1.ColorModel.CustomPalette = chartColors;
-
-                            UltraChart1.Series.DataBind();
-                            UltraChart1.Axis.Y.Extent = 40;
-                            UltraChart1.Legend.Visible = true;
-                            System.Drawing.Font sf = new System.Drawing.Font("Microsoft Sans Serif", 10);
-                            UltraChart1.Legend.Font = sf;
-                            UltraChart1.Legend.BackgroundColor = System.Drawing.Color.Transparent;
-                            UltraChart1.Border.Color = System.Drawing.Color.Transparent;
-                        }
-                    }
-                    else
-                    {
-                        UltraChart1.Visible = false;
-                        ScriptManager.RegisterStartupScript(Page, this.GetType(), "ShowLineGraphMessage", "ShowLineGraphMessage();", true);
-                    }
-
-                }
-                else
-                {
-                    chkBoxListParameters.Visible = false;
-                    UltraChart1.Visible = false;
-                    ScriptManager.RegisterStartupScript(Page, this.GetType(), "ShowLineGraphMessage", "ShowLineGraphMessage();", true);
-                }
-            }
-            catch (Exception ex)
-            {
-                UltraChart1.Visible = false;
-                ErrorLoggerDAL.ErrorLog("getGraph", "DashBoardPlayerInfo", ex.Message);
-            }
         }
 
         private static int GetRowIndex(string strParameter)
@@ -3492,69 +3305,6 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
 
             return rowIndex;
-        }
-
-        void GetSelectedParameters()
-        {
-            SelectedParameters = new List<string>();
-            for (int i = 0; i < chkBoxListParameters.Items.Count; i++)
-            {
-                if (chkBoxListParameters.Items[i].Selected == true)
-                {
-                    SelectedParameters.Add(chkBoxListParameters.Items[i].Value.Replace(" ", string.Empty));
-
-                    switch (chkBoxListParameters.Items[i].Value.Replace(" ", string.Empty))
-                    {
-                        case "TotalTheo":
-                            colors.Add(Color.Red);
-                            break;
-
-                        case "Earned":
-                            colors.Add(Color.Green);
-                            break;
-
-                        case "Issued":
-                            colors.Add(Color.Orange);
-                            break;
-
-                        case "DaysPlayed":
-                            colors.Add(Color.Blue);
-                            break;
-
-                        case "TotalActual":
-                            colors.Add(Color.Violet);
-                            break;
-
-                        case "TierPointsEarned":
-                            colors.Add(Color.Gray);
-                            break;
-
-                        case "Redeemed":
-                            colors.Add(Color.Brown);
-                            break;
-
-                        case "TimePlayed":
-                            colors.Add(Color.Cyan);
-                            break;
-                    }
-                }
-            }
-        }
-
-        void checkAllParameter()
-        {
-            for (int i = 0; i < chkBoxListParameters.Items.Count; i++)
-            {
-                chkBoxListParameters.Items[i].Selected = true;
-            }
-        }
-
-        void unCheckAllParameter()
-        {
-            for (int i = 0; i < chkBoxListParameters.Items.Count; i++)
-            {
-                chkBoxListParameters.Items[i].Selected = false;
-            }
         }
 
         private void HideRefreshGraphButton()
