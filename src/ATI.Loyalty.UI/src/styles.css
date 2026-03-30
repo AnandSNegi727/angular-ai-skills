@@ -499,3 +499,6 @@ app-bucketearning .columncustomformula {
 #custom-table.blue-highlighted .highlighted-row {
   background-color: var(--surface-surface-tablerow-active) !important;
 }
+#custom-date-time-field .popup-content{
+    top:0px !important;
+}

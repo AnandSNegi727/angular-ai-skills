@@ -230,23 +230,6 @@ export class RewardruleformComponent implements OnInit {
 
     }
   }
-  getDatepickerConfig(control: any) {
-    return {
-      isDefaultValueBlank: true,
-      id: "datepicker",
-      placeholder: "Select",
-      dateFormat: "MM/DD/YYYY",
-      control: control,
-      change: (value: any) => {
-        if (value) {
-          control.setValue(value);
-          control.markAsTouched();
-          control.markAsDirty();
-          control.updateValueAndValidity();
-        }
-      }
-    };
-  }
 
   ngOnInit() {
     this.footerConfig = this.rewardruleHelper.createFooterConfig("rewardRuleOverviewForm", "overview", false);
@@ -338,6 +321,10 @@ export class RewardruleformComponent implements OnInit {
       });
       this.setRestrictionMinMaxDates();
       this.disableWeekDaysForRestrictionCalender();
+      group.setValidators(
+        this.startEndDateValidatorFactory(this.rewardRuleOverviewForm)
+      );
+      group.updateValueAndValidity();
     });
   }
 
@@ -548,8 +535,6 @@ export class RewardruleformComponent implements OnInit {
       datePickerOnly: false,
       rangeMode: false,
       dateFormat: 'MM/DD/YYYY hh:mm A',
-      minDate: new Date(1753, 0, 1, 0, 0),
-      maxDate: new Date(9999, 11, 31, 23, 59),
       size: 'medium',
       backgroundColor: 'grey',
       customErrorMessage: 'Restriction Start Date & Time is required.'
@@ -568,8 +553,6 @@ export class RewardruleformComponent implements OnInit {
       datePickerOnly: false,
       rangeMode: false,
       dateFormat: 'MM/DD/YYYY hh:mm A',
-      minDate: new Date(1753, 0, 1, 0, 0),
-      maxDate: new Date(9999, 11, 31, 23, 59),
       size: 'medium',
       backgroundColor: 'grey',
       customErrorMessage: 'Restriction End Date & Time is required.'
