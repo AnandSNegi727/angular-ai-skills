@@ -666,6 +666,7 @@ export class RewardRuleCriteriaComponent {
           )
         }));
     }
+    this.refreshAccordion();
   }
 
   getColumnClass(displayName: string, controlType: string): string {
