@@ -259,7 +259,7 @@
                                                 <div class="row col">
                                                     <div class="table-responsive p-0 gridview" style="height: 330px">
                                                         <asp:GridView runat="server" ID="grdReturnDetail" AutoGenerateColumns="False" CssClass="table table-head-fixed text-nowrap" OnRowDataBound="grdReturnDetail_OnRowDataBound"
-                                                            DataKeyNames="PrizeRedemptionDetailsIDS" CellSpacing="1"
+                                                            DataKeyNames="PrizeRedemptionDetailsIDS,CanReturn" CellSpacing="1"
                                                             ShowHeader="true" GridLines="None" Width="100%">
                                                             <Columns>
                                                                 <asp:BoundField DataField="PrizeRedemptionDetailsIDS" Visible="False" />
@@ -276,8 +276,6 @@
                                                                         <asp:HyperLink runat="server" Style="display: none;" ID="hypPrizeName" Text='<%#Eval("PrizeName") %>'></asp:HyperLink>
                                                                         <asp:LinkButton runat="server" ID="lnkBtnPrizeName"
                                                                             OnClientClick='<%# string.Format("ShowPrizePreview({0},{1},{2},{3});return false;",HttpUtility.UrlEncode(Eval("PrizeId").ToString()), HttpUtility.UrlEncode(Eval("EventId").ToString()), HttpUtility.UrlEncode(Eval("EventDefinitionPrizeID").ToString()), HttpUtility.UrlEncode(Eval("PrizeRedemptionID").ToString()) ) %>'><%#Eval("PrizeName") %></asp:LinkButton>
-
-
                                                                     </ItemTemplate>
                                                                     <ItemStyle CssClass="borderView" Width="150"></ItemStyle>
                                                                 </asp:TemplateField>
@@ -317,6 +315,13 @@
                                                                     </ItemTemplate>
                                                                     <ItemStyle CssClass="borderView" Width="50"></ItemStyle>
                                                                 </asp:TemplateField>
+
+                                                                 <asp:TemplateField HeaderText="<%$Resources:CAN_RETURN %>">
+                                                                     <ItemTemplate>
+                                                                         <asp:Label ID="return" runat="server" Text='<%# Convert.ToBoolean(Eval("CanReturn")) ? "Yes" : "No" %>'>></asp:Label>
+                                                                     </ItemTemplate>
+                                                                     <ItemStyle CssClass="borderView" Width="67"></ItemStyle>
+                                                                 </asp:TemplateField>
                                                             </Columns>
                                                         </asp:GridView>
 
