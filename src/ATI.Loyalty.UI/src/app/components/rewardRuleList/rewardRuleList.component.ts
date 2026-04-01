@@ -114,7 +114,8 @@ export class RewardRuleListComponent implements OnInit {
     this.copyPopupModelConfig.title='Are you sure you want to copy?'
     this.copyPopupModelConfig.body=''
     if (this.copyPopupModelConfig.buttons != undefined) {
-      this.copyPopupModelConfig.buttons[1].label = 'No'
+      this.copyPopupModelConfig.buttons[0].label = 'No'
+      this.copyPopupModelConfig.buttons[1].label = 'Yes'
     }
   }
   ngOnInit() { 

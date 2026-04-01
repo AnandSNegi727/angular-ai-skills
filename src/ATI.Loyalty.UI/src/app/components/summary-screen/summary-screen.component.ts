@@ -117,7 +117,9 @@ export class SummaryScreenComponent {
           currencySymbol: responseData?.rewards?.bucketEarning?.currencySymbol ?? ''
         }
         this.previewerewardruledata = responseData;
-        if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING) {
+        if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING
+          && !this.previewerewardruledata.rewards.bucketEarning.isCustomFormula
+        ) {
           let bucketEarning: BucketEarningReward = {} as BucketEarningReward;
           bucketEarning = this.previewerewardruledata.rewards.bucketEarning;
           if (bucketEarning.accountName != null && bucketEarning.accountName != undefined) {
