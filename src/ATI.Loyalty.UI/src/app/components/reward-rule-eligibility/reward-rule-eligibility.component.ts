@@ -62,68 +62,8 @@ export class RewardRuleEligibilityComponent {
   checkedDisplayNamesInOrder: string[] = [];
   selectedDisplayNames: Set<string> = new Set();
   operatorSelectionMap: Map<string, string> = new Map();
-  eligibilityCancelPopupModelConfig: IPopUpDialogData = {
-    crossIcon: true,
-    popupTitleIcon: "at-popup-danger",
-    title: "Are you sure you want to cancel?",
-    body: "All your progress will be lost.",
-    buttons: [
-      {
-        label: "Save as Draft",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "saveasdraft",
-        id: "saveasdraft",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Yes",
-        disabled: false,
-        color: "primary",
-        show: true,
-        actionType: "cancel",
-        id: "cancel",
-        type: "primary",
-        size: "medium"
-      }
-    ],
-    mobileButtonAlignment: "horizontal",
-    projectedContent: false,
-    popUpType: "Message"
-  }
-  eligibilityBackPopupModelConfig: IPopUpDialogData = {
-    crossIcon: true,
-    popupTitleIcon: "at-popup-danger",
-    title: "Save your changes?",
-    body: "Your changes will be lost if you don’t save them.",
-    buttons: [
-      {
-        label: "Don't Save",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "discard",
-        id: "discard",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Save",
-        disabled: false,
-        color: "primary",
-        show: true,
-        actionType: "save",
-        id: "save",
-        type: "primary",
-        size: "medium"
-      }
-    ],
-    mobileButtonAlignment: "horizontal",
-    projectedContent: false,
-    popUpType: "Message"
-  }
+  eligibilityCancelPopupModelConfig: IPopUpDialogData;
+  eligibilityBackPopupModelConfig: IPopUpDialogData;
   dropdownOriginalLists: { [controlName: string]: any[] } = {};
   minimumEnrollmentAge: number = 18;
   tempGroupedByDisplayAndType: { [key: string]: any[] } = {};
@@ -138,6 +78,8 @@ export class RewardRuleEligibilityComponent {
   ngOnInit() {
     this.footerConfig = this.rewardruleHelper.createFooterConfig("eligibilityForm", "eligibility", true);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
+    this.eligibilityCancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
+    this.eligibilityBackPopupModelConfig = this.rewardruleHelper.getDefaultbackPopUpConfig();
     this.eligibilityWithUniqueDisplayNames = [];
     this.getEligibilityControls();
     this.getEnrollmentOtherConfiguration();
@@ -1140,13 +1082,13 @@ export class RewardRuleEligibilityComponent {
   }
 
   backEligibilityConfirmation(value: any) {
-    switch (value?.Action) {
-      case 'Cancel':
+    switch (value?.Action?.actionType) {
+      case '':
         this.isBackRoute = false;
         this.isStepperClick=undefined;
         this.savedAfterPopup.emit({ saved: false });
         break;
-      case "Don't Save":
+      case "dontSave":
         this.editModeProcessInEligibilityForm().then(x => {
           this.backEligibility.emit({backCall:this.isBackRoute,stepperClick:this.isStepperClick});
           this.isBackRoute = false;
@@ -1154,7 +1096,7 @@ export class RewardRuleEligibilityComponent {
         })
        
         break;
-      case 'Save':        
+      case 'save':        
         if (this.eligibilityForm.invalid) {
           this.isStepperClick = undefined;
           this.eligibilityForm.markAllAsTouched();
@@ -1265,7 +1207,7 @@ export class RewardRuleEligibilityComponent {
           let actualdatafromapi = this.editResponseData.playerEligibility.playerEligibilityCriterias;
           this.bindcontrolwithdata(actualdatafromapi);
           if (this.eligibilityCancelPopupModelConfig.buttons != undefined) {
-            this.eligibilityCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+            this.eligibilityCancelPopupModelConfig.buttons[0].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
             this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
           }
           setTimeout(() => {

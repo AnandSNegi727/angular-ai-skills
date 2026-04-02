@@ -84,68 +84,8 @@ export class RewardRuleCriteriaComponent {
   @Output() confirmNavigation = new EventEmitter<boolean>();
   @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   operatorSelectionMap: Map<string, string> = new Map();
-  criteriaCancelPopupModelConfig: IPopUpDialogData = {
-    crossIcon: true,
-    popupTitleIcon: "at-popup-danger",
-    title: "Are you sure you want to cancel?",
-    body: "All your progress will be lost.",
-    buttons: [
-      {
-        label: "Save as Draft",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "saveasdraft",
-        id: "saveasdraft",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Yes",
-        disabled: false,
-        color: "primary",
-        show: true,
-        actionType: "cancel",
-        id: "cancel",
-        type: "primary",
-        size: "medium"
-      }
-    ],
-    mobileButtonAlignment: "horizontal",
-    projectedContent: false,
-    popUpType: "Message"
-  }
-  criteriaBackPopupModelConfig: IPopUpDialogData = {
-    crossIcon: true,
-    popupTitleIcon: "at-popup-danger",
-    title: "Save your changes?",
-    body: "Your changes will be lost if you don’t save them.",
-    buttons: [
-      {
-        label: "Don't Save",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "discard",
-        id: "discard",
-        type: "secondary",
-        size: "medium"
-      },
-      {
-        label: "Save",
-        disabled: false,
-        color: "primary",
-        show: true,
-        actionType: "save",
-        id: "save",
-        type: "primary",
-        size: "medium"
-      }
-    ],
-    mobileButtonAlignment: "horizontal",
-    projectedContent: false,
-    popUpType: "Message"
-  }
+  criteriaCancelPopupModelConfig: IPopUpDialogData;
+  criteriaBackPopupModelConfig: IPopUpDialogData;
   dropdownOriginalLists: { [controlName: string]: any[] } = {};
   isBackRoute:boolean=false;
   isStepperClick:boolean|undefined=undefined;
@@ -194,6 +134,8 @@ export class RewardRuleCriteriaComponent {
   private initializeComponent() {
     this.footerConfig = this.rewardruleHelper.createFooterConfig("categoryForm", "criteria", true); 
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
+    this.criteriaCancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
+    this.criteriaBackPopupModelConfig = this.rewardruleHelper.getDefaultbackPopUpConfig();
     this.categoriesWithUniqueDisplayNames = [];
     this.singleDisplayCategories = [];
     this.getCriteriaControls();
@@ -1229,13 +1171,13 @@ export class RewardRuleCriteriaComponent {
   }
 
   backCriteriaConfirmation(value: any) {
-    switch (value?.Action) {
-      case 'Cancel':
+    switch (value?.Action?.actionType) {
+      case '':
         this.isBackRoute=false;
         this.isStepperClick=undefined;        
         this.savedAfterPopup.emit({ saved: false });
         break;
-      case "Don't Save":
+      case "dontSave":
         if (this.rewardruleHelper.completedSteps.length < 4)
           this.resetRatingType();
         this.editModeProcessInCriteriaForm().then(x => {
@@ -1244,7 +1186,7 @@ export class RewardRuleCriteriaComponent {
           this.isStepperClick=undefined;
         })       
         break;
-      case 'Save':
+      case 'save':
         if (this.categoryForm.invalid) {
           this.isStepperClick=undefined;
           this.categoryForm.markAllAsTouched();
@@ -1383,7 +1325,7 @@ export class RewardRuleCriteriaComponent {
           let outputCriteria = this.editResponseData.criteria;
 
           if (this.criteriaCancelPopupModelConfig.buttons != undefined) {
-            this.criteriaCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+            this.criteriaCancelPopupModelConfig.buttons[0].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
             this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
           }
 

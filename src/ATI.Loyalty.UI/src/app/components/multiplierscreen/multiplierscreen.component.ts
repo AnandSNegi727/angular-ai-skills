@@ -565,13 +565,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   }
 
   backConfirmation(value: any) {
-    switch (value?.Action) {
-      case 'Cancel':
+    switch (value?.Action?.actionType) {
+      case '':
         this.isStepperClick=undefined;
         this.isBackRoute = false;
         this.savedAfterPopup.emit({ saved: false });
         break;
-      case "Don't Save":
+      case "dontSave":
         this.rewardRuleMultiplierForm.markAsPristine();
         this.rewardRuleMultiplierForm.markAsUntouched();
         this.rewardRuleMultiplierForm.updateValueAndValidity();
@@ -604,7 +604,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           this.isStepperClick = undefined;
         }  
         break;
-      case 'Save':   
+      case 'save':   
         if (this.rewardRuleMultiplierForm.invalid && this.selectedRadioOption === '3') {
           this.rewardRuleMultiplierForm.markAllAsTouched();
           this.isStepperClick=undefined;
@@ -838,7 +838,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.editResponseData = getallResponse.result.single;
         this.editResponseData.ruleStatus = rulestatus;
         if (this.cancelPopupModelConfig.buttons != undefined) {
-          this.cancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+          this.cancelPopupModelConfig.buttons[0].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
           this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
         }
         let multiplierReward = this.editResponseData.reward.multiPlierReward;
