@@ -140,7 +140,7 @@ export class RewardrulepreviewComponent implements OnInit {
               this.editResponseData = getallResponse.result.single;
               this.editResponseData.ruleStatus = ruleDetails.ruleStatus;
               if (this.cancelPopupModelConfig.buttons != undefined)
-                this.cancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus);
+                this.cancelPopupModelConfig.buttons[0].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus);
                 this.loadPreviewData(this.editResponseData.ruleId);
             }
           },
