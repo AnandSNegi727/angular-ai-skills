@@ -70,7 +70,9 @@
 <div id="error-snackbar-wrapper" style="display: none;">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig"></at-snackbar>
 </div>
-
+<div id="warning-snackbar-wrapper" style="display: none;">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="warningSnackbarConfig"></at-snackbar>
+</div>
 
 <div *ngIf="!isViewRewardRulePermission">
   <app-permissiondenied></app-permissiondenied>
