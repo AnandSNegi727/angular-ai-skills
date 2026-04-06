@@ -77,7 +77,9 @@ export const RewardRuleConstant = {
   TIMEFORMAT:'24',
   REWARDRULEUPDATEDMESSAGE: 'Rule have been updated successfully.',
   DATEFORMAT: 'yyyy-MM-dd',
-  MAXSORTORDER: 4
+  MAXSORTORDER: 4,
+  GROUPREWARDEARNINGGENERICERRORMESSAGE: 'Group reward earning rule cannot be modified or copied.',//TODO
+  GROUPREWARDEARNINGSTATUSERRORMESSAGE: 'For Group Reward Earning Rules, only the statuses Active, Inactive, and Send for Approval can be changed.',//TODO
 }
 
 export enum EnumRewardType{

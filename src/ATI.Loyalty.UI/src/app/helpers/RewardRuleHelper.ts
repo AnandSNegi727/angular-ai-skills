@@ -147,6 +147,16 @@ export class RewardRuleHelper {
         }
         return errorSnackBar;
     }
+    getDefaultWarningSnabarConfig(messageshow:string='Warning Message',hideafterValue:number=1000) {
+        let warningSnackBar = {
+            type: 'warning',
+            message: messageshow,
+            buttonText: '',
+            hideAfter: hideafterValue,
+            closeable : true
+        }
+        return warningSnackBar;
+    }
     getBulkActionActionsByRuleStatus(ruleStatus:string,disableActiveAction:boolean=false,disableInactiveAction:boolean=false)
     {
         let ruleStatusWithPerm: any[] = [];

@@ -55,6 +55,7 @@ export class SummaryScreenComponent {
   periodicAwardData: PeriodicAward = {} as PeriodicAward;
   periodicAwardText: string = "";
   bucketViewList: any[] = [];
+  groupAndRewardEarningName: string | undefined = undefined;
   /**
    * Constructor for the RewardrulepreviewComponent.
    * @param router - The Angular Router for navigation.
@@ -118,6 +119,7 @@ export class SummaryScreenComponent {
         }
         this.previewerewardruledata = responseData;
         if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING
+          && !this.previewerewardruledata.isGroupAndRewardEarningRule
           && !this.previewerewardruledata.rewards.bucketEarning.isCustomFormula
         ) {
           let bucketEarning: BucketEarningReward = {} as BucketEarningReward;
@@ -313,7 +315,12 @@ export class SummaryScreenComponent {
       });
     }
 
-    if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.rewards != undefined
+    this.groupAndRewardEarningName = '';
+    if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.isGroupAndRewardEarningRule) {
+      this.groupAndRewardEarningName = 'Group And Reward Earning'
+      this.plainTextbucketearning = '***Verbaige***';//TODO
+    }
+else if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.rewards != undefined
       && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.MULTIPLIER) {
       this.previewMultiplierData = this.previewerewardruledata.rewards.multiplier.multiplierPlainText
 
@@ -324,7 +331,7 @@ export class SummaryScreenComponent {
     else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.BUCKETEARNING
        && !this.previewerewardruledata?.rewards.bucketEarning.isCustomFormula) {
       let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
-
+        this.groupAndRewardEarningName=RewardRuleConstant.BUCKETEARNING;
       if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING && this.previewerewardruledata.rewards.bucketEarning.excluding != null && this.previewerewardruledata.rewards.bucketEarning.excluding.length > 0) {
         const runAsync = async () => {
           let ratingTypeNameFromCriteria = this.criteriaValueKeyValuePair[RewardRuleConstant.REWARDRULERatingType][0]
@@ -359,10 +366,10 @@ export class SummaryScreenComponent {
         this.plainTextbucketearning = earningPlainText.replace(/\s+/g, ' ').trim();
         this.rewardRuleService.setTempData(null);
       }
-
     }
     else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.BUCKETEARNING
       && this.previewerewardruledata?.rewards?.bucketEarning.isCustomFormula) {
+        this.groupAndRewardEarningName=RewardRuleConstant.BUCKETEARNING;
       this.plainTextbucketearning = this.previewerewardruledata?.rewards?.bucketEarning.customFormula.trim();
     }
     if (this.previewerewardruledata?.rewards?.periodicAward != null && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.PERIODICAWARD) {
