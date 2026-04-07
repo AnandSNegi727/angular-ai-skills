@@ -79,13 +79,13 @@ namespace ATI.Loyalty.WebApp
         }
 
         /// <summary>
-        /// Handles the Click event of the btnPointMultiplier control.
+        /// Handles the Click event of the btnAssetGroup control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnPointMultiplier_Click(object sender, EventArgs e)
+        protected void btnAssetGroup_Click(object sender, EventArgs e)
         {
-            Response.Redirect("ManageMultiplier.aspx");
+            Response.Redirect("ManageAssetGroups.aspx");
         }
 
         /// <summary>
@@ -198,7 +198,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void BindPointMultipliers()
         {
-            var objPM = new PointMultiplier() { PointMultiplierStatusID = 1 };
+            var objPM = new PointMultiplier();
             var allPointMultipliers = new List<PointMultiplier>();
             allPointMultipliers.AddRange(_objPointMultiplierManager.GetPointMultiplierById(objPM));
             ddlPointMultipliers.DataSource = allPointMultipliers;
@@ -215,7 +215,6 @@ namespace ATI.Loyalty.WebApp
         {
             //Hide the button If user do not have permission 
             btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSPOINTMULTIPLIER;
-            btnMultiplier.Visible = _objGroupPermission.VIEWPOINTMULTIPLIER;
         }
 
 

@@ -863,6 +863,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                         menuBuilder.Append($"<a href='{manageRewardRuleUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
+                    else if (menuDetails.MenuName.Equals("ManageAssetGroups", StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        menuBuilder.Append($"<a href='{menuDetails.MenuName}.aspx?Child={menuDetails.AccessMenuId}' class='nav-link' title='{childMenuToolTip}'>");
+                        childMenuName = (childMenuName.Length > 32)
+                                            ? string.Format("{0}...", childMenuName.Substring(0, 32))
+                                            : childMenuName;
+                        
+                        menuBuilder.Append($"<p>{childMenuName}</p> </a>");
+                    }
                     else
                     {
 

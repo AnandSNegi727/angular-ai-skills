@@ -115,6 +115,15 @@
                                 <div class="col-9">
                                     <div class="card">
                                         <div class="card-header">
+                                            <ul class="card-title nav nav-pills ml-auto p-2">
+                                              
+                                                <li class="nav-item">
+                                                    <asp:LinkButton ID="btnAssetGroup" runat="server" CssClass="nav-link active" Text="Manage Asset Groups" OnClick="btnAssetGroup_Click"/>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <asp:LinkButton ID="btnReprocessMultiplier" runat="server" CssClass="nav-link" Text="Reprocess multiplier" OnClick="btnReprocessMultiplier_Click"/>
+                                                </li>
+                                            </ul>
                                             <div class="card-tools p-2">
                                                 <asp:LinkButton ID="btnAddAssetGroup" runat="server" CssClass="btn btn-tool bg-info" ToolTip="Add" OnClick="btnAddAssetGroup_Click">
                                             <i class="fa fa-plus"></i>     
@@ -205,7 +214,7 @@
                                     <div class="col-4 text-right">
                                             <asp:Button ID="btnViewAssetsList" runat="server" CssClass="btn btn-sm btn-primary" OnClick="btnViewAssets_Click" Text="View Assets" />
                                             <asp:Button ID="btnSave" runat="server" OnClick="btnSave_Click" CssClass="btn btn-sm btn-info" Text="Save" />
-                                            <asp:Button ID="btnCancel" runat="server" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" Text="Back" />
+                                            <asp:Button ID="btnCancel" runat="server" OnClick="btnCancel_Click" CssClass="btn btn-sm btn-secondary" Text="Cancel" />
                                         </div>
                                                 </div>
                                     </div>
