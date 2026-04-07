@@ -490,7 +490,10 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             LoggingManager.WriteInfo("uc_PlayerDashBoardDetails user control started");
             Session[PLAYER_DASHBOARD] = null;
-            Session["UnlockPin"] = null;
+            if (!IsPostBack)
+            {
+                Session["UnlockPin"] = null;
+            }
             hdnIsCommentEnabled.Value = "false";
             if (Session[GlobalConstants.USERSESSIONDATA] == null)
                 Response.Redirect(LOGIN_PAGE);
