@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, ReplaySubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -7,6 +7,7 @@ import { BehaviorSubject } from 'rxjs';
 export class CommonTranslateService {
   constructor() {}
   globalTranslations: any = {};
+  postLoginNavigation$ = new ReplaySubject<string>();
 
   commonTranslations = new BehaviorSubject({});
 

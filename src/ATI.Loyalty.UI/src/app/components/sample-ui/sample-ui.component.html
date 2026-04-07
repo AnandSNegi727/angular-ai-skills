@@ -1,4 +1,76 @@
-<div class="main-container">
+<div class="page-container">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    Auto Configuration
+  </div>
+
+  <!-- CONTENT -->
+  <div class="page-body">
+
+    <!-- LEFT SECTION -->
+    <div class="section-card">
+      <div class="section-header">Export Files</div>
+
+      <div class="section-content scrollable" id="auto-config-checkbox">
+        <at-checkbox label="Select All"
+                     [checked]="isMasterSelect"
+                     (checkboxChange)="this.isMasterSelect =  $event;checkUncheckAll()">
+        </at-checkbox>
+        <at-checkbox *ngFor="let item of checkboxItems"
+                     [label]="item.label"
+                     [checked]="item.isChecked"
+                     (checkboxChange)="item.isChecked = $event;isAllSelected();">
+        </at-checkbox>
+      </div>
+
+      <div class="section-footer">
+        <at-button id="autoconfig-small-button" type="primary" size="small" (handleClick)="ExportData()">Export</at-button>
+      </div>
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="section-card">
+      <div class="section-header" *ngIf="!showcompslip else elseblock">Import Files</div>
+      <ng-template #elseblock><div class="section-header">Comp Slip Preview</div></ng-template>
+      <div class="section-content">
+        <app-excel-uploader [isMobileView]="false" (uploadedFile)="getUploadedFile($event)" *ngIf="!showcompslip"></app-excel-uploader>
+        <app-compslip *ngIf="showcompslip" [compSlipTemplate]="printTemplate" (compslipremoved)="isCompslipPreviewRemoved($event)"></app-compslip>
+      </div>
+
+      <div class="section-footer" style="gap:10px" *ngIf="!showcompslip">
+        <a style="cursor:pointer" id="btnDownloadError" class="downloaderrorlink" *ngIf="excelService.IsErrorExist" (click)="DownloadError()">Download error</a>
+        <at-button id="autoconfig-small-button" type="primary" size="small" (handleClick)="ImportData()">Import</at-button>
+      </div>
+
+      <div class="section-footer" style="gap:10px" *ngIf="showcompslip">
+        <at-button id="autoconfig-small-button" type="primary" size="small" (handleClick)="previewcompslip()">Preview</at-button>
+        <at-button id="autoconfig-small-button" type="primary" size="small" (handleClick)="closecompslippreview()">Close</at-button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+<div class="fullscreen-spinner" *ngIf="isExportDone">
+  <mat-spinner diameter="60"></mat-spinner>
+</div>
+
+<div class="fullscreen-spinner" *ngIf="excelService.showloader">
+  <mat-spinner diameter="60"></mat-spinner>
+</div>
+<!--<at-footer id="custom-footer" [footerConfig]="footerConfig"
+           (handleFooterEvent)="handleEligibilityFooterClick($event)"></at-footer>
+<div id="eligibility-cancel-button-modal">
+  <at-modal-dialog [popUpConfig]="eligibilityCancelPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="cancelEligibilityConfirmation($event)"></at-modal-dialog>
+</div>
+<div id="eligibility-back-button-modal">
+  <at-modal-dialog [popUpConfig]="eligibilityBackPopupModelConfig" style="visibility: hidden;" (handlePopUpEvent)="backEligibilityConfirmation($event)"></at-modal-dialog>
+</div>
+<div id="error-eligibility-snackbar-wrapper">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
+</div>-->
+<!--<div class="main-container">
   <header class="header">
     <h1>Auto Configuration</h1>
     <span class="example-spacer"></span>
@@ -13,9 +85,15 @@
     <section class="section">
       <h2>Export Files</h2>
 
-      <div class="scroll-box">
-        <app-checkbox-list [items]="checkboxItems" [isMobileView]="false" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>
-      </div>
+      <div class="scroll-box" *ngFor="let item of checkboxItems">-->
+<!--{{checkboxItems | json}}-->
+<!--<at-checkbox style="margin-top:3px;"
+             [checked]="item.isChecked"
+             [label]="item.label"
+             [indeterminate]="false">
+</at-checkbox>-->
+<!--   <app-checkbox-list [items]="checkboxItems" [isMobileView]="false" (selectedItems)="getSelectedItems($event)"></app-checkbox-list>-->
+<!--</div>
 
       <div class="btn-container">
         <at-button id="autoconfig-btn" type="raised" color="primary" class="button-right" size="small" (handleClick)="ExportData()">Export</at-button>
@@ -120,4 +198,4 @@
 
 <div class="fullscreen-spinner" *ngIf="excelService.showloader">
   <mat-spinner diameter="60"></mat-spinner>
-</div>
+</div>-->

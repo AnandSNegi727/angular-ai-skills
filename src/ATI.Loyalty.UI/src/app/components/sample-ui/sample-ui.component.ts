@@ -57,6 +57,8 @@ previewcompslip() {
   loggedinusername:string|undefined;
   isExportDone: boolean = false;
   activeTab: 'Export' | 'Import' = 'Export';
+  isMasterSelect: boolean = false;
+  checkedItems: { label: string, isChecked: boolean }[] = [];
   constructor(public excelService: ExcelService,
     private externalService: ExternalService,
     private snackbar: MatSnackBar, private httpClient: HttpClient,
@@ -87,6 +89,29 @@ previewcompslip() {
     }
   }
 
+  checkUncheckAll() {
+    for (var i = 0; i < this.checkboxItems.length; i++) {
+      this.checkboxItems[i].isChecked = this.isMasterSelect;
+    }
+    this.getCheckedItemList();
+  }
+
+
+  isAllSelected() {
+    this.isMasterSelect = this.checkboxItems.every(function (item: any) {
+      return item.isChecked == true;
+    })
+    this.getCheckedItemList();
+  }
+
+  getCheckedItemList() {
+    this.configureselection = [];
+    for (var i = 0; i < this.checkboxItems.length; i++) {
+      if (this.checkboxItems[i].isChecked)
+        this.configureselection.push(this.checkboxItems[i]);
+    }
+   /* this.checkboxItems.emit(this.checkedItems);*/
+  }
 
   getSelectedItems(value: any) {
     this.configureselection = [];
@@ -123,10 +148,11 @@ previewcompslip() {
   async ExportData() {
     this.snackbar.dismiss();
     this.isExportDone = true;
-    this.ExportedData = [];    
-    if (this.configureselection[0] != undefined && this.configureselection[0] != null && this.configureselection[0].length > 0) {
-      for (let index = 0; index < this.configureselection[0].length; index++) {
-        let element = this.configureselection[0][index].label;
+    this.ExportedData = [];
+    console.log("this.configureselection:", this.configureselection);
+    if (this.configureselection != undefined && this.configureselection != null && this.configureselection.length > 0) {
+      for (let index = 0; index < this.configureselection.length; index++) {
+        let element = this.configureselection[index].label;
         const resultData = this.confgiList.configurations.find((x: any) => x.name === element);
         if (resultData.list != undefined) {
           for (let index1 = 0; index1 < resultData.list.length; index1++) {
@@ -147,7 +173,7 @@ previewcompslip() {
         this.excelService.ExportExcelUsingLib(this.ExportedData, false);       
 
         //Comp slip display
-        this.showcompslip = this.configureselection[0].some((e: any) => e.label === Configuiconstant.COMPSLIP && e.isChecked === true);
+        this.showcompslip = this.configureselection.some((e: any) => e.label === Configuiconstant.COMPSLIP && e.isChecked === true);
         if (this.showcompslip === true) {
           let d1 = this.ExportedData.find(e => e.SheetName === Configuiconstant.COMPSLIP);          
           this.printTemplate = d1.Data[0].FormXML;          

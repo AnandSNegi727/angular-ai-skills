@@ -502,3 +502,16 @@ app-bucketearning .columncustomformula {
 #custom-date-time-field .period-option span {
   justify-content: flex-start !important;
 }
+#auto-config-checkbox .at-checkbox {
+  padding: 7px !important;
+  border: 1px solid rgba(0, 0, 0, .125) !important;
+}
+#autoconfig-small-button .at-button .mat-primary:not(.btn-primary-danger):focus {
+  background-color: #17a2b8 !important;
+}
+#autoconfig-small-button .at-button .mat-primary:not(.btn-primary-danger) {
+  background-color: #17a2b8 !important;
+}
+#autoconfig-small-button .at-button .at-f-button.btn-small {
+  padding: var(--sizing-200, .75rem) var(--sizing-400, 1rem) !important;
+}
