@@ -1012,7 +1012,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case AppConstants.LTD:
                 case AppConstants.CURRENT_TRIP:
                 case AppConstants.LastTripPeriodAttribute:
-                    startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowedOnSummary);
+                    startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
                     startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue));
@@ -1787,6 +1787,26 @@ namespace ATI.Loyalty.WebApp.UserControls
         }
 
         #endregion
+
+        public void RefreshTripSummary()
+        {
+            try
+            {
+                BindRatingTypes();
+                BindPropertyGroup();
+                SetSelectedPropertyAndRatingType();
+
+                // Force a full rebind so RowDataBound runs and chevrons/child rows are rebuilt.
+                PlayerTripSummaryViewGrid(isCustomSearch: false);
+
+                updPlayerTripSummary.UpdateMode = UpdatePanelUpdateMode.Conditional;
+                updPlayerTripSummary.Update();
+            }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
 
     }
 }

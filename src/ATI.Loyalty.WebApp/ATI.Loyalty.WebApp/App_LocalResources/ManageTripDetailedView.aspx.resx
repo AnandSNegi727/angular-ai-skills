@@ -204,6 +204,9 @@
   <data name="TripData" xml:space="preserve">
     <value>Trip Data</value>
   </data>
+  <data name="TripDetailView_MaxCountAllowed" xml:space="preserve">
+    <value>Max trips allowed : 1- {0}.</value>
+  </data>
   <data name="TripSaved" xml:space="preserve">
     <value>Trip Detailed View saved successfully.</value>
   </data>

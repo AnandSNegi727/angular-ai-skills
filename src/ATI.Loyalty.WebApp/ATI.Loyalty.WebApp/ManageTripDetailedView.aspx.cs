@@ -835,6 +835,13 @@ namespace ATI.Loyalty.WebApp
             {
                 int dateRangeVal = Convert.ToInt16(dateRangeVlue);
                 //Last trips(Range 1 - 999), Last days(Range 1 - 2600), Last months(Range 1 - 84)
+                if (ddlDateRange.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute)
+                    && dateRangeVal > AppConstants.DetailViewMaxLastTripAllowed)
+                {
+                    isValidated = false;
+                    errorMsg = string.Format(Localize("TripDetailView_MaxCountAllowed"), AppConstants.DetailViewMaxLastTripAllowed);
+                    return isValidated;
+                }
                 if (ddlDateRange.SelectedItem.Text.Equals(AppConstants.LastDaysPeriodAttribute)
                     && dateRangeVal > AppConstants.DetailViewMaxLastDaysAllowed)
                 {
