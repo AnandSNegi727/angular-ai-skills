@@ -392,14 +392,14 @@ namespace ATI.Loyalty.WebApp
                     lblMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
-            }
+            } 
             long.TryParse(hidID.Value, out long outletId);
             if (AllOutlets.Exists(x => string.Equals(x.POSID, txtPOSID.Text.Trim(), StringComparison.InvariantCultureIgnoreCase)
-                                  && x.PropertyID == Convert.ToInt64(ddlProperty.SelectedValue) && x.ID != outletId) &&
-                                       !string.IsNullOrEmpty(txtPOSID.Text.Trim()))
+                                  && x.PropertyID == Convert.ToInt64(ddlProperty.SelectedValue) && x.ID != outletId && x.Active) && 
+                                       !string.IsNullOrEmpty(txtPOSID.Text.Trim()) )
             {
                 var duplicatePosOutlet = AllOutlets.FirstOrDefault(x => string.Equals(x.POSID, txtPOSID.Text.Trim(), StringComparison.InvariantCultureIgnoreCase) && x.ID != outletId);
-                lblMessage.Text = string.Format(Localize(INVALID_POS_ID_KEY), duplicatePosOutlet.Name);
+                lblMessage.Text = string.Format(Localize(INVALID_POS_ID_KEY), duplicatePosOutlet.Name , ddlProperty.SelectedItem.Text);
                 lblMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
