@@ -73,7 +73,6 @@ previewcompslip() {
     });
 
 
-    //if permision then ok else pop up will appear
     if(!environment.isAutoConfigAllowed || !this.authService.isAuthenticated())
     { 
       this.loggedinusername=this.authService.user?.profile.name     
@@ -109,7 +108,6 @@ previewcompslip() {
       if (this.checkboxItems[i].isChecked)
         this.configureselection.push(this.checkboxItems[i]);
     }
-   /* this.checkboxItems.emit(this.checkedItems);*/
   }
 
   getSelectedItems(value: any) {

@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { IFileUploadConfig } from '@aristocrat/components/molecules/file-uploader';
 import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ExcelService } from '../services/excel.service';
 import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper';
 
