@@ -26,7 +26,7 @@ import { CompslipComponent } from '../compslip/compslip.component';
   styleUrls: ['./auto-configuration.component.css'],
   encapsulation: ViewEncapsulation.None
 })
-export class SampleUiComponent {
+export class AutoConfigurationComponent {
 closecompslippreview() {
   this.child.closecompslippreview()
 }
