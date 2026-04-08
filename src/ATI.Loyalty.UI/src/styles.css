@@ -484,3 +484,6 @@ app-bucketearning .columncustomformula {
 #autoconfig-small-button .at-button .at-f-button.btn-small {
   padding: var(--sizing-200, .75rem) var(--sizing-400, 1rem) !important;
 }
+#comp-slip .mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
+  transform: none !important;
+}

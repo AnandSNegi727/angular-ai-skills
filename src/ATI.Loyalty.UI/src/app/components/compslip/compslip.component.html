@@ -1,11 +1,11 @@
-<div class="inner-wrapper">
+<div class="inner-wrapper" id="comp-slip">
   <div class="section_temp" style="border: 1px solid #d3d3d3;">
     <div>
       <mat-form-field appearance="fill" class="example-full-width">
         <mat-label>Paper size</mat-label>
         <mat-select disableOptionCentering panelClass="myPanelClass" [(ngModel)]="selectedValue" (selectionChange)="paperselectchange() ">
-          <mat-option value="500x400">500x400</mat-option>
-          <mat-option value="2550x3300">2550x3300</mat-option>
+          <mat-option style="min-height: 38px;" value="500x400">500x400</mat-option>
+          <mat-option style="min-height: 38px;" value="2550x3300">2550x3300</mat-option>
         </mat-select>
       </mat-form-field>
       &nbsp;
