@@ -9,12 +9,16 @@ import { environment } from '../../environments/environment';
 import { lastValueFrom } from 'rxjs';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { ExternalService } from './external.service';
+import { Router } from '@angular/router';
+import { CommonTranslateService } from '../../common/services/common-translate.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class InitializerService {
   constructor(
+    private router: Router,
+    private common: CommonTranslateService,
     private appInitializer: AppInitializerService,
     private storage: ATStorageService,
     private authService: AuthService,
@@ -48,9 +52,38 @@ export class InitializerService {
       //Updating IDS url which will come from Pipeline
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS)
 
+      // 🔥 STEP 1: Capture initial URL BEFORE login redirect
+      const hashPath = window.location.hash;   // 🔥 MAIN FIX
+      const currentPath = hashPath ? hashPath.replace('#', '') : window.location.pathname;
+
+      if (!this.authService.isAuthenticated()) {
+        if (!sessionStorage.getItem('returnUrl')) {
+          if (currentPath && currentPath !== '/ati.loyaltyui') {
+            sessionStorage.setItem('returnUrl', currentPath);
+          }
+        }
+      }
       await this.appInitializer.verifyAuthentication();   
 
-      await this.initialWork();      
+      await this.initialWork();
+
+      if (this.authService.isAuthenticated()) {
+        let returnUrl = sessionStorage.getItem('returnUrl');
+        if (returnUrl) {
+          sessionStorage.removeItem('returnUrl');
+          // 🔥 REMOVE BASE PATH
+          if (returnUrl.startsWith('/ati.loyaltyui')) {
+            returnUrl = returnUrl.replace('/ati.loyaltyui', '');
+          }
+          // fallback
+          if (!returnUrl || returnUrl === '/') {
+            returnUrl = '/rewardrulelist';
+          }
+          this.router.navigateByUrl(returnUrl).then(() => {
+            this.common.postLoginNavigation$.next(returnUrl ?? ""); // notify component
+          });
+        }
+      }
 
       if (!this.storage.ls.getItem('isLoggedIn', true)) {
         try {
