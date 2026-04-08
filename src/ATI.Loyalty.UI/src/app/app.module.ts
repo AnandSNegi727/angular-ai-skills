@@ -40,7 +40,7 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { ExcelUploaderComponent } from './excel-uploader/excel-uploader.component';
 import { FormsModule } from '@angular/forms';
-import { SampleUiComponent } from './components/sample-ui/sample-ui.component';
+import { SampleUiComponent } from './components/auto-configuration/auto-configuration.component';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { CheckboxListComponent } from './checkbox-list/checkbox-list.component';
 import { CommonModule } from '@angular/common';

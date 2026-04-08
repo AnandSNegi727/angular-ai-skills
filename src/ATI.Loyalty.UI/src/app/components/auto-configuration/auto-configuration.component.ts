@@ -21,9 +21,9 @@ import { PermissionDialogComponent } from 'src/app/shared-components/permission-
 import { CompslipComponent } from '../compslip/compslip.component';
 
 @Component({
-  selector: 'app-sample-ui',
-  templateUrl: './sample-ui.component.html',
-  styleUrls: ['./sample-ui.component.css'],
+  selector: 'app-auto-configuration',
+  templateUrl: './auto-configuration.component.html',
+  styleUrls: ['./auto-configuration.component.css'],
   encapsulation: ViewEncapsulation.None
 })
 export class SampleUiComponent {

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { SampleUiComponent } from './components/sample-ui/sample-ui.component';
+import { SampleUiComponent } from './components/auto-configuration/auto-configuration.component';
 import { RewardRuleListComponent } from './components/rewardRuleList/rewardRuleList.component';
 import { RewardruleComponent } from './components/rewardrule/rewardrule.component';
 
