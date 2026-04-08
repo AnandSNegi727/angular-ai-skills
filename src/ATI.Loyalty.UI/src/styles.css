@@ -487,6 +487,9 @@ app-bucketearning .columncustomformula {
 #comp-slip .mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
   transform: none !important;
 }
+#comp-slip .mat-mdc-form-field-input-control.mat-mdc-form-field-input-control {
+  font-size: var(--body-b3-body-font-size, 0.8125rem) !important
+}
 .mat-mdc-snack-bar-container {
   margin-right: 18px !important;
   margin-top: 76px !important;
