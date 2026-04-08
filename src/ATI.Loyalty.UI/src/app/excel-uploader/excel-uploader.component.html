@@ -1,7 +1,7 @@
 <div id="excel-upload-area" class="drop-area center" (dragover)="onDragOver($event)"
      (drop)="onDropFile($event)" [ngStyle]="{'height': (isMobileView==true) ? '' : '99%'}">
   <div class="drop-area-padding">
-    <img src="assets/uploadicon.svg" alt="Upload icon" ><br />
+    <img src="assets/uploadicon.svg" alt="Upload icon"><br />
     <div class="container">
       <span class="text">{{selectedFileName}}</span>
       <i class="material-icons delete-icon" (click)="onDeleteFile()" *ngIf="selectedFileName != ''">delete</i>
@@ -14,3 +14,10 @@
     <mat-spinner class="loading-indicator" id="spinnerupload" *ngIf="isFileUploading"></mat-spinner>
   </div>
 </div>
+<!--
+<div id="excel-error-snackbar">
+  <at-snackbar [config]="autoConfigExcelErrorSnackbarConfig"
+               [showOpenSnackbarButton]="true"
+               style="visibility: hidden;">
+  </at-snackbar>
+</div>-->

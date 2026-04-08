@@ -2,9 +2,15 @@
 
   <!-- HEADER -->
   <div class="page-header">
-    Auto Configuration
-  </div>
+    <div>Auto Configuration</div>
 
+    <div class="header-right">
+      <mat-icon>person</mat-icon>
+      <mat-label class="username">
+        {{loggedinusername}}
+      </mat-label>
+    </div>
+  </div>
   <!-- CONTENT -->
   <div class="page-body">
 
@@ -43,7 +49,7 @@
         <at-button id="autoconfig-small-button" type="primary" size="small" (handleClick)="ImportData()">Import</at-button>
       </div>
 
-      <div class="section-footer" style="gap:10px" *ngIf="showcompslip">
+      <div class="center-footer" style="gap:10px" *ngIf="showcompslip">
         <at-button id="autoconfig-small-button" type="primary" size="small" (handleClick)="previewcompslip()">Preview</at-button>
         <at-button id="autoconfig-small-button" type="primary" size="small" (handleClick)="closecompslippreview()">Close</at-button>
       </div>
@@ -59,6 +65,24 @@
 <div class="fullscreen-spinner" *ngIf="excelService.showloader">
   <mat-spinner diameter="60"></mat-spinner>
 </div>
+<!--<div id="error-snackbar">
+  <at-snackbar [config]="autoConfigErrorSnackbarConfig"
+               [showOpenSnackbarButton]="true"
+               style="visibility: hidden;">
+  </at-snackbar>
+</div>
+<div id="success-snackbar">
+  <at-snackbar [config]="autoConfigSuccessSnackbarConfig"
+               [showOpenSnackbarButton]="true"
+               style="visibility: hidden;">
+  </at-snackbar>
+</div>
+<div id="warning-snackbar">
+  <at-snackbar [config]="autoConfigWarningSnackbarConfig"
+               [showOpenSnackbarButton]="true"
+               style="visibility: hidden;">
+  </at-snackbar>
+</div>-->
 <!--<at-footer id="custom-footer" [footerConfig]="footerConfig"
            (handleFooterEvent)="handleEligibilityFooterClick($event)"></at-footer>
 <div id="eligibility-cancel-button-modal">

@@ -21,8 +21,21 @@ html, body {
   font-size: 18px;
   font-weight: 600;
   padding: 20px 20px;
+  display: flex; /* ✅ ADD */
+  justify-content: space-between; /* ✅ LEFT + RIGHT */
+  align-items: center; /* ✅ vertical center */
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* icon & text spacing */
 }
 
+.username {
+  font-size: medium;
+  font-weight: lighter;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 /* BODY */
 .page-body {
   flex: 1;
@@ -117,6 +130,13 @@ html, body {
   justify-content: flex-end;
  /* border-top: 1px solid #eee;*/
 }
+/* FOOTER BUTTON */
+.center-footer {
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  /* border-top: 1px solid #eee;*/
+}
 
 /* BUTTON */
 .btn {
@@ -132,6 +152,7 @@ html, body {
   }
 
 .downloaderrorlink {
+    text-decoration:underline;
   color: red;
   margin-right: 10px;
   margin-top: 10px;

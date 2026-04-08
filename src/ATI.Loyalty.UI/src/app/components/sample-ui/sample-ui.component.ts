@@ -4,7 +4,6 @@ import { ExcelService } from 'src/app/services/excel.service';
 import { lastValueFrom } from 'rxjs';
 import { ExternalService } from 'src/app/services/external.service';
 import * as Excel from 'exceljs';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import * as jsonConfigListData from 'src/assets/configurationlist.json'
 import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
@@ -61,7 +60,7 @@ previewcompslip() {
   checkedItems: { label: string, isChecked: boolean }[] = [];
   constructor(public excelService: ExcelService,
     private externalService: ExternalService,
-    private snackbar: MatSnackBar, private httpClient: HttpClient,
+    private httpClient: HttpClient,
     private locationStrategy: LocationStrategy, changeDetectorRef: ChangeDetectorRef, media: MediaMatcher,
     private breakpointObserver: BreakpointObserver,private authService:AuthService,
     private dialog: MatDialog
@@ -141,15 +140,13 @@ previewcompslip() {
     }
     this.locationDropdownConfig?.list?.forEach(x => {
       this.checkboxItems.push({ label: x.name, isChecked: x.isSelected });
-    })
+    })   
     this.SetEnvToken();    
   }
 
   async ExportData() {
-    this.snackbar.dismiss();
     this.isExportDone = true;
     this.ExportedData = [];
-    console.log("this.configureselection:", this.configureselection);
     if (this.configureselection != undefined && this.configureselection != null && this.configureselection.length > 0) {
       for (let index = 0; index < this.configureselection.length; index++) {
         let element = this.configureselection[index].label;
@@ -181,18 +178,18 @@ previewcompslip() {
       }
       else {
         this.isExportDone = false;
-        this.SnackbarOpen(this.snackbar, 'Error occured!','error-snackbar');
+        this.excelService.openErrorSnackbar();
       }
     }
     else {
       this.isExportDone = false;
-      this.SnackbarOpen(this.snackbar, 'Please select Configuration', 'error-snackbar');
+      this.excelService.openErrorSnackbar("Please select Configuration");
     }
   }
 
   ImportData(): void {
     if (this.UploadedFileData.length == 0) {
-      this.SnackbarOpen(this.snackbar, 'Please choose file to import', 'error-snackbar');
+      this.excelService.openErrorSnackbar("Please choose file to import");
     }
     else {
       this.excelService.showloader = true;
@@ -262,7 +259,7 @@ previewcompslip() {
           this.UploadedFileData.push({ 'Data': jsonData, 'Order': this.GetOrderFromData(sname), 'SheetName': sname });
         }
         catch (error: any) {
-          this.SnackbarOpen(this.snackbar, error, 'error-snackbar');
+          this.excelService.openErrorSnackbar(error);
           this.excelService.isFileUploading.next(false);
         }
       });
@@ -320,10 +317,6 @@ previewcompslip() {
       const propertyResult: any = sheetinstance.MapAPIResponse(param);
       this.ExportedData.push({ Data: propertyResult, SheetName: element.sheetname });
     }
-  }
-
-  private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string, cssclassname: string = 'custom-snackbar') {
-    this.exhelper.SnackbarOpen(snbar, snbarMessage, cssclassname);
   }
 
   getUploadedFile(value: any) {
