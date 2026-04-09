@@ -3,7 +3,7 @@
     {
       "name": "Outlet",
       "value": "Outlet",
-      "sheetname": "Outlet",     
+      "sheetname": "Outlet",
       "isSelected": false,
       "list": [
         {
@@ -259,9 +259,9 @@
     {
       "name": "Comp Item",
       "value": "Comp Item",
-      "sheetname": "Comp Item",      
+      "sheetname": "Comp Item",
       "isSelected": false,
-      "list":[
+      "list": [
         {
           "sheetname": "Property",
           "order": 1,
@@ -510,7 +510,7 @@
             }
           ]
         },
-        {        
+        {
           "sheetname": "Comp Item",
           "order": 4,
           "apiurl": "/loyalty.backendapi/api/v1/Comp",
@@ -564,8 +564,9 @@
               "key": "Error"
             }
           ]
-      }]
-     
+        }
+      ]
+
     },
     {
       "name": "Comp Slip",
@@ -1870,7 +1871,7 @@
               "key": "Error"
             }
           ]
-        },       
+        },
         {
           "sheetname": "Printer",
           "order": 2,
@@ -2927,7 +2928,7 @@
               "key": "Error"
             }
           ]
-        },      
+        },
         {
           "sheetname": "Printer",
           "order": 2,
@@ -3049,7 +3050,7 @@
             }
           ]
         },
-        {        
+        {
           "sheetname": "Comp Item",
           "order": 4,
           "apiurl": "/loyalty.backendapi/api/v1/Comp",
@@ -4073,9 +4074,9 @@
     {
       "name": "Configure Enrollment Other",
       "value": "Configure Enrollment Other",
-      "sheetname": "Configure Enrollment Other",      
+      "sheetname": "Configure Enrollment Other",
       "isSelected": false,
-      "list":[
+      "list": [
         {
           "sheetname": "Property",
           "order": 1,
@@ -4239,7 +4240,7 @@
           ]
         }
       ]
-     
+
     },
     {
       "name": "Game Type",
@@ -4435,7 +4436,7 @@
         },
         {
           "sheetname": "Trip Criteria",
-          "order": 4, 
+          "order": 4,
           "apiurl": "/loyalty.backendapi/api/v1/TripCriteria/GetAllTripCriteriaForAutoConfig",
           "excelheader": [
             {
@@ -4606,72 +4607,6 @@
       ]
     },
     {
-      "name": "Reward Rule",
-      "value": "Reward Rule",
-      "sheetname": "Reward Rule",
-      "order": 1,
-      "apiurl": "/loyalty.backendapi/api/v1/RewardRule",
-      "isSelected": false,
-      "excelheader": [
-        {
-          "header": "Id",
-          "key": "Id"
-        },
-        {
-          "header": "Add/Update",
-          "key": "Add/Update"
-        },
-        {
-          "header": "Rule Name",
-          "key": "Rule Name"
-        },
-        {
-          "header": "Rule Description",
-          "key": "Rule Description"
-        },
-        {
-          "header": "Status",
-          "key": "Status"
-        },
-        {
-          "header": "FromDate",
-          "key": "FromDate"
-        },
-        {
-          "header": "ToDate",
-          "key": "ToDate"
-        },
-        {
-          "header": "Pre Action",
-          "key": "Pre Action"
-        },
-        {
-          "header": "Rule",
-          "key": "Rule"
-        },
-        {
-          "header": "Post Action",
-          "key": "Post Action"
-        },
-        {
-          "header": "CombinableFlag",
-          "key": "CombinableFlag"
-        },
-        {
-          "header": "BaseRule",
-          "key": "BaseRule"
-        },
-        {
-          "header": "SortOrder",
-          "key": "SortOrder"
-        },
-        {
-          "header": "Error",
-          "key": "Error"
-        }
-      ]
-    },
-    {
       "name": "Bucket Expiration Rule",
       "value": "Bucket Expiration Rule",
       "sheetname": "Bucket Expiration Rule",
@@ -4780,36 +4715,6 @@
         {
           "header": "Error",
           "key": "Error"
-        }
-      ]
-    },
-    {
-      "name": "Reward Rule Collection",
-      "value": "Reward Rule Collection",
-      "sheetname": "Reward Rule Collection",
-      "order": 1,
-      "apiurl": "",
-      "isSelected": false,
-      "excelheader": [       
-        {
-          "header": "Name",
-          "key": "Name"
-        },
-        {
-          "header": "Status",
-          "key": "Status"
-        },
-        {
-          "header": "Start Date/Time",
-          "key": "Start Date/Time"
-        },
-        {
-          "header": "End Date/Time",
-          "key": "End Date/Time"
-        },
-         {
-          "header": "Property",
-          "key": "Property"
         }
       ]
     }

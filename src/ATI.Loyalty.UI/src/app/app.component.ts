@@ -31,18 +31,20 @@ export class AppComponent { headerConfig!: IHeaderConfig;
        private authService: AuthService
      ) {
        this.router.events
-         .pipe(
-           filter((event): event is NavigationEnd => event instanceof NavigationEnd)
-         )
+         .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
          .subscribe((event) => {
-           const hiddenRoutes = ['/updateconfiguration'];
-           if (hiddenRoutes.includes(event.urlAfterRedirects))
-             this.showSideNav = false;
-           else
-             this.showSideNav = true;
+           this.updateSideNavVisibility(event.urlAfterRedirects);
          });
-}
 
+       this.common.postLoginNavigation$.subscribe((url) => {
+         this.updateSideNavVisibility(url);
+       });
+  }
+
+  updateSideNavVisibility(url: string) {
+    const hiddenRoutes = ['/updateconfiguration'];
+    this.showSideNav = !hiddenRoutes.includes(url);
+  }
      ngOnInit(): void {
        this.translate.get('global').subscribe((res: any) => {
          this.headerConfig = res['headerConfig'];

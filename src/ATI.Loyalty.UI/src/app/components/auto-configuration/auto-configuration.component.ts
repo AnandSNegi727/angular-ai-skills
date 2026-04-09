@@ -4,7 +4,6 @@ import { ExcelService } from 'src/app/services/excel.service';
 import { lastValueFrom } from 'rxjs';
 import { ExternalService } from 'src/app/services/external.service';
 import * as Excel from 'exceljs';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import * as jsonConfigListData from 'src/assets/configurationlist.json'
 import * as jsonfiluploadConfigData from 'src/assets/fileuploadconfig.json'
@@ -22,12 +21,12 @@ import { PermissionDialogComponent } from 'src/app/shared-components/permission-
 import { CompslipComponent } from '../compslip/compslip.component';
 
 @Component({
-  selector: 'app-sample-ui',
-  templateUrl: './sample-ui.component.html',
-  styleUrls: ['./sample-ui.component.css'],
+  selector: 'app-auto-configuration',
+  templateUrl: './auto-configuration.component.html',
+  styleUrls: ['./auto-configuration.component.css'],
   encapsulation: ViewEncapsulation.None
 })
-export class SampleUiComponent {
+export class AutoConfigurationComponent {
 closecompslippreview() {
   this.child.closecompslippreview()
 }
@@ -57,9 +56,11 @@ previewcompslip() {
   loggedinusername:string|undefined;
   isExportDone: boolean = false;
   activeTab: 'Export' | 'Import' = 'Export';
+  isMasterSelect: boolean = false;
+  checkedItems: { label: string, isChecked: boolean }[] = [];
   constructor(public excelService: ExcelService,
     private externalService: ExternalService,
-    private snackbar: MatSnackBar, private httpClient: HttpClient,
+    private httpClient: HttpClient,
     private locationStrategy: LocationStrategy, changeDetectorRef: ChangeDetectorRef, media: MediaMatcher,
     private breakpointObserver: BreakpointObserver,private authService:AuthService,
     private dialog: MatDialog
@@ -72,7 +73,6 @@ previewcompslip() {
     });
 
 
-    //if permision then ok else pop up will appear
     if(!environment.isAutoConfigAllowed || !this.authService.isAuthenticated())
     { 
       this.loggedinusername=this.authService.user?.profile.name     
@@ -87,6 +87,28 @@ previewcompslip() {
     }
   }
 
+  checkUncheckAll() {
+    for (var i = 0; i < this.checkboxItems.length; i++) {
+      this.checkboxItems[i].isChecked = this.isMasterSelect;
+    }
+    this.getCheckedItemList();
+  }
+
+
+  isAllSelected() {
+    this.isMasterSelect = this.checkboxItems.every(function (item: any) {
+      return item.isChecked == true;
+    })
+    this.getCheckedItemList();
+  }
+
+  getCheckedItemList() {
+    this.configureselection = [];
+    for (var i = 0; i < this.checkboxItems.length; i++) {
+      if (this.checkboxItems[i].isChecked)
+        this.configureselection.push(this.checkboxItems[i]);
+    }
+  }
 
   getSelectedItems(value: any) {
     this.configureselection = [];
@@ -116,17 +138,16 @@ previewcompslip() {
     }
     this.locationDropdownConfig?.list?.forEach(x => {
       this.checkboxItems.push({ label: x.name, isChecked: x.isSelected });
-    })
+    })   
     this.SetEnvToken();    
   }
 
   async ExportData() {
-    this.snackbar.dismiss();
     this.isExportDone = true;
-    this.ExportedData = [];    
-    if (this.configureselection[0] != undefined && this.configureselection[0] != null && this.configureselection[0].length > 0) {
-      for (let index = 0; index < this.configureselection[0].length; index++) {
-        let element = this.configureselection[0][index].label;
+    this.ExportedData = [];
+    if (this.configureselection != undefined && this.configureselection != null && this.configureselection.length > 0) {
+      for (let index = 0; index < this.configureselection.length; index++) {
+        let element = this.configureselection[index].label;
         const resultData = this.confgiList.configurations.find((x: any) => x.name === element);
         if (resultData.list != undefined) {
           for (let index1 = 0; index1 < resultData.list.length; index1++) {
@@ -147,7 +168,7 @@ previewcompslip() {
         this.excelService.ExportExcelUsingLib(this.ExportedData, false);       
 
         //Comp slip display
-        this.showcompslip = this.configureselection[0].some((e: any) => e.label === Configuiconstant.COMPSLIP && e.isChecked === true);
+        this.showcompslip = this.configureselection.some((e: any) => e.label === Configuiconstant.COMPSLIP && e.isChecked === true);
         if (this.showcompslip === true) {
           let d1 = this.ExportedData.find(e => e.SheetName === Configuiconstant.COMPSLIP);          
           this.printTemplate = d1.Data[0].FormXML;          
@@ -155,18 +176,18 @@ previewcompslip() {
       }
       else {
         this.isExportDone = false;
-        this.SnackbarOpen(this.snackbar, 'Error occured!','error-snackbar');
+        this.excelService.openErrorSnackbar();
       }
     }
     else {
       this.isExportDone = false;
-      this.SnackbarOpen(this.snackbar, 'Please select Configuration', 'error-snackbar');
+      this.excelService.openErrorSnackbar("Please select Configuration");
     }
   }
 
   ImportData(): void {
     if (this.UploadedFileData.length == 0) {
-      this.SnackbarOpen(this.snackbar, 'Please choose file to import', 'error-snackbar');
+      this.excelService.openErrorSnackbar("Please choose file to import");
     }
     else {
       this.excelService.showloader = true;
@@ -236,7 +257,7 @@ previewcompslip() {
           this.UploadedFileData.push({ 'Data': jsonData, 'Order': this.GetOrderFromData(sname), 'SheetName': sname });
         }
         catch (error: any) {
-          this.SnackbarOpen(this.snackbar, error, 'error-snackbar');
+          this.excelService.openErrorSnackbar(error);
           this.excelService.isFileUploading.next(false);
         }
       });
@@ -294,10 +315,6 @@ previewcompslip() {
       const propertyResult: any = sheetinstance.MapAPIResponse(param);
       this.ExportedData.push({ Data: propertyResult, SheetName: element.sheetname });
     }
-  }
-
-  private SnackbarOpen(snbar: MatSnackBar, snbarMessage: string, cssclassname: string = 'custom-snackbar') {
-    this.exhelper.SnackbarOpen(snbar, snbarMessage, cssclassname);
   }
 
   getUploadedFile(value: any) {
