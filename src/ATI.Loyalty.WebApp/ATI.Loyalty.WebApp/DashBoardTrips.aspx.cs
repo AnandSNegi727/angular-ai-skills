@@ -434,7 +434,7 @@ namespace ATI.Loyalty.WebApp
             }
             else if (dataPointName.Equals(CoinIn, StringComparison.InvariantCultureIgnoreCase))
             {
-                updatedName = $"{LabelNameCoinIn}";
+                updatedName = $"{TripDataPointsConstants.COIN_IN_DISPLAYNAME}";
                 dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
             }
             else if (dataPointName.Equals(TotalWager, StringComparison.InvariantCultureIgnoreCase))
