@@ -54,6 +54,7 @@ namespace ATI.Loyalty.WebApp
         private const string AvgDailyTheo = "AvgDailyTheo";
         private const string AvgDailyWin = "AvgDailyWin";
         private const string AvgDailySpend = "AvgDailySpend";
+        private const string CoinIn = "CoinIn";
         private const string TotalWager = "TotalWager";
         private const string AverageBet = "AverageBet";
         private const string Jackpots = "Jackpots";
@@ -64,6 +65,7 @@ namespace ATI.Loyalty.WebApp
         private const string LabelNameTimePlayed = "Time Played";
         private const string LabelNameAvgDailyTheo = "Avg Daily Theo";
         private const string LabelNameAvgDailyWin = "Avg Daily Win";
+        private const string LabelNameCoinIn = "Coin In";
         private const string LabelNameTotalWager = "Wager";
         private const string LabelNameAverageBet = "Average Bet";
         private const string LabelNameAvgDailySpend = "Avg Daily Spend";
@@ -428,6 +430,11 @@ namespace ATI.Loyalty.WebApp
             else if (dataPointName.Equals(AvgDailySpend, StringComparison.InvariantCultureIgnoreCase))
             {
                 updatedName = $"Total {LabelNameAvgDailySpend}";
+                dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
+            }
+            else if (dataPointName.Equals(CoinIn, StringComparison.InvariantCultureIgnoreCase))
+            {
+                updatedName = $"{LabelNameCoinIn}";
                 dataPointValue = GetFormatedString(Convert.ToDecimal(dataPointVal));
             }
             else if (dataPointName.Equals(TotalWager, StringComparison.InvariantCultureIgnoreCase))
