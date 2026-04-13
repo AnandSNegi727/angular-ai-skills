@@ -76,7 +76,7 @@ export class InitializerService {
             returnUrl = returnUrl.replace('/ati.loyaltyui', '');
           }
           // fallback
-          if (!returnUrl || returnUrl === '/') {
+          if (!returnUrl || returnUrl === '/' || currentPath.includes('rewardrulelist')) {
             returnUrl = '/rewardrulelist';
           }
           this.router.navigateByUrl(returnUrl).then(() => {
