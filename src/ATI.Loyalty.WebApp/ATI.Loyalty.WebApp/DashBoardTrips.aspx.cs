@@ -65,7 +65,6 @@ namespace ATI.Loyalty.WebApp
         private const string LabelNameTimePlayed = "Time Played";
         private const string LabelNameAvgDailyTheo = "Avg Daily Theo";
         private const string LabelNameAvgDailyWin = "Avg Daily Win";
-        private const string LabelNameCoinIn = "Coin In";
         private const string LabelNameTotalWager = "Wager";
         private const string LabelNameAverageBet = "Average Bet";
         private const string LabelNameAvgDailySpend = "Avg Daily Spend";
