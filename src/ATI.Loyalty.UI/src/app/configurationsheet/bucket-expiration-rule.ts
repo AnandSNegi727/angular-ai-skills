@@ -42,7 +42,7 @@ export class BucketExpirationRule extends Sheet {
 
     worksheet.getColumnKey('ExpirationScheduleId').hidden = true;
   }
-  override MapAPIResponse(datajson: any) {
+  override MapAPIResponse(datajson: any) {    
     const pipe = new DatePipe('en-US');
     let scheduleMonthList: Map<number, string> = new Map();
     scheduleMonthList.set(1, "January");
@@ -56,7 +56,7 @@ export class BucketExpirationRule extends Sheet {
     scheduleMonthList.set(9, "September");
     scheduleMonthList.set(10, "October");
     scheduleMonthList.set(11, "November");
-    scheduleMonthList.set(12, "December");
+    scheduleMonthList.set(12, "December");    
     return this.CustomMap(datajson, (r1: any) => ({
       'Id': r1.BalanceExpirationRuleId,
       'Expiration Rule Name': r1.BalanceExpirationRuleName,
@@ -64,17 +64,17 @@ export class BucketExpirationRule extends Sheet {
       'Rule Type': this.GetRuleTypeByName(r1.ExpirationRuleTypeName),
       'Value': r1.Value,
       'Time Period': this.GetTimePeriodById(r1.TimePeriodId),
-      'Schedule Type': this.GetScheduleTypeByName(r1.ExpirationSchedule.ScheduleTypeName),
-      'Expiration Date': pipe.transform(r1.ExpirationSchedule.ScheduleDate, 'MM/dd/yyyy'),
-      'Start/Expiration Time': r1.ExpirationSchedule.ScheduleTime.toString(),
-      'Month Day': r1.ExpirationSchedule.ScheduleTypeName != 'WeeklyFrequency' ? r1.ExpirationSchedule.Value : '',
-      'Month': scheduleMonthList.get(r1.ExpirationSchedule.ScheduleMonth),
-      'Frequency': this.IsEmptyData(r1.ExpirationSchedule.Frequency) ? '' : r1.ExpirationSchedule.Frequency,
-      'Week Day': r1.ExpirationSchedule.ScheduleTypeName == 'WeeklyFrequency' ? r1.ExpirationSchedule.Value : '',
+      'Schedule Type': this.GetScheduleTypeByName(r1.ExpirationSchedule?.ScheduleTypeName),
+      'Expiration Date': pipe.transform(r1.ExpirationSchedule?.ScheduleDate, 'MM/dd/yyyy'),
+      'Start/Expiration Time': r1.ExpirationSchedule?.ScheduleTime.toString(),
+      'Month Day': r1.ExpirationSchedule?.ScheduleTypeName != 'WeeklyFrequency' ? r1.ExpirationSchedule?.Value : '',
+      'Month': scheduleMonthList.get(r1.ExpirationSchedule?.ScheduleMonth),
+      'Frequency': this.IsEmptyData(r1.ExpirationSchedule?.Frequency) ? '' : r1.ExpirationSchedule?.Frequency,
+      'Week Day': r1.ExpirationSchedule?.ScheduleTypeName == 'WeeklyFrequency' ? r1.ExpirationSchedule?.Value : '',
       'Active': r1.IsActive,
-      'ExpirationScheduleId': r1.ExpirationSchedule.ExpirationScheduleId,
+      'ExpirationScheduleId': r1.ExpirationSchedule?.ExpirationScheduleId,
       'Add/Update': false
-    }))
+    }))   
   }
   GetTimePeriodById(TimePeriodId: any): string {
     let result: string = '';
