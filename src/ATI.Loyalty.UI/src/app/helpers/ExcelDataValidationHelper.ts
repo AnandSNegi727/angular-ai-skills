@@ -173,7 +173,7 @@ export class ExcelDataValidationHelper {
     if (iserror && element.find((x: any) => x.Error != undefined && x.Error != '')) {
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = false;
     }
-    else if (!worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN)==undefined){
+    else if (worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN)!==undefined){
       worksheet.getColumnKey(Configuiconstant.EXCELERRORCOLUMN).hidden = true;
     }
     if (worksheet.name != Configuiconstant.RewardRuleCollection) {
