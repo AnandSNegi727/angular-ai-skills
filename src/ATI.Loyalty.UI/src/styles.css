@@ -512,3 +512,6 @@ app-bucketearning .columncustomformula {
 .cdk-overlay-container .mat-mdc-snack-bar-container .mdc-snackbar__label {
   font-size: 15px !important;
 }
+.snackbar-message[_ngcontent-ng-c3524272133] {    
+    font-size: 13px !important;
+}

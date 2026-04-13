@@ -523,6 +523,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         case TripDataPointsConstants.THEO:
                         case TripDataPointsConstants.AVERAGE_DAILY_THEO:
                         case TripDataPointsConstants.AVERAGE_DAILY_WIN:
+                        case TripDataPointsConstants.COIN_IN:
                         case TripDataPointsConstants.WAGER:
                         case TripDataPointsConstants.AVERAGE_BET:
                         case TripDataPointsConstants.EARNED_TIER_POINTS:
@@ -1056,7 +1057,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                 DataRow row = playerTripDT.NewRow();
                 row[Localize("TRIP_DATA")] = seachExpression;
 
-                row[AppConstants.DataPointName] = dataPointName.IsIn(TripDataPointsConstants.COIN_IN, TripDataPointsConstants.BUY_IN)
+                row[AppConstants.DataPointName] = dataPointName.IsIn(TripDataPointsConstants.BUY_IN)
                 ? TripDataPointsConstants.WAGER : dataPointName;
 
                 playerTripDT.Rows.Add(row);
@@ -1289,18 +1290,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     break;
 
                 case TripDataPointsConstants.COIN_IN:
-                    if (foundRow[0].Field<string>(columnHeader) != null && Convert.ToDecimal(foundRow[0].Field<string>(columnHeader)) > 0)
-                    {
-                        break;
-                    }
-                    decimal? totalBuyIn = 0;
-                    if (tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.BUY_IN))
-                    {
-                        totalBuyIn = playerTripSummaryView.Sum(x => x.BuyIn);
-                        filteredRatingsToDisp.AddRange(GetRatingsToDisplay(TripDataPointsConstants.BUY_IN));
-                        filteredRatingsToDisp = filteredRatingsToDisp.OrderBy(x => x.RatingTypeName).ToList();
-                    }
-                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.CoinIn) + totalBuyIn;
+                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.CoinIn);
 
                     foreach (var item in filteredRatingsToDisp)
                     {
@@ -1311,18 +1301,15 @@ namespace ATI.Loyalty.WebApp.UserControls
                             {
                                 if (playerRatingData.Key.Equals(item.RatingTypeName, StringComparison.InvariantCultureIgnoreCase))
                                 {
-                                    foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{TripDataPointsConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
-                                    decimal? ratedBuyIn = tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.BUY_IN) ? playerRatingData.Select(x => x.BuyIn).Sum() : 0;
+                                    foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{TripDataPointsConstants.COIN_IN}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
                                     if (foundRow != null && foundRow.Length > 0)
                                     {
-                                        foundRow[0][columnHeader] = playerRatingData.Select(x => x.CoinIn).Sum()
-                                            + ratedBuyIn;
+                                        foundRow[0][columnHeader] = playerRatingData.Select(x => x.CoinIn).Sum();
                                     }
                                     else
                                     {
-                                        DataRow dataRow = RatingBasedCalculation(playerRatingData, playerTripDT, TripDataPointsConstants.WAGER);
-                                        dataRow[columnHeader] = playerRatingData.Select(x => x.CoinIn).Sum()
-                                            + ratedBuyIn;
+                                        DataRow dataRow = RatingBasedCalculation(playerRatingData, playerTripDT, TripDataPointsConstants.COIN_IN);
+                                        dataRow[columnHeader] = playerRatingData.Select(x => x.CoinIn).Sum();
                                         playerTripDT.Rows.Add(dataRow);
                                     }
                                     ratingFound = true;
@@ -1332,25 +1319,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                         }
                         if (!ratingFound)
                         {
-                            AddingNoDataRowWithZero(playerTripDT, TripDataPointsConstants.WAGER, columnHeader, item.RatingTypeName);
+                            AddingNoDataRowWithZero(playerTripDT, TripDataPointsConstants.COIN_IN, columnHeader, item.RatingTypeName);
                         }
                     }
                     break;
 
                 case TripDataPointsConstants.BUY_IN:
-                    if (foundRow[0].Field<string>(columnHeader) != null && Convert.ToDecimal(foundRow[0].Field<string>(columnHeader)) > 0)
-                    {
-                        break;
-                    }
-                    decimal? totalCoinIn = 0;
-
-                    if (tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.COIN_IN))
-                    {
-                        totalCoinIn = playerTripSummaryView.Sum(x => x.CoinIn);
-                        filteredRatingsToDisp.AddRange(GetRatingsToDisplay(TripDataPointsConstants.COIN_IN));
-                        filteredRatingsToDisp = filteredRatingsToDisp.OrderBy(x => x.RatingTypeName).ToList();
-                    }
-                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.BuyIn) + totalCoinIn;
+                    foundRow[0][columnHeader] = playerTripSummaryView.Sum(x => x.BuyIn);
 
                     foreach (var item in filteredRatingsToDisp)
                     {
@@ -1362,17 +1337,14 @@ namespace ATI.Loyalty.WebApp.UserControls
                                 if (playerRatingData.Key.Equals(item.RatingTypeName, StringComparison.InvariantCultureIgnoreCase))
                                 {
                                     foundRow = playerTripDT.Select($"[{AppConstants.TYPE}]='{TripDataPointsConstants.WAGER}' AND [{Localize("TRIP_DATA")}]='{item.RatingTypeName}'");
-                                    decimal? ratedCoinIn = tripSummaryViewConfiguration.DataPointAttributeValues.IsDataPointInExist(DataPoints, TripDataPointsConstants.COIN_IN) ? playerRatingData.Select(x => x.CoinIn).Sum() : 0;
                                     if (foundRow != null && foundRow.Length > 0)
                                     {
-                                        foundRow[0][columnHeader] = playerRatingData.Select(x => x.BuyIn).Sum()
-                                            + ratedCoinIn;
+                                        foundRow[0][columnHeader] = playerRatingData.Select(x => x.BuyIn).Sum();
                                     }
                                     else
                                     {
                                         DataRow dataRow = RatingBasedCalculation(playerRatingData, playerTripDT, TripDataPointsConstants.WAGER);
-                                        dataRow[columnHeader] = playerRatingData.Select(x => x.BuyIn).Sum()
-                                            + ratedCoinIn;
+                                        dataRow[columnHeader] = playerRatingData.Select(x => x.BuyIn).Sum();
                                         playerTripDT.Rows.Add(dataRow);
                                     }
                                     ratingFound = true;
@@ -1715,8 +1687,9 @@ namespace ATI.Loyalty.WebApp.UserControls
                 case TripDataPointsConstants.AVERAGE_BET:
                     datapointDisplayName = $"{AppConstants.TOTAL} {dataPointsDispName}";
                     break;
-
                 case TripDataPointsConstants.COIN_IN:
+                    datapointDisplayName = $"{TripDataPointsConstants.COIN_IN_DISPLAYNAME}";
+                    break;
                 case TripDataPointsConstants.BUY_IN:
                     datapointDisplayName = $"{AppConstants.TOTAL} {TripDataPointsConstants.WAGER}";
                     break;
