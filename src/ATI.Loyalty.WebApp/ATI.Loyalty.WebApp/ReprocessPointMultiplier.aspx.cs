@@ -67,16 +67,7 @@ namespace ATI.Loyalty.WebApp
         {
             Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
             CommonPopup.Visible = false;
-        }
-        /// <summary>
-        /// Handles the Click event of the btnPeriodicAward control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnPeriodicAward_Click(object sender, EventArgs e)
-        {
-            Response.Redirect("ManagePeriodicAwards.aspx");
-        }
+        }      
 
         /// <summary>
         /// Handles the Click event of the btnAssetGroup control.

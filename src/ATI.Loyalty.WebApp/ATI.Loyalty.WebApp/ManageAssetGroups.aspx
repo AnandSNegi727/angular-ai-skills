@@ -8,6 +8,8 @@
     Namespace="Infragistics.Web.UI.ListControls" TagPrefix="ig" %>
 <%@ Register Assembly="Infragistics35.Web.v11.2, Version=11.2.20112.2225, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
 
+<%@ Register Src="~/MessageControls/ucMessage.ascx" TagName="Message" TagPrefix="uc" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 
       <!-- Bootstrap 4 -->
@@ -89,7 +91,7 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Asset Group</h3>
+                    <h3 class="card-title">Manage Asset Group</h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -121,7 +123,7 @@
                                                     <asp:LinkButton ID="btnAssetGroup" runat="server" CssClass="nav-link active" Text="Manage Asset Groups" OnClick="btnAssetGroup_Click"/>
                                                 </li>
                                                 <li class="nav-item">
-                                                    <asp:LinkButton ID="btnReprocessMultiplier" runat="server" CssClass="nav-link" Text="Reprocess multiplier" OnClick="btnReprocessMultiplier_Click"/>
+                                                    <asp:LinkButton ID="btnReprocessMultiplier" runat="server" CssClass="nav-link" Text="Reprocess Multiplier" OnClick="btnReprocessMultiplier_Click"/>
                                                 </li>
                                             </ul>
                                             <div class="card-tools p-2">
@@ -218,6 +220,7 @@
                                         </div>
                                                 </div>
                                     </div>
+                                        <uc:Message ID="ucMessage" runat="server" OnProceed="ucMessage_Proceed" />
                                 </div>
                             </div>
 
@@ -315,5 +318,7 @@
             </div>
         </div>
     </div>
+
+    <uc:Message runat="server" ID="CommonPopup" OnCancel= "CommonPopup_Cancel" Visible="false" />
     
 </asp:Content>

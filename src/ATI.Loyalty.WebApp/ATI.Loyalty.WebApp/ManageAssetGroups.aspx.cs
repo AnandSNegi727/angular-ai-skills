@@ -1,4 +1,5 @@
 using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.Resources;
 using BUSINESS.Manager;
@@ -14,12 +15,16 @@ using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageAssetGroups : System.Web.UI.Page
+    public partial class ManageAssetGroups : BasePage
     {
         #region Private Variables
         private readonly AssetGroupManager _objAssetGroupManager = new AssetGroupManager();
         private SessionInfo _objSessionInfo;
         List<Property> properties;
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo _objGroupPermission;
         #endregion
 
         #region Enum
@@ -39,7 +44,14 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            properties = null;
+            ucMessage.Visible = false;
+
+            if (this.ValidatePageOnInitialization("REPROCESSPOINTMULTIPLIER", "REPROCESS POINT MULTIPLIER", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+            {
+
+            }
+
+                properties = null;
             if (Session["UserSessionData"] != null)
                 _objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
@@ -673,6 +685,11 @@ namespace ATI.Loyalty.WebApp
         protected void btnAssetGroup_Click(object sender, EventArgs e)
         {
             Response.Redirect("ManageAssetGroups.aspx");
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect("Home.aspx");
+            CommonPopup.Visible = false;
         }
     }
 }
