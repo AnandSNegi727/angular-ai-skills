@@ -166,7 +166,6 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         public string RenderChildMenu(MenuDetailsInfo menuDetails)
         {
-
             if (menuDetails.MenuName.ToUpper().Contains("VIEWDISASSOSCIATEDPERSONS_POPUP"))
             {
                 base.Session[DECEASED_FLAG_GROUP_MENU_ID] = menuDetails.ParentAccessMenuId;
@@ -854,7 +853,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
                     else if (menuDetails.MenuName.Equals("ManageRewardsRuleList", StringComparison.InvariantCultureIgnoreCase))
-                    {                 
+                    {
                         string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                         SystemSettingsDal systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
                         string manageRewardRuleUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
@@ -865,11 +864,16 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else if (menuDetails.MenuName.Equals("ManageAssetGroups", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        menuBuilder.Append($"<a href='{menuDetails.MenuName}.aspx?Child={menuDetails.AccessMenuId}' class='nav-link' title='{childMenuToolTip}'>");
+                        string menuName = menuDetails.MenuName;
+                        if (!_objGroupPermission.VIEWMANAGEASSETGROUP && _objGroupPermission.REPROCESSMULTIPLIER)
+                        {
+                            menuName = "ReprocessPointMultiplier";
+                        }
+                        menuBuilder.Append($"<a href='{menuName}.aspx?Child={menuDetails.AccessMenuId}' class='nav-link' title='{childMenuToolTip}'>");
                         childMenuName = (childMenuName.Length > 32)
                                             ? string.Format("{0}...", childMenuName.Substring(0, 32))
                                             : childMenuName;
-                        
+
                         menuBuilder.Append($"<p>{childMenuName}</p> </a>");
                     }
                     else
@@ -955,11 +959,21 @@ namespace ATI.Loyalty.WebApp.UserControls
             {
                 lstMenuDetailsInfo = (new MenuManager()).getAccessMenu(adGroupList, Convert.ToBoolean(Session[ATI.Loyalty.Common.Shared.GlobalConstants.IsRestrictedPermission]));
                 RemoveExtraMenuLink(lstMenuDetailsInfo, funcId);
+                if (!_objGroupPermission.VIEWMANAGEASSETGROUP && !_objGroupPermission.REPROCESSMULTIPLIER)
+                {
+                    lstMenuDetailsInfo = lstMenuDetailsInfo.Where(x => x.MenuName != "ManageAssetGroups").ToList();
+                }
                 Session[MENU_DETAILS] = lstMenuDetailsInfo;
             }
             else
             {
+                
                 lstMenuDetailsInfo = (List<MenuDetailsInfo>)Session[MENU_DETAILS];
+                if (!_objGroupPermission.VIEWMANAGEASSETGROUP && !_objGroupPermission.REPROCESSMULTIPLIER)
+                {
+                    lstMenuDetailsInfo = lstMenuDetailsInfo.Where(x => x.MenuName != "ManageAssetGroups").ToList();
+                    Session[MENU_DETAILS] = lstMenuDetailsInfo;
+                }
                 RemoveExtraMenuLink(lstMenuDetailsInfo, funcId);
             }
         }
@@ -968,7 +982,7 @@ namespace ATI.Loyalty.WebApp.UserControls
         /// Removes the extra menu link.
         /// </summary>
         /// <param name="lstMenuDetailsInfo">The LST menu details information.</param>
-        private void RemoveExtraMenuLink(List<MenuDetailsInfo> lstMenuDetailsInfo,int funcId=0)
+        private void RemoveExtraMenuLink(List<MenuDetailsInfo> lstMenuDetailsInfo, int funcId = 0)
         {
             var index = 1;
             var archivalMenulst = lstMenuDetailsInfo.Where(i => i.MenuName == "PlayerArchivalStatus_Popup" && i.HasAccess == "Y").ToList();
@@ -992,7 +1006,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                         lstMenuDetailsInfo.Remove(reward);
                     index = index + 1;
                 }
-            }           
+            }
         }
 
         private PlayerRestriction IsExcluded(Restrictions restriction, long propertyId, long playerId, bool overrideRestriction)

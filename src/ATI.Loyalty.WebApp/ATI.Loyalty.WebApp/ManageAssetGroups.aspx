@@ -91,7 +91,7 @@
         <div class="col-12 col-md-12 col-sm-12">
             <div class="card card-outline card-info">
                 <div class="card-header">
-                    <h3 class="card-title">Manage Asset Group</h3>
+                    <h3 class="card-title">Manage Asset Groups</h3>
                     <div class="card-tools">
                         <button type="button" class="btn btn-tool" data-card-widget="maximize">
                             <i class="fas fa-expand"></i>
@@ -220,7 +220,7 @@
                                         </div>
                                                 </div>
                                     </div>
-                                        <uc:Message ID="ucMessage" runat="server" OnProceed="ucMessage_Proceed" />
+                                        <uc:Message ID="ucMessage" runat="server" />
                                 </div>
                             </div>
 

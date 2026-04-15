@@ -1139,7 +1139,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWMANAGEASSETGROUP") { ObjGroupPermissionInfo.VIEWMANAGEASSETGROUP = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPOINTMULTIPLIER") { ObjGroupPermissionInfo.VIEWPOINTMULTIPLIER = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "REPROCESSMULTIPLIER") { ObjGroupPermissionInfo.REPROCESSPOINTMULTIPLIER = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "REPROCESSMULTIPLIER") { ObjGroupPermissionInfo.REPROCESSMULTIPLIER = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "POINTMULTIPLIERINDEVELOPMENT") { ObjGroupPermissionInfo.POINTMULTIPLIERINDEVELOPMENT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "POINTMULTIPLIERINAWAITINGAPPROVAL") { ObjGroupPermissionInfo.POINTMULTIPLIERINAWAITINGAPPROVAL = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "POINTMULTIPLIERACTIVE") { ObjGroupPermissionInfo.POINTMULTIPLIERACTIVE = true; }
@@ -1649,7 +1649,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.EDITPERIODICAWARD = false;
 
             objGroupPermissionInfo.VIEWPOINTMULTIPLIER = false;
-            objGroupPermissionInfo.REPROCESSPOINTMULTIPLIER = false;
+            objGroupPermissionInfo.REPROCESSMULTIPLIER = false;
             objGroupPermissionInfo.VIEWMANAGEASSETGROUP = false;
             objGroupPermissionInfo.POINTMULTIPLIERACTIVE = false;
             objGroupPermissionInfo.POINTMULTIPLIERINACTIVE = false;

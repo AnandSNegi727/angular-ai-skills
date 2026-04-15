@@ -44,7 +44,7 @@ namespace ATI.Loyalty.WebApp
         {
             #region Permissions
             ucMessage.Visible = false;
-            if (this.ValidatePageOnInitialization("REPROCESSPOINTMULTIPLIER", "REPROCESS POINT MULTIPLIER", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("REPROCESSMULTIPLIER", "REPROCESS MULTIPLIER", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
                 ucMessage.Visible = true;
                 #endregion
@@ -205,7 +205,7 @@ namespace ATI.Loyalty.WebApp
         private void DisplayTab()
         {
             //Hide the button If user do not have permission 
-            btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSPOINTMULTIPLIER;
+            btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSMULTIPLIER;
         }
 
 

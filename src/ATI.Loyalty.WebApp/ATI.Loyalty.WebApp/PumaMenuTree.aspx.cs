@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Web.UI;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
@@ -126,6 +127,11 @@ namespace ATI.Loyalty.WebApp
             List<MenuDetailsInfo> lstMenuDetailsInfo = new List<MenuDetailsInfo>();
             MenuManager ObjMenu = new MenuManager();
             lstMenuDetailsInfo = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
+
+            if (!objGroupPermission.VIEWMANAGEASSETGROUP && !objGroupPermission.REPROCESSMULTIPLIER)
+            {
+                lstMenuDetailsInfo = lstMenuDetailsInfo.Where(x => x.MenuName != "ManageAssetGroups").ToList();
+            }
             Session["MenuDetails"] = lstMenuDetailsInfo;
         }
 

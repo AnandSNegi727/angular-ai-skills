@@ -257,8 +257,7 @@ namespace ATI.Loyalty.WebApp
 
             //Hide the button If user do not have permission 
             btnMultiplier.Visible = _objGroupPermission.VIEWPOINTMULTIPLIER;
-            lnkManageAssets.Visible = _objGroupPermission.VIEWMANAGEASSETGROUP;
-            btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSPOINTMULTIPLIER;
+            lnkManageAssets.Visible = _objGroupPermission.VIEWMANAGEASSETGROUP;            
             btnPeriodicAward.Visible = _objGroupPermission.VIEWPERIODICAWARD;
         }
 

@@ -46,27 +46,26 @@ namespace ATI.Loyalty.WebApp
         {
             ucMessage.Visible = false;
 
-            if (this.ValidatePageOnInitialization("REPROCESSPOINTMULTIPLIER", "REPROCESS POINT MULTIPLIER", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("VIEWMANAGEASSETGROUP", "Manage Asset groups", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-
-            }
-
+                ucMessage.Visible = true;
                 properties = null;
-            if (Session["UserSessionData"] != null)
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+                if (Session["UserSessionData"] != null)
+                    _objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-            if (!IsPostBack)
-            {
-                ClearControls();
-                BindProperties();
-                BindAssets(new AssetGroup { PropertyID = Convert.ToInt64(ddlProperty.SelectedValue) });
-                hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                ddlStatus.SelectedValue = "Active";
-                ApplyListBoxFilter();
-                //BindAssociatedAssets();
+                if (!IsPostBack)
+                {
+                    ClearControls();
+                    BindProperties();
+                    BindAssets(new AssetGroup { PropertyID = Convert.ToInt64(ddlProperty.SelectedValue) });
+                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                    ddlStatus.SelectedValue = "Active";
+                    ApplyListBoxFilter();
+                    //BindAssociatedAssets();
+                }
+
+                wdgAssociatedAssetList.DataFiltered += WdgAssociatedAssetList_DataFiltered;
             }
-
-            wdgAssociatedAssetList.DataFiltered += WdgAssociatedAssetList_DataFiltered;
         }
 
         /// <summary>
