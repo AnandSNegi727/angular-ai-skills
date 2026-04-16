@@ -291,10 +291,6 @@ namespace ATI.Loyalty.WebApp
                 MenuManager ObjMenu = new MenuManager();
                 lstMenuDetailsInfo = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
                 RemoveExtraMenuLink(lstMenuDetailsInfo);
-                if (!objGroupPermission.VIEWMANAGEASSETGROUP && !objGroupPermission.REPROCESSMULTIPLIER)
-                {
-                    lstMenuDetailsInfo = lstMenuDetailsInfo.Where(x => x.MenuName != "ManageAssetGroups").ToList();
-                }
                 Session["MenuDetails"] = lstMenuDetailsInfo;
             }
             catch (Exception ex)

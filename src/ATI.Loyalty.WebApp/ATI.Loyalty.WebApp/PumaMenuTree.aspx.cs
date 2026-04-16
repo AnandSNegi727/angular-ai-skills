@@ -127,11 +127,6 @@ namespace ATI.Loyalty.WebApp
             List<MenuDetailsInfo> lstMenuDetailsInfo = new List<MenuDetailsInfo>();
             MenuManager ObjMenu = new MenuManager();
             lstMenuDetailsInfo = ObjMenu.getAccessMenu(_AdGroupList, Convert.ToBoolean(Session[GlobalConstants.IsRestrictedPermission]));
-
-            if (!objGroupPermission.VIEWMANAGEASSETGROUP && !objGroupPermission.REPROCESSMULTIPLIER)
-            {
-                lstMenuDetailsInfo = lstMenuDetailsInfo.Where(x => x.MenuName != "ManageAssetGroups").ToList();
-            }
             Session["MenuDetails"] = lstMenuDetailsInfo;
         }
 

@@ -303,8 +303,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     ScriptManager.RegisterStartupScript(Page, this.GetType(), "RefreshList", "RefreshPermissions();", true);
                 }
-                
-                if (Session["GROUPPERMISSIONS"] != null)
+
+                if (objGroupPermission == null && Session["GROUPPERMISSIONS"] != null)
                 {
                     objGroupPermission = (GroupPermissionInfo)Session["GROUPPERMISSIONS"];
                 }
@@ -1313,10 +1313,6 @@ namespace ATI.Loyalty.WebApp
                 var funcId = WebAppPageHelper.GetFunctionIdByName("VIEWREWARDRULES", _AdGroupList);
 
                 RemoveExtraMenuLink(lstMenuDetailsInfo, funcId);
-                if (!objGroupPermission.VIEWMANAGEASSETGROUP && !objGroupPermission.REPROCESSMULTIPLIER)
-                {
-                    lstMenuDetailsInfo = lstMenuDetailsInfo.Where(x => x.MenuName != "ManageAssetGroups").ToList();
-                }
                 Session["MenuDetails"] = lstMenuDetailsInfo;
             }
             catch (Exception ex)
