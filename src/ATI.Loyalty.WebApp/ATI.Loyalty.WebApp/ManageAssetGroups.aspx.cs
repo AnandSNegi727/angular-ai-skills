@@ -61,7 +61,7 @@ namespace ATI.Loyalty.WebApp
                     hidActiveFilter.Value = ActiveFilter.Active.ToString();
                     ddlStatus.SelectedValue = "Active";
                     ApplyListBoxFilter();
-                    //BindAssociatedAssets();
+                    DisplayTab();
                 }
 
                 wdgAssociatedAssetList.DataFiltered += WdgAssociatedAssetList_DataFiltered;
@@ -689,6 +689,11 @@ namespace ATI.Loyalty.WebApp
         {
             Response.Redirect("Home.aspx");
             CommonPopup.Visible = false;
+        }
+        private void DisplayTab()
+        {
+            //Hide the button If user do not have permission 
+            btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSMULTIPLIER;
         }
     }
 }
