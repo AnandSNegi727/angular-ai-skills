@@ -1,26 +1,30 @@
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Resources;
 using BUSINESS.Manager;
 using Entity;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Utitlity;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using ATI.Loyalty.WebApp.Entity;
-using System.Linq;
-using System.Text;
-using System.Reflection;
-using ATI.Loyalty.WebApp.Resources;
 
 namespace ATI.Loyalty.WebApp
 {
-    public partial class ManageAssetGroups : System.Web.UI.Page
+    public partial class ManageAssetGroups : BasePage
     {
         #region Private Variables
         private readonly AssetGroupManager _objAssetGroupManager = new AssetGroupManager();
         private SessionInfo _objSessionInfo;
         List<Property> properties;
+        /// <summary>
+        /// The object group permission
+        /// </summary>
+        private GroupPermissionInfo _objGroupPermission;
         #endregion
 
         #region Enum
@@ -40,22 +44,28 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void Page_Load(object sender, EventArgs e)
         {
-            properties = null;
-            if (Session["UserSessionData"] != null)
-                _objSessionInfo = (SessionInfo)Session["UserSessionData"];
+            ucMessage.Visible = false;
 
-            if (!IsPostBack)
+            if (this.ValidatePageOnInitialization("VIEWMANAGEASSETGROUP", "Manage Asset groups", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
-                ClearControls();
-                BindProperties();
-                BindAssets(new AssetGroup { PropertyID = Convert.ToInt64(ddlProperty.SelectedValue) });
-                hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                ddlStatus.SelectedValue = "Active";
-                ApplyListBoxFilter();
-                //BindAssociatedAssets();
-            }
+                ucMessage.Visible = true;
+                properties = null;
+                if (Session["UserSessionData"] != null)
+                    _objSessionInfo = (SessionInfo)Session["UserSessionData"];
 
-            wdgAssociatedAssetList.DataFiltered += WdgAssociatedAssetList_DataFiltered;
+                if (!IsPostBack)
+                {
+                    ClearControls();
+                    BindProperties();
+                    BindAssets(new AssetGroup { PropertyID = Convert.ToInt64(ddlProperty.SelectedValue) });
+                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
+                    ddlStatus.SelectedValue = "Active";
+                    ApplyListBoxFilter();
+                    DisplayTab();
+                }
+
+                wdgAssociatedAssetList.DataFiltered += WdgAssociatedAssetList_DataFiltered;
+            }
         }
 
         /// <summary>
@@ -148,7 +158,7 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            Response.Redirect("ManageMultiplier.aspx");
+            ClearControls();            
         }
 
         protected void imgBtnBulkImportSave_OnClick(object sender, EventArgs e)
@@ -239,16 +249,6 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(Page, GetType(), "MyFun1", "PopDialog('#dialogAddAccesspage');", true);
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.Message);
             }
-        }
-
-        protected void btnPeriodicAward_Click(object sender, EventArgs e)
-        {
-            Response.Redirect("ManagePeriodicAwards.aspx");
-        }
-
-        protected void btnPointMultiplier_Click(object sender, EventArgs e)
-        {
-            Response.Redirect("ManageMultiplier.aspx");
         }
 
         private void BindProperties()
@@ -674,6 +674,26 @@ namespace ATI.Loyalty.WebApp
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             ApplyListBoxFilter();
+        }       
+
+        protected void btnReprocessMultiplier_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("ReprocessPointMultiplier.aspx");
+        }
+
+        protected void btnAssetGroup_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("ManageAssetGroups.aspx");
+        }
+        protected void CommonPopup_Cancel(object sender, EventArgs e)
+        {
+            Response.Redirect("Home.aspx");
+            CommonPopup.Visible = false;
+        }
+        private void DisplayTab()
+        {
+            //Hide the button If user do not have permission 
+            btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSMULTIPLIER;
         }
     }
 }

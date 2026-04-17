@@ -3533,7 +3533,7 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value>
         ///   <c>true</c> if reprocesspointmultiplier; otherwise, <c>false</c>.
         /// </value>
-        public bool REPROCESSPOINTMULTIPLIER { get; set; }
+        public bool REPROCESSMULTIPLIER { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether [sc viewhotelreservation].
         /// </summary>

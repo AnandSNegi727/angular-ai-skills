@@ -65,9 +65,7 @@ namespace BUSINESS.DAL
                 db.AddInParameter(dbCommand, "@PointMultiplierID", DbType.Int64, objEntity.PointMultiplierID);
 
             if (!string.IsNullOrEmpty(objEntity.Name))
-                db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);
-
-            db.AddInParameter(dbCommand, "@PointMultiplierStatusID", DbType.Int64, objEntity.PointMultiplierStatusID);
+                db.AddInParameter(dbCommand, "@Name", DbType.String, objEntity.Name);            
             try
             {
                 DataSet allPointMultipliersDataSet = db.ExecuteDataSet(dbCommand);
@@ -77,31 +75,16 @@ namespace BUSINESS.DAL
                     for (int i = 0; i < allPointMultipliersDataSet.Tables[0].Rows.Count; i++)
                     {
                         PointMultiplier onePointMultiplierItem = new PointMultiplier();
-                        onePointMultiplierItem.PointMultiplierID = DBUtil.Parse<long>(allPointMultipliersDataSet.Tables[0].Rows[i]["PointMultiplierID"]);
-                        onePointMultiplierItem.PointMultiplierStatusID = DBUtil.Parse<long>(allPointMultipliersDataSet.Tables[0].Rows[i]["PointMultiplierStatusID"]);
+                        onePointMultiplierItem.PointMultiplierID = DBUtil.Parse<long>(allPointMultipliersDataSet.Tables[0].Rows[i]["PointMultiplierID"]);                        
                         onePointMultiplierItem.Name = DBUtil.Parse<string>(allPointMultipliersDataSet.Tables[0].Rows[i]["Name"]);
                         onePointMultiplierItem.MaxEarningLimit = DBUtil.Parse<decimal>(allPointMultipliersDataSet.Tables[0].Rows[i]["MaxEarningLimit"]);
-                        onePointMultiplierItem.IsTierFilterEnabled = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsTierFilterEnabled"]);
-                        onePointMultiplierItem.IsAssetFilterEnabled = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsAssetFilterEnabled"]);
-                        onePointMultiplierItem.IsGameFilterEnabled = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsGameFilterEnabled"]);
-                        onePointMultiplierItem.IsUserGroupFilterEnabled = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsUserGroupFilterEnabled"]);
-                        onePointMultiplierItem.IsAssetGroupIncluded = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsAssetGroupIncluded"]);
-                        onePointMultiplierItem.IsGameFilterEnabled = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsGameFilterEnabled"]);
-                        onePointMultiplierItem.IsUserGroupFilterEnabled = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsUserGroupFilterEnabled"]);
-                        onePointMultiplierItem.IsAssetGroupIncluded = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsAssetGroupIncluded"]);
-                        onePointMultiplierItem.AssetGroupID = DBUtil.Parse<long>(allPointMultipliersDataSet.Tables[0].Rows[i]["AssetGroupID"]);
-                        onePointMultiplierItem.Multiplier = DBUtil.Parse<int>(allPointMultipliersDataSet.Tables[0].Rows[i]["Multiplier"]);
-                        onePointMultiplierItem.GameFilterText = DBUtil.Parse<string>(allPointMultipliersDataSet.Tables[0].Rows[i]["GameFilterText"]);
-                        onePointMultiplierItem.UserGroupID = DBUtil.Parse<string>(allPointMultipliersDataSet.Tables[0].Rows[i]["UserGroupID"]);
+                        onePointMultiplierItem.IsTierFilterEnabled = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsTierFilterEnabled"]);                        
+                        onePointMultiplierItem.Multiplier = DBUtil.Parse<int>(allPointMultipliersDataSet.Tables[0].Rows[i]["Multiplier"]);                        
                         onePointMultiplierItem.CreatedDate = DBUtil.Parse<DateTime>(allPointMultipliersDataSet.Tables[0].Rows[i]["CreatedDate"]);
                         onePointMultiplierItem.CreatedBy = DBUtil.Parse<string>(allPointMultipliersDataSet.Tables[0].Rows[i]["CreatedBy"]);
                         onePointMultiplierItem.UpdatedDate = DBUtil.Parse<DateTime>(allPointMultipliersDataSet.Tables[0].Rows[i]["UpdatedDate"]);
                         onePointMultiplierItem.UpdatedBy = DBUtil.Parse<string>(allPointMultipliersDataSet.Tables[0].Rows[i]["UpdatedBy"]);
-                        onePointMultiplierItem.TimeFrameId = DBUtil.Parse<long>(allPointMultipliersDataSet.Tables[0].Rows[i]["TimeFrameId"]);
-                        onePointMultiplierItem.GenderID = DBUtil.Parse<long>(allPointMultipliersDataSet.Tables[0].Rows[i]["GenderID"]);
-                        onePointMultiplierItem.AgeFilterTypeID = DBUtil.Parse<byte>(allPointMultipliersDataSet.Tables[0].Rows[i]["AgeFilterTypeID"]);
-                        onePointMultiplierItem.FromAge = DBUtil.Parse<byte>(allPointMultipliersDataSet.Tables[0].Rows[i]["FromAge"]);
-                        onePointMultiplierItem.ToAge = DBUtil.Parse<byte>(allPointMultipliersDataSet.Tables[0].Rows[i]["ToAge"]);
+                        onePointMultiplierItem.TimeFrameId = DBUtil.Parse<long>(allPointMultipliersDataSet.Tables[0].Rows[i]["TimeFrameId"]);                        
                         onePointMultiplierItem.IsAssocciatedToActiveRule = DBUtil.Parse<bool>(allPointMultipliersDataSet.Tables[0].Rows[i]["IsAssocciatedToActiveRule"]);
                         onePointMultiplierItem.ReprocessFromDateTime = DBUtil.Parse<DateTimeOffset>(allPointMultipliersDataSet.Tables[0].Rows[i]["ReprocessFromDateTime"]);
                         onePointMultiplierItem.ReprocessToDateTime = DBUtil.Parse<DateTimeOffset>(allPointMultipliersDataSet.Tables[0].Rows[i]["ReprocessToDateTime"]);

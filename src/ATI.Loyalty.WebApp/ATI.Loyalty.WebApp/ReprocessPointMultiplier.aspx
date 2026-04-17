@@ -39,12 +39,9 @@
                         <div class="col-9">
                             <div class="card" style="width:134%;">
                                 <div class="card-header">
-                                    <ul class="card-title nav nav-pills ml-auto p-2">
+                                    <ul class="card-title nav nav-pills ml-auto p-2">                                        
                                         <li class="nav-item">
-                                            <asp:LinkButton ID="btnPeriodicAward" runat="server" CssClass="nav-link" Text="Periodic Award Details" OnClick="btnPeriodicAward_Click" />
-                                        </li>
-                                        <li class="nav-item">
-                                            <asp:LinkButton ID="btnMultiplier" runat="server" CssClass="nav-link" Text="Multiplier" OnClick="btnPointMultiplier_Click" />
+                                            <asp:LinkButton ID="btnAssetGroup" runat="server" CssClass="nav-link" Text="Manage Asset Groups" OnClick="btnAssetGroup_Click" />
                                         </li>
                                         <li class="nav-item">
                                             <asp:LinkButton ID="btnReprocessMultiplier" runat="server" CssClass="nav-link active" Text="Reprocess Multiplier" OnClick="btnReprocessPointMultiplier_Click" />
@@ -54,7 +51,7 @@
                                 <div class="card-body" style="min-height: 425px;">
                                     <div class="row">
                                         <div class="form-group col-6 col-md-6">
-                                            <span>Multiplier</span>
+                                            <span>Rule Name</span>
                                             <asp:DropDownList ID="ddlPointMultipliers" TabIndex="2" CssClass="form-control form-control-sm searchable" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlPointMultipliers_SelectedIndexChanged"></asp:DropDownList>
                                         </div>
 
