@@ -1010,7 +1010,6 @@
     <Content Include="PlayerEventBlock.aspx" />
     <Content Include="PlayerTransactionLog_Popup.aspx" />
     <Content Include="PlayPlus_Popup.aspx" />
-    <Content Include="PointMultiplier_Popup.aspx" />
     <Content Include="Profitability.aspx" />
     <Content Include="RainmakerProperty.aspx" />
     <Content Include="RainmakerPropertyConfiguration.aspx" />
@@ -4932,13 +4931,6 @@
     </Compile>
     <Compile Include="PlayPlus_Popup.aspx.designer.cs">
       <DependentUpon>PlayPlus_Popup.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="PointMultiplier_Popup.aspx.cs">
-      <DependentUpon>PointMultiplier_Popup.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="PointMultiplier_Popup.aspx.designer.cs">
-      <DependentUpon>PointMultiplier_Popup.aspx</DependentUpon>
     </Compile>
     <Compile Include="Profitability.aspx.cs">
       <DependentUpon>Profitability.aspx</DependentUpon>
