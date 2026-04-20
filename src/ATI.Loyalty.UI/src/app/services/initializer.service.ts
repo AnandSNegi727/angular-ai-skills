@@ -29,7 +29,6 @@ export class InitializerService {
   async authenticate() {
     try {
       this.storage.prefix = environment.appPrefix;
-      const hostname = window.location.origin;
 
       let appConfig: any
       let idsurl: string;
@@ -52,13 +51,23 @@ export class InitializerService {
       //Updating IDS url which will come from Pipeline
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS)
 
+      if (this.isLoggedOutRoute()) {
+        await this.clearLoggedOutState();
+        return;
+      }
+
+      if (this.isLogoutCallback()) {
+        await this.handleLogoutCallback();
+        return;
+      }
+
       // 🔥 STEP 1: Capture initial URL BEFORE login redirect
       const hashPath = window.location.hash;   // 🔥 MAIN FIX
       const currentPath = hashPath ? hashPath.replace('#', '') : window.location.pathname;
 
       if (!this.authService.isAuthenticated()) {
         if (!sessionStorage.getItem('returnUrl')) {
-          if (currentPath && currentPath !== '/ati.loyaltyui') {
+          if (currentPath && currentPath !== '/ati.loyaltyui' && !currentPath.endsWith('/loggedout')) {
             sessionStorage.setItem('returnUrl', currentPath);
           }
         }
@@ -141,6 +150,36 @@ export class InitializerService {
         }
       }
     }
+  }
+
+  private isLogoutCallback(): boolean {
+    const params = new URLSearchParams(window.location.search);
+    return params.has('state') && !params.has('code');
+  }
+
+  private isLoggedOutRoute(): boolean {
+    return window.location.pathname.toLowerCase().endsWith('/loggedout');
+  }
+
+  private async handleLogoutCallback() {
+    try {
+      await this.authService.manager?.signoutRedirectCallback();
+    } catch (error) { }
+
+    await this.clearLoggedOutState();
+    window.history.replaceState({}, document.title, window.location.pathname);
+    await this.router.navigateByUrl('/loggedout');
+  }
+
+  private async clearLoggedOutState() {
+    try {
+      await this.authService.manager?.removeUser();
+    } catch (error) { }
+
+    this.authService.clearSessionTimeout();
+    this.authService.setUserDetails(null);
+    this.storage.ls.deleteItem('isLoggedIn', true);
+    sessionStorage.removeItem('returnUrl');
   }
 
 }

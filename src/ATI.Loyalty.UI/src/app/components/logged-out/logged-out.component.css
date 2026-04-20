@@ -1,0 +1,39 @@
+.logged-out-shell {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.logged-out-card {
+  background: #ffffff;
+  border: 1px solid #d8dee9;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  max-width: 360px;
+  padding: 32px;
+  text-align: center;
+  width: 100%;
+}
+
+.logged-out-card h1 {
+  color: #0f172a;
+  margin: 0 0 12px;
+}
+
+.logged-out-card p {
+  color: #475569;
+  margin: 0 0 24px;
+}
+
+.logged-out-button {
+  background: #0f62fe;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 20px;
+}

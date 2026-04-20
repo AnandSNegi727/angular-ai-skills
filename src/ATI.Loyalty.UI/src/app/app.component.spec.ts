@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { SnackbarService } from '@aristocrat/components/services/snackbar';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { ATStorageService } from '@aristocrat/components/services/storage';
 const translateServiceMock = {
   instant: (key: string) => key,
   get: (key: string) => ({
@@ -15,20 +16,26 @@ const translateServiceMock = {
 const mockSnackbarService = {
   openSnackbar: jasmine.createSpy('openSnackbar'),
 };
+const mockStorageService = {
+  ls: {
+    deleteItem: jasmine.createSpy('deleteItem'),
+  }
+};
 describe('AppComponent', () => {
   let component: AppComponent;
   let fixture: ComponentFixture<AppComponent>;
 
   beforeEach(() => { 
-    const authservicemock = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout','logoutFromOtherApp']);   
+    const authservicemock = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout', 'clearSessionTimeout', 'setUserDetails']);   
     authservicemock.logoutFromOtherApp=of();
+    authservicemock.manager = { removeUser: jasmine.createSpy('removeUser').and.returnValue(Promise.resolve()), events: { addUserSignedOut: jasmine.createSpy('addUserSignedOut'), addAccessTokenExpired: jasmine.createSpy('addAccessTokenExpired'), addSilentRenewError: jasmine.createSpy('addSilentRenewError') } };
 
     TestBed.configureTestingModule({    
     imports: [RouterTestingModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
     declarations: [AppComponent],
       providers: [{ provide: AuthService, useValue: authservicemock }, { provide: TranslateService, useValue: translateServiceMock },
-        { provide: SnackbarService, useValue: mockSnackbarService }]    
+        { provide: SnackbarService, useValue: mockSnackbarService }, { provide: ATStorageService, useValue: mockStorageService }]    
 })
     fixture = TestBed.createComponent(AppComponent);
     component = fixture.componentInstance;
@@ -36,7 +43,7 @@ describe('AppComponent', () => {
 });
 
   it('should create the app', () => {  
-    component.ngOnInIt();
+    component.ngOnInit();
     expect(component).toBeTruthy();
   });  
 

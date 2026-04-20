@@ -84,6 +84,7 @@ import { SummaryScreenComponent } from './components/summary-screen/summary-scre
 import { PeriodicAwardComponent } from './components/periodic-award/periodic-award.component';
 import { EnvironmentConfig } from '@aristocrat/components/cookie-auth';
 import { ATTextAreaModule } from '@aristocrat/components/atoms/text-area';
+import { LoggedOutComponent } from './components/logged-out/logged-out.component';
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
 }
@@ -110,7 +111,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     RewardRuleCriteriaComponent,
     BucketearningComponent,
     SummaryScreenComponent,
-    PeriodicAwardComponent
+    PeriodicAwardComponent,
+    LoggedOutComponent
   ],
   imports: [CommonModule,
     ATPaginationModule,

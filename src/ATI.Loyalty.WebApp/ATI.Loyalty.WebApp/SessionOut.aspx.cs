@@ -8,15 +8,27 @@ using System.Web.Security;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Utils;
+using Microsoft.Owin.Security;
+using System.Configuration;
 
 namespace ATI.Loyalty.WebApp
 {
     public partial class SessionOut : System.Web.UI.Page
     {
         private const string OASIS_LOYALTY = "Oasis Loyalty";
+        private const string POST_LOGOUT_CALLBACK_FLAG = "idslogout";
+        private const string POST_LOGOUT_CALLBACK_VALUE = "1";
+        private const string FRONT_CHANNEL_LOGOUT_FLAG = "frontchannel";
+        private const string FRONT_CHANNEL_LOGOUT_VALUE = "1";
+        private const string OIDC_AUTHENTICATION_TYPE = "oidc";
+        private static readonly string CookieAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"] ?? "cookies";
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            Logout();
+            bool isPostLogoutCallback = string.Equals(Request.QueryString[POST_LOGOUT_CALLBACK_FLAG], POST_LOGOUT_CALLBACK_VALUE, StringComparison.Ordinal);
+            bool isFrontChannelLogout = string.Equals(Request.QueryString[FRONT_CHANNEL_LOGOUT_FLAG], FRONT_CHANNEL_LOGOUT_VALUE, StringComparison.Ordinal);
+
+            Logout(isPostLogoutCallback, isFrontChannelLogout);
             Session.Clear();
             Session.Abandon();
 
@@ -26,12 +38,8 @@ namespace ATI.Loyalty.WebApp
             Session["ADGroupList"] = null;
 
         }
-        private void Logout()
+        private void Logout(bool isPostLogoutCallback, bool isFrontChannelLogout)
         {
-            if (WebAppPageHelper.IsIDSLoginEnabled())
-                //Single SignOn Logout Functionality.
-                Context.GetOwinContext().Authentication.SignOut("oidc", "cookies");
-
             long propertyID = 0;
             string user = null;
             string ipAddress = base.Context.Request.UserHostAddress;
@@ -51,6 +59,25 @@ namespace ATI.Loyalty.WebApp
             {
                 LoggingManager.WriteWarning($"Exception occured so inserting Log with default values. Exception -->  {ex}");
             }
+
+            if (WebAppPageHelper.IsIDSLoginEnabled())
+            {
+                if (isPostLogoutCallback || isFrontChannelLogout)
+                {
+                    Context.GetOwinContext().Authentication.SignOut(CookieAuthenticationType);
+                }
+                else
+                {
+                    string postLogoutRedirectUri = ResolveUrl($"~/SessionOut.aspx?{POST_LOGOUT_CALLBACK_FLAG}={POST_LOGOUT_CALLBACK_VALUE}");
+                    Context.GetOwinContext().Authentication.SignOut(
+                        new AuthenticationProperties { RedirectUri = postLogoutRedirectUri },
+                        OIDC_AUTHENTICATION_TYPE,
+                        CookieAuthenticationType);
+                    Context.ApplicationInstance.CompleteRequest();
+                    return;
+                }
+            }
+
             if (!string.IsNullOrWhiteSpace(user))
             {
                 LoginManager objLoginManager = new LoginManager();

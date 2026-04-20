@@ -6,6 +6,7 @@
 
 <head id="HeadSessionOut"  runat="server">
 <script language = "javascript" type ="text/javascript">
+    var shouldRedirectToLogin = window.location.search.toLowerCase().indexOf('frontchannel=1') === -1;
    
 //     function ClearHistory()
 // {
@@ -15,7 +16,9 @@
 //   window.location.href = "Login.aspx";
 // }
     window.history.forward(1);
-    window.location.href = "Login.aspx";
+    if (shouldRedirectToLogin) {
+        window.location.href = "Login.aspx";
+    }
  document.onkeydown = my_onkeydown_handler;
  function my_onkeydown_handler() {
      switch (event.keyCode) {

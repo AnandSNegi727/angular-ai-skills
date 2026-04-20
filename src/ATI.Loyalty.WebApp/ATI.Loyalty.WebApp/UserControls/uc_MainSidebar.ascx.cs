@@ -847,7 +847,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                         SystemSettingsDal systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
-                        string autoConfigUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
+                        string autoConfigUrl = "http://localhost:4200";//systemSettingDal.GetSettingByName("AutoConfig.Address");
                         autoConfigUrl = $"{autoConfigUrl}/updateconfiguration";
 
                         menuBuilder.Append($"<a href='{autoConfigUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");

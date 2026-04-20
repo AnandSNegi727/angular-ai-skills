@@ -19,7 +19,7 @@ const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     includeIdTokenInSilentRenew: false,
     silent_redirect_uri: window.location.origin + '/user-access-control/assets/silent-renew.html',
     userStore: new WebStorageStateStore({ store: window.localStorage }),
-    monitorSession: false,
+    monitorSession: true,
 };
 export const environment = {
   production: false,

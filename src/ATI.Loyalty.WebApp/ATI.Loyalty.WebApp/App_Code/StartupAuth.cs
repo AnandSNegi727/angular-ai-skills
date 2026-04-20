@@ -29,6 +29,7 @@ namespace ATI.Loyalty.WebApp
         private readonly string _responseType = ConfigurationManager.AppSettings["Oidc:ResponseType"];
         private readonly string _authenticationType = ConfigurationManager.AppSettings["Oidc:AuthenticationType"];
         private readonly string _signInAsAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"];
+        private readonly string _cookieName = ConfigurationManager.AppSettings["Oidc:CookieName"];
         private readonly string _DefaultTimeInMinToBeAdd = ConfigurationManager.AppSettings["DefaultTimeInMinToBeAdd"];
         protected void ConfigureAuth(IAppBuilder app)
         {
@@ -42,9 +43,9 @@ namespace ATI.Loyalty.WebApp
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
                 AuthenticationType = _signInAsAuthenticationType,
-                ExpireTimeSpan = TimeSpan.FromMinutes((info == null ? DefaultTimeInMinAdd : info.AppTimeOut) + DefaultTimeInMinAdd),
-                SlidingExpiration = true,
-                CookieName = "idsrv.session"
+                ExpireTimeSpan = TimeSpan.FromMinutes(info == null || info.AppTimeOut <= 0 ? DefaultTimeInMinAdd : info.AppTimeOut),
+                SlidingExpiration = false,
+                CookieName = string.IsNullOrWhiteSpace(_cookieName) ? "ATI.Loyalty.WebApp.Auth" : _cookieName
             });
 
             JwtSecurityTokenHandler.DefaultMapInboundClaims = false;
@@ -99,7 +100,7 @@ namespace ATI.Loyalty.WebApp
         {
             if (notification.ProtocolMessage.PostLogoutRedirectUri != null)
             {
-                var auth = await notification.OwinContext.Authentication.AuthenticateAsync("cookies");
+                var auth = await notification.OwinContext.Authentication.AuthenticateAsync(_signInAsAuthenticationType);
                 string idToken = string.Empty;
                 if (auth != null && auth.Properties.Dictionary.TryGetValue("id_token", out idToken))
                 {

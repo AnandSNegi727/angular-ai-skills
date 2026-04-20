@@ -7,20 +7,20 @@ import { ATStorageService } from '@aristocrat/components/services/storage';
 import { IHeaderConfig, IHandleClickDataInterface, IHeaderChild } from '@aristocrat/components/organisms/shell/header';
 import { CommonTranslateService } from 'src/common/services/common-translate.service';
 import { TranslateService } from '@ngx-translate/core';
-import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '@aristocrat/components/auth';
-import { environment } from 'src/environments/environment';
-import { filter } from 'rxjs';
+import { filter, Subscription } from 'rxjs';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent { headerConfig!: IHeaderConfig;
+export class AppComponent implements OnInit, OnDestroy { headerConfig!: IHeaderConfig;
     footerConfig!: IFooter;
     sideNavConfig!: ISideNavConfig;
     showSideNav: boolean = true;
+    private readonly subscriptions = new Subscription();
+    private authEventsRegistered = false;
 
      constructor(
        private translate: TranslateService,
@@ -33,16 +33,16 @@ export class AppComponent { headerConfig!: IHeaderConfig;
        this.router.events
          .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
          .subscribe((event) => {
-           this.updateSideNavVisibility(event.urlAfterRedirects);
+         this.updateSideNavVisibility(event.urlAfterRedirects);
          });
 
-       this.common.postLoginNavigation$.subscribe((url) => {
+       this.subscriptions.add(this.common.postLoginNavigation$.subscribe((url) => {
          this.updateSideNavVisibility(url);
-       });
+       }));
   }
 
   updateSideNavVisibility(url: string) {
-    const hiddenRoutes = ['/updateconfiguration'];
+    const hiddenRoutes = ['/loggedout', '/updateconfiguration'];
     this.showSideNav = !hiddenRoutes.includes(url);
   }
      ngOnInit(): void {
@@ -51,6 +51,11 @@ export class AppComponent { headerConfig!: IHeaderConfig;
          this.footerConfig = res['footerConfig'];
          this.sideNavConfig = res['sideNavConfig'];
        });
+       this.registerAuthStateHandlers();
+     }
+
+     ngOnDestroy(): void {
+       this.subscriptions.unsubscribe();
      }
 
      handleHeaderEvents(event: IHandleClickDataInterface): void {
@@ -86,8 +91,8 @@ export class AppComponent { headerConfig!: IHeaderConfig;
      }
 
      handleLogout() {
-
-
+       this.authService.notifyOtherTabs();
+       this.authService.signout();
      }
 
      handleHeaderLinks(_event: IHandleClickDataInterface) {
@@ -115,19 +120,41 @@ export class AppComponent { headerConfig!: IHeaderConfig;
   title = 'ATI.Loyalty.UI';
   apiUrl: string = 'Comp'
 
-
-  ngOnInIt() {
-    this.authService.logoutFromOtherApp.subscribe(() => {
+  private registerAuthStateHandlers() {
+    this.subscriptions.add(this.authService.logoutFromOtherApp.subscribe(() => {
       this.handleLogoutviaids(true);
-      this.authService.verifyAuthentication();
-    });
+    }));
+
+    if (this.authEventsRegistered || !this.authService.manager?.events) {
+      return;
+    }
+
+    this.authEventsRegistered = true;
+    this.authService.manager.events.addUserSignedOut(() => this.handleLogoutviaids(true));
+    this.authService.manager.events.addAccessTokenExpired(() => this.handleLogoutviaids(true));
+    this.authService.manager.events.addSilentRenewError(() => this.handleLogoutviaids(true));
   }
 
   handleLogoutviaids(otherTab = false) {
     if (!otherTab) {
-      this.authService.notifyOtherTabs();
-      this.authService.signout();
+      this.handleLogout();
+      return;
     }
+
+    this.clearAuthState().finally(() => {
+      this.router.navigateByUrl('/loggedout');
+    });
+  }
+
+  private async clearAuthState() {
+    try {
+      await this.authService.manager?.removeUser();
+    } catch (error) { }
+
+    this.authService.clearSessionTimeout();
+    this.authService.setUserDetails(null);
+    this.storage.ls.deleteItem('isLoggedIn', true);
+    sessionStorage.removeItem('returnUrl');
   }
 
 }
