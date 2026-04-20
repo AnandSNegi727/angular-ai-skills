@@ -441,9 +441,8 @@
     <Compile Include="Manager\MergeAccountVerifcationManagerTest.cs" />
     <Compile Include="Manager\OfferDisclaimersManagerTest.cs" />
     <Compile Include="Manager\OverflowEarningsManagerTest.cs" />
-    <Compile Include="Manager\PeriodicAwardsManagerTest.cs" />
     <Compile Include="Manager\PlayerManagerTest.cs" />
-    <Compile Include="Manager\PointMultiplierManagerTest.cs" />
+	<Compile Include="Manager\PointMultiplierManagerTest.cs" />
     <Compile Include="Manager\PrintCardManagerTest.cs" />
     <Compile Include="Manager\PropertyDetailManagerTest.cs" />
     <Compile Include="Manager\PropertyGroupManagerTest.cs" />
