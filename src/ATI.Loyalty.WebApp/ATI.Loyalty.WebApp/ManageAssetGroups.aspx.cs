@@ -55,13 +55,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (!IsPostBack)
                 {
-                    ClearControls();
-                    BindProperties();
-                    BindAssets(new AssetGroup { PropertyID = Convert.ToInt64(ddlProperty.SelectedValue) });
-                    hidActiveFilter.Value = ActiveFilter.Active.ToString();
-                    ddlStatus.SelectedValue = "Active";
-                    ApplyListBoxFilter();
-                    DisplayTab();
+                    InitWork();
                 }
 
                 wdgAssociatedAssetList.DataFiltered += WdgAssociatedAssetList_DataFiltered;
@@ -158,8 +152,10 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            ClearControls();            
+            InitWork();
         }
+
+       
 
         protected void imgBtnBulkImportSave_OnClick(object sender, EventArgs e)
         {
@@ -694,6 +690,16 @@ namespace ATI.Loyalty.WebApp
         {
             //Hide the button If user do not have permission 
             btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSMULTIPLIER;
+        }
+        private void InitWork()
+        {
+            ClearControls();
+            BindProperties();
+            BindAssets(new AssetGroup { PropertyID = Convert.ToInt64(ddlProperty.SelectedValue) });
+            hidActiveFilter.Value = ActiveFilter.Active.ToString();
+            ddlStatus.SelectedValue = "Active";
+            ApplyListBoxFilter();
+            DisplayTab();
         }
     }
 }
