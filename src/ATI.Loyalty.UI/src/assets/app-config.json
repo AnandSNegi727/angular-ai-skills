@@ -1,0 +1,7 @@
+{
+  "OIDC": {
+    "authority": "olty-dev16-rhel.dev.local"
+  },
+  "EAPI_DNS": "olty-dev16-rhel.dev.local",
+  "WEBAPP_FRONTCHANNEL_LOGOUT_URL": "http://localhost:49773/SessionOut.aspx?frontchannel=1"
+}

@@ -26,6 +26,7 @@ describe('AutoConfigurationComponent', () => {
   let httpTestingController: HttpTestingController;
   let component: AutoConfigurationComponent;
   let fixture: ComponentFixture<AutoConfigurationComponent>;
+  let authServiceMock: jasmine.SpyObj<AuthService>;
 
   let snackbarSpy: jasmine.Spy;
   let excelServiceMock: jasmine.SpyObj<ExcelService>;
@@ -39,8 +40,10 @@ describe('AutoConfigurationComponent', () => {
      excelServiceMock.showloader = false; // Initial state
 
    
+    authServiceMock = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout','logoutFromOtherApp', 'isAuthenticated']);
+    authServiceMock.isAuthenticated.and.returnValue(true);
+    (authServiceMock as any).user = { profile: { name: 'test.user' } };
 
-    const Dummy_BulkOperationService = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout','logoutFromOtherApp']);    
     TestBed.configureTestingModule({
       declarations: [AutoConfigurationComponent, ExcelUploaderComponent,
                     CheckboxListComponent],
@@ -48,7 +51,7 @@ describe('AutoConfigurationComponent', () => {
                 BrowserAnimationsModule,MatSidenavModule,MatToolbarModule,MatCheckboxModule,FormsModule,MatDialogModule,MatIconModule,
                 MatFormFieldModule 
               ],
-      providers:[{provide:AuthService,useValue: Dummy_BulkOperationService}]   
+      providers:[{provide:AuthService,useValue: authServiceMock}]   
     });
     httpClient = TestBed.inject(HttpClient);
     httpTestingController = TestBed.inject(HttpTestingController);
@@ -92,5 +95,12 @@ describe('AutoConfigurationComponent', () => {
     expect(excelServiceMock.ExportErrorExcel).not.toHaveBeenCalled();
     
   }); 
+
+  it('logOutIDS should notify other tabs and sign out', () => {
+    component.logOutIDS();
+
+    expect(authServiceMock.notifyOtherTabs).toHaveBeenCalled();
+    expect(authServiceMock.signout).toHaveBeenCalled();
+  });
 
 });

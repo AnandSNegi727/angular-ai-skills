@@ -81,6 +81,12 @@
             .close-dash:hover {
                 color : red !important;
             }
+
+        .header-logout-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
     </style>
 
 
@@ -366,6 +372,12 @@
                                 </a>
                             </li>
                         </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="SessionOut.aspx" class="nav-link header-logout-link" id="lnkHeaderLogout">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
                     </li>
                     <%-- Logged in user end --%>
                 </ul>

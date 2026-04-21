@@ -26,6 +26,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Shared.Enum;
+using Microsoft.Owin.Security;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -118,6 +119,11 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 LoggingManager.WriteInfo("Master load start");
+                if (EnsureAuthenticatedSession())
+                {
+                    return;
+                }
+
                 if (Session[GROUP_PERMISSIONS] != null)
                 {
                     _objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
@@ -374,6 +380,60 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             LoggingManager.WriteInfo("Master load end");
+        }
+
+        private bool EnsureAuthenticatedSession()
+        {
+            if (!WebAppPageHelper.IsIDSLoginEnabled())
+            {
+                return false;
+            }
+
+            bool hasUserSession = Session[USER_SESSION_DATA] != null;
+            bool requestAuthenticated = Request.IsAuthenticated;
+            AuthenticateResult authResult = null;
+
+            try
+            {
+                authResult = Context.GetOwinContext()
+                    .Authentication
+                    .AuthenticateAsync("cookies")
+                    .GetAwaiter()
+                    .GetResult();
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteWarning("Master EnsureAuthenticatedSession AuthenticateAsync failed: " + ex);
+            }
+
+            bool hasCookieTicket = authResult != null && authResult.Identity != null && authResult.Identity.IsAuthenticated;
+            LoggingManager.WriteInfo(
+                string.Format(
+                    "[LogoutSync][WebApp][Master][EnsureAuthenticatedSession] HasUserSession={0}; RequestAuthenticated={1}; HasCookieTicket={2}; RawUrl={3}",
+                    hasUserSession,
+                    requestAuthenticated,
+                    hasCookieTicket,
+                    Request.RawUrl));
+
+            if (hasUserSession && requestAuthenticated && hasCookieTicket)
+            {
+                return false;
+            }
+
+            try
+            {
+                Session.Clear();
+                Session.Abandon();
+                Context.GetOwinContext().Authentication.SignOut("cookies");
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteWarning("Master EnsureAuthenticatedSession SignOut failed: " + ex);
+            }
+
+            LoggingManager.WriteInfo("[LogoutSync][WebApp][Master][EnsureAuthenticatedSession] Redirecting to SessionOut.aspx because local session/auth is incomplete.");
+            Response.Redirect(SESSION_OUT_PAGE, true);
+            return true;
         }
 
         private void BindInHouseANDStates()

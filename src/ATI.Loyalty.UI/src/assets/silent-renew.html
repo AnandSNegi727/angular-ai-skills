@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Silent Renew</title>
+</head>
+<body>
+  <script src="./oidc-client.min.js"></script>
+  <script>
+    new Oidc.UserManager().signinSilentCallback().catch(function () {
+      window.parent?.postMessage("oidc-silent-renew-error", window.location.origin);
+    });
+  </script>
+</body>
+</html>

@@ -39,6 +39,19 @@ namespace ATI.Loyalty.WebApp
                 DefaultTimeInMinAdd = 60;//The default value, in minutes, to be appended to the default web application timeout value when IDS is activated
             }
             ConfigInfo info = ConfigDetailsDAL.Get("AppTimeOut");
+            LogOidc(
+                "ConfigureAuth.Start",
+                string.Format(
+                    "ClientId={0}; Authority={1}; RedirectUri={2}; PostLogoutRedirectUri={3}; ResponseType={4}; Scope={5}; CookieName={6}; AppTimeout={7}; DefaultExtraMinutes={8}",
+                    _clientId,
+                    _authority,
+                    _redirectUri,
+                    _postLogoutRedirectUri,
+                    _responseType,
+                    _scope,
+                    _cookieName,
+                    info == null ? string.Empty : info.AppTimeOut.ToString(),
+                    DefaultTimeInMinAdd));
             app.SetDefaultSignInAsAuthenticationType(_signInAsAuthenticationType);
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
@@ -82,12 +95,15 @@ namespace ATI.Loyalty.WebApp
                 UsePkce = true,
                 Notifications = new OpenIdConnectAuthenticationNotifications
                 {
-                    RedirectToIdentityProvider = SetIdTokenHintOnLogout
+                    RedirectToIdentityProvider = SetIdTokenHintOnLogout,
+                    MessageReceived = LogMessageReceived,
+                    AuthenticationFailed = LogAuthenticationFailed
                 },
                 ProtocolValidator = dd,
 
             });
 
+            LogOidc("ConfigureAuth.End", "OWIN cookie and OpenID Connect middleware configured.");
 
         }
 
@@ -98,24 +114,92 @@ namespace ATI.Loyalty.WebApp
         private async Task SetIdTokenHintOnLogout(
             RedirectToIdentityProviderNotification<OpenIdConnectMessage, OpenIdConnectAuthenticationOptions> notification)
         {
+            LogOidc("RedirectToIdentityProvider", SummarizeProtocolMessage(notification.ProtocolMessage));
             if (notification.ProtocolMessage.PostLogoutRedirectUri != null)
             {
                 var auth = await notification.OwinContext.Authentication.AuthenticateAsync(_signInAsAuthenticationType);
                 string idToken = string.Empty;
                 if (auth != null && auth.Properties.Dictionary.TryGetValue("id_token", out idToken))
                 {
-                    LoggingManager.WriteInfo("Auth cookie value found in SetIdTokenHintOnLogout()");
+                    LogOidc(
+                        "SetIdTokenHintOnLogout",
+                        string.Format(
+                            "Auth cookie found. IdTokenLength={0}; RedirectUri={1}; State={2}",
+                            string.IsNullOrEmpty(idToken) ? 0 : idToken.Length,
+                            notification.ProtocolMessage.PostLogoutRedirectUri,
+                            notification.ProtocolMessage.State));
                     notification.ProtocolMessage.IdTokenHint = idToken;
                 }
                 else
                 {
-                    LoggingManager.WriteInfo("Auth cookie value not found in SetIdTokenHintOnLogout()");
+                    LogOidc(
+                        "SetIdTokenHintOnLogout",
+                        string.Format(
+                            "Auth cookie/id_token not found. RedirectUri={0}; State={1}",
+                            notification.ProtocolMessage.PostLogoutRedirectUri,
+                            notification.ProtocolMessage.State));
                 }
             }
             else
             {
-                LoggingManager.WriteInfo("PostLogoutRedirectUri is blank in SetIdTokenHintOnLogout()");
+                LogOidc(
+                    "SetIdTokenHintOnLogout",
+                    string.Format(
+                        "PostLogoutRedirectUri is blank. RequestType={0}; IssuerAddress={1}",
+                        notification.ProtocolMessage == null ? string.Empty : notification.ProtocolMessage.RequestType.ToString(),
+                        notification.ProtocolMessage == null ? string.Empty : notification.ProtocolMessage.IssuerAddress));
             }
+        }
+
+        private Task LogMessageReceived(
+            MessageReceivedNotification<OpenIdConnectMessage, OpenIdConnectAuthenticationOptions> notification)
+        {
+            LogOidc("MessageReceived", SummarizeProtocolMessage(notification.ProtocolMessage));
+            return Task.FromResult(0);
+        }
+
+        private Task LogAuthenticationFailed(
+            AuthenticationFailedNotification<OpenIdConnectMessage, OpenIdConnectAuthenticationOptions> notification)
+        {
+            LogOidc(
+                "AuthenticationFailed",
+                string.Format("{0}; Exception={1}", SummarizeProtocolMessage(notification.ProtocolMessage), notification.Exception));
+            return Task.FromResult(0);
+        }
+
+        private static void LogOidc(string stage, string message)
+        {
+            LoggingManager.WriteInfo(string.Format("[LogoutSync][WebApp][StartupAuth][{0}] {1}", stage, message));
+        }
+
+        private static string SummarizeProtocolMessage(OpenIdConnectMessage message)
+        {
+            if (message == null)
+            {
+                return "ProtocolMessage=null";
+            }
+
+            return string.Format(
+                "RequestType={0}; IssuerAddress={1}; RedirectUri={2}; PostLogoutRedirectUri={3}; State={4}; Error={5}; ErrorDescription={6}; HasIdTokenHint={7}; Code={8}",
+                message.RequestType,
+                message.IssuerAddress,
+                message.RedirectUri,
+                message.PostLogoutRedirectUri,
+                Truncate(message.State),
+                message.Error,
+                Truncate(message.ErrorDescription),
+                !string.IsNullOrWhiteSpace(message.IdTokenHint),
+                Truncate(message.Code));
+        }
+
+        private static string Truncate(string value, int maxLength = 256)
+        {
+            if (string.IsNullOrWhiteSpace(value) || value.Length <= maxLength)
+            {
+                return value;
+            }
+
+            return value.Substring(0, maxLength) + "...";
         }
     }
 }

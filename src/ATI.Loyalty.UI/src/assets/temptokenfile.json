@@ -1,5 +1,6 @@
 {  
   "singlednsname": "https://olty-dev16-rhel.dev.local",
+  "webappFrontChannelLogoutUrl": "http://localhost:49773/SessionOut.aspx?frontchannel=1",
   "propertyCode":"PS"
   
 }

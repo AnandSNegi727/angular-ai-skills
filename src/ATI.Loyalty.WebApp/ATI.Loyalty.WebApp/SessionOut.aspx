@@ -7,6 +7,51 @@
 <head id="HeadSessionOut"  runat="server">
 <script language = "javascript" type ="text/javascript">
     var shouldRedirectToLogin = window.location.search.toLowerCase().indexOf('frontchannel=1') === -1;
+    var logoutSignalKey = 'logout-initiated-from';
+    var logoutSignalValue = 'OasisLoyaltyWebApp';
+    var logoutLogPrefix = '[LogoutSync][WebApp][SessionOutJs]';
+
+    function logSessionOut(stage, payload) {
+        try {
+            if (payload !== undefined) {
+                console.log(logoutLogPrefix + '[' + stage + ']', payload);
+            } else {
+                console.log(logoutLogPrefix + '[' + stage + ']');
+            }
+        } catch (e) {
+        }
+    }
+
+    function notifyLoyaltyUiLogout() {
+        try {
+            if (!window.localStorage) {
+                logSessionOut('NotifyLoyaltyUiLogout.NoLocalStorage');
+                return;
+            }
+
+            logSessionOut('NotifyLoyaltyUiLogout.Start', {
+                href: window.location.href,
+                search: window.location.search,
+                shouldRedirectToLogin: shouldRedirectToLogin
+            });
+
+            for (var i = window.localStorage.length - 1; i >= 0; i--) {
+                var key = window.localStorage.key(i);
+                if (key && key.indexOf('oidc.user:') === 0) {
+                    logSessionOut('NotifyLoyaltyUiLogout.RemoveOidcUser', key);
+                    window.localStorage.removeItem(key);
+                }
+            }
+
+            window.localStorage.setItem(logoutSignalKey, logoutSignalValue);
+            logSessionOut('NotifyLoyaltyUiLogout.SignalWritten', {
+                key: logoutSignalKey,
+                value: logoutSignalValue
+            });
+        } catch (e) {
+            logSessionOut('NotifyLoyaltyUiLogout.Error', e);
+        }
+    }
    
 //     function ClearHistory()
 // {
@@ -15,8 +60,15 @@
 //   window.history.back();
 //   window.location.href = "Login.aspx";
 // }
+    notifyLoyaltyUiLogout();
+    logSessionOut('BeforeRedirectDecision', {
+        href: window.location.href,
+        referrer: document.referrer,
+        shouldRedirectToLogin: shouldRedirectToLogin
+    });
     window.history.forward(1);
     if (shouldRedirectToLogin) {
+        logSessionOut('RedirectToLogin', 'Login.aspx');
         window.location.href = "Login.aspx";
     }
  document.onkeydown = my_onkeydown_handler;

@@ -17,9 +17,9 @@ const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     loadUserInfo: true,
     automaticSilentRenew: true,
     includeIdTokenInSilentRenew: false,
-    silent_redirect_uri: window.location.origin + '/user-access-control/assets/silent-renew.html',
+    silent_redirect_uri: window.location.origin + '/ati.loyaltyui/assets/silent-renew.html',
     userStore: new WebStorageStateStore({ store: window.localStorage }),
-    monitorSession: true,
+    monitorSession: false,
 };
 export const environment = {
   production: false,
@@ -35,6 +35,7 @@ export const environment = {
   web_backendeapi_url:'/loyalty.backendapi/api/v1/',
   web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
   web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
+  web_app_frontchannel_logout_url:'',
   propertyCode:'MC',
   userid:1,//Default
   isAutoConfigAllowed:false,

@@ -19,6 +19,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { PermissionDialogComponent } from 'src/app/shared-components/permission-dialog/permission-dialog.component';
 import { CompslipComponent } from '../compslip/compslip.component';
+import { writeLogoutTrace } from 'src/app/utils/logout-trace';
 
 @Component({
   selector: 'app-auto-configuration',
@@ -27,6 +28,7 @@ import { CompslipComponent } from '../compslip/compslip.component';
   encapsulation: ViewEncapsulation.None
 })
 export class AutoConfigurationComponent {
+  private readonly logoutLogPrefix = '[LogoutSync][LoyaltyUI][AutoConfiguration]';
 closecompslippreview() {
   this.child.closecompslippreview()
 }
@@ -326,6 +328,13 @@ previewcompslip() {
   }
   logOutIDS()
   {
+    writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.Start', {
+      userName: this.authService.user?.profile?.name,
+      href: window.location.href
+    });
+    this.authService.notifyOtherTabs();
+    writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.NotifyOtherTabs');
     this.authService.signout();
+    writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.SignoutRedirectTriggered');
   }
 }
