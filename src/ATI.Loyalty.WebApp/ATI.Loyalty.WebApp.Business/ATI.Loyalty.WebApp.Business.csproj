@@ -458,7 +458,6 @@
     <Compile Include="DAL\OptInDAL.cs" />
     <Compile Include="DAL\OverflowEarningsDAL.cs" />
     <Compile Include="DAL\GroupDAL.cs" />
-    <Compile Include="DAL\PeriodicAwardDAL.cs" />
     <Compile Include="DAL\PlayerAccessLogDAL.cs" />
     <Compile Include="DAL\PlayerArchivalStatusDAL.cs" />
     <Compile Include="DAL\PlayerLinkTypeDAL.cs" />
@@ -632,7 +631,6 @@
     <Compile Include="Manager\OfferTypeManager.cs" />
     <Compile Include="Manager\OverflowEarningsManager.cs" />
     <Compile Include="Manager\GroupManager.cs" />
-    <Compile Include="Manager\PeriodicAwardsManager.cs" />
     <Compile Include="Manager\PlayerTransactionLogManager.cs" />
     <Compile Include="Manager\PointMultiplierManager.cs" />
     <Compile Include="Manager\PrintCardManager.cs" />

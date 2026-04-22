@@ -51,6 +51,24 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstAssetGroups;
 
         /// <summary>
+        /// btnAssetGroup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnAssetGroup;
+
+        /// <summary>
+        /// btnReprocessMultiplier control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnReprocessMultiplier;
+
+        /// <summary>
         /// btnAddAssetGroup control.
         /// </summary>
         /// <remarks>
@@ -240,6 +258,15 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.Button btnCancel;
 
         /// <summary>
+        /// ucMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage ucMessage;
+
+        /// <summary>
         /// updAssetList control.
         /// </summary>
         /// <remarks>
@@ -346,5 +373,14 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCloseOnly;
+
+        /// <summary>
+        /// CommonPopup control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.MessageControls.ucMessage CommonPopup;
     }
 }

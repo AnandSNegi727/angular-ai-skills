@@ -42,22 +42,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.ListBox lstPeriodicAwards;
 
         /// <summary>
-        /// btnPeriodicAward control.
+        /// btnAssetGroup control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnPeriodicAward;
-
-        /// <summary>
-        /// btnMultiplier control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnMultiplier;
+        protected global::System.Web.UI.WebControls.LinkButton btnAssetGroup;
 
         /// <summary>
         /// btnReprocessMultiplier control.

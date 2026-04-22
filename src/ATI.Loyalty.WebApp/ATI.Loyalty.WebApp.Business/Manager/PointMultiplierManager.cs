@@ -35,25 +35,8 @@ namespace BUSINESS.Manager
             this._pointMultiplierDAL = pointMultiplierDAL;
         }
 
-        #endregion
-
-        /// <summary>
-        /// Gets the asset identifier.
-        /// </summary>
-        /// <returns></returns>
-        public List<AssetsIdentifier> GetAssetIdentifier()
-        {
-            return this._pointMultiplierDAL.GetAssetIdentifier();
-        }
-
-        /// <summary>
-        /// Gets the name of the point multiplier.
-        /// </summary>
-        /// <returns></returns>
-        public List<AssetsIdentifier> GetPointMultiplierName()
-        {
-            return this._pointMultiplierDAL.GetPointMultiplierName();
-        }
+        #endregion        
+  
 
         /// <summary>
         /// Gets the point multiplier by identifier.
@@ -63,35 +46,7 @@ namespace BUSINESS.Manager
         public List<PointMultiplier> GetPointMultiplierById(PointMultiplier obj)
         {
             return this._pointMultiplierDAL.GetPointMultiplierById(obj);
-        }
-
-        /// <summary>
-        /// Gets the age filter.
-        /// </summary>
-        /// <returns></returns>
-        public List<AgeFilterType> GetAgeFilter()
-        {
-            return this._pointMultiplierDAL.GetAgeFilter();
-        }
-
-        /// <summary>
-        /// Gets the point multiplierfilters.
-        /// </summary>
-        /// <returns></returns>
-        public DataSet GetPointMultiplierfilters()
-        {
-            return this._pointMultiplierDAL.GetPointMultiplierfilters();
-        }
-
-        /// <summary>
-        /// Gets the earning timeframe.
-        /// </summary>
-        /// <param name="earningtimeframedetail">The earningtimeframedetail.</param>
-        /// <returns></returns>
-        public DataSet GetEarningTimeframe()
-        {
-            return this._pointMultiplierDAL.GetEarningTimeframe();
-        }
+        }       
 
         /// <summary>
         /// Initiates the reprocess point multiplier.
