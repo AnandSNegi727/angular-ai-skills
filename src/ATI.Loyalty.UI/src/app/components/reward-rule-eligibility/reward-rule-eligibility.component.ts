@@ -17,8 +17,8 @@ import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { IAccordionPanelData } from '@aristocrat/components/molecules/accordion';
 import { ExternalService } from 'src/app/services/external.service';
-import { Rewardrule } from 'src/app/configurationsheet/rewardrule';
 import { HttpErrorResponse } from '@angular/common/http';
+import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
 
 @Component({
   selector: 'app-reward-rule-eligibility',
@@ -50,6 +50,8 @@ export class RewardRuleEligibilityComponent {
     placeholder: "Search",
     type: "text",
     size: "small",
+    disabled: false,
+    color: "gray",
     control: new FormControl()
   }
   eligibilityWithUniqueDisplayNames: { category: IAccordionPanelData; uniqueDisplayNames: { label: string, isChecked: boolean }[] }[] = [];
@@ -60,78 +62,24 @@ export class RewardRuleEligibilityComponent {
   checkedDisplayNamesInOrder: string[] = [];
   selectedDisplayNames: Set<string> = new Set();
   operatorSelectionMap: Map<string, string> = new Map();
-  eligibilityCancelPopupModelConfig: IPopUpDialogData = {
-    crossIcon: true,
-    popupTitleIcon: "at-popup-danger",
-    title: "Are you sure you want to cancel?",
-    body: "All your progress will be lost.",
-    buttons: [
-      {
-        label: "Yes",
-        disabled: false,
-        color: "primary",
-        show: true,
-        actionType: "cancel",
-        id: "cancel",
-        type: "primary",
-        size: "medium"
-      }, {
-        label: "Save as Draft",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "saveasdraft",
-        id: "saveasdraft",
-        type: "secondary",
-        size: "medium"
-      }
-    ],
-    mobileButtonAlignment: "horizontal",
-    projectedContent: false,
-    popUpType: "Message"
-  }
-  eligibilityBackPopupModelConfig: IPopUpDialogData = {
-    crossIcon: true,
-    popupTitleIcon: "at-popup-danger",
-    title: "Save your changes?",
-    body: "Your changes will be lost if you don’t save them.",
-    buttons: [
-      {
-        label: "Save",
-        disabled: false,
-        color: "primary",
-        show: true,
-        actionType: "save",
-        id: "save",
-        type: "primary",
-        size: "medium"
-      }, {
-        label: "Don't Save",
-        disabled: false,
-        color: "secondary",
-        show: true,
-        actionType: "discard",
-        id: "discard",
-        type: "secondary",
-        size: "medium"
-      }
-    ],
-    mobileButtonAlignment: "horizontal",
-    projectedContent: false,
-    popUpType: "Message"
-  }
+  eligibilityCancelPopupModelConfig: IPopUpDialogData;
+  eligibilityBackPopupModelConfig: IPopUpDialogData;
   dropdownOriginalLists: { [controlName: string]: any[] } = {};
   minimumEnrollmentAge: number = 18;
   tempGroupedByDisplayAndType: { [key: string]: any[] } = {};
   cancelButtonPopUpLabel:string|undefined=undefined;
   editResponseData:RewardRule;
   isBackRoute:boolean=false;
-  isStepperClick:boolean|undefined=undefined;
+  isStepperClick: boolean | undefined = undefined;
+  footerConfig: IFooter;
   constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, 
     private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService,private externalService: ExternalService) {
   }
   ngOnInit() {
+    this.footerConfig = this.rewardruleHelper.createFooterConfig("eligibilityForm", "eligibility", true);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
+    this.eligibilityCancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
+    this.eligibilityBackPopupModelConfig = this.rewardruleHelper.getDefaultbackPopUpConfig();
     this.eligibilityWithUniqueDisplayNames = [];
     this.getEligibilityControls();
     this.getEnrollmentOtherConfiguration();
@@ -177,13 +125,11 @@ export class RewardRuleEligibilityComponent {
       switch (controlType) {
         case 'TextBox':
           config = {
-            id: "inputField",
-            size: 'large',
+            id: 'inputField',
+            bgcolor: "gray",
             placeholder: '',
-            disabled: false,
-            showError: false,
-            allowOnlyIntegers: false,
-            control: formControl
+            allowOnlyIntegers: true,
+            suppressRequiredError: true,
           } as IInputFieldConfig;
           break;
 
@@ -208,23 +154,16 @@ export class RewardRuleEligibilityComponent {
           const isBirthday = detail.displayName === RewardRuleConstant.BIRTHDAYDISPLAYNAME;
 
           config = {
-            suffixIcon: 'at-down',
-            placeholder: 'Select',
-            dropdownControl: formControl,
             multiple: !isOperator && !isBirthday,
             showSearch: !isOperator && !isBirthday,
-            showSelectAll: !isOperator && !isBirthday,
-            showSearchInput: !isOperator && !isBirthday,
+            selectAll: !isOperator && !isBirthday,
+            placeholder: 'Select',
+            colorVariation: "gray",
             valueSelector: {
               viewValue: 'Value',
               value: 'UniqueID'
             },
-            list: [...originalList],
-            ...(!isOperator && !isBirthday && {
-              handleDropDownSearchEvent: (event: any) => {
-                this.searchDropdownItems(event, controlName);
-              }
-            })
+            suffixIcon: "dropdown-icon"
           } as IDropdownConfig;
           break;
 
@@ -299,27 +238,6 @@ export class RewardRuleEligibilityComponent {
     this.eligibilityForm = new FormGroup(formControls);
     this.eligibilityForm.setValidators(this.combinedFormValidator());
     this.eligibilityForm.updateValueAndValidity();
-  }
-
-
-  searchDropdownItems(event: any, controlName: string): void {
-    const searchText = event?.data?.trim().toLowerCase() || '';
-    const originalList = this.dropdownOriginalLists[controlName];
-
-    const group = this.groupedEligibilityDetails.find(g =>
-      g.controls.some((c: any) => c.controlName === controlName)
-    );
-
-    const controlItem = group?.controls.find((c: any) => c.controlName === controlName);
-    if (!controlItem) return;   
-
-    if (searchText === '') {
-      controlItem.config.list = [...originalList];
-    } else {
-      controlItem.config.list = originalList.filter(item =>
-        item.Value.toLowerCase().includes(searchText)
-      );
-    }
   }
 
   onOperatorChange(displayName: string, selectedValue: any): void {
@@ -632,7 +550,7 @@ export class RewardRuleEligibilityComponent {
       ['TextBox', 'DateTime', 'Dropdown'].includes(c.controlType)
     );
     const hasOperatorDropdown = group.controls.some((c: any) =>
-      c.controlType === 'DropDown' && this.isOperator(c.config?.list || [])
+      c.controlType === 'DropDown' && this.isOperator(this.dropdownOriginalLists[c.controlName] || [])
     );
     const isOperatorControlled = hasOperatorDropdown && dependentControls.some((c: any) => c.controlName === controlName);
 
@@ -781,14 +699,14 @@ export class RewardRuleEligibilityComponent {
       const operatorDropdownControlNames = new Set<string>();
       if (dropdownControls.length > 1 && operator) {
         dropdownControls.forEach((c: any) => {
-          if (c.config?.list?.some((item: any) => item.Value?.toLowerCase() === operator.toLowerCase())) {
+          if (this.dropdownOriginalLists[c.controlName]?.some((item: any) => item.Value?.toLowerCase() === operator.toLowerCase())) {
             operatorDropdownControlNames.add(c.controlName);
           }
         });
       }
       if (dropdownControls.length == 1 && operator) {
         dropdownControls.forEach((c: any) => {
-          if (c.config?.list?.some((item: DataValue) => item.UniqueID?.toLowerCase() === operator.toLowerCase())) {
+          if (this.dropdownOriginalLists[c.controlName]?.some((item: DataValue) => item.UniqueID?.toLowerCase() === operator.toLowerCase())) {
             operatorDropdownControlNames.add(c.controlName);
           }
         });
@@ -818,7 +736,7 @@ export class RewardRuleEligibilityComponent {
         } else if (controlItem.controlType === 'TextBox') {
           textBoxValues.push(control.value);
         } else if (controlItem.controlType === 'DateTime') {
-          const dateStr = this.datePipe.transform(control.value, 'yyyy-MM-dd') ?? "";
+          const dateStr = this.datePipe.transform(control.value, RewardRuleConstant.DATEFORMAT) ?? "";
           dateValues.push(dateStr);
         }
       });
@@ -837,8 +755,8 @@ export class RewardRuleEligibilityComponent {
           }
         }
         if (dateValues.length === 2) {
-          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
-          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
+          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], RewardRuleConstant.DATEFORMAT)}`;
           const combinedCond = `${cond1} AND ${cond2}`;
           if (!addedConditions.has(combinedCond)) {
             conditions.push(combinedCond);
@@ -854,7 +772,7 @@ export class RewardRuleEligibilityComponent {
           }
         }
         if (dateValues.length === 1) {
-          const cond = `${fieldName} ${operator} ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
+          const cond = `${fieldName} ${operator} ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
           if (!addedConditions.has(cond)) {
             conditions.push(cond);
             addedConditions.add(cond);
@@ -868,8 +786,8 @@ export class RewardRuleEligibilityComponent {
           }
         }
         if (dateValues.length === 2) {
-          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
-          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+          const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
+          const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], RewardRuleConstant.DATEFORMAT)}`;
           const combinedCond = `${cond1} AND ${cond2}`;
           if (!addedConditions.has(combinedCond)) {
             conditions.push(combinedCond);
@@ -887,8 +805,8 @@ export class RewardRuleEligibilityComponent {
         }
       }
       if (!operator && dateValues.length === 2) {
-        const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], 'YYYY-MM-dd')}`;
-        const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], 'YYYY-MM-dd')}`;
+        const cond1 = `${fieldName} >= ${this.datePipe.transform(dateValues[0], RewardRuleConstant.DATEFORMAT)}`;
+        const cond2 = `${fieldName} <= ${this.datePipe.transform(dateValues[1], RewardRuleConstant.DATEFORMAT)}`;
         const combinedCond = `${cond1} AND ${cond2}`;
         if (!addedConditions.has(combinedCond)) {
           conditions.push(combinedCond);
@@ -1164,13 +1082,13 @@ export class RewardRuleEligibilityComponent {
   }
 
   backEligibilityConfirmation(value: any) {
-    switch (value?.Action) {
-      case 'Cancel':
+    switch (value?.Action?.actionType) {
+      case '':
         this.isBackRoute = false;
         this.isStepperClick=undefined;
         this.savedAfterPopup.emit({ saved: false });
         break;
-      case "Don't Save":
+      case "dontSave":
         this.editModeProcessInEligibilityForm().then(x => {
           this.backEligibility.emit({backCall:this.isBackRoute,stepperClick:this.isStepperClick});
           this.isBackRoute = false;
@@ -1178,7 +1096,7 @@ export class RewardRuleEligibilityComponent {
         })
        
         break;
-      case 'Save':        
+      case 'save':        
         if (this.eligibilityForm.invalid) {
           this.isStepperClick = undefined;
           this.eligibilityForm.markAllAsTouched();
@@ -1209,8 +1127,7 @@ export class RewardRuleEligibilityComponent {
   }
 
   public checkDirtyAndConfirmNavigation() {
-    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
-    if (hasUnsavedChanges || this.eligibilityForm.touched) {
+    if (this.eligibilityForm.dirty) {
       (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
       this.isStepperClick = true;
       this.confirmNavigation.emit(false);
@@ -1290,12 +1207,14 @@ export class RewardRuleEligibilityComponent {
           let actualdatafromapi = this.editResponseData.playerEligibility.playerEligibilityCriterias;
           this.bindcontrolwithdata(actualdatafromapi);
           if (this.eligibilityCancelPopupModelConfig.buttons != undefined) {
-            this.eligibilityCancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
+            this.eligibilityCancelPopupModelConfig.buttons[0].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
             this.cancelButtonPopUpLabel = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus)
           }
-          this.eligibilityForm.markAsPristine();
-          this.eligibilityForm.markAsUntouched();
-          this.eligibilityForm.updateValueAndValidity();
+          setTimeout(() => {
+            this.eligibilityForm.markAsPristine();
+            this.eligibilityForm.markAsUntouched();
+            this.eligibilityForm.updateValueAndValidity({ emitEvent: false });
+          }, 0);
         }
       }
     } catch (error) {
@@ -1376,9 +1295,7 @@ export class RewardRuleEligibilityComponent {
                         let d5: any = elementnew.split(op1)[1].trim();
                         this.eligibilityForm.get(element123.controlName)?.setValue(d5);
                       }
-                    }
-                    //this.toggleDisplayName(dname, true)
-                    //this.shouldShowControl(dname, element123.controlName, element123.controlType)                 
+                    }               
                   }
                   
                 }
@@ -1437,9 +1354,9 @@ export class RewardRuleEligibilityComponent {
               }
               else {
                 let op23 = element.includes('>') ? '>' : element.includes('<') ? '<' : '=';
-                if (element123.config.list != undefined && element123.controlType == 'DropDown') {
+                if (this.dropdownOriginalLists[element123.controlName] != undefined && element123.controlType == 'DropDown') {
                   let t = this.operatorValues.filter(x => x.UniqueID === op23);
-                  let d45 = element123.config.list.some((display: any) => display.Value === 'in between');
+                  let d45 = this.dropdownOriginalLists[element123.controlName]?.some((display: any) => display.Value === 'in between');
                   if (d45 == true) {
                     this.eligibilityForm.get(element123.controlName)?.setValue(t[0].UniqueID)
                     let d2: any = { data: { value: op23 }, type: 'SELECT' }
@@ -1487,5 +1404,18 @@ export class RewardRuleEligibilityComponent {
 
   getTripCountValidationMsg(group: any):string {
     return group.controls.find((x: any) => x.controlType == "DropDown")?.formControl.value;
+  }
+  handleEligibilityFooterClick(event: IFooterEvent) {
+    switch (event?.button?.actionType) {
+      case 'eligibility-submit':
+        this.submitEligibilityForm();
+        break;
+      case 'eligibility-cancel':
+        this.cancelFromEligibility();
+        break;
+      case 'eligibility-back':
+        this.backFromEligibility();
+        break;
+    }
   }
 }

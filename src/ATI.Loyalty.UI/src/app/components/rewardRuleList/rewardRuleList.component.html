@@ -10,41 +10,37 @@
       <label class="list-section-title">Rules</label>
     </div>
     <div class="list-container2">
-      <at-button id="btnCreateRule" type="primary" class="outline-save-button" size="medium" [isDisabled]="!isBuildRulePermission"
+      <at-button id="cutom-small-button" type="primary" size="medium" [isDisabled]="!isBuildRulePermission"
                  (handleClick)="createRule()">Create Rule</at-button>
     </div>
   </div>
   <div class="custom-row">
-    <div class="custom-col col-1">
-      <at-search-bar id="list-search-field" [searchBarConfig]="searchBarConfig"
-                     (handleSearchEvent)="handleSearchEventEmit($event)"
-                     (keyup.enter)="onInputEvent(searchBarConfig.control?.value)">
+    <div class="custom-col flex-1">
+      <at-search-bar id="custom-search-bar" [searchBarConfig]="searchBarConfig"
+                     (handleSearchEvent)="handleSearchEventEmit($event)">
       </at-search-bar>
     </div>
-    <div class="custom-col col-5">&nbsp;</div>
-    <div class="custom-col col-2" style="display: flex;justify-content:end;">
+    <div class="custom-col flex-half">&nbsp;</div>
+    <div class="custom-col flex-2" style="display: flex;justify-content:end;">
 
       <label class="form-label">Show Only</label>
-      <at-dropdown id="list-dropdown-field"
-                   [config]="configdropdown"
+      <at-dropdown [config]="configdropdown"
+                   [options]="statusList"
+                   [formControl]="statusSelected"
                    (handleEvents)="handleEventofselectlist($event)">
       </at-dropdown>
     </div>
-    <div class="custom-col col-3">
-      <at-button id="btnCreateRule" type="secondary"
+    <div class="custom-col flex-end">
+      <at-button id="cutom-small-button" type="secondary"
                  [isDisabled]="isExportActionDisable"
-                 ariaLabel="Default Button"
-                 color="rgba(85, 119, 255, 1)"
                  size="small" (handleClick)="ExportToExcel()">
         Export
       </at-button>
     </div>
-    <div class="custom-col col-4" style="padding-right:0px;">
-      <at-button disabledInteractive [title]="bulkActionTooltip" id="btnCreateRule"
+    <div class="custom-col flex-end" style="padding-right:0px;">
+      <at-button disabledInteractive [title]="bulkActionTooltip" id="cutom-small-button"
                  type="secondary"
                  [isDisabled]="isBulkActionDisable"
-                 ariaLabel="Default Button"
-                 color="rgba(85, 119, 255, 1)"
                  size="small" [isMatMenuRequired]="true"
                  [defaultActionWithPermission]="actionWithPerm"
                  (actionClickEventHandler)="UpdateRulestatusInBulk($event)">
@@ -53,15 +49,15 @@
     </div>
   </div>
   <div class="list-container mt-3">
-    <at-custom-table [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
+    <at-custom-table id="custom-table" [ngClass]="isBlueHighlightRequired ? 'blue-highlighted' : 'yellow-highlighted'" [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
                      [checkboxRequired]="true" [ishighlight]="highlight" (selectAllCheckbox)="handleHeaderCheckboxEvent($event)"
                      [selectedRowData]="selectdata" [defaultStatusWithAction]="ruleStatusRecordWithPermission" [colspanValue]="7" [isLoading]="isloadingData"
                      (emitSortStateWithField)="getSortStateWithField($event)" [colValue]="ruleStatusColField" [defaultMinNoOfRowsNeedToHighLight]="0" [allSelected]="allSelectedheaderChkBox"
-                     [colDateTimeValue]="ruleStartDateTimeColField" [isBlueHighlightRequired]="isBlueHighlightRequired"
-                     (UpdateStatus)="updateRuleStatus($event)" (handleLinkOpen)="openSummary($event)" [isInterdeterminateRequired]="false" [noDataFoundMessage]="blankmessage"
+                     [colDateTimeValue]="ruleStartDateTimeColField"
+                     (UpdateStatus)="updateRuleStatus($event)" [isInterdeterminateRequired]="false" [noDataFoundMessage]="blankmessage"
                      (toggleAllCheckBox)="toggleTdSelection($event)">
     </at-custom-table>
-   
+
   </div>
 </div>
 
@@ -74,7 +70,9 @@
 <div id="error-snackbar-wrapper" style="display: none;">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig"></at-snackbar>
 </div>
-
+<div id="warning-snackbar-wrapper" style="display: none;">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="warningSnackbarConfig"></at-snackbar>
+</div>
 
 <div *ngIf="!isViewRewardRulePermission">
   <app-permissiondenied></app-permissiondenied>

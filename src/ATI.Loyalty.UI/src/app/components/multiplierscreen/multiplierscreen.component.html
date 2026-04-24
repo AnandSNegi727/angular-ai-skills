@@ -1,5 +1,6 @@
+
+<h3 class="section-title">Rewards</h3>
 <div class="multiplier-page-container">
-  <h3 class="section-title">Rewards</h3>
   <form [formGroup]="rewardRuleMultiplierForm">
 
     <div class="multiplier-container">
@@ -7,90 +8,57 @@
         <div class="row">
           <div class="section-title1">Reward Type</div>
         </div>
-        <div class="row" style="margin-left:-20px">
-          <at-radio-button id="custom-radio-button" [selectedOption]="selectedRadioOption" [options]="customOptions"
-                           (selectedValueChange)="selectedRadioOption = $event;onChangeRadioOption()"></at-radio-button>
+        <div class="row">
+          <at-radio-button id="custom-radio-button"
+                           [selectedOption]="selectedRadioOption"
+                           [options]="customOptions"
+                           (selectedValueChange)="selectedRadioOption = $event;onChangeRadioOption()">
+          </at-radio-button>
         </div>
         <div *ngIf="selectedRadioOption=='3'">
-          <div class="row" style="margin-top:10px;">
+          <div class="row" style="margin-top:0px">
             <div class="column">
-              <label class="form-label control-label">Multiplier</label>
-              <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'multiplierpoint')" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('multiplierpoint')?.touched && (rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')
-                    || rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength'))
-                            || getControlName('multiplierpoint').errors?.['minValue']}"
-                              [config]="multiplierPointConfig"></at-input-field>
-              <div class="error-msg"
-                   *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('required')">
-                Multiplier is required.
-              </div>
-              <div class="error-msg"
-                   *ngIf="rewardRuleMultiplierForm.get('multiplierpoint')?.touched && rewardRuleMultiplierForm.get('multiplierpoint')?.hasError('maxlength')">
-                Multiplier exceeds the maximum allowed length of {{multiplierMaxLength}} digits.
-              </div>
-              <div class="error-msg" *ngIf="getControlName('multiplierpoint').errors?.['minValue']">
-                Multiplier should be greater than 0.
-              </div>
+              <at-input-field (handleKey)="AllowOnlyNumeric($event,'multiplierpoint')" [config]="multiplierPointConfig"
+                              formControlName="multiplierpoint"
+                              [errorMessages]="multiplierPointErrorMessages">
+              </at-input-field>
             </div>
             <div class="column">
-              <label class="form-label control-label">Base Bucket</label>
-              <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty
-            || rewardRuleMultiplierForm.get('basebucket')?.touched)}" [config]="baseBucketViewConfig"
-                           (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
-              <div class="error-msg"
-                   *ngIf="rewardRuleMultiplierForm.get('basebucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('basebucket')?.dirty || rewardRuleMultiplierForm.get('basebucket')?.touched)">
-                Base Bucket is required.
-              </div>
-
+              <at-dropdown [config]="baseBucketViewConfig" formControlName="basebucket"
+                           [errors]="baseBucketViewErrorMessages"
+                           [options]="bucketTypeList ?? []" (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
             </div>
             <div class="column">
-              <label class="form-label control-label">Target Bucket</label>
-              <at-dropdown id="custom-dropdown-field" [ngClass]="{'invalid-border':
-             rewardRuleMultiplierForm.get('targetbucket')?.value==null ||
-             rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 && (rewardRuleMultiplierForm.get('targetbucket')?.dirty
-             || rewardRuleMultiplierForm.get('targetbucket')?.touched)}"
-                           [config]="targetBucketView" (handleEvents)="handleTargetBucketViewEvent($event)">
-              </at-dropdown>
-              <div class="error-msg"
-                   *ngIf="rewardRuleMultiplierForm.get('targetbucket')?.value==null||rewardRuleMultiplierForm.get('targetbucket')?.value?.length == 0 &&
-                                                                           (rewardRuleMultiplierForm.get('targetbucket')?.dirty || rewardRuleMultiplierForm.get('targetbucket')?.touched)">
-                Target Bucket is required.
-              </div>
+              <at-dropdown [config]="targetBucketView" formControlName="targetbucket"
+                           [errors]="targetBucketViewErrorMessages"
+                           [options]="targetbucketTypeList ?? []" (handleEvents)="handleTargetBucketViewEvent($event)"></at-dropdown>
             </div>
 
           </div>
-          <div class="row">
-
+          <div class="row" style="margin-top:0px">
             <div class="column">
-              <label class="form-label">Max Base Earning</label>
-              <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'maxbaseearning')"
-                              [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxbaseearning')?.touched && (rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('required')
-          || rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength')) || getControlName('maxbaseearning').errors?.['minValue']}" [config]="maxBaseEarningConfig"></at-input-field>
-              <div class="error-msg"
-                   *ngIf="rewardRuleMultiplierForm.get('maxbaseearning')?.touched && rewardRuleMultiplierForm.get('maxbaseearning')?.hasError('maxlength')">
-                Max Base Earning the maximum allowed length of {{multiplierMaxLength}} digits.
-              </div>
-              <div class="error-msg" *ngIf="getControlName('maxbaseearning').errors?.['minValue']">
-                Max Base Earning should be greater than 0.
-              </div>
+              <at-input-field (handleKey)="AllowOnlyNumeric($event,'maxbaseearning')" [config]="maxBaseEarningConfig"
+                              formControlName="maxbaseearning"
+                              [errorMessages]="maxBaseEarningErrorMessages">
+              </at-input-field>
             </div>
             <div class="column">
-              <label class="form-label">Max Award  Count Per Day</label>
-              <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumeric($event,'maxawardcountperday')"
-                              [ngClass]="{'invalid-border': rewardRuleMultiplierForm.get('maxawardcountperday')?.touched && getControlName('maxawardcountperday').errors?.['minValue']}" [config]="maxAwardCountPerDayConfig"></at-input-field>
-              <div class="error-msg" *ngIf="getControlName('maxawardcountperday').errors?.['minValue']">
-                Max Award Count Per Day should be greater than 0.
-              </div>
+              <at-input-field (handleKey)="AllowOnlyNumeric($event,'maxawardcountperday')" [config]="maxAwardCountPerDayConfig"
+                              formControlName="maxawardcountperday"
+                              [errorMessages]="maxAwardCountPerDayErrorMessages">
+              </at-input-field>
             </div>
             <div class="column">
             </div>
           </div>
-          <div class="row">
+          <div class="row" style="margin-top:0px">
             <div class="column">
-              <at-checkbox class="eachtier" [label]="tierCheckboxlabel" [control]="isTierEnableControl"
-                           [indeterminate]="false" (checkboxChange)="handleTierChecked($event)">
+              <at-checkbox [label]="tierCheckboxlabel" [checked]="rewardRuleMultiplierForm.get('isTierEnabled')?.value"
+                           [disabled]="rewardRuleMultiplierForm.get('isTierEnabled')?.disabled ?? true" [indeterminate]="false"
+                           (checkboxChange)="handleTierChecked($event)">
               </at-checkbox>
               <div style="margin-left: 155px;
-                                            margin-top: -31px;">
+                                            margin-top: -19px;">
                 <span class="info-icon active-tooltip-wrapper"
                       data-tooltip="If max earning for tier left blank it will be equal to max base earning.">
                   <span class="material-icons" style="font-size: 16px;">info</span>
@@ -105,9 +73,9 @@
                         <label class="scheduler-label">{{ schedule.get('tierName')?.value }}</label>
                       </div>
                       <div class="time-picker">
-                        <label class="time-label">Max Earning</label>
-                        <at-input-field id="custom-input-field" (handleKey)="AllowOnlyNumericInMaxEarning($event,schedule)"
+                        <at-input-field id="custom-input-field" formControlName="maxearning"
                                         [ngClass]="{'invalid-border':getTierMaxEarningCtrName(schedule).errors?.['minValue'] || getTierMaxEarningCtrName(schedule).errors?.['maxValue']}"
+                                        (handleKey)="AllowOnlyNumericInMaxEarning($event,schedule)"
                                         [config]="dynamicVariables[schedule.get('tierName')?.value]">
                         </at-input-field>
                         <div class="error-msg" style="padding-top: 4px !important"
@@ -124,20 +92,21 @@
                 </div>
               </div>
 
-              <div class="row preview" style="margin-top: 20px;">
-                <div style="width:10%;white-space:nowrap">
-                  <a (click)="showPreviewText()">Preview Reward</a>
-                </div>
-                <div style="width:85%">
-                  <div style="color: #000000; font-weight: 400;line-height:normal">
-                    <label>{{multiplierplaintext}}</label>
+            </div>
+          </div>
 
-                    <div *ngIf="isTierEnableValue() && multiplierplaintext.length>0" style="margin-top:7px">
-                      <label> Max Base earning for each tier:</label>
-                      <div *ngFor="let schedule of tiercollection.controls; let i=index">
-                        {{ schedule.get('tierName')?.value }} : ${{ schedule.get('maxearning')?.value }}
-                      </div>
-                    </div>
+          <div class="row preview" style="margin-top: 20px;">
+            <div style="width:10%;white-space:nowrap">
+              <a (click)="showPreviewText()">Preview Reward</a>
+            </div>
+            <div style="width:85%">
+              <div style="color: #000000; font-weight: 400;line-height:normal">
+                <label>{{multiplierplaintext}}</label>
+
+                <div *ngIf="isTierEnableValue() && multiplierplaintext.length>0" style="margin-top:7px">
+                  <label> Max Base earning for each tier:</label>
+                  <div *ngFor="let schedule of tiercollection.controls; let i=index">
+                    {{ schedule.get('tierName')?.value }} : ${{ schedule.get('maxearning')?.value }}
                   </div>
                 </div>
               </div>
@@ -157,30 +126,20 @@
   </form>
 </div>
 
+<at-footer id="custom-footer" [footerConfig]="footerConfig"
+           (handleFooterEvent)="handleRewardsFooterClick($event)"></at-footer>
+
 <div id="save-multiplier-snackbar-wrapper">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="snackbarConfig" style="visibility: hidden;"></at-snackbar>
 </div>
 <div id="error-multiplier-snackbar-wrapper">
   <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig" style="visibility: hidden;"></at-snackbar>
 </div>
-<div class="multiplier-fixed-buttons">
-  <div class="left-buttons">
-    <at-button type="secondary" class="outline-cancel-button" size="medium"
-      (handleClick)="backFromEligibility()">Back</at-button>
-  </div>
-
-  <div class="right-buttons">
-    <at-button type="secondary" class="outline-cancel-button" size="medium"
-      (handleClick)="cancelFromEligibility()">Cancel</at-button>
-    <at-button type="primary" class="outline-save-button" size="medium"
-      (handleClick)="onSubmit(false,false)">Save & Next</at-button>
-  </div>
-</div>
 <div id="multiplier-cancel-button-modal">
   <at-modal-dialog [popUpConfig]="cancelPopupModelConfig" style="visibility: hidden;"
-    (handlePopUpEvent)="cancelConfirmation($event)"></at-modal-dialog>
+                   (handlePopUpEvent)="cancelConfirmation($event)"></at-modal-dialog>
 </div>
 <div id="multiplier-back-button-modal">
   <at-modal-dialog [popUpConfig]="backPopupModelConfig" style="visibility: hidden;"
-    (handlePopUpEvent)="backConfirmation($event)"></at-modal-dialog>
+                   (handlePopUpEvent)="backConfirmation($event)"></at-modal-dialog>
 </div>

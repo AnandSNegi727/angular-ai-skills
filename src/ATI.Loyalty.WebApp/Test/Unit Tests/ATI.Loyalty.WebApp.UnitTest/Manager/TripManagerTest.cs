@@ -80,48 +80,6 @@ namespace WebApp.UnitTest.Manager
         }
 
         /// <summary>
-        /// Executes the when get trip history details returns valid data.
-        /// </summary>
-        [TestMethod]
-        public void Execute_When_GetTripHistoryDetails_Returns_ValidData()
-        {
-            //Arrange
-            var dt = new DataTable();
-            _tripDal.Setup(fake => fake.GetTripHistoryDetails(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<DataTable>())).Returns(new DataSet { });
-
-            //Act
-            DataSet ds = null;
-            ds = _tripManager.GetTripHistoryDetails(0, 0, DateTime.Now, DateTime.Now, 0, 0, dt);
-
-            //Assert
-            Assert.AreEqual(0, ds.Tables.Count);
-        }
-
-        /// <summary>
-        /// Executes the when get trip history details throws system exception error.
-        /// </summary>
-        [TestMethod]
-        public void Execute_When_GetTripHistoryDetails_Throws_SystemException_Error()
-        {
-            //Arrange 
-            var dt = new DataTable();
-            _tripDal.Setup(fake => fake.GetTripHistoryDetails(It.IsAny<long>(), It.IsAny<long>(), It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<DataTable>())).Throws(new Exception { });
-
-            //Act
-            DataSet ds = null;
-            try
-            {
-                ds = _tripManager.GetTripHistoryDetails(0, 0, DateTime.Now, DateTime.Now, 0, 0, dt);
-            }
-            catch (Exception ex)
-            {
-                Assert.AreEqual(null, ds);
-                Assert.AreEqual("Moq", ex.Source);
-                Assert.AreEqual("System.Exception", ex.GetType().ToString());
-            }
-        }
-
-        /// <summary>
         /// Executes the when get property by key returns valid data.
         /// </summary>
         [TestMethod]

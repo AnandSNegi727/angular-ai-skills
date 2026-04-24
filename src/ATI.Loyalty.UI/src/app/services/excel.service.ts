@@ -12,11 +12,15 @@ import { ExcelDataValidationHelper } from '../helpers/ExcelDataValidationHelper'
 import { Sheetfactory } from '../models/sheetfactory';
 import { Sheet } from '../abstraction/sheet';
 import { ErrorMapEntity } from '../models/error-map-entity';
+import { SnackbarService } from '@aristocrat/components/services/snackbar';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ExcelService {
+  autoConfigErrorSnackbarConfig: any = {};
+  autoConfigSuccessSnackbarConfig: any = {};
+  autoConfigWarningSnackbarConfig: any = {};
   isFileUploading = new BehaviorSubject(false);
   getIsFileUploading = this.isFileUploading.asObservable();
   confgiList: any = jsonConfigListData;
@@ -30,7 +34,39 @@ export class ExcelService {
   exhelper: ExcelDataValidationHelper = new ExcelDataValidationHelper();
   sheetclass: Sheetfactory = new Sheetfactory();
   refreshUploader: EventEmitter<boolean> = new EventEmitter(false);
-  constructor(private bulkOperationService: BulkOperationService, private _snackBar: MatSnackBar) {
+  constructor(private bulkOperationService: BulkOperationService, private snackbar: SnackbarService, private _snackBar: MatSnackBar) {
+    this.autoConfigErrorSnackbarConfig = this.getSnabarConfig("error", "Error occured!", Configuiconstant.SNACKBARDEFAULTDURATION);
+    this.autoConfigSuccessSnackbarConfig = this.getSnabarConfig("success", "Save Successfully", Configuiconstant.SNACKBARDEFAULTDURATION);
+    this.autoConfigWarningSnackbarConfig = this.getSnabarConfig("warning", "Saved successfully with error!", Configuiconstant.SNACKBARDEFAULTDURATION);
+  }
+
+  openErrorSnackbar(message: string = "Error Occured!") {
+    this.autoConfigErrorSnackbarConfig.message = message;
+    this.snackbar.openSnackBar(this.autoConfigErrorSnackbarConfig);
+  }
+
+  openSuccessSnackbar() {
+    this.snackbar.openSnackBar(this.autoConfigSuccessSnackbarConfig);
+  }
+
+  openWarningSnackbar() {
+    this.snackbar.openSnackBar(this.autoConfigWarningSnackbarConfig);
+  }
+
+
+  getSnabarConfig(type: string, messageshow: string, hideafterValue: number) {
+    let snackBarConfig = {
+      type: type,
+      message: messageshow,
+      buttonText: '',
+      hideAfter: hideafterValue,
+      horizontalPosition: "middle",
+      verticalPosition: "top",
+      autoDismiss: true,
+      closeable: true
+
+    }
+    return snackBarConfig;
   }
 
   ExportExcelUsingLib(dataJson: any[], iserror: boolean,excelName:string=Configuiconstant.VALIDEXCELNAME) {
@@ -92,7 +128,7 @@ export class ExcelService {
       this.ProcessFifthOrderData(bulkData);
     } else {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Please choose valid file to import!','error-snackbar');
+      this.openErrorSnackbar("Please choose valid file to import!");
     }
   }
   ExportErrorExcel() {
@@ -131,7 +167,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
+        this.openErrorSnackbar();
       });
       if (bulkResult != undefined) {
         let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
@@ -148,7 +184,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
+      this.openErrorSnackbar();
     })
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -169,11 +205,11 @@ export class ExcelService {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
+          this.openWarningSnackbar();
         }
         else {
           this.refreshUploader.emit(true);
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
+          this.openSuccessSnackbar();
         }
       }
     }
@@ -195,7 +231,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
+        this.openErrorSnackbar();
       });
       if (bulkResult != undefined) {
         let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
@@ -224,7 +260,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
+        this.openErrorSnackbar();
       });
       if (bulkResult != undefined) {
         let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
@@ -241,7 +277,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
+      this.openErrorSnackbar();
     });;
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -256,11 +292,11 @@ export class ExcelService {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
+          this.openWarningSnackbar();
         }
         else {
           this.refreshUploader.emit(true);
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
+          this.openSuccessSnackbar();
         }
       }
     }
@@ -269,7 +305,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
+      this.openErrorSnackbar();
     });;
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -287,11 +323,11 @@ export class ExcelService {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
+          this.openWarningSnackbar();
         }
         else {
           this.refreshUploader.emit(true);
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
+          this.openSuccessSnackbar();
         }
       }
     }
@@ -311,7 +347,7 @@ export class ExcelService {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
         this.showloader = false;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
+        this.openErrorSnackbar();
       });
       if (bulkResult != undefined) {
         let bulkidprocess: string = bulkResult.result.single.responses[0].body.bulkId;
@@ -328,7 +364,7 @@ export class ExcelService {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
       this.showloader = false;
-      this.exhelper.SnackbarOpen(this._snackBar, 'Error occured!', 'error-snackbar');
+      this.openErrorSnackbar();
     });;
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
       clearInterval(this.intervalid);
@@ -340,11 +376,11 @@ export class ExcelService {
         this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
+          this.openWarningSnackbar();
         }
         else {
           this.refreshUploader.emit(true);
-          this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
+          this.openSuccessSnackbar();
         }
       }
     }
@@ -359,11 +395,11 @@ export class ExcelService {
       this.showloader = false;
       if (this.errorList.length > 0) {
         this.IsErrorExist = true;
-        this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully with error!', 'success-with-error-snackbar');
+        this.openWarningSnackbar();
       }
       else {
         this.refreshUploader.emit(true);
-        this.exhelper.SnackbarOpen(this._snackBar, 'Saved successfully', 'success-snackbar');
+        this.openSuccessSnackbar();
       }
     }
   }

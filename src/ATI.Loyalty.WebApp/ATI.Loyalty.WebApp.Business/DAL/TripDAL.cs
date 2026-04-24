@@ -111,61 +111,6 @@ namespace ATI.Loyalty.WebApp.Business
 
         #endregion
 
-        #region GETTRIPHISTORY DASHBOARD DETAILS
-        /// <summary>
-        /// Gets the trip history details.
-        /// </summary>
-        /// <param name="propertyId">The property identifier.</param>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="fromDate">From date.</param>
-        /// <param name="toDate">To date.</param>
-        /// <param name="presetParameter">The preset parameter.</param>
-        /// <param name="presetValue">The preset value.</param>
-        /// <returns></returns>
-        public DataSet GetTripHistoryDetails(long propertyId, long playerID, DateTime fromDate, DateTime toDate, int tierPointBucketViewID, int presetValue, DataTable dtBucketViews)
-        {
-            DataSet dsComp = new DataSet();
-
-            DatabaseProviderFactory factory = new DatabaseProviderFactory();
-            var db = (SqlDatabase)factory.Create(ATI.Loyalty.Common.Shared.GlobalConstants.PennDB);
-            DbCommand dbCommand = db.GetStoredProcCommand("usp_UC_PL_TripHistory_Dashboard");
-
-            if (playerID != 0 && fromDate != null && toDate != null)
-            {
-                db.AddInParameter(dbCommand, "@PropertyId", DbType.Int64, propertyId);
-                db.AddInParameter(dbCommand, "@PlayerId", DbType.Int64, playerID);
-                db.AddInParameter(dbCommand, "@TierPointBucketViewID", DbType.Int32, tierPointBucketViewID);
-
-                if (presetValue == 0)
-                    db.AddInParameter(dbCommand, "@PresetValue", DbType.Int32, null);
-                else
-                    db.AddInParameter(dbCommand, "@PresetValue", DbType.Int32, presetValue);
-
-                db.AddInParameter(dbCommand, "@BucketViews", SqlDbType.Structured, dtBucketViews);
-
-                if (fromDate.Date != DateTime.MinValue.Date)
-                    db.AddInParameter(dbCommand, "@FromDate", DbType.DateTime, fromDate);
-                else
-                    db.AddInParameter(dbCommand, "@FromDate", DbType.DateTime, null);
-                if (toDate.Date != DateTime.MinValue.Date)
-                    db.AddInParameter(dbCommand, "@ToDate", DbType.DateTime, toDate);
-                else
-                    db.AddInParameter(dbCommand, "@ToDate", DbType.DateTime, null);
-
-            }
-
-            try
-            {
-                dsComp = db.ExecuteDataSet(dbCommand);
-            }
-            catch (Exception ex)
-            {
-                ErrorLoggerDAL.ErrorLog("GetTripHistory", "TripDAL", ex.Message);
-            }
-            return dsComp;
-        }
-        #endregion
-
         #region GetTripUserDataDisplay2
 
         /// <summary>

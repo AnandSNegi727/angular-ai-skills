@@ -448,7 +448,6 @@
     <Compile Include="OverrideReason.cs" />
     <Compile Include="OverrideReasonDetail.cs" />
     <Compile Include="PatronOffer.cs" />
-    <Compile Include="PeriodicAwardBlackout.cs" />
     <Compile Include="PlayerExclusionData.cs" />
     <Compile Include="PlayerExclusionFlagStatus.cs" />
     <Compile Include="PlayerFrozenBucket.cs" />
@@ -461,7 +460,6 @@
     <Compile Include="PlayerTripHistoryDetail.cs" />
     <Compile Include="PointDetailsInfo.cs" />
     <Compile Include="PointMultiplier.cs" />
-    <Compile Include="PointMultiplierScheduleDetail.cs" />
     <Compile Include="PreferenceCategoryEntity.cs" />
     <Compile Include="PreferenceEntity.cs" />
     <Compile Include="Profitability.cs" />

@@ -39,6 +39,7 @@ export interface RewardRuleListRight {
   propertyNames: string;
   state:string;
   label: string;
+  isGroupAndRewardEarningRule: boolean;
 }
 
 export interface PropertiesResult {
@@ -178,6 +179,7 @@ export interface RewardRule {
   extensions: Extension[];
   ruleStatus:string;
   RewardType:string;
+  isGroupAndRewardEarningRule: boolean;
 }
 
 export interface ActivationSchedule {
@@ -352,6 +354,7 @@ export interface PreviewRewardRuleSingle {
   meetAnyRuleFormula: boolean;
   criterias: RuleCriteriaModel[];
   rewards: RewardModel;
+  isGroupAndRewardEarningRule: boolean;
 }
 
 export interface OverviewScheduleModel {

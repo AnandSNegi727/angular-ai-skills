@@ -11,7 +11,7 @@ import { ATSnackbarModule } from '@aristocrat/components/organisms/snackbar';
 import { ATFooterModule } from '@aristocrat/components/organisms/shell/footer';
 import { ATSidenavModule } from '@aristocrat/components/organisms/shell/sidenav';
 import { ATInputFieldModule } from '@aristocrat/components/atoms/input-field';import { APP_INITIALIZER, NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
+import { BrowserModule, DomSanitizer } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -40,7 +40,7 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { ExcelUploaderComponent } from './excel-uploader/excel-uploader.component';
 import { FormsModule } from '@angular/forms';
-import { SampleUiComponent } from './components/sample-ui/sample-ui.component';
+import { AutoConfigurationComponent } from './components/auto-configuration/auto-configuration.component';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { CheckboxListComponent } from './checkbox-list/checkbox-list.component';
 import { CommonModule } from '@angular/common';
@@ -52,7 +52,7 @@ import { ATAccordionModule } from '@aristocrat/components/molecules/accordion';
 
 
 import { MatListModule } from '@angular/material/list';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { CompslipComponent } from './components/compslip/compslip.component';
@@ -64,6 +64,7 @@ import { PermissionDialogComponent } from './shared-components/permission-dialog
 import { RewardRuleListComponent } from './components/rewardRuleList/rewardRuleList.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ATDatePickerModule } from '@aristocrat/components/atoms/date-picker';
+import { ATDateTimePickerModule } from '@aristocrat/components/atoms/date-time-picker';
 import { ATCheckboxModule } from '@aristocrat/components/atoms/checkbox';
 import { ATTableModule } from '@aristocrat/components/molecules/table';
 import {ATProgressStepperModule} from '@aristocrat/components/molecules/progress-stepper';
@@ -81,6 +82,8 @@ import { RewardRuleCriteriaComponent } from './components/reward-rule-criteria/r
 import { BucketearningComponent } from './components/bucketearning/bucketearning.component';
 import { SummaryScreenComponent } from './components/summary-screen/summary-screen.component';
 import { PeriodicAwardComponent } from './components/periodic-award/periodic-award.component';
+import { EnvironmentConfig } from '@aristocrat/components/cookie-auth';
+import { ATTextAreaModule } from '@aristocrat/components/atoms/text-area';
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
 }
@@ -91,8 +94,8 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
 }
 @NgModule({
   declarations: [
-    AppComponent,    
-    SampleUiComponent,
+    AppComponent,
+    AutoConfigurationComponent,
     ExcelUploaderComponent,
     CheckboxListComponent,
     CompslipComponent,
@@ -147,9 +150,11 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     MatMenuModule,
     MatDialogModule,
     ATDatePickerModule,
+    ATDateTimePickerModule,
     ReactiveFormsModule,
     ATCheckboxModule,
     ATAccordionModule,
+    ATTextAreaModule,
     AuthModule.forRoot({
       settings: environment.OIDC_CLIENT_SETTINGS,
       appName: environment.appName,
@@ -176,8 +181,24 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     {provide: APP_INITIALIZER,useFactory: initializerFactory,
       deps: [InitializerService], multi: true,
     },
+    {
+      provide: EnvironmentConfig,
+      useValue: environment
+    },
     {provide: HTTP_INTERCEPTORS, useClass: HttpRequestInterceptor,multi:true},AuthService
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+  constructor(
+    private matIconRegistry: MatIconRegistry,
+    private sanitizer: DomSanitizer
+  ) {
+    this.registerIcons();
+  }
+  private registerIcons() {
+    this.matIconRegistry.addSvgIcon(
+      'dropdown-icon',
+      this.sanitizer.bypassSecurityTrustResourceUrl('assets/Down.svg')
+    );
+  } }

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SampleUiComponent } from './sample-ui.component';
+import { AutoConfigurationComponent } from './auto-configuration.component';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
@@ -21,11 +21,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ExcelService } from 'src/app/services/excel.service';
 
-describe('SampleUiComponent', () => {
+describe('AutoConfigurationComponent', () => {
   let httpClient: HttpClient;
   let httpTestingController: HttpTestingController;
-  let component: SampleUiComponent;
-  let fixture: ComponentFixture<SampleUiComponent>;
+  let component: AutoConfigurationComponent;
+  let fixture: ComponentFixture<AutoConfigurationComponent>;
 
   let snackbarSpy: jasmine.Spy;
   let excelServiceMock: jasmine.SpyObj<ExcelService>;
@@ -42,7 +42,7 @@ describe('SampleUiComponent', () => {
 
     const Dummy_BulkOperationService = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout','logoutFromOtherApp']);    
     TestBed.configureTestingModule({
-      declarations: [SampleUiComponent, ExcelUploaderComponent,
+      declarations: [AutoConfigurationComponent, ExcelUploaderComponent,
                     CheckboxListComponent],
       imports: [HttpClientTestingModule ,MatSnackBarModule,MatCardModule,ATDropDownModule,ATButtonModule,ATFileUploaderModule,
                 BrowserAnimationsModule,MatSidenavModule,MatToolbarModule,MatCheckboxModule,FormsModule,MatDialogModule,MatIconModule,
@@ -52,7 +52,7 @@ describe('SampleUiComponent', () => {
     });
     httpClient = TestBed.inject(HttpClient);
     httpTestingController = TestBed.inject(HttpTestingController);
-    fixture = TestBed.createComponent(SampleUiComponent);
+    fixture = TestBed.createComponent(AutoConfigurationComponent);
     component = fixture.componentInstance;  
     
     fixture.detectChanges();

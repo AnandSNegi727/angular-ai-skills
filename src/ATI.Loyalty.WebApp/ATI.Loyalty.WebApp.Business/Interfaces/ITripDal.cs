@@ -29,19 +29,6 @@ namespace BUSINESS.Interfaces
         /// <param name="propertyid">The propertyid.</param>
         /// <returns></returns>
         DataSet usp_UC_X_Property_GetByKey(long propertyid);
-
-        /// <summary>
-        /// Gets the trip history details.
-        /// </summary>
-        /// <param name="propertyId">The property identifier.</param>
-        /// <param name="playerID">The player identifier.</param>
-        /// <param name="fromDate">From date.</param>
-        /// <param name="toDate">To date.</param>
-        /// <param name="presetParameter">The preset parameter.</param>
-        /// <param name="presetValue">The preset value.</param>
-        /// <returns></returns>
-        DataSet GetTripHistoryDetails(long propertyId, long playerID, DateTime fromDate, DateTime toDate, int tierPointBucketViewID, int presetValue, DataTable dtBucketViews);
-
         /// <summary>
         /// Gets the trip user data display.
         /// </summary>

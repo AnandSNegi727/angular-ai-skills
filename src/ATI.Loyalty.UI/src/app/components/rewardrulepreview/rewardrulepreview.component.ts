@@ -11,6 +11,7 @@ import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant'
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
+import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
 
 @Component({
   selector: 'app-rewardrulepreview',
@@ -72,7 +73,59 @@ export class RewardrulepreviewComponent implements OnInit {
    * Initializes the component and sets up any necessary data or state.
    */
   editResponseData: RewardRule;
-  ngOnInit() {       
+  footerConfig: IFooter = {
+    buttons: [
+      {
+        label: "Back",
+        ariaLabel: "Back Form",
+        disabled: false,
+        color: "secondary",
+        show: true,
+        actionType: "preview-back",
+        form: "form",
+        id: "preview-back",
+        type: "secondary",
+        size: "medium"
+      },
+      {
+        label: "Cancel",
+        ariaLabel: "Cancel Form",
+        disabled: false,
+        color: "secondary",
+        show: true,
+        actionType: "preview-cancel",
+        form: "form",
+        id: "preview-cancel",
+        type: "secondary",
+        size: "medium"
+      },
+      {
+        label: this.defaultDraftButtonText,
+        ariaLabel: this.defaultDraftButtonText,
+        color: "secondary",
+        show: true,
+        actionType: this.defaultDraftButtonText,
+        form: "form",
+        id: this.defaultDraftButtonText,
+        type: "secondary",
+        size: "medium",
+        disabled: this.disabledsubmitaction
+      },
+      {
+        label: this.defaultApprovalText,
+        ariaLabel: this.defaultApprovalText,
+        disabled: false,
+        color: "primary",
+        show: true,
+        actionType: this.defaultApprovalText,
+        form: "form",
+        id: this.defaultApprovalText,
+        type: "primary",
+        size: "medium"
+      }
+    ]
+  };
+  ngOnInit() {
     this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();   
     this.snackbarConfig=this.rewardruleHelper.getDefaultSuccessSnabarConfig(RewardRuleConstant.REWARDRULECREATEDMESSAGE,4000);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE,0);
@@ -87,7 +140,7 @@ export class RewardrulepreviewComponent implements OnInit {
               this.editResponseData = getallResponse.result.single;
               this.editResponseData.ruleStatus = ruleDetails.ruleStatus;
               if (this.cancelPopupModelConfig.buttons != undefined)
-                this.cancelPopupModelConfig.buttons[1].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus);
+                this.cancelPopupModelConfig.buttons[0].label = this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus);
                 this.loadPreviewData(this.editResponseData.ruleId);
             }
           },
@@ -116,7 +169,9 @@ export class RewardrulepreviewComponent implements OnInit {
           currencySymbol: responseData?.rewards?.bucketEarning?.currencySymbol ?? ''
         }
         this.previewerewardruledata = responseData;
-        if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING) {
+        if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING 
+          && !this.previewerewardruledata.rewards.bucketEarning.isCustomFormula
+        ) {
           let bucketEarning: BucketEarningReward = {} as BucketEarningReward;
           bucketEarning = this.previewerewardruledata.rewards.bucketEarning;
           if (bucketEarning.accountName != null && bucketEarning.accountName != undefined) {
@@ -210,36 +265,50 @@ export class RewardrulepreviewComponent implements OnInit {
       if (this.rewardRuleData?.ruleId > 0)
         this.loadPreviewData(this.rewardRuleData.ruleId);
     }
-  }  
+  }
+  isBlank(value?: string | null): boolean {
+  return !value || value.trim() === "";
+}
+  
   /**
    * Fetches the reward rule status based on the current reward rule data.   
    */
   getRewardRuleStatus(ruleName:string|null=null,ruleid:number|null=null) {//TODO: Need to refactor this function in Edit reward rule process
-    let urlname: string = `${environment.web_marketingapi_url}rewardrule?$search=rulename=${ruleName ?? this.rewardRuleData.ruleName},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
-    this.externalService.GetAllData(urlname).subscribe({
-      next: (response: any) => {
-        let resultDataForStatus = response?.result?.single[0]?.right;
+    let modifiedRuleName: string = '';
+    if (ruleName != null) {
+      modifiedRuleName = ruleName;
+    }
+    else {
+      modifiedRuleName = this.rewardRuleData.ruleName;
+    }     
+
+    if (!this.isBlank(modifiedRuleName)) {
+      let urlname: string = `${environment.web_marketingapi_url}rewardrule?$search=rulename=${encodeURIComponent(modifiedRuleName)},RewardRuleStatusNames=draft,active,inactive,awaiting approval,IsTopPaginationConfigRequired=false&$top=100&$skip=0`;
+      this.externalService.GetAllData(urlname).subscribe({
+        next: (response: any) => {
+          let resultDataForStatus = response?.result?.single[0]?.right;
         let filteredById: any = resultDataForStatus.filter((item: any) => item.ruleId === (ruleid?? this.rewardRuleData.ruleId));
 
-        if (this.isEditMode()) {
-          this.defaultDraftButtonText = this.rewardruleHelper.draftButtonTextModify(filteredById[0].ruleStatus)
-          this.defaultApprovalText = this.approvedbuttontextmodify(filteredById[0].ruleStatus)
-        }
+          if (this.isEditMode()) {
+            this.defaultDraftButtonText = this.rewardruleHelper.draftButtonTextModify(filteredById[0].ruleStatus)
+            this.defaultApprovalText = this.approvedbuttontextmodify(filteredById[0].ruleStatus)
+          }
 
         if (filteredById!=undefined && filteredById!=null && filteredById[0].ruleStatus === RewardRuleConstant.DRAFT 
             || filteredById[0].ruleStatus == RewardRuleConstant.AWAITINGAPPROVAL) {
-          this.disabledsubmitaction = false;
+            this.disabledsubmitaction = false;
+          }
+          else {
+            this.disabledsubmitaction = false;
+          }
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
         }
-        else {
-          this.disabledsubmitaction = false;
-        }
-      },
-      error: (err: any) => {
-        if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
-        }
-      }
-    });
+      });
+    }
   }   
   /**
    * Fetches the preview data for the reward rule based on the rule ID.
@@ -385,15 +454,15 @@ export class RewardrulepreviewComponent implements OnInit {
     }
 
     if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.rewards != undefined
-      && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.multiplier != undefined && this.previewerewardruledata.rewards.multiplier != null) {
+      && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.MULTIPLIER) {
       this.previewMultiplierData = this.previewerewardruledata.rewards.multiplier.multiplierPlainText
 
       if (this.isMultiplierTierEarningValid(this.previewerewardruledata.rewards.multiplier.multiplierTierEarning)) {
         this.previewMultiplierTierData = this.previewerewardruledata.rewards.multiplier.multiplierTierEarning;
       }
     }
-    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata?.rewards.bucketEarning != undefined
-      && this.previewerewardruledata?.rewards.bucketEarning != null && !this.previewerewardruledata?.rewards.bucketEarning.isCustomFormula) {
+    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.BUCKETEARNING
+       && !this.previewerewardruledata?.rewards.bucketEarning.isCustomFormula) {
       let rewardRuleHelperInstance: RewardRuleHelper = new RewardRuleHelper();
 
       if (this.previewerewardruledata.rewards.rewardType == RewardRuleConstant.BUCKETEARNING && this.previewerewardruledata.rewards.bucketEarning.excluding != null && this.previewerewardruledata.rewards.bucketEarning.excluding.length > 0) {
@@ -432,12 +501,12 @@ export class RewardrulepreviewComponent implements OnInit {
       }
 
     }
-    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata?.rewards?.bucketEarning != undefined
-      && this.previewerewardruledata?.rewards?.bucketEarning != null && this.previewerewardruledata?.rewards?.bucketEarning.isCustomFormula) {
+    else if (this.previewerewardruledata?.rewards != null && this.previewerewardruledata?.rewards != undefined && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.BUCKETEARNING
+       && this.previewerewardruledata?.rewards?.bucketEarning.isCustomFormula) {
       this.plainTextbucketearning = this.previewerewardruledata?.rewards?.bucketEarning.customFormula.trim();
     }
 
-    if (this.previewerewardruledata?.rewards?.periodicAward != null && this.previewerewardruledata?.rewards?.periodicAward != undefined) {
+    if (this.previewerewardruledata?.rewards?.periodicAward != null && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.PERIODICAWARD) {
       this.periodicAwardData = this.previewerewardruledata?.rewards?.periodicAward;
       this.getBucketViewList();
     }
@@ -642,6 +711,22 @@ export class RewardrulepreviewComponent implements OnInit {
   getCriteriaByEligibilityName(name:string) : any {
     if (this.criteriaValueKeyValuePair[name]?.length > 0) {
       return this.criteriaValueKeyValuePair[name][1];
+    }
+  }
+  handlePreviewFooterClick(event: IFooterEvent) {
+    switch (event?.button?.actionType) {
+      case 'preview-back':
+        this.backFromPreviewRewardRule();
+        break;
+      case 'preview-cancel':
+        this.cancelFromPreviewRewardRule();
+        break;
+      case this.defaultDraftButtonText:
+        this.updatePlayerStatusInPreview(this.defaultDraftButtonText);
+        break;
+      case this.defaultApprovalText:
+        this.updatePlayerStatusInPreview(this.defaultApprovalText);
+        break;
     }
   }
 }

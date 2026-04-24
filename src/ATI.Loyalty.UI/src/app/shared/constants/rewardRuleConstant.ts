@@ -16,7 +16,7 @@ export const RewardRuleConstant = {
   PENDINGSTATE: 'Pending',
   DEFAULTTOPVALUE: 2000,
   DEFAULTPAGESIZEVALUE: 25,
-  DATETIMEFORMAT: 'MM/dd/YYYY hh:mm a',
+  DATETIMEFORMAT: 'MM/dd/yyyy hh:mm a',
   MAKEINACTIVE: 'Make Inactive',
   MAKEACTIVE: 'Make Active',
   SENDFORAPPROVAL: 'Send for Approval',
@@ -76,6 +76,10 @@ export const RewardRuleConstant = {
   PERIODICAWARD: 'Periodic Award',
   TIMEFORMAT:'24',
   REWARDRULEUPDATEDMESSAGE: 'Rule have been updated successfully.',
+  DATEFORMAT: 'yyyy-MM-dd',
+  MAXSORTORDER: 4,
+  GROUPREWARDEARNINGGENERICERRORMESSAGE: 'Group reward earning rule cannot be modified or copied.',//TODO
+  GROUPREWARDEARNINGSTATUSERRORMESSAGE: 'For Group Reward Earning Rules, only the statuses Active, Inactive, and Send for Approval can be changed.',//TODO
 }
 
 export enum EnumRewardType{

@@ -1,71 +1,70 @@
-.eligibility-page-container {
+.eligibility-page {
+  height: calc(100vh - 290px);
   display: flex;
-  gap: 10px;
-  height: calc(100vh - 260px);
+  flex-direction: column;
   overflow: hidden;
-  box-sizing: border-box;
+  min-height: 0;
 }
 
-  .eligibility-page-container::-webkit-scrollbar {
-    width: 0;
-    background: transparent;
-  }
-
-.section-title-eligibility {
+.eligibility-header {
   color: #37474F;
   font-weight: 600;
   font-size: 19px;
   line-height: 24px;
+  flex-shrink: 0;
+  padding: 16px 5px;
 }
 
-  .eligibility-page-container .section-title1 {
+.eligibility-content::-webkit-scrollbar {
+  width: 0;
+}
+
+
+.eligibility-content {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+  min-height: 0;
+  padding-bottom: 20px;
+}
+
+  .eligibility-content .card {
+    background: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    min-height: 0;
+  }
+
+    .eligibility-content .card::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    .eligibility-content .card:first-child {
+      flex: 0 0 20%;
+    }
+
+    .eligibility-content .card:last-child {
+      flex: 0 0 77%;
+    }
+
+  .eligibility-page .section-title1 {
     color: #37474F;
-    padding: 0px 0px 8px 12px;
+    padding: 11px 0px 0px 3px;
     font-weight: 600;
     font-size: 16px;
     line-height: 24px;
     color: #37474F !important;
   }
 
-.eligibility-page-container .eligibility-container1 {
-  overflow-y: auto;
-  max-height: calc(100vh - 290px);
-  width: 20%;
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  scrollbar-width: none;
-}
 
-.eligibility-page-container .eligibility-container2 {
-  overflow-y: auto;
-  max-height: calc(100vh - 290px);
-  width: 80%;
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  scrollbar-width: none;
-}
-
-.eligibility-container1::-webkit-scrollbar,
-.eligibility-container2::-webkit-scrollbar {
-  width: 0;
-  background: transparent;
-}
-
-.eligibility-page-container .at-checkbox .mat-mdc-checkbox {
-  right: 0px !important;
-  left: -10px !important;
-  margin-top: -15px !important;
-}
-
-  .eligibility-page-container .form-section {
-    padding: 7px;
-  }
-
-  .eligibility-page-container .customlabel {
+  .eligibility-page .customlabel {
     color: #78909C !important;
-    font-family: Plus Jakarta Sans !important;
+    font-family: var(--font-family) !important;
     font-size: 16px !important;
     font-weight: 400 !important;
     padding-left: 11px !important;
@@ -73,116 +72,39 @@
     line-height: 100% !important
   }
 
-  .eligibility-page-container .form-label {
+  .eligibility-page .form-label {
     font-size: 13px;
     font-weight: 400;
     color: #546E7A;
-    font-family: Plus Jakarta Sans;
+    font-family: var(--font-family);
     white-space: nowrap;
     display: block;
     margin-bottom: 8px;
     letter-spacing: 0px;
   }
 
-  .eligibility-page-container .control-label:after {
+  .eligibility-page .control-label:after {
     content: "*";
     color: red;
     margin-left: 3px;
   }
 
-.eligibility-container2 .mat-datepicker-toggle button {
-  cursor: default !important;
-  pointer-events: none !important;
-}
-
-  .eligibility-container2 .mat-datepicker-toggle button svg {
-    cursor: pointer !important;
-    pointer-events: auto !important;
-  }
-
-.eligibility-container2 .mat-datepicker-toggle {
-  pointer-events: none !important;
-}
-
-.eligibility-container2 .delete-icon-button button {
-  pointer-events: none !important;
-}
-
-.eligibility-container2 .delete-icon-button img {
-  pointer-events: auto !important;
-  cursor: pointer !important;
-}
-
-.eligibility-container2 .error-msg {
+.eligibility-page .error-msg {
   font-size: 10px;
   color: #EF0000;
   font-weight: 400;
   margin-top: -17px;
   margin-bottom: 10px;
-  font-family: Plus Jakarta Sans !important;
+  font-family: var(--font-family) !important;
   line-height: 100% !important;
   letter-spacing: 0px;
 }
 
-.eligibility-container2 .trip-msg {
+.eligibility-page .trip-msg {
   font-size: 10px;
   color: #EF0000;
   font-weight: 400;
   margin-top:2px;
-  font-family: Plus Jakarta Sans !important;
-}
-
-
-.eligibility-fixed-buttons {
-  position: fixed;
-  bottom: 10px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 20px;
-  z-index: 1000;
-  align-items: center;
-}
-
-.right-buttons {
-  display: flex;
-  gap: 8px;
-}
-
-
-.left-buttons {
-  display: flex;
-  gap: 8px;
-  margin-left: 59px;
-}
-
-.eligibility-fixed-buttons .outline-cancel-button .btn-medium {
-  background-color: transparent !important;
-  border: 1px solid #5577FF;
-  color: #5577FF !important;
-  font-weight: 600;
-  font-size: 16px;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-
-  .eligibility-fixed-buttons .outline-cancel-button .btn-medium:hover {
-    background-color: rgba(33, 150, 243, 0.1);
-  }
-
-.eligibility-fixed-buttons .outline-save-button .btn-medium {
-  background-color: #5577FF !important;
-  border: 1px solid #5577FF;
-  color: #FFFFFF !important;
-  font-weight: 600 !important;
-  font-size: 16px !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
-}
-
-  .eligibility-fixed-buttons .outline-save-button .btn-medium:hover {
-    background-color: #5577FF;
-  }
-#eligibility-checkbox .at-checkbox .mdc-label {
-  margin-top: 0px !important;
+  font-family: var(--font-family) !important;
 }
 

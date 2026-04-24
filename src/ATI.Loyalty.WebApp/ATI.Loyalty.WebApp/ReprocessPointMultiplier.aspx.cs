@@ -44,7 +44,7 @@ namespace ATI.Loyalty.WebApp
         {
             #region Permissions
             ucMessage.Visible = false;
-            if (this.ValidatePageOnInitialization("REPROCESSPOINTMULTIPLIER", "REPROCESS POINT MULTIPLIER", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
+            if (this.ValidatePageOnInitialization("REPROCESSMULTIPLIER", "REPROCESS MULTIPLIER", ref _objSessionInfo, ref _objGroupPermission, CommonPopup))
             {
                 ucMessage.Visible = true;
                 #endregion
@@ -67,25 +67,16 @@ namespace ATI.Loyalty.WebApp
         {
             Response.Redirect(GlobalConstants.HOME_PAGE_NAME);
             CommonPopup.Visible = false;
-        }
-        /// <summary>
-        /// Handles the Click event of the btnPeriodicAward control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnPeriodicAward_Click(object sender, EventArgs e)
-        {
-            Response.Redirect("ManagePeriodicAwards.aspx");
-        }
+        }      
 
         /// <summary>
-        /// Handles the Click event of the btnPointMultiplier control.
+        /// Handles the Click event of the btnAssetGroup control.
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-        protected void btnPointMultiplier_Click(object sender, EventArgs e)
+        protected void btnAssetGroup_Click(object sender, EventArgs e)
         {
-            Response.Redirect("ManageMultiplier.aspx");
+            Response.Redirect("ManageAssetGroups.aspx");
         }
 
         /// <summary>
@@ -198,7 +189,7 @@ namespace ATI.Loyalty.WebApp
         /// </summary>
         private void BindPointMultipliers()
         {
-            var objPM = new PointMultiplier() { PointMultiplierStatusID = 1 };
+            var objPM = new PointMultiplier();
             var allPointMultipliers = new List<PointMultiplier>();
             allPointMultipliers.AddRange(_objPointMultiplierManager.GetPointMultiplierById(objPM));
             ddlPointMultipliers.DataSource = allPointMultipliers;
@@ -214,8 +205,7 @@ namespace ATI.Loyalty.WebApp
         private void DisplayTab()
         {
             //Hide the button If user do not have permission 
-            btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSPOINTMULTIPLIER;
-            btnMultiplier.Visible = _objGroupPermission.VIEWPOINTMULTIPLIER;
+            btnReprocessMultiplier.Visible = _objGroupPermission.REPROCESSMULTIPLIER;
         }
 
 

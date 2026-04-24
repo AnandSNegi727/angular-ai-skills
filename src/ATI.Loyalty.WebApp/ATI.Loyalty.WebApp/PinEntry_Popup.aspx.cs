@@ -274,7 +274,6 @@ namespace ATI.Loyalty.WebApp
                         lblError.Text = StrPinValidMsg;
                     }
                     Session["UnlockPin"] = null;
-
                 }
             }
             else if (string.IsNullOrEmpty(_objPin.Pin) && _objPin.PinID != 0)

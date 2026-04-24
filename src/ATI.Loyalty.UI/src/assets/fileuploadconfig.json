@@ -1,8 +1,8 @@
 {
-  "backgroundColor":"",
+  "backgroundColor": "#ced4da",
   "fileUploadText": "",
   "supportedFiles": ".xlsx",
-  "supportedFileText":"",
-  "uploadBtnText":"Browse",
-  "borderColor":"white"
+  "supportedFileText": "",
+  "uploadBtnText": "Browse",
+  "borderColor": "white"
 }

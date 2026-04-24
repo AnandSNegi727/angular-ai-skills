@@ -659,8 +659,7 @@ namespace ATI.Loyalty.WebApp
                                 var dataPointKey = dpoint.TripDataPointName.Trim();
                                 var columnDisplayName = string.Empty;
 
-                                if (dataPointKey.Equals(TripDataPointsConstants.BUY_IN)
-                                    || dataPointKey.Equals(TripDataPointsConstants.COIN_IN))
+                                if (dataPointKey.Equals(TripDataPointsConstants.BUY_IN))
                                 {
                                     dataPointKey = TripDataPointsConstants.WAGER;
                                 }
@@ -695,6 +694,9 @@ namespace ATI.Loyalty.WebApp
                 case TripDataPointsConstants.TIME_PLAYED:
                 case TripDataPointsConstants.AVERAGE_BET:
                     columnName = $"{AppConstants.TOTAL} {tripDataPointDisplayName}";
+                    break;
+                case TripDataPointsConstants.COIN_IN:
+                    columnName = $"{TripDataPointsConstants.COIN_IN_DISPLAYNAME}";
                     break;
 
                 case TripDataPointsConstants.WAGER:
@@ -825,10 +827,8 @@ namespace ATI.Loyalty.WebApp
         private string CalculateWagerAmont(List<PlayerTripDetail> tripDetail)
         {
             bool isBuyInExist = _tripDetailedViewConfiguration.DataPointAttributeValues.IsDataPointInExist(_allDataPoints, TripDataPointsConstants.BUY_IN);
-            bool isCoinInExist = _tripDetailedViewConfiguration.DataPointAttributeValues.IsDataPointInExist(_allDataPoints, TripDataPointsConstants.COIN_IN);
             decimal buyIn = isBuyInExist ? tripDetail.Sum(t => t.BuyIn) ?? 0 : 0;
-            decimal coinIn = isCoinInExist ? tripDetail.Sum(t => t.CoinIn) ?? 0 : 0;
-            return FormatUtility.GetFormattedAmount(String.Empty, (buyIn + coinIn), PrecisionValue);
+            return FormatUtility.GetFormattedAmount(String.Empty, (buyIn), PrecisionValue);
         }
 
         private IEnumerable<PlayerTripHistoryDetail> GetTripRatings(List<PlayerTripDetail> tripDetails)
@@ -999,7 +999,10 @@ namespace ATI.Loyalty.WebApp
                     result = GenerateContent(tripHistoryDetail.Wager, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID, true);
 
                     break;
+                case TripDataPointsConstants.COIN_IN:
+                    result = GenerateContent(tripHistoryDetail.CoinIn, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
 
+                    break;
                 case TripDataPointsConstants.AVERAGE_BET:
                     result = GenerateContent(tripHistoryDetail.AverageBet, isRatingRow, dataPointName, tripHistoryDetail.RatingTypeID);
 
@@ -1082,19 +1085,11 @@ namespace ATI.Loyalty.WebApp
                     #region // Check for Wager data points   
 
                     bool isBuyInExist = _tripDetailedViewConfiguration.DataPointAttributeValues.IsDataPointInExist(_allDataPoints, TripDataPointsConstants.BUY_IN);
-                    bool isCoinInExist = _tripDetailedViewConfiguration.DataPointAttributeValues.IsDataPointInExist(_allDataPoints, TripDataPointsConstants.COIN_IN);
                     if (isBuyInExist)
                     {
                         var buyInRatingTypes = dataPoints.FirstOrDefault(d => d.Key.Equals(TripDataPointsConstants.BUY_IN.ToString(), StringComparison.InvariantCulture)).Value;
                         if (!buyInRatingTypes.IsNullOrEmpty()) actualDataPoint.AddRange(buyInRatingTypes);
                     }
-
-                    if (isCoinInExist)
-                    {
-                        var coinInRatingTypes = dataPoints.FirstOrDefault(d => d.Key.Equals(TripDataPointsConstants.COIN_IN.ToString(), StringComparison.InvariantCulture)).Value;
-                        if (!coinInRatingTypes.IsNullOrEmpty()) actualDataPoint.AddRange(coinInRatingTypes);
-                    }
-
                     #endregion
                 }
                 else
@@ -1159,7 +1154,10 @@ namespace ATI.Loyalty.WebApp
                             var timePlayed = _playerTripHistoryDetail.Sum(p => Convert.ToDouble(p.TimePlayed));
                             stringBuilder.AppendLine(result.Replace("##", GetContent(string.Empty, WebAppPageHelper.GetTimeSpan(timePlayed))));
                             break;
-
+                        case TripDataPointsConstants.COIN_IN:
+                            var coinIn = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.CoinIn));
+                            stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, coinIn.ToString())));
+                            break;
                         case TripDataPointsConstants.WAGER:
                             var wager = _playerTripHistoryDetail.Sum(p => Convert.ToDecimal(p.Wager));
                             stringBuilder.AppendLine(result.Replace("##", GetContent(CurrencySymbol, wager.ToString())));

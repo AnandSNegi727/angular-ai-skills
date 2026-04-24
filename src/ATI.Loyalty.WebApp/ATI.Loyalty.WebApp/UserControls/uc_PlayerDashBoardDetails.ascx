@@ -1200,8 +1200,7 @@
                                                                     <%-- </td>
                                                                             <td>--%>
                                                                     <%-- <div class="col col-md">--%>
-                                                                    <asp:CheckBoxList ID="chkBoxListParameters" runat="server" AutoPostBack="True" OnSelectedIndexChanged="chkBoxListParameters_SelectedIndexChanged"
-                                                                        RepeatColumns="1" RepeatDirection="Horizontal" CellPadding="1" CellSpacing="5" />
+                                                                
                                                                     <%-- </div>--%>
                                                                     <%-- </td>--%>
                                                                     <%--                                                                        </tr>

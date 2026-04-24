@@ -1621,20 +1621,6 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </value>
         public bool UPDATEPLAYERPRIMARYINFORMATION { get; set; }
         /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is updateplayeraddress.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if updateplayeraddress; otherwise, <c>false</c>.
-        /// </value>
-        public bool UPDATEPLAYERADDRESS { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is updateplayeremail.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if updateplayeremail; otherwise, <c>false</c>.
-        /// </value>
-        public bool UPDATEPLAYEREMAIL { get; set; }
-        /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is updateplayerphone.
         /// </summary>
         /// <value>
@@ -2397,52 +2383,12 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value>
         ///   <c>true</c> if deletenetworksubnetconfig; otherwise, <c>false</c>.
         /// </value>
-        public bool DELETENETWORKSUBNETCONFIG { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewperiodicaward.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if viewperiodicaward; otherwise, <c>false</c>.
-        /// </value>
-        public bool VIEWPERIODICAWARD { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is editperiodicaward.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if editperiodicaward; otherwise, <c>false</c>.
-        /// </value>
-        public bool EDITPERIODICAWARD { get; set; }
-
-        /// <summary>
-        /// VIEWPOINTMULTIPLIER Permission
-        /// </summary>
-        public bool VIEWPOINTMULTIPLIER { get; set; }
+        public bool DELETENETWORKSUBNETCONFIG { get; set; }        
 
         /// <summary>
         /// VIEWMANAGEASSETGROUP
         /// </summary>
-        public bool VIEWMANAGEASSETGROUP { get; set; }
-
-        /// <summary>
-        /// POINTMULTIPLIERINACTIVE
-        /// </summary>
-        public bool POINTMULTIPLIERINACTIVE { get; set; }
-
-        /// <summary>
-        /// POINTMULTIPLIERACTIVE
-        /// </summary>
-        public bool POINTMULTIPLIERACTIVE { get; set; }
-
-        /// <summary>
-        /// POINTMULTIPLIERINAWAITINGAPPROVAL
-        /// </summary>
-        public bool POINTMULTIPLIERINAWAITINGAPPROVAL { get; set; }
-
-        /// <summary>
-        /// POINTMULTIPLIERINDEVELOPMENT
-        /// </summary>
-        public bool POINTMULTIPLIERINDEVELOPMENT { get; set; }
+        public bool VIEWMANAGEASSETGROUP { get; set; }                 
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is manageofferproperties.
@@ -3547,7 +3493,7 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value>
         ///   <c>true</c> if reprocesspointmultiplier; otherwise, <c>false</c>.
         /// </value>
-        public bool REPROCESSPOINTMULTIPLIER { get; set; }
+        public bool REPROCESSMULTIPLIER { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether [sc viewhotelreservation].
         /// </summary>

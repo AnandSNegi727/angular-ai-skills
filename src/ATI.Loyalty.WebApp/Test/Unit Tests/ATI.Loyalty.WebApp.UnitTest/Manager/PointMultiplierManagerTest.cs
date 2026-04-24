@@ -44,39 +44,7 @@ namespace WebApp.UnitTest.Manager
 
         #endregion
 
-        #region Simple Getter Methods 
-
-        [TestMethod]
-        public void GetAssetIdentifier_WhenCalled_ReturnsListFromDAL()
-        {
-            //Arrange
-            var expected = new List<AssetsIdentifier> { new AssetsIdentifier { ID = 1 } };
-            _pointMultiplierDAL.Setup(x => x.GetAssetIdentifier()).Returns(expected);
-
-            //Act
-            var result = _pointMultiplierManager.GetAssetIdentifier();
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(1, result.Count);
-            _pointMultiplierDAL.Verify(x => x.GetAssetIdentifier(), Times.Once);
-        }
-
-        [TestMethod]
-        public void GetPointMultiplierName_WhenCalled_ReturnsListFromDAL()
-        {
-            //Arrange
-            var expected = new List<AssetsIdentifier> { new AssetsIdentifier {ID = 1 } };
-            _pointMultiplierDAL.Setup(x => x.GetPointMultiplierName()).Returns(expected);
-
-            //Act
-            var result = _pointMultiplierManager.GetPointMultiplierName();
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(1, result.Count);
-            _pointMultiplierDAL.Verify(x => x.GetPointMultiplierName(), Times.Once);
-        }
+        #region Simple Getter Methods        
 
         [TestMethod]
         public void GetPointMultiplierById_WhenCalled_ReturnsListFromDAL()
@@ -93,58 +61,7 @@ namespace WebApp.UnitTest.Manager
             Assert.IsNotNull(result);
             Assert.AreEqual(1, result.Count);
             _pointMultiplierDAL.Verify(x => x.GetPointMultiplierById(input), Times.Once);
-        }
-
-        [TestMethod]
-        public void GetAgeFilter_WhenCalled_ReturnsListFromDAL()
-        {
-            //Arrange
-            var expected = new List<AgeFilterType> { new AgeFilterType() };
-            _pointMultiplierDAL.Setup(x => x.GetAgeFilter()).Returns(expected);
-
-            //Act
-            var result = _pointMultiplierManager.GetAgeFilter();
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(1, result.Count);
-            _pointMultiplierDAL.Verify(x => x.GetAgeFilter(), Times.Once);
-        }
-
-        [TestMethod]
-        public void GetPointMultiplierfilters_WhenCalled_ReturnsDataSetFromDAL()
-        {
-            //Arrange
-            var expected = new DataSet();
-            expected.Tables.Add(new DataTable("Filters"));
-            _pointMultiplierDAL.Setup(x => x.GetPointMultiplierfilters()).Returns(expected);
-
-            //Act
-            var result = _pointMultiplierManager.GetPointMultiplierfilters();
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(1, result.Tables.Count);
-            _pointMultiplierDAL.Verify(x => x.GetPointMultiplierfilters(), Times.Once);
-        }
-
-        [TestMethod]
-        public void GetEarningTimeframe_WhenCalled_ReturnsDataSetFromDAL()
-        {
-            //Arrange
-            var expected = new DataSet();
-            expected.Tables.Add(new DataTable("Timeframes"));
-            _pointMultiplierDAL.Setup(x => x.GetEarningTimeframe(It.IsAny<bool>())).Returns(expected);
-
-            //Act
-            var result = _pointMultiplierManager.GetEarningTimeframe();
-
-            //Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(1, result.Tables.Count);
-            _pointMultiplierDAL.Verify(x => x.GetEarningTimeframe(It.IsAny<bool>()), Times.Once);
-        }
-
+        }  
         #endregion
 
         #region InitiateReprocessPointMultiplier - Two tests to cover both branches
