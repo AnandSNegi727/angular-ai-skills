@@ -5,7 +5,7 @@
     <div class="card-header">
         <h5 class="card-title m-0">Telephone</h5>
         <div class="card-tools">
-            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="btnDeleteTelephoneClick()">
+            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" visible="false" id="btnDelete" runat="server" onclick="return btnDeleteTelephoneClick(this);">
                 <i class="fas fa-trash"></i>
             </button>
             <asp:HiddenField runat="server" ID="hdnControlId" />
@@ -96,10 +96,11 @@
     }
 
 
-    function btnDeleteTelephoneClick() {
+    function btnDeleteTelephoneClick(btn) {
         if (confirm("Are you sure you want to delete Phone?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+            var card = btn.closest(".card");
+            var id = card.querySelector("input[id$='_hdnId']").value;
+            var controlId = card.querySelector("input[id$='_hdnControlId']").value;
             parent.DeleteControl('Telephone', controlId, id);
             return false;
         }

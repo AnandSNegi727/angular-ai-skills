@@ -209,11 +209,11 @@ namespace ATI.Loyalty.WebApp.App_Constants
         public const string RaceAndSports = "Race and Sports";
     
         public const int DetailViewMaxLastTripAllowed = 999;
-        public const int DetailViewMaxLastDaysAllowed = 550;
-        public const int DetailViewMaxLastMonthAllowed = 18;
+        public const int DetailViewMaxLastDaysAllowed = 2600;
+        public const int DetailViewMaxLastMonthAllowed = 84;
 
-        public const int DetailViewOverrideMaxLastDaysAllowed = 1825;
-        public const int DetailViewOverrideMaxLastMonthAllowed = 18;
+        public const int DetailViewOverrideMaxLastDaysAllowed = 2600;
+        public const int DetailViewOverrideMaxLastMonthAllowed = 84;
 
         public const string TRIP_SUMMARY_VIEW_CACHE_CONFIG = "TripSummaryViewCacheConfig";
         public const string TRIP_SELECTED_RATING_TYPE = "TripSelectedRatingTypes";

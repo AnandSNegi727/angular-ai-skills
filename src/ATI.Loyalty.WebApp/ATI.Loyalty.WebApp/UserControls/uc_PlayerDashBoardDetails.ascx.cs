@@ -490,7 +490,10 @@ namespace ATI.Loyalty.WebApp.UserControls
         {
             LoggingManager.WriteInfo("uc_PlayerDashBoardDetails user control started");
             Session[PLAYER_DASHBOARD] = null;
-            Session["UnlockPin"] = null;
+            if (!IsPostBack)
+            {
+                Session["UnlockPin"] = null;
+            }
             hdnIsCommentEnabled.Value = "false";
             if (Session[GlobalConstants.USERSESSIONDATA] == null)
                 Response.Redirect(LOGIN_PAGE);
@@ -5131,6 +5134,20 @@ namespace ATI.Loyalty.WebApp.UserControls
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
 
+        }
+
+        protected void btnLoadTripHistory_Click(object sender, EventArgs e)
+        {
+            // Load trip history only when the Trip Details tab is clicked.
+            if (ucUserSeletedGraph != null)
+            {
+                ucUserSeletedGraph.LoadTrips();
+            }
+        }
+
+        protected void btnRefreshTripSummary_Click(object sender, EventArgs e)
+        {
+            UcTripSummaryView.RefreshTripSummary();
         }
 
         private void GetPointBucketBalance(List<PlayerBucketBalanceInfo> playerBucketBalanceInfo, BucketViewInfo bucketView, bool isCompOnOasis)

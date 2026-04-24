@@ -1,22 +1,21 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.Entity;
-using Ati.Buckets.Models.BO.Outlet;
 using Ati.Buckets.Models.BO.Comp;
-using ATI.Loyalty.WebApp.BUSINESS;
-using System.Data;
-using ATI.Loyalty.Rewards.DAL.Utilities;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.CommonHelper;
-using System.Web;
+using Ati.Buckets.Models.BO.Outlet;
 using ATI.Loyalty.Common.Business.Utilities;
 using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Rewards.DAL.Utilities;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.Common;
-using System.Threading.Tasks;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -393,12 +392,14 @@ namespace ATI.Loyalty.WebApp
                     lblMessage.ForeColor = System.Drawing.Color.Red;
                     return false;
                 }
-            }
+            } 
             long.TryParse(hidID.Value, out long outletId);
-            if (AllOutlets.Exists(x => string.Equals(x.POSID, txtPOSID.Text.Trim(), StringComparison.InvariantCultureIgnoreCase) && x.ID != outletId) && !string.IsNullOrEmpty(txtPOSID.Text.Trim()))
+            if (AllOutlets.Exists(x => string.Equals(x.POSID, txtPOSID.Text.Trim(), StringComparison.InvariantCultureIgnoreCase)
+                                  && x.PropertyID == Convert.ToInt64(ddlProperty.SelectedValue) && x.ID != outletId && x.Active) && 
+                                       !string.IsNullOrEmpty(txtPOSID.Text.Trim()) )
             {
                 var duplicatePosOutlet = AllOutlets.FirstOrDefault(x => string.Equals(x.POSID, txtPOSID.Text.Trim(), StringComparison.InvariantCultureIgnoreCase) && x.ID != outletId);
-                lblMessage.Text = string.Format(Localize(INVALID_POS_ID_KEY), duplicatePosOutlet.Name);
+                lblMessage.Text = string.Format(Localize(INVALID_POS_ID_KEY), duplicatePosOutlet.Name , ddlProperty.SelectedItem.Text);
                 lblMessage.ForeColor = System.Drawing.Color.Red;
                 return false;
             }
