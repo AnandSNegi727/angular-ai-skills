@@ -421,7 +421,7 @@ namespace ATI.Loyalty.WebApp
                                     if (playerStatus.IsIn("Archived", "Merge Victim", "Deceased", "DAP", "Self-Exclusion"))  // these values are same as they are in DB
                                     {
                                         inactivePlayer = true;
-                                        if (playerStatus.IsIn("DAP","Self-Exclusion"))
+                                        if (playerStatus.IsIn("DAP", "Self-Exclusion"))
                                         {
                                             PlayerRestriction playerRestriction = PlayerRestriction(Convert.ToInt64(playerID), PropertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
                                             if (!playerRestriction.IsRestricted)
@@ -695,7 +695,13 @@ namespace ATI.Loyalty.WebApp
                 lblErorUpdateStatus.Text = string.Empty;
                 bool actionRestricted = false, _Deceased = false, _MergeVictim = false;
                 List<string> values = (List<string>)ViewState["UpdateStatusPlayerIDs"];
+                EventBlockCount objList = _eventBlockManager.GetEventBlockCount(eventScheduleBlockID);
+                List<EventScheduleWaitList> playerAllocation = new List<EventScheduleWaitList>();
+                playerAllocation = _eventBlockManager.GetEventBlocksPlayerList(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]), "");
+                bool IsSeatAvailable = true;
 
+                int remainingSeats = objList.EventBlockLimit - objList.BlockAllocated;
+                long blockAllocationId = 0;
                 foreach (string playerId in values)
                 {
                     long inActivePlayerId = Convert.ToInt64(playerId);
@@ -708,20 +714,48 @@ namespace ATI.Loyalty.WebApp
                     {
                         break;
                     }
-                }
 
-                if (Convert.ToInt64(drpStatusList.SelectedValue) == Convert.ToInt64(AllocationStatus.RSVP))
-                {
-                    foreach (string playerId in values)
+                    if (Convert.ToInt64(drpStatusList.SelectedValue) == Convert.ToInt64(AllocationStatus.RSVP))
                     {
                         PlayerRestriction playerRestriction = PlayerRestriction(Convert.ToInt64(playerId), PropertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
                         actionRestricted = playerRestriction.IsRestricted;
                         if (actionRestricted)
                             break;
                     }
+                    int selectedStatus = Convert.ToInt16(drpStatusList.SelectedItem.Value);  // check if seat to be allocated for these status
+                    if (selectedStatus == Convert.ToInt64(AllocationStatus.PickedUp) ||
+                       selectedStatus == Convert.ToInt64(AllocationStatus.RSVP) ||
+                        selectedStatus == Convert.ToInt64(AllocationStatus.NoShow))
+                    {
+
+
+                        blockAllocationId = playerAllocation.FirstOrDefault(p => p.PlayerID == Convert.ToInt64(playerId)).BlockAllocationID;
+
+                        List<EventSchedules> lstEventSchedules = _eventBlockManager.GetEventScheduleByEvent(Convert.ToInt64(playerId), Convert.ToInt64(hdnEventID.Value), Convert.ToInt64(blockAllocationId));
+                        List<EventSheduleBlock> lstEventScheduleBlock = new List<EventSheduleBlock>();
+                        lstEventScheduleBlock = lstEventSchedules[0].Transactions;
+
+                        if (lstEventScheduleBlock.Count > 0)
+                        {
+
+                            //condition to check if  seat not already allocated and there is availability 
+                            if (lstEventScheduleBlock[0].AllocationStatusID != Convert.ToInt64(AllocationStatus.PickedUp) && lstEventScheduleBlock[0].AllocationStatusID != Convert.ToInt64(AllocationStatus.RSVP) &&
+                                lstEventScheduleBlock[0].AllocationStatusID != Convert.ToInt64(AllocationStatus.NoShow))
+                            {
+
+                                remainingSeats = remainingSeats - lstEventScheduleBlock[0].AllocationCount;
+                                if (remainingSeats < 0)
+                                {
+                                    IsSeatAvailable = false;
+                                    break;
+                                }
+                            }
+
+                        }
+                    }
                 }
 
-                bool IsSeatAvailable = _eventBlockManager.IsBlockAllocationSeatAvailable(values.Count, eventScheduleBlockID);
+
                 if (_Deceased || _MergeVictim)
                 {
                     lblErorUpdateStatus.Text = GlobalConstants.FUNCTIONNOTALLOWED;
@@ -730,7 +764,7 @@ namespace ATI.Loyalty.WebApp
                 {
                     lblErorUpdateStatus.Text = TICKETS_PICKUP_ACCESS_DENIED;
                 }
-                else if (!IsSeatAvailable && (drpStatusList.SelectedItem.Text == Localize("drpStatusListSelectedValueRsvp") || drpStatusList.SelectedItem.Text == Localize("drpStatusListSelectedValuePickedUp")))
+                else if (!IsSeatAvailable)
                 {
                     lblErorUpdateStatus.Text = Localize("lblSeatNotAvailErrMsg");
                 }
@@ -1219,11 +1253,11 @@ namespace ATI.Loyalty.WebApp
             {
                 message = string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, playerStatus);
                 inactivePlayer = true;
-                               
-                    PlayerRestriction playerRestriction = PlayerRestriction(Convert.ToInt64(commandArgs[0]), PropertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
-                    if (!playerRestriction.IsRestricted)
-                        inactivePlayer = false;
-                
+
+                PlayerRestriction playerRestriction = PlayerRestriction(Convert.ToInt64(commandArgs[0]), PropertyId, Restrictions.RsvpEventBlockManagementReservations, _objGroupPermission.DAPOVERRIDE);
+                if (!playerRestriction.IsRestricted)
+                    inactivePlayer = false;
+
 
             }
             if (inactivePlayer)
@@ -1765,7 +1799,7 @@ namespace ATI.Loyalty.WebApp
             {
                 lblError.Text = string.Empty;
                 List<EventScheduleWaitList> lst = new List<EventScheduleWaitList>();
-                lst = _eventBlockManager.GetEventBlocksPlayerListSearch(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]),searchtext);
+                lst = _eventBlockManager.GetEventBlocksPlayerListSearch(eventScheduleBlockID, Convert.ToInt64(Session["PropertyIdBasedOnEvent"]), searchtext);
 
                 grdPatronGrid.ClearDataSource();
                 grdPatronGrid.DataSource = lst;
@@ -1900,7 +1934,7 @@ namespace ATI.Loyalty.WebApp
 
         private void SetUpdateButtonsVisibility(List<EventBlockDetail> lstBlockDetails)
         {
-            var currentDateTimeOnEventProperty= WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["PropertyIdBasedOnEvent"]));
+            var currentDateTimeOnEventProperty = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session["PropertyIdBasedOnEvent"]));
 
             if (lstBlockDetails.FirstOrDefault()?.ScheduleEndTime >= currentDateTimeOnEventProperty)
             {

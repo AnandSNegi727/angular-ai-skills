@@ -24,7 +24,7 @@
             <asp:ImageButton id="ContactStatusButton" Visible="false" runat="server" ImageAlign="left" Enabled="false" Width="15px" Height="15px" CssClass="imagebuttonStyle" />
             <asp:Label ID="ContactStatusLbl" Text="Not Verified" Visible="false" runat="server" Font-Bold="true"  ForeColor="#dc3545" CssClass="ml-1 mr-3" ></asp:Label>
             
-            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="btnDeleteAddressClick()">
+            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="return btnDeleteAddressClick(this);">
                 <i class="fas fa-trash"></i>
             </button>
             <asp:HiddenField runat="server" ID="hdnControlId" />
@@ -277,10 +277,11 @@
         $('#<%= txtToDate.ClientID%>').next(".input-group-append").attr('data-target', toDate.concat(counter));        
     });
 
-    function btnDeleteAddressClick() {
+    function btnDeleteAddressClick(btn) {
         if (confirm("Are you sure you want to delete Address?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+            var card = btn.closest(".card");
+            var id = card.querySelector("input[id$='_hdnId']").value;
+            var controlId = card.querySelector("input[id$='_hdnControlId']").value;
             parent.DeleteControl('Address', controlId, id);
             return false;
         }

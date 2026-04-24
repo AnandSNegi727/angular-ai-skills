@@ -4,7 +4,7 @@
     <div class="card-header">
         <h5 class="card-title m-0">SMS</h5>
         <div class="card-tools">
-            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="btnDeleteSmsClick()">
+            <button type="button" class="btn btn-tool bg-danger" data-card-widget="Delete" id="btnDelete" runat="server" visible="false" onclick="return btnDeleteSmsClick(this);">
                 <i class="fas fa-trash"></i>
             </button>
             <asp:HiddenField runat="server" ID="hdnControlId" />
@@ -85,10 +85,11 @@
         }
     });
 
-    function btnDeleteSmsClick() {
+    function btnDeleteSmsClick(btn) {
         if (confirm("Are you sure you want to delete SMS?")) {
-            var id = document.getElementById('<%=hdnId.ClientID%>').value;
-            var controlId = document.getElementById('<%=hdnControlId.ClientID%>').value;
+            var card = btn.closest(".card");
+            var id = card.querySelector("input[id$='_hdnId']").value;
+            var controlId = card.querySelector("input[id$='_hdnControlId']").value;
             parent.DeleteControl('SMS', controlId, id);
             return false;
         }
