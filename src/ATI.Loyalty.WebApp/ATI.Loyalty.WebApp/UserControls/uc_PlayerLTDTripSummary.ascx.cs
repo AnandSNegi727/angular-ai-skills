@@ -663,6 +663,8 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         ddldbTripsDateRange.SelectedValue = periodAttribute.TripPeriodAttributeID.ToString();
                         txtTripPeriodValue.Text = periodAttribute.Value1;
+                        txtFromDate.Text = periodAttribute.Value1;
+                        txtToDate.Text = periodAttribute.Value2;
                         SetDateRangeInputFieldAttributes(ddldbTripsDateRange.SelectedItem.Text);
                     }
                 }
@@ -696,19 +698,21 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         private void SetDateRangeInputFieldAttributes(string ddlSelectedItemText)
         {
-            txtTripPeriodValue.MaxLength = 3;
-            //Last trips(Range 1 - 999), Last days(Range 1 - 1825), Last months(Range 1 - 60), MTD, YTD, LTD(60 months)
+            txtTripPeriodValue.MaxLength = 4;
+            //Last trips(Range 1 - 999), Last days(Range 1 - 2600), Last months(Range 1 - 84), MTD, YTD, LTD
             if (ddlSelectedItemText.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
                 txtTripPeriodValue.MaxLength = 4;
-                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-1825");
+                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-2600");
             }
             else if (ddlSelectedItemText.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
-                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-60");
+                txtTripPeriodValue.MaxLength = 2;
+                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-84");
             }
             else if (ddlSelectedItemText.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
+                txtTripPeriodValue.MaxLength = 3;
                 txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-999");
             }
         }
@@ -986,7 +990,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     isValid = false;
                     lblMessage.Text = Localize("EmptyDateErr");
                 }
-                if (!txtFromDate.Text.IsNullOrEmpty() && !txtToDate.Text.IsNullOrEmpty() && DateTime.Parse(txtFromDate.Text) > DateTime.Parse(txtToDate.Text))
+                else if (!txtFromDate.Text.IsNullOrEmpty() && !txtToDate.Text.IsNullOrEmpty() && DateTime.Parse(txtFromDate.Text) > DateTime.Parse(txtToDate.Text))
                 {
                     isValid = false;
                     lblMessage.Text = Localize("InvalidDateErr");

@@ -121,7 +121,7 @@
     <value>Do you want to continue without saving your changes?</value>
   </data>
   <data name="InvalidPosIdMessage" xml:space="preserve">
-    <value>POS Id is already mapped with another outlet.</value>
+    <value>POS ID is already associated with outlet {0} for property {1}.</value>
   </data>
   <data name="PropertyChangeRestricted" xml:space="preserve">
     <value>Changing the property is not recommended as the Comp Items are associated with the specific outlets at a Property.</value>
