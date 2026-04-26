@@ -956,6 +956,11 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected void Page_Unload(object sender, EventArgs e)
+        {
+            Session.Remove(GetSSNKey());
+        }
+
         /// <summary>
         /// Handles the Click event of the btnAdd control.
         /// </summary>
