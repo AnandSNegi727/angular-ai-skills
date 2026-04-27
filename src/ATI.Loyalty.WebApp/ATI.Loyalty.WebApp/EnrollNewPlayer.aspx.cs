@@ -273,18 +273,8 @@ namespace ATI.Loyalty.WebApp
 
         private string ExistingSSNText
         {
-            get => Session[GetSSNKey()] as string;
-            set => Session[GetSSNKey()] = value;
-        }
-
-        private string GetSSNKey()
-        {
-            if (ViewState["SSNKey"] == null)
-            {
-                ViewState["SSNKey"] = Guid.NewGuid().ToString();
-            }
-
-            return "ExistingSSNText_" + ViewState["SSNKey"];
+            get { return Convert.ToString(ViewState["ExistingSSNText"]); }
+            set { ViewState["ExistingSSNText"] = value; }
         }
 
         PlayerManager objPlayerManager;
@@ -954,11 +944,6 @@ namespace ATI.Loyalty.WebApp
                     ErrorLoggerDAL.ErrorLog("Page_Load", ENROLLNEWPLAYER, ex.Message);
                 }
             }
-        }
-
-        protected void Page_Unload(object sender, EventArgs e)
-        {
-            Session.Remove(GetSSNKey());
         }
 
         /// <summary>
