@@ -515,3 +515,17 @@ app-bucketearning .columncustomformula {
 .snackbar-message[_ngcontent-ng-c3524272133] {    
     font-size: 13px !important;
 }
+
+
+/* styling for Comp slip */
+.custom-select .mat-mdc-select-trigger,
+.custom-select .mat-select-trigger {
+  display: flex !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+}
+
+.custom-select .mat-mdc-select-arrow-wrapper,
+.custom-select .mat-select-arrow-wrapper {
+  margin-left: auto !important;
+}

@@ -1,35 +1,54 @@
-.inner-wrapper {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  gap: 10px;
+.example-full-width {
+  width: 32%;
+  height: 50px !important;
 }
 
-.section_temp {
-  flex: 1;
-  min-height: 0;
-  overflow-x: hidden;
-  display: flex;
-  flex-direction: column;
+
+#close {
+  float:right;
+  display:inline-block;
+  padding:2px 5px;
+  background:#ccc;
+  cursor: pointer;
 }
-
-  .section_temp:first-child {
-    overflow-y: auto;
-  }
-
-  .section_temp:last-child {
-    overflow: hidden;
-  }
 
 .myPanelClass {
   margin-top: 30px !important;
   margin-left: 20px !important;
 }
+.previewText
+{
+  font-size: 11px; 
+  font-style: italic;
+}
 
-.textinput {
-  flex: 1;
-  width: 100%;
-  box-sizing: border-box;
-  resize: none;
-  overflow-y: auto;
+.comment textarea {
+  float: left;
+  width: 99.5%;
+  height: 30vh;
+  border: 1px solid grey;
+  margin-top: 2%;
+}
+@media (max-width: 1440px) {
+  .comment textarea {
+    height: 19vh;
+  }
+  .example-full-width {
+    width: 31%;
+  }
+}
+@media (max-width: 1024px) {
+  .comment textarea {
+    height: 10vh;
+  }
+}
+@media (max-width: 768px) {
+  .comment textarea {
+    height: 8vh;
+  }
+}
+@media (max-width: 480px) {
+  .comment textarea {
+    height: 6vh;
+  }
 }
