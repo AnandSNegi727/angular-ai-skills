@@ -41,8 +41,8 @@ export class PeriodicAwardComponent {
   isShowPreviewText: boolean = false;
   labelForAmount: string = "Amount";
   labelForThreshold: string = "Threshold";
-  labelForMaxAwardCountPerDay: string = "Max Award Count Per Day";
-  labelForMaxAwardCountPerPromotion: string = "Max Award Count Per Promotion";
+  labelForMaxAwardCountPerDay: string = "Max Periodic Award Count Per Day";
+  labelForMaxAwardCountPerPromotion: string = "Max Periodic Award Count Per Promotion";
   labelForBucketType: string = "Bucket";
   bucketTypeErrorMessages: { [key: string]: any } = {};
   amountErrorMessages: { [key: string]: any } = {};
@@ -102,6 +102,9 @@ export class PeriodicAwardComponent {
     this.thresholdPointErrorMessages = {
       required: 'Threshold is required.'
     };
+
+    this.ModifyLableInCaseOfMultiplier();
+    this.setCurrencySymbol({type:'SELECT',data:{value:this.periodicAwardForm.get('accountName')?.value}});
   }
   private async getBucketTypeList() {
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=MultiplierEarningTimeframe,BucketView`;
@@ -123,7 +126,7 @@ export class PeriodicAwardComponent {
       isBucketEarningFixed: this.rewardRuleData.reward.periodicAward.isBucketEarningFixed,
       amount: this.rewardRuleData.reward.periodicAward.amount,
       threshold: this.rewardRuleData.reward.periodicAward.threshold
-    });
+    });    
   }
 
 
@@ -175,10 +178,19 @@ export class PeriodicAwardComponent {
     };
   }
 
-  onChangeRadioOption() {
+  onChangeRadioOption() {    
+    this.ModifyLableInCaseOfMultiplier();
+    this.setCurrencySymbol({type:'SELECT',data:{value:this.periodicAwardForm.get('accountName')?.value}});
     this.periodicAwardForm.get('isBucketEarningFixed')?.setValue(this.selectedRadioOption);
     this.periodicAwardForm.get('isBucketEarningFixed')?.markAsTouched();
     this.periodicAwardForm.get('isBucketEarningFixed')?.markAsDirty();
+  }
+
+  private ModifyLableInCaseOfMultiplier() {
+    if (!this.selectedRadioOption)
+      this.amountConfig.label = "MultiplierAmount"; //TODO
+    else
+      this.amountConfig.label = "Amount";    
   }
 
   setDataForSave(): boolean {
@@ -290,11 +302,19 @@ export class PeriodicAwardComponent {
   }
 
   setCurrencySymbol(event: any) {
-    if (event?.data?.value != "") {
+    if (event?.type === 'SELECT' && event?.data?.value != "" && event?.data?.value != undefined && event?.data?.value != null) {
       var filteredObj: any = this.bucketTypeMasterList?.find(x => x.accountName === event?.data?.value);
-      if (filteredObj?.accountType === "Money") {
+      this.amountConfig.prefixText = this.thresholdPointConfig.prefixText = '';
+      if (filteredObj?.accountType === RewardRuleConstant.MONEY && this.selectedRadioOption) {
         this.amountConfig.prefixText = filteredObj?.currencySymbol;
-      } else {
+      }
+      else if (this.selectedRadioOption) {
+        this.amountConfig.prefixText = "";
+      }
+      if (filteredObj?.accountType === RewardRuleConstant.MONEY && !this.selectedRadioOption) {
+        this.thresholdPointConfig.prefixText = filteredObj?.currencySymbol;
+      }
+      else if (!this.selectedRadioOption) {
         this.amountConfig.prefixText = "";
       }
     }
