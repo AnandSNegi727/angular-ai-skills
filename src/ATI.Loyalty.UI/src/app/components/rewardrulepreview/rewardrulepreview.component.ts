@@ -292,6 +292,11 @@ export class RewardrulepreviewComponent implements OnInit {
           if (this.isEditMode()) {
             this.defaultDraftButtonText = this.rewardruleHelper.draftButtonTextModify(filteredById[0].ruleStatus)
             this.defaultApprovalText = this.approvedbuttontextmodify(filteredById[0].ruleStatus)
+
+            if (this.footerConfig.buttons != undefined) {
+              this.footerConfig.buttons[2].label =this.footerConfig.buttons[2].actionType=this.footerConfig.buttons[2].id= this.defaultDraftButtonText;
+              this.footerConfig.buttons[3].label =this.footerConfig.buttons[3].actionType=this.footerConfig.buttons[3].id =this.defaultApprovalText;
+            }
           }
 
         if (filteredById!=undefined && filteredById!=null && filteredById[0].ruleStatus === RewardRuleConstant.DRAFT 
@@ -321,6 +326,8 @@ export class RewardrulepreviewComponent implements OnInit {
     this.meetEligibilityonditionText = '';
     this.meetCriteriaConditionText = '';
     this.plainTextbucketearning = undefined;
+    this.previewMultiplierTierData=[];
+
    /* if (this.rewardRuleService.isEditOrCopyModeEnable() && this.rewardRuleData.playerEligibility == undefined) {
       this.rewardData = this.editResponseData.reward;
     }*/

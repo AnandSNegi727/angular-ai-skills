@@ -985,8 +985,7 @@ export class RewardRuleEligibilityComponent {
         ]
         this.saveFinalData(rewardRuleObj, isFromCancelButton, isFromBackButton);
       });
-    }   
-
+    }
   }
 
   private saveFinalData(rewardRuleObj: RewardRule, isFromCancelButton: boolean, isFromBackButton: boolean) {
