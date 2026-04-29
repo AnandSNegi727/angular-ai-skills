@@ -4100,7 +4100,10 @@ namespace ATI.Loyalty.WebApp
                                     string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                     hexvalue = EncryptionUtil.Encrypt(ssn, encryptionKey);
                                 }
-
+                                if (!_objGroupPermission.VIEWSSN && !string.IsNullOrEmpty(ExistingSSNText) && !chkNonUsCitizen.Checked)
+                                {
+                                    hexvalue = EncryptionUtil.Encrypt(ExistingSSNText, StaticGlobalInfo.objConfigInfo.EncryptionKey);
+                                }
                                 PlayerIdentification playerIdentification = new PlayerIdentification();
                                 playerIdentification.PlayerId = PlayerId;
                                 playerIdentification.IdentificationTypeId = IdentificationTypeId;
