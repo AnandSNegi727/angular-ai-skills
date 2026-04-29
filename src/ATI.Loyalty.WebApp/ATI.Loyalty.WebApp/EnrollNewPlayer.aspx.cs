@@ -271,7 +271,11 @@ namespace ATI.Loyalty.WebApp
         /// <value>The social identifier.</value>
         public long SocialId { get; set; }
 
-        public static string ExistingSSNText { get; set; }
+        private string ExistingSSNText
+        {
+            get { return Convert.ToString(ViewState["ExistingSSNText"]); }
+            set { ViewState["ExistingSSNText"] = value; }
+        }
 
         PlayerManager objPlayerManager;
 
