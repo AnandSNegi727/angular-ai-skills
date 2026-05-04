@@ -448,25 +448,28 @@ export class RewardRuleHelper {
         return previewText;
   }
 
-  getPreviewTextForPeriodicAward(periodicAwardData: PeriodicAward, accountType: string, onlyForTempPreview: boolean=false): string {
+  getPreviewTextForPeriodicAward(periodicAwardData: PeriodicAward, accountType: string,currencySymbol:string='dollars',onlyForTempPreview: boolean=false): string {
     var result: string = "";
     var amount: string = onlyForTempPreview ? `${periodicAwardData.amount}` : `<span class="bold-text">${periodicAwardData.amount}</span>`;
     var accountName: string = onlyForTempPreview ? `${periodicAwardData.accountName}` : `<span class="bold-text">${periodicAwardData.accountName}</span>`;
     var threshold: string = onlyForTempPreview ? `${periodicAwardData.threshold}` : `<span class="bold-text">${periodicAwardData.threshold}</span>`;
-    var maxAwardCountPerDay: string = onlyForTempPreview ? `${periodicAwardData.maxAwardCountPerDay}` : `<span class="bold-text">${periodicAwardData.maxAwardCountPerDay}</span>`;
-    var maxAwardCountPerPromotion: string = onlyForTempPreview ? `${periodicAwardData.maxAwardCountPerPromotion}` : `<span class="bold-text">${periodicAwardData.maxAwardCountPerPromotion}</span>`;
-    var currencyText: string = accountType == 'Money' ? 'dollars' : accountType == 'Numeric' ? 'points' : '';
+    var maxAwardCountPerDay: string = onlyForTempPreview ? `${periodicAwardData.maxPeriodicAwardCountPerDay}` : `<span class="bold-text">${periodicAwardData.maxPeriodicAwardCountPerDay}</span>`;
+    var maxAwardCountPerPromotion: string = onlyForTempPreview ? `${periodicAwardData.maxPeriodicAwardCountPerPromotion}` : `<span class="bold-text">${periodicAwardData.maxPeriodicAwardCountPerPromotion}</span>`;
+    var currencyText: string = accountType == 'Money' ? currencySymbol : accountType == 'Numeric' ? 'points' : '';
+    var accType:boolean=accountType=='Money';
+    let currencyTextLabelMultiplier:string=`${accType ? (currencyText + threshold).trim() : (threshold +' '+currencyText).trim()}`
+    let currencyTextLabelFixed:string=`${accType ? (currencyText + amount).trim() : (amount +' '+currencyText).trim()}`
     if (periodicAwardData.isBucketEarningFixed) {      
-      result = `Player gets ${amount} ${currencyText} of periodic award in
+      result = `Player gets ${currencyTextLabelFixed} of periodic award in
         ${accountName} bucket with threshold ${threshold}`
     } else {
-      result = `Player gets ${amount} times multiplier on threshold of ${threshold} ${currencyText} in 
+      result = `Player gets ${amount} times multiplier on the threshold of ${currencyTextLabelMultiplier} in 
         ${accountName} bucket`
     }
-    if (periodicAwardData.maxAwardCountPerDay > 0) {
+    if (periodicAwardData.maxPeriodicAwardCountPerDay > 0) {
       result += ` with max periodic award count per day is ${maxAwardCountPerDay}`
     }
-    if (periodicAwardData.maxAwardCountPerPromotion > 0) {
+    if (periodicAwardData.maxPeriodicAwardCountPerPromotion > 0) {
       result += ` and max periodic award count per promotion is ${maxAwardCountPerPromotion}`
     }
     if (result != "")

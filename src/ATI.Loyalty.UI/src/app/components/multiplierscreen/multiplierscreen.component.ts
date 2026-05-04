@@ -262,8 +262,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
 
   async bindTargetBucketByBaseBucketViewId(value: string) {
     if (value != null && value != '') {
-      let urlname: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&&baseBucketAccountName=${value}`;
+      let urlname: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&baseBucketAccountName=${value}`;
       const responsedata = this.externalService.GetAllData(urlname);
+      this.targetbucketTypeList=[];
       const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
       if (getallResponse.result.single != undefined) {
         this.targetbucketTypeList = getallResponse.result.single.targetBucketViewList;
@@ -280,8 +281,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
     if (getallResponse.result.single != undefined) {
-      this.bucketTypeList = getallResponse.result.single.baseBucketViewList;
-      this.bucketTypeMasterList = getallResponse.result.single.baseBucketViewList;
+      this.bucketTypeList = getallResponse.result.single.baseBucketViewList;         
     }
     let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
     const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
@@ -413,7 +413,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   // #region Public methods
   handleBaseBucketViewEvent(dropDownSelectedValue: IDropdownEvent) {
     this.multiplierplaintext='';
-    this.bindTargetBucketByBaseBucketViewId(dropDownSelectedValue.data.value);
+    if (dropDownSelectedValue.type === 'SELECT')
+      this.bindTargetBucketByBaseBucketViewId(dropDownSelectedValue.data.value);
   }
   handleTierChecked(event: any) {
     const control = this.rewardRuleMultiplierForm.get('isTierEnabled');
