@@ -147,6 +147,12 @@ export class AppComponent implements OnInit, OnDestroy { headerConfig!: IHeaderC
     });
   }
 
+    this.authEventsRegistered = true;
+    this.authService.manager.events.addUserSignedOut(() => this.handleLogoutviaids(true));
+    this.authService.manager.events.addAccessTokenExpired(() => this.handleLogoutviaids(true));
+    this.authService.manager.events.addSilentRenewError(() => this.handleLogoutviaids(true));
+  }
+
   handleLogoutviaids(otherTab = false) {
     this.log('HandleLogoutViaIds.Start', { otherTab, href: window.location.href });
     if (!otherTab) {

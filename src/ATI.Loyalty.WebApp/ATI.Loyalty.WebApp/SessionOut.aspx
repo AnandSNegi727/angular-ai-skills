@@ -7,6 +7,7 @@
 <head id="HeadSessionOut"  runat="server">
 <script language = "javascript" type ="text/javascript">
     var shouldRedirectToLogin = window.location.search.toLowerCase().indexOf('frontchannel=1') === -1;
+<<<<<<< Updated upstream
     var logoutSignalKey = 'logout-initiated-from';
     var logoutSignalValue = 'OasisLoyaltyWebApp';
     var logoutLogPrefix = '[LogoutSync][WebApp][SessionOutJs]';
@@ -52,6 +53,8 @@
             logSessionOut('NotifyLoyaltyUiLogout.Error', e);
         }
     }
+=======
+>>>>>>> Stashed changes
    
 //     function ClearHistory()
 // {
@@ -68,7 +71,10 @@
     });
     window.history.forward(1);
     if (shouldRedirectToLogin) {
+<<<<<<< Updated upstream
         logSessionOut('RedirectToLogin', 'Login.aspx');
+=======
+>>>>>>> Stashed changes
         window.location.href = "Login.aspx";
     }
  document.onkeydown = my_onkeydown_handler;

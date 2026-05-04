@@ -10,7 +10,10 @@ using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Utils;
 using Microsoft.Owin.Security;
 using System.Configuration;
+<<<<<<< Updated upstream
 using System.Collections.Specialized;
+=======
+>>>>>>> Stashed changes
 
 namespace ATI.Loyalty.WebApp
 {
@@ -28,6 +31,7 @@ namespace ATI.Loyalty.WebApp
         {
             bool isPostLogoutCallback = string.Equals(Request.QueryString[POST_LOGOUT_CALLBACK_FLAG], POST_LOGOUT_CALLBACK_VALUE, StringComparison.Ordinal);
             bool isFrontChannelLogout = string.Equals(Request.QueryString[FRONT_CHANNEL_LOGOUT_FLAG], FRONT_CHANNEL_LOGOUT_VALUE, StringComparison.Ordinal);
+<<<<<<< Updated upstream
             LogLogout(
                 "Page_Load.Start",
                 string.Format(
@@ -48,6 +52,10 @@ namespace ATI.Loyalty.WebApp
                     Session == null || Session.Keys == null ? 0 : Session.Keys.Count,
                     Session == null ? null : Session["LoginUserName"],
                     Session == null ? null : Session["DefaultProp"]));
+=======
+
+            Logout(isPostLogoutCallback, isFrontChannelLogout);
+>>>>>>> Stashed changes
             Session.Clear();
             Session.Abandon();
 
@@ -80,6 +88,7 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteWarning(string.Format("Exception occured so inserting Log with default values. Exception -->  {0}", ex));
             }
 
+<<<<<<< Updated upstream
             LogLogout(
                 "Logout.Start",
                 string.Format(
@@ -91,20 +100,26 @@ namespace ATI.Loyalty.WebApp
                     isPostLogoutCallback,
                     isFrontChannelLogout));
 
+=======
+>>>>>>> Stashed changes
             if (WebAppPageHelper.IsIDSLoginEnabled())
             {
                 if (isPostLogoutCallback || isFrontChannelLogout)
                 {
+<<<<<<< Updated upstream
                     LogLogout(
                         "Logout.LocalSignOut",
                         string.Format(
                             "Signing out local cookie only. AuthType={0}; Query={1}",
                             CookieAuthenticationType,
                             FormatCollection(Request.QueryString)));
+=======
+>>>>>>> Stashed changes
                     Context.GetOwinContext().Authentication.SignOut(CookieAuthenticationType);
                 }
                 else
                 {
+<<<<<<< Updated upstream
                     string postLogoutRedirectUri = ResolveUrl(string.Format("~/SessionOut.aspx?{0}={1}", POST_LOGOUT_CALLBACK_FLAG, POST_LOGOUT_CALLBACK_VALUE));
                     LogLogout(
                         "Logout.RedirectToIds",
@@ -113,12 +128,18 @@ namespace ATI.Loyalty.WebApp
                             OIDC_AUTHENTICATION_TYPE,
                             CookieAuthenticationType,
                             postLogoutRedirectUri));
+=======
+                    string postLogoutRedirectUri = ResolveUrl($"~/SessionOut.aspx?{POST_LOGOUT_CALLBACK_FLAG}={POST_LOGOUT_CALLBACK_VALUE}");
+>>>>>>> Stashed changes
                     Context.GetOwinContext().Authentication.SignOut(
                         new AuthenticationProperties { RedirectUri = postLogoutRedirectUri },
                         OIDC_AUTHENTICATION_TYPE,
                         CookieAuthenticationType);
                     Context.ApplicationInstance.CompleteRequest();
+<<<<<<< Updated upstream
                     LogLogout("Logout.RedirectToIds", "CompleteRequest invoked after federated sign-out.");
+=======
+>>>>>>> Stashed changes
                     return;
                 }
             }

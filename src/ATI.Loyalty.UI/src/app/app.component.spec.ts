@@ -28,7 +28,7 @@ describe('AppComponent', () => {
   beforeEach(() => { 
     const authservicemock = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout', 'clearSessionTimeout', 'setUserDetails']);   
     authservicemock.logoutFromOtherApp=of();
-    authservicemock.manager = { removeUser: jasmine.createSpy('removeUser').and.returnValue(Promise.resolve()), events: { addUserSignedOut: jasmine.createSpy('addUserSignedOut') } };
+    authservicemock.manager = { removeUser: jasmine.createSpy('removeUser').and.returnValue(Promise.resolve()), events: { addUserSignedOut: jasmine.createSpy('addUserSignedOut'), addAccessTokenExpired: jasmine.createSpy('addAccessTokenExpired'), addSilentRenewError: jasmine.createSpy('addSilentRenewError') } };
 
     TestBed.configureTestingModule({    
     imports: [RouterTestingModule],
