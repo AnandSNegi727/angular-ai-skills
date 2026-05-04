@@ -431,17 +431,16 @@ export class RewardRuleHelper {
 }
     getMultiplierPreviewText(multiData: MultiPlierReward): string {
         let previewText: string = '';
-        if (multiData.maxBaseEarning > 0 && multiData.maxCountPerDay > 0) {
+        if (multiData.maxBaseEarning > 0) {
             previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName},
-                           with Max Base Earning of ${multiData.maxBaseEarning} and Max Award Count Per Day is ${multiData.maxCountPerDay}.`;
+                           with Max Base Earning of ${multiData.maxBaseEarning}.`;
         }
-        else if (multiData.maxBaseEarning > 0 && multiData.maxCountPerDay != 0) {
+        else if (multiData.maxBaseEarning > 0) {
             previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName},
                             with Max Base Earning of $${multiData.maxBaseEarning}.`;
         }
-        else if (multiData.maxBaseEarning && multiData.maxCountPerDay > 0) {
-            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName}
-                           and Max Award Count Per Day is ${multiData.maxCountPerDay}.`;
+        else if (multiData.maxBaseEarning) {
+            previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName}.`;
         }
         else {
             previewText = `Player gets ${multiData.multiplier}x multiplier on their ${multiData.targetAccountDisplayName} based on earning in ${multiData.baseAccountDisplayName}.`;
@@ -456,21 +455,19 @@ export class RewardRuleHelper {
     var threshold: string = onlyForTempPreview ? `${periodicAwardData.threshold}` : `<span class="bold-text">${periodicAwardData.threshold}</span>`;
     var maxAwardCountPerDay: string = onlyForTempPreview ? `${periodicAwardData.maxAwardCountPerDay}` : `<span class="bold-text">${periodicAwardData.maxAwardCountPerDay}</span>`;
     var maxAwardCountPerPromotion: string = onlyForTempPreview ? `${periodicAwardData.maxAwardCountPerPromotion}` : `<span class="bold-text">${periodicAwardData.maxAwardCountPerPromotion}</span>`;
-
-    if (periodicAwardData.isBucketEarningFixed) {
-      var currencyText: string = accountType == 'Money' ? 'dollars' : accountType == 'Numeric' ? 'points' : '';
-
+    var currencyText: string = accountType == 'Money' ? 'dollars' : accountType == 'Numeric' ? 'points' : '';
+    if (periodicAwardData.isBucketEarningFixed) {      
       result = `Player gets ${amount} ${currencyText} of periodic award in
         ${accountName} bucket with threshold ${threshold}`
     } else {
-      result = `Player gets ${amount} times periodic award multiplier in
-        ${accountName} bucket with threshold ${threshold}`
+      result = `Player gets ${amount} times multiplier on threshold of ${threshold} ${currencyText} in 
+        ${accountName} bucket`
     }
     if (periodicAwardData.maxAwardCountPerDay > 0) {
-      result += ` and max award count per day is ${maxAwardCountPerDay}`
+      result += ` with max periodic award count per day is ${maxAwardCountPerDay}`
     }
     if (periodicAwardData.maxAwardCountPerPromotion > 0) {
-      result += ` and max award count per promotion is ${maxAwardCountPerPromotion}`
+      result += ` and max periodic award count per promotion is ${maxAwardCountPerPromotion}`
     }
     if (result != "")
       return result + '.';

@@ -377,9 +377,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     if (maxbaseEarning > 0) {
       rewardInstance.multiPlierReward.maxBaseEarning = maxbaseEarning;
     }
-    if (maxCountPerDay > 0) {
-      rewardInstance.multiPlierReward.maxCountPerDay = maxCountPerDay;
-    }
     rewardInstance.multiPlierReward.baseAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.BASEBUCKETCONTROL)?.value;
     rewardInstance.multiPlierReward.targetAccountName = this.rewardRuleMultiplierForm.get(RewardRuleConstant.TARGETBUCKETCONTROL)?.value;
     rewardInstance.multiPlierReward.defineForEachTier = false;
@@ -861,9 +858,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
             this.rewardRuleMultiplierForm.get('isTierEnabled')?.enable();
             this.rewardRuleMultiplierForm.get('maxbaseearning')?.setValue(multiplierReward.maxBaseEarning)
           }
-
-          if (multiplierReward.maxCountPerDay != null && multiplierReward.maxCountPerDay != undefined)
-            this.rewardRuleMultiplierForm.get('maxawardcountperday')?.setValue(multiplierReward.maxCountPerDay) 
+          
 
 
           this.rewardRuleMultiplierForm.get('isTierEnabled')?.setValue(false);

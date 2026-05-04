@@ -19,6 +19,7 @@ using BUSINESS.ExtendedBucketModels;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -33,7 +34,7 @@ namespace ATI.Loyalty.WebApp
     {
         #region Variable 
 
-        private const string DATE_FORMAT = "MM/dd/yyyy";
+        private const string DATE_FORMAT = "M/d/yyyy";
         private const string GROUP_PERMISSIONS = "GROUPPERMISSIONS";
 
         private List<EbBucketViewInfo> _bucketViewCollection => BucketApiHandler.ApiAccess.GetAllBucketViews();
@@ -98,8 +99,10 @@ namespace ATI.Loyalty.WebApp
             {
                 string DateFormat = string.Empty;
                 HiddenField hdnDateFormat = (HiddenField)(this.Parent.Page.Master as PUMA).FindControl("hdnDateFormat");
-                if (hdnDateFormat != null)
+                if (!string.IsNullOrEmpty(hdnDateFormat.Value))
                     DateFormat = hdnDateFormat.Value.Replace('D', 'd');
+                else
+                        DateFormat = DATE_FORMAT;
                 return DateFormat;
             }
         }
@@ -164,38 +167,10 @@ namespace ATI.Loyalty.WebApp
             {
                 objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
             }
-            InitializeConfiguration();
-
-            bool isNavigation = false;
-            if (!string.IsNullOrEmpty(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]))
-            {
-                isNavigation = Convert.ToBoolean(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]);
-            }
-
             if (!IsPostBack)
             {
-                Session[AppConstants.TRIP_DATA_POINT] = null;
-                BindDateRange();
-                BindRatingTypes();
-                BindPropertyGroup();
-
-                if (_tripDetailedViewConfiguration != null &&
-                   !_tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty() &&
-                   !_tripDetailedViewConfiguration.PeriodAttributeValues.IsNullOrEmpty() &&
-                   !_tripDetailedViewConfiguration.TripConfigurationSettings.IsNullOrEmpty())
-                {
-                    if (!isNavigation)
-                    {
-                        BindTripDetailSettings();
-                    }
-                    else
-                    {
-                        BindTripSummarySelectedPoints();
-                    }
-                    BuildDataPoints();
-                    if (IsValidSearch(validatePropertyRating: false)) { GetPlayerTrips(); }
-                }
-
+                // Prepare UI (dropdowns/columns) but do NOT load trip data here.
+                EnsureUiInitialized();
             }
             ShowHidePeriodValueControl();
             EnableDisableControl();
@@ -203,6 +178,67 @@ namespace ATI.Loyalty.WebApp
             CheckBreakDownDataPointEnabled();
         }
 
+        private void EnsureUiInitialized()
+        {
+            InitializeConfiguration();
+
+            // Bind dropdowns so UI is not empty when the tab is shown.
+            BindDateRange();
+            BindRatingTypes();
+            BindPropertyGroup();
+
+            bool isNavigation = false;
+            if (!string.IsNullOrEmpty(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]))
+            {
+                isNavigation = Convert.ToBoolean(Request.QueryString[AppConstants.IS_TRIP_SUMMARY_NAVIGATION]);
+            }
+
+            if (_tripDetailedViewConfiguration != null &&
+                !_tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty() &&
+                !_tripDetailedViewConfiguration.PeriodAttributeValues.IsNullOrEmpty() &&
+                !_tripDetailedViewConfiguration.TripConfigurationSettings.IsNullOrEmpty())
+            {
+                if (!isNavigation)
+                {
+                    BindTripDetailSettings();
+                }
+                else
+                {
+                    BindTripSummarySelectedPoints();
+                }
+
+                // This populates _configuredDataPoints, so the grid header is ready.
+                BuildDataPoints();
+            }
+        }
+
+        /// <summary>
+        /// Called by parent when Trip Details tab is clicked.
+        /// </summary>
+        public void LoadTrips()
+        {
+            try
+            {
+                // IMPORTANT: do not null this out; it affects configured datapoints.
+                // Session[AppConstants.TRIP_DATA_POINT] = null;
+
+                // Make sure dropdowns/config are in place (safe for async postback too).
+                EnsureUiInitialized();
+
+                if (IsValidSearch(validatePropertyRating: false))
+                {
+                    GetPlayerTrips();
+                }
+
+                updTrips.UpdateMode = UpdatePanelUpdateMode.Conditional;
+                updTrips.Update();
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+    
         private void InitializeConfiguration()
         {
             try
@@ -237,7 +273,7 @@ namespace ATI.Loyalty.WebApp
 
                 if (!_tripPeriodAttributes.IsNullOrEmpty())
                 {
-                    ddldbTripsDateRange.DataSource = _tripPeriodAttributes.ExcludeDateRange(new List<string> { AppConstants.LTD,AppConstants.Custom });
+                    ddldbTripsDateRange.DataSource = _tripPeriodAttributes;//.ExcludeDateRange(new List<string> { AppConstants.LTD,AppConstants.Custom });
                     ddldbTripsDateRange.DataTextField = "TripPeriodAttributeDisplayName";
                     ddldbTripsDateRange.DataValueField = "TripPeriodAttributeID";
                     ddldbTripsDateRange.DataBind();
@@ -319,6 +355,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         ddldbTripsDateRange.SelectedValue = periodAttribute.TripPeriodAttributeID.ToString();
                         txtTripPeriodValue.Text = periodAttribute.Value1;
+                        txtFromDate.Text= periodAttribute.Value1;
+                        txtToDate.Text= periodAttribute.Value2;
                         SetDateRangeInputFieldAttributes(ddldbTripsDateRange.SelectedItem.Text);
                     }
                 }
@@ -433,7 +471,8 @@ namespace ATI.Loyalty.WebApp
                 UseGamingDate = StaticGlobalInfo.objConfigInfo.UseGamingDateForTrips,
                 Properties = selectedProperties,
                 TripDataPoints = GetTripDetailDataPoints(),
-                RatingTypes = selectedRatingTypes
+                RatingTypes = selectedRatingTypes,
+                LastTripCount = ddldbTripsDateRange.SelectedItem.Text.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCulture) ? Convert.ToInt16(txtTripPeriodValue.Text) : (short)0
             };
         }
 
@@ -562,12 +601,23 @@ namespace ATI.Loyalty.WebApp
                     case AppConstants.LTD:
                     case AppConstants.MTD:
                     case AppConstants.YTD:
+                    case AppConstants.Custom:
                         if (_tripDetailedViewConfiguration != null &&
                            !_tripDetailedViewConfiguration.DataPointAttributeValues.IsNullOrEmpty() &&
                            !_tripDetailedViewConfiguration.PeriodAttributeValues.IsNullOrEmpty() &&
                            !_tripDetailedViewConfiguration.TripConfigurationSettings.IsNullOrEmpty())
                         {
-                            if (IsValidSearch(validatePropertyRating: false)) { BuildDataPoints(); GetPlayerTrips(); }
+                            if (IsValidSearch(validatePropertyRating: false))
+                            {
+                                BuildDataPoints();
+                                GetPlayerTrips();
+                            }
+                            else
+                            {
+                                // Clear previous results so the last successful data doesn't remain visible
+                                _playerTripHistoryDetail = new List<PlayerTripHistoryDetail>();
+                                _playerTripDetails = new List<PlayerTripDetail>();
+                            }
                             updTrips.UpdateMode = UpdatePanelUpdateMode.Conditional;
                             updTrips.Update();
                         }
@@ -1247,9 +1297,11 @@ namespace ATI.Loyalty.WebApp
             switch (periodAttribute)
             {
                 case AppConstants.LastTripPeriodAttribute:
-                case AppConstants.CURRENT_TRIP:
+                case AppConstants.CURRENT_TRIP:                    
+                    startDate = currentPropertyDateTime.AddMonths(-AppConstants.DetailViewMaxLastMonthAllowed);
+                    break;
                 case AppConstants.LTD:
-                    startDate = currentPropertyDateTime.AddMonths(-AppConstants.MaxMonthAllowed);
+                    startDate = (DateTime)SqlDateTime.MinValue;
                     break;
                 case AppConstants.LastMonthPeriodAttribute:
                     startDate = currentPropertyDateTime.AddMonths(-Convert.ToInt32(dynamicValue));
@@ -1263,6 +1315,10 @@ namespace ATI.Loyalty.WebApp
                 case AppConstants.YTD:
                     startDate = new DateTime(currentPropertyDateTime.Year, 1, 1);
                     break;
+                case AppConstants.Custom:
+                    startDate = DateTime.Parse(txtFromDate.Text);
+                    tripEndDate = DateTime.Parse(txtToDate.Text);
+                    break;
                 default:
                     startDate = currentPropertyDateTime;
                     break;
@@ -1273,6 +1329,9 @@ namespace ATI.Loyalty.WebApp
         private void ShowHidePeriodValueControl()
         {
             dvTripPeriod.Attributes.CssStyle.Add("display", "none");
+            dvFromDate.Attributes.CssStyle.Add("display", "none");
+            dvToDate.Attributes.CssStyle.Add("display", "none");
+
             if (ddldbTripsDateRange.SelectedItem != null)
             {
                 var slectedValue = ddldbTripsDateRange.SelectedItem.Text;
@@ -1285,6 +1344,13 @@ namespace ATI.Loyalty.WebApp
                         case AppConstants.LastTripPeriodAttribute:
                             dvTripPeriod.Attributes.CssStyle.Add("display", "block");
                             break;
+                        case AppConstants.Custom:
+                            dvFromDate.Visible = true;
+                            dvToDate.Visible = true;
+                            dvToDate.Attributes.CssStyle.Add("display", "block");
+                            dvFromDate.Attributes.CssStyle.Add("display", "block");
+                            break;
+
 
                         default:
                             break;
@@ -1337,6 +1403,19 @@ namespace ATI.Loyalty.WebApp
                 {
                     isValid = false;
                     lblMessage.Text = Localize("MSG_DATE_RANGE_ZERO_NOT_ALLOWED");
+                }
+            }
+            if (ddldbTripsDateRange.SelectedItem.Text == AppConstants.Custom)
+            {
+                if (string.IsNullOrEmpty(txtFromDate.Text) || string.IsNullOrEmpty(txtToDate.Text))
+                {
+                    isValid = false;
+                    lblMessage.Text = Localize("EmptyDateErr");
+                }
+                else if (DateTime.Parse(txtFromDate.Text) > DateTime.Parse(txtToDate.Text))
+                {
+                    isValid = false;
+                    lblMessage.Text = Localize("InvalidDateErr");
                 }
             }
 
@@ -1434,12 +1513,12 @@ namespace ATI.Loyalty.WebApp
             List<TripPeriodMappingAttributeValues> lstTripDataPoints = new List<TripPeriodMappingAttributeValues>();
             if (ddldbTripsDateRange.Items.Count > 0)
             {
-                string value1 = GetDateRangeInputValue(ddldbTripsDateRange.SelectedItem.Text);
+                ( string value1, string value2 ) = GetDateRangeInputValue(ddldbTripsDateRange.SelectedItem.Text);
                 lstTripDataPoints.Add(new TripPeriodMappingAttributeValues
                 {
                     TripPeriodAttributeID = Convert.ToByte(ddldbTripsDateRange.SelectedValue),
                     Value1 = value1.Equals("0") ? String.Empty : value1,
-                    Value2 = string.Empty,
+                    Value2 = value2,
                     SortOrder = 0,
                     SettingJSON = String.Empty
                 });
@@ -1483,12 +1562,20 @@ namespace ATI.Loyalty.WebApp
         }
 
 
-        private string GetDateRangeInputValue(string dateRangeSelectedValue)
+        private (string ,string)GetDateRangeInputValue(string dateRangeSelectedValue)
         {
             String dateRange = (dateRangeSelectedValue.IsIn(AppConstants.LastDaysPeriodAttribute, AppConstants.LastMonthPeriodAttribute, AppConstants.LastTripPeriodAttribute))
                ? txtTripPeriodValue.Text
                : "0";
-            return dateRange;
+            string value2 = string.Empty;
+            if (dateRangeSelectedValue == AppConstants.Custom)
+            {
+                dateRange = txtFromDate.Text;
+                value2= txtToDate.Text;
+
+
+            }
+            return (dateRange,value2);
         }
 
 
@@ -1509,19 +1596,21 @@ namespace ATI.Loyalty.WebApp
 
         private void SetDateRangeInputFieldAttributes(string ddlSelectedItemText)
         {
-            txtTripPeriodValue.MaxLength = 3;
-            //Last trips(Range 1 - 999), Last days(Range 1 - 1825), Last months(Range 1 - 60), MTD, YTD, LTD(60 months)
+            txtTripPeriodValue.MaxLength = 4;
+            //Last trips(Range 1 - 999), Last days(Range 1 - 2600), Last months(Range 1 - 84), MTD, YTD, LTD
             if (ddlSelectedItemText.Equals(AppConstants.LastDaysPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
                 txtTripPeriodValue.MaxLength = 4;
-                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-1825");
+                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-2600");
             }
             else if (ddlSelectedItemText.Equals(AppConstants.LastMonthPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
-                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-60");
+                txtTripPeriodValue.MaxLength = 2;
+                txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-84");
             }
             else if (ddlSelectedItemText.Equals(AppConstants.LastTripPeriodAttribute, StringComparison.InvariantCultureIgnoreCase))
             {
+                txtTripPeriodValue.MaxLength = 3;
                 txtTripPeriodValue.Attributes.Add("placeholder", "Range 1-999");
             }
         }

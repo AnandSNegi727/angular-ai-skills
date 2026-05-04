@@ -199,7 +199,7 @@
                                                     </div>
                                                     <div id="dvDteRnge" runat="server" visible="false" class="col-4 col-md-4">
                                                         <asp:Label ID="lblDateRangeInpt" runat="server" Text='<%$Resources:DateRangeInput%>'></asp:Label>
-                                                        <asp:TextBox ID="txtDateRngInput" MaxLength="3" CssClass="numeric form-control form-control-sm" runat="server"></asp:TextBox>
+                                                        <asp:TextBox ID="txtDateRngInput" MaxLength="4" CssClass="numeric form-control form-control-sm" runat="server"></asp:TextBox>
                                                     </div>
                                                 </div>
 

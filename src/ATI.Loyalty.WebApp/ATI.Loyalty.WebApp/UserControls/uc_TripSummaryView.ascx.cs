@@ -1761,5 +1761,25 @@ namespace ATI.Loyalty.WebApp.UserControls
 
         #endregion
 
+        public void RefreshTripSummary()
+        {
+            try
+            {
+                BindRatingTypes();
+                BindPropertyGroup();
+                SetSelectedPropertyAndRatingType();
+
+                // Force a full rebind so RowDataBound runs and chevrons/child rows are rebuilt.
+                PlayerTripSummaryViewGrid(isCustomSearch: false);
+
+                updPlayerTripSummary.UpdateMode = UpdatePanelUpdateMode.Conditional;
+                updPlayerTripSummary.Update();
+            }
+            catch (Exception ex)
+            {
+                CommonShared.LoggingManager.WriteError(ex.ToString());
+            }
+        }
+
     }
 }

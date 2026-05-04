@@ -241,7 +241,6 @@ export interface BucketEarningReward {
 export interface MultiPlierReward {
   multiplier: number;
   maxBaseEarning: number;
-  maxCountPerDay: number;
   baseAccountName: string;
   targetAccountName: string;
   defineForEachTier: boolean;

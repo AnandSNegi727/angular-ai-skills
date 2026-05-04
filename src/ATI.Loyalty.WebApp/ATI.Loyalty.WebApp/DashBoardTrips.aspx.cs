@@ -270,6 +270,7 @@ namespace ATI.Loyalty.WebApp
                     dvTripPlayerRatings.Visible = false;
                     divPlayerChart.Visible = false;
                     divTripSummary.Visible = false;
+                    ucUserSeletedGraph.LoadTrips();
                     break;
                 case "btnPlayerRatings":
                     btnPlayerRatings.AddCssClass("active");

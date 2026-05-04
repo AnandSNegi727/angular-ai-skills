@@ -271,7 +271,11 @@ namespace ATI.Loyalty.WebApp
         /// <value>The social identifier.</value>
         public long SocialId { get; set; }
 
-        public static string ExistingSSNText { get; set; }
+        private string ExistingSSNText
+        {
+            get { return Convert.ToString(ViewState["ExistingSSNText"]); }
+            set { ViewState["ExistingSSNText"] = value; }
+        }
 
         PlayerManager objPlayerManager;
 
@@ -4096,7 +4100,10 @@ namespace ATI.Loyalty.WebApp
                                     string encryptionKey = StaticGlobalInfo.objConfigInfo.EncryptionKey;
                                     hexvalue = EncryptionUtil.Encrypt(ssn, encryptionKey);
                                 }
-
+                                if (!_objGroupPermission.VIEWSSN && !string.IsNullOrEmpty(ExistingSSNText) && !chkNonUsCitizen.Checked)
+                                {
+                                    hexvalue = EncryptionUtil.Encrypt(ExistingSSNText, StaticGlobalInfo.objConfigInfo.EncryptionKey);
+                                }
                                 PlayerIdentification playerIdentification = new PlayerIdentification();
                                 playerIdentification.PlayerId = PlayerId;
                                 playerIdentification.IdentificationTypeId = IdentificationTypeId;
