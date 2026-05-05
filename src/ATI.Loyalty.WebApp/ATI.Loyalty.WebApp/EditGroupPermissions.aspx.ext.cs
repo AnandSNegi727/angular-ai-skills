@@ -12,6 +12,7 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonBase;
+using System.Web;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -100,6 +101,12 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                var querystringMenuId = HttpContext.Current?.Request?.QueryString?["Child"];
+                long? menuIdValue = null;
+                if(long.TryParse(querystringMenuId, out long parsedMenuIdValue))
+                {
+                    menuIdValue = parsedMenuIdValue;
+                }
                 long? AdGroupValue = Convert.ToInt64(ddlUsergrp.SelectedValue);
                 AdGroupValue = AdGroupValue == 0 ? (long?)null : AdGroupValue;
                 string exceptionResult = string.Empty;
@@ -110,7 +117,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     columnCollection.Remove("ADGroupID");
                 }
-                long result = _bucketViewPermission.ADGroupBucketViewPermission_InsAndUpdate(AdGroupValue.ToString(), dataTable, out exceptionResult);
+                long result = _bucketViewPermission.ADGroupBucketViewPermission_InsAndUpdate(AdGroupValue.ToString(), dataTable, out exceptionResult,
+                    SessionUserId, menuIdValue);
                 if (result.Equals(-1))
                 {
 
