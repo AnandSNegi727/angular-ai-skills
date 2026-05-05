@@ -802,6 +802,12 @@ namespace ATI.Loyalty.WebApp
             {
                 if (chkCopyBucketViewPrmsn.Checked)
                 {
+                    var querystringMenuId = HttpContext.Current?.Request?.QueryString?["Child"];
+                    long? menuIdValue = null;
+                    if (long.TryParse(querystringMenuId, out long parsedMenuIdValue))
+                    {
+                        menuIdValue = parsedMenuIdValue;
+                    }
                     //write code to save bucket view permission user group wise
                     long sourceBucketAdgroupId = 0;
                     long destinationBucketAdgroupId = 0;
@@ -823,7 +829,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         columnCollection.Remove("ADGroupID");
                     }
-                    long result = _bucketViewPermission.ADGroupBucketViewPermission_InsAndUpdate(destinationBucketAdgroupId.ToString(), dataTable, out exceptionResult);
+                    long result = _bucketViewPermission.ADGroupBucketViewPermission_InsAndUpdate(destinationBucketAdgroupId.ToString(), dataTable, 
+                        out exceptionResult,SessionUserId, menuIdValue);
 
                     if (result.Equals(-1))
                     {
