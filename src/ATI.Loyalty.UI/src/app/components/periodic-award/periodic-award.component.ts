@@ -30,8 +30,7 @@ export class PeriodicAwardComponent {
   amountConfig: IInputFieldConfig;
   bucketTypeConfig: IDropdownConfig;
   periodicAwardForm: FormGroup;
-  @Input() bucketTypeList: any[] | null;
-  @Input() bucketTypeMasterList: any[] | null;
+  @Input() bucketTypeList: any[] | null;  
   @Input() errorSnackbarConfig: any = {};
   backPopUp: string = '#multiplier-back-button-modal button'
   @Input() rewardRuleData: RewardRule = {} as RewardRule;
@@ -50,15 +49,15 @@ export class PeriodicAwardComponent {
   constructor(private rewardRuleService: RewardruleService, private externalService: ExternalService,
     private router: Router, public authService: AuthService, public rewardruleHelper: RewardRuleHelper, private fb: FormBuilder) { }
 
-  ngOnInit() {
+  ngOnInit() {    
     if (!(this.bucketTypeList && this.bucketTypeList?.length > 0)) {
       this.getBucketTypeList();
     }
     this.periodicAwardForm = this.fb.group({
       limits: this.fb.group(
         {
-          maxAwardCountPerDay: [null],
-          maxAwardCountPerPromotion: [null]
+          maxPeriodicAwardCountPerDay: [null],
+          maxPeriodicAwardCountPerPromotion: [null]
         },
         { validators: this.maxCountValidator() }
       ),
@@ -75,10 +74,10 @@ export class PeriodicAwardComponent {
     if (this.rewardRuleData?.ruleId > 0 && this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD && this.rewardRuleService.isEditOrCopyModeEnable()) {
       this.patchPeriodicFormData();
     }
-    this.periodicAwardForm.get('limits')?.get('maxAwardCountPerPromotion')?.valueChanges.subscribe(value => {
+    this.periodicAwardForm.get('limits')?.get('maxPeriodicAwardCountPerPromotion')?.valueChanges.subscribe(value => {
       this.previewText = "";
     });
-    this.periodicAwardForm.get('limits')?.get('maxAwardCountPerDay')?.valueChanges.subscribe(value => {
+    this.periodicAwardForm.get('limits')?.get('maxPeriodicAwardCountPerDay')?.valueChanges.subscribe(value => {
       this.previewText = "";
     });
     this.periodicAwardForm.get('threshold')?.valueChanges.subscribe(value => {
@@ -111,7 +110,7 @@ export class PeriodicAwardComponent {
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
     const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
     if (getallResponse.result.single != undefined) {
-      this.bucketTypeList = getallResponse.result.single.baseBucketViewList;
+      this.bucketTypeList = getallResponse.result.single.baseBucketViewList;      
     }
   }
 
@@ -119,8 +118,8 @@ export class PeriodicAwardComponent {
     this.selectedRadioOption = this.rewardRuleData?.reward?.periodicAward?.isBucketEarningFixed;
     this.periodicAwardForm.patchValue({
       limits: {
-        maxAwardCountPerDay: this.rewardRuleData?.reward?.periodicAward.maxAwardCountPerDay,
-        maxAwardCountPerPromotion: this.rewardRuleData.reward.periodicAward.maxAwardCountPerPromotion,
+        maxPeriodicAwardCountPerDay: this.rewardRuleData?.reward?.periodicAward.maxPeriodicAwardCountPerDay,
+        maxPeriodicAwardCountPerPromotion: this.rewardRuleData.reward.periodicAward.maxPeriodicAwardCountPerPromotion,
       },
       accountName: this.rewardRuleData.reward.periodicAward.accountName,
       isBucketEarningFixed: this.rewardRuleData.reward.periodicAward.isBucketEarningFixed,
@@ -187,10 +186,18 @@ export class PeriodicAwardComponent {
   }
 
   private ModifyLableInCaseOfMultiplier() {
-    if (!this.selectedRadioOption)
-      this.amountConfig.label = "MultiplierAmount"; //TODO
-    else
-      this.amountConfig.label = "Amount";    
+    if (!this.selectedRadioOption) {
+      this.amountConfig.label = "Multiplier Amount";
+      this.amountErrorMessages = {
+        required: 'Multiplier Amount is required.'
+      };
+    }
+    else {
+      this.amountConfig.label = "Amount";
+      this.amountErrorMessages = {
+        required: 'Amount is required.'
+      };
+    }
   }
 
   setDataForSave(): boolean {
@@ -272,7 +279,7 @@ export class PeriodicAwardComponent {
       this.periodicAwardForm.controls[controlName].setValue(event.target.value, { emitEvent: true });
     }
 
-    if (['maxAwardCountPerDay', 'maxAwardCountPerPromotion'].includes(controlName)) {
+    if (['maxPeriodicAwardCountPerDay', 'maxPeriodicAwardCountPerPromotion'].includes(controlName)) {
       this.periodicAwardForm.get('limits')?.updateValueAndValidity(); // re-run validator
     }
   }
@@ -293,17 +300,18 @@ export class PeriodicAwardComponent {
   getPreviewText() {
     this.setDataForSave();
     if (this.rewardRuleObj?.ruleId > 0 && this.isShowPreviewText) {
-      if (this.rewardRuleObj?.reward?.periodicAward?.accountName != "") {
-        this.rewardRuleObj.reward.periodicAward.accountName = this.bucketTypeList?.find(x => x.accountName == this.rewardRuleObj?.reward?.periodicAward.accountName)?.bucketViewDisplayName;
-        var accountType = this.bucketTypeMasterList?.find(x => x.bucketViewDisplayName == this.rewardRuleObj.reward.periodicAward.accountName)?.accountType;
-        this.previewText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.rewardRuleObj?.reward?.periodicAward, accountType, true);
+      if (this.rewardRuleObj?.reward?.periodicAward?.accountName != "") {        
+        this.rewardRuleObj.reward.periodicAward.accountName = this.bucketTypeList?.find(x => x.accountName == this.rewardRuleObj?.reward?.periodicAward.accountName)?.bucketViewDisplayName;        
+        var accountType = this.bucketTypeList?.find(x => x.bucketViewDisplayName == this.rewardRuleObj.reward.periodicAward.accountName)?.accountType;
+        var currencySymbol = this.bucketTypeList?.find(x => x.bucketViewDisplayName == this.rewardRuleObj.reward.periodicAward.accountName)?. currencySymbol;
+        this.previewText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.rewardRuleObj?.reward?.periodicAward, accountType,currencySymbol, true);
       }
     }
   }
 
   setCurrencySymbol(event: any) {
     if (event?.type === 'SELECT' && event?.data?.value != "" && event?.data?.value != undefined && event?.data?.value != null) {
-      var filteredObj: any = this.bucketTypeMasterList?.find(x => x.accountName === event?.data?.value);
+      var filteredObj: any = this.bucketTypeList?.find(x => x.accountName === event?.data?.value);
       this.amountConfig.prefixText = this.thresholdPointConfig.prefixText = '';
       if (filteredObj?.accountType === RewardRuleConstant.MONEY && this.selectedRadioOption) {
         this.amountConfig.prefixText = filteredObj?.currencySymbol;
@@ -321,8 +329,8 @@ export class PeriodicAwardComponent {
   }
   maxCountValidator(): ValidatorFn {
     return (formGroup: AbstractControl): ValidationErrors | null => {
-      const period = formGroup.get('maxAwardCountPerDay');
-      const perPlayer = formGroup.get('maxAwardCountPerPromotion');
+      const period = formGroup.get('maxPeriodicAwardCountPerDay');
+      const perPlayer = formGroup.get('maxPeriodicAwardCountPerPromotion');
 
       if (!period || !perPlayer) return null;
 
@@ -364,9 +372,9 @@ export class PeriodicAwardComponent {
     this.isShowPreviewText = false;
   }
   get maxAwardCountPerDayControl(): FormControl {
-    return this.periodicAwardForm.get('limits.maxAwardCountPerDay') as FormControl;
+    return this.periodicAwardForm.get('limits.maxPeriodicAwardCountPerDay') as FormControl;
   }
   get maxAwardCountPerPromotionControl(): FormControl {
-    return this.periodicAwardForm.get('limits.maxAwardCountPerPromotion') as FormControl;
+    return this.periodicAwardForm.get('limits.maxPeriodicAwardCountPerPromotion') as FormControl;
   }
 }

@@ -704,7 +704,8 @@ export class RewardrulepreviewComponent implements OnInit {
         if (response?.result?.single?.baseBucketViewList?.length > 0) {
           this.bucketViewList = response.result.single.baseBucketViewList;
           var accountType = this.bucketViewList.find(x => x.bucketViewDisplayName == this.periodicAwardData.accountName)?.accountType;
-          this.periodicAwardText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.periodicAwardData, accountType);
+          var currencySymbol = this.bucketViewList?.find(x => x.bucketViewDisplayName == this.periodicAwardData.accountName)?.currencySymbol;
+          this.periodicAwardText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.periodicAwardData, accountType,currencySymbol);
         }
       },
       error: (err: any) => {

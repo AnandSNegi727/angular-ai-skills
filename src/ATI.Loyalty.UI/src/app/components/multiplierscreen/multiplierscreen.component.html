@@ -114,7 +114,8 @@
                              (backbucketearning)="backBucketEarning($event)"></app-bucketearning>
         </div>
         <div *ngIf="selectedRadioOption == '2'">
-          <app-periodic-award [rewardRuleData]="rewardRuleData" [errorSnackbarConfig]="errorSnackbarConfig" [bucketTypeList]="bucketTypeList" [bucketTypeMasterList]="bucketTypeMasterList" (savePeriodicAward)="savePeriodicAward($event)"
+          <app-periodic-award [rewardRuleData]="rewardRuleData" [errorSnackbarConfig]="errorSnackbarConfig" [bucketTypeList]="bucketTypeList" 
+                              (savePeriodicAward)="savePeriodicAward($event)"
                               (backPeriodicAward)="backPeriodicAward($event)"></app-periodic-award>
         </div>
       </div>

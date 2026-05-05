@@ -498,11 +498,7 @@ app-bucketearning .columncustomformula {
     height: 38px !important;
   }
 
-.mat-icon {
-  height: 20px !important;
-  width: 20px !important;
-  top: 10px !important;
-}
+
 .cdk-overlay-container .at-snackbar-warning.mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
   background-color: rgb(248, 178, 47) !important;
 }

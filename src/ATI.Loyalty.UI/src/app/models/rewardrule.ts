@@ -216,8 +216,8 @@ export interface PeriodicAward {
   isBucketEarningFixed: boolean;
   amount: number;
   threshold: number;
-  maxAwardCountPerPromotion: number;
-  maxAwardCountPerDay: number;
+  maxPeriodicAwardCountPerPromotion: number;
+  maxPeriodicAwardCountPerDay: number;
 }
 
 export interface BucketEarningReward {
