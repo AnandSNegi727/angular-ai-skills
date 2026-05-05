@@ -414,7 +414,7 @@ else if (this.previewerewardruledata != undefined && this.previewerewardruledata
         if (response?.result?.single?.baseBucketViewList?.length > 0) {
           this.bucketViewList = response.result.single.baseBucketViewList;
           var accountType = this.bucketViewList.find(x => x.bucketViewDisplayName == this.periodicAwardData.accountName)?.accountType;
-          var currencySymbol = this.bucketViewList?.find(x => x.bucketViewDisplayName == this.periodicAwardData.accountName)?. currencySymbol;
+          var currencySymbol = this.bucketViewList?.find(x => x.bucketViewDisplayName == this.periodicAwardData.accountName)?.currencySymbol;
           this.periodicAwardText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.periodicAwardData, accountType,currencySymbol);
         }
       },
