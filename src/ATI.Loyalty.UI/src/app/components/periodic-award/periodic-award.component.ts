@@ -187,9 +187,9 @@ export class PeriodicAwardComponent {
 
   private ModifyLableInCaseOfMultiplier() {
     if (!this.selectedRadioOption) {
-      this.amountConfig.label = "MultiplierAmount";
+      this.amountConfig.label = "Multiplier Amount";
       this.amountErrorMessages = {
-        required: 'MultiplierAmount is required.'
+        required: 'Multiplier Amount is required.'
       };
     }
     else {
