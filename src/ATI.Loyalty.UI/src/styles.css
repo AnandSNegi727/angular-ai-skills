@@ -525,3 +525,13 @@ app-bucketearning .columncustomformula {
 .custom-select .mat-select-arrow-wrapper {
   margin-left: auto !important;
 }
+.time-picker .segment {
+  color: var(--mat-sidenav-content-text-color, var(--mat-app-on-background)) !important;
+}
+
+.time-picker .time-input:focus-within {
+  border: 1px solid var(--border-border-primary) !important;
+}
+.time-picker {
+  width:12rem !important;
+}

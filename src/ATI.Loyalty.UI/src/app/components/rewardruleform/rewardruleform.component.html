@@ -68,8 +68,11 @@
             <label class="active-form-label">
               Active Days
               <span class="asterisk">*</span>
-              <span class="info-icon active-tooltip-wrapper"
-                    data-tooltip="Days outside the rule period will be greyed out.">
+
+              <span class="info-icon"
+                     atTooltip="Days outside the rule period will be greyed out."
+                     atTooltipPosition="below"
+                     [atTooltipDelay]="0">
                 <span class="material-icons" style="font-size: 16px;">info</span>
               </span>
             </label>
@@ -125,8 +128,10 @@
                            (checkboxChange)="addDayWiseSchedule($event)">
               </at-checkbox>
 
-              <span class="info-icon scheduling-tooltip-wrapper"
-                    data-tooltip="Add Start And End Time.">
+              <span class="info-icon"
+                     atTooltip="Add Start And End Time."
+                     atTooltipPosition="below"
+                     [atTooltipDelay]="0">
                 <span style="margin-top: 5px; font-size: 16px;" class="material-icons">info</span>
               </span>
 
@@ -147,41 +152,32 @@
                         {{ schedule.get('day')?.value }}
                       </label>
                     </div>
-
                     <!-- Start Time -->
                     <div class="time-picker">
-                      <label class="time-label control-label">Start Time</label>
-                      <input id="startTime"
-                             type="time"
-                             formControlName="startTime"
-                             class="form-control"
-                             [class.is-invalid]="(schedule.get('startTime')?.invalid || schedule.errors?.['timeRangeInvalid'] || schedule.get('startTime')?.hasError('required')) && schedule.get('startTime')?.touched" />
-
-                      <div class="error-msg"
-                           *ngIf="schedule.get('startTime')?.touched && schedule.get('startTime')?.hasError('required')">
-                        Start Time is required.
-                      </div>
+                      <at-time-picker label="Start Time"
+                                      formControlName="startTime"
+                                      [step]="30"
+                                      size="medium"
+                                      [requiredField]=true
+                                      [error]="schedule.errors?.['timeRangeInvalid']"
+                                      [white]=false></at-time-picker>
                     </div>
 
                     <!-- End Time -->
                     <div class="time-picker">
-                      <label class="time-label control-label">End Time</label>
-                      <input id="endTime"
-                             type="time"
-                             formControlName="endTime"
-                             class="form-control"
-                             [class.is-invalid]="(schedule.get('endTime')?.invalid || schedule.errors?.['timeRangeInvalid'] || schedule.get('endTime')?.hasError('required')) && schedule.get('endTime')?.touched" />
-
-                      <div class="error-msg"
-                           *ngIf="schedule.get('endTime')?.touched && schedule.get('endTime')?.hasError('required')">
-                        End Time is required.
-                      </div>
+                      <at-time-picker label="End Time"
+                                      formControlName="endTime"
+                                      [step]="30"
+                                      size="medium"
+                                      [requiredField]=true
+                                      [error]="schedule.errors?.['timeRangeInvalid']"
+                                      [white]=false></at-time-picker>
                     </div>
 
                   </div>
 
                   <div class="error-msg"
-                       *ngIf="schedule.errors?.['timeRangeInvalid'] && schedule.touched">
+                       *ngIf="schedule.errors?.['timeRangeInvalid']">
                     Activation Schedule Start Time must be lesser than Activation Schedule End Time.
                   </div>
 
@@ -207,8 +203,10 @@
               </at-checkbox>
 
               <span *ngIf="isAddRestriction()"
-                    class="info-icon restriction-tooltip-wrapper"
-                    data-tooltip="Dates falling out of selected active days and rule period will be greyed out.">
+                    class="info-icon"
+                     atTooltip="Dates falling out of selected active days and rule period will be greyed out."
+                     atTooltipPosition="below"
+                     [atTooltipDelay]="0">
                 <span style="margin-top: 5px; font-size: 16px;" class="material-icons">info</span>
               </span>
             </div>
