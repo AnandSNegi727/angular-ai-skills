@@ -1,17 +1,18 @@
-﻿using ATI.Loyalty.UniMergeService.ServiceHost.Helper;
+﻿using ATI.EAPI.Framework.Configuration.Client.Extensions;
+using ATI.Loyalty.API.Common;
+using ATI.Loyalty.UniMergeService.ServiceHost;
+using ATI.Loyalty.UniMergeService.ServiceHost.Helper;
+using ATI.Loyalty.UniMergeService.ServiceHost.Service;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Serilog;
 using Serilog.Core;
+using Serilog.Events;
 using System;
 using static ATI.Loyalty.API.Common.Constants;
-using ATI.EAPI.Framework.Configuration.Client.Extensions;
-using ATI.Loyalty.UniMergeService.ServiceHost;
-using ATI.Loyalty.UniMergeService.ServiceHost.Service;
-using Microsoft.AspNetCore.Hosting;
 using ILogger = Serilog.ILogger;
-using Serilog.Events;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -44,7 +45,8 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
                         var isValidLogLevel = Enum.TryParse(_configuration.GetSection(EAPICommonSettingKeys.SerilogMinimumLevel).Value, true, out LogEventLevel configLogLevel);
                         loggingLevelSwitch.MinimumLevel = isValidLogLevel ? configLogLevel : LogEventLevel.Error;
                     }
-                });               
+                });
+                services.AddGracefulShutdown();
                 services.AddHostedService<WorkerService>();
             })
             .ConfigureWebHostDefaults(webBuilder =>

@@ -8,8 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="ATI.Loyalty.Common.Authentication" Version="1.0.0-36-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-126-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-153-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-136-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-161-Daily" />
     <PackageReference Include="ATI.Loyalty.Shared" Version="1.0.0-14-Daily" />
     <PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-35-Daily" />
 	<PackageReference Include="EnterpriseLibrary.Data.NetCore" Version="6.3.2" />
