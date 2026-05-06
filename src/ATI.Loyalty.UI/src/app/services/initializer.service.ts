@@ -232,45 +232,31 @@ export class InitializerService {
       this.log('HandleLogoutCallback.SignoutRedirectCallback.Error', error);
     }
 
-    await this.notifyWebAppLogout();
     await this.clearLoggedOutState();
-    window.history.replaceState({}, document.title, window.location.pathname);
-    this.log('HandleLogoutCallback.HistoryReplaced', { pathname: window.location.pathname });
-    await this.router.navigateByUrl('/loggedout');
-    this.log('HandleLogoutCallback.NavigateLoggedOut');
+    this.redirectToWebAppLogout();
   }
 
-  private async notifyWebAppLogout() {
+  private redirectToWebAppLogout() {
     const logoutUrl = environment.web_app_frontchannel_logout_url;
     if (!logoutUrl) {
-      this.log('NotifyWebAppLogout.Skipped', 'No web_app_frontchannel_logout_url configured.');
+      this.log('RedirectToWebAppLogout.Skipped', 'No web_app_frontchannel_logout_url configured.');
+      window.history.replaceState({}, document.title, window.location.pathname);
+      this.log('HandleLogoutCallback.HistoryReplaced', { pathname: window.location.pathname });
+      this.router.navigateByUrl('/loggedout');
+      this.log('HandleLogoutCallback.NavigateLoggedOut');
       return;
     }
 
-    this.log('NotifyWebAppLogout.Start', logoutUrl);
-    await new Promise<void>((resolve) => {
-      const iframe = document.createElement('iframe');
-      const cleanup = () => {
-        window.clearTimeout(timeoutId);
-        iframe.remove();
-        this.log('NotifyWebAppLogout.Cleanup');
-        resolve();
-      };
-      const timeoutId = window.setTimeout(cleanup, 1500);
+    const returnUrl = `${window.location.origin}/ati.loyaltyui/loggedout`;
+    const separator = logoutUrl.includes('?') ? '&' : '?';
+    const finalUrl = `${logoutUrl}${separator}returnUrl=${encodeURIComponent(returnUrl)}&ts=${Date.now()}`;
 
-      iframe.style.display = 'none';
-      iframe.src = `${logoutUrl}${logoutUrl.includes('?') ? '&' : '?'}ts=${Date.now()}`;
-      iframe.onload = () => {
-        this.log('NotifyWebAppLogout.IframeLoaded', iframe.src);
-        cleanup();
-      };
-      iframe.onerror = (error) => {
-        this.log('NotifyWebAppLogout.IframeError', error);
-        cleanup();
-      };
-      document.body.appendChild(iframe);
-      this.log('NotifyWebAppLogout.IframeAppended', iframe.src);
+    this.log('RedirectToWebAppLogout.Start', {
+      logoutUrl,
+      returnUrl,
+      finalUrl
     });
+    window.location.href = finalUrl;
   }
 
   private async clearLoggedOutState() {

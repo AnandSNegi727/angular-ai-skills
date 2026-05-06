@@ -29,11 +29,13 @@ export class AppComponent implements OnInit, OnDestroy {
   private readonly logoutLogPrefix = '[LogoutSync][LoyaltyUI][AppComponent]';
   private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
-  private readonly forcedLogoutSignalMaxAgeMs = 15000;
+  private readonly sessionRecheckMinIntervalMs = 30000;
 
-  private authStateMonitorId: number | null = null;
   private logoutInProgress = false;
   private logoutBroadcastChannel?: BroadcastChannel;
+  private sessionRecheckIntervalId: number | null = null;
+  private sessionRecheckInProgress = false;
+  private lastSessionRecheckAt = 0;
 
   title = 'ATI.Loyalty.UI';
   apiUrl: string = 'Comp';
@@ -44,9 +46,16 @@ export class AppComponent implements OnInit, OnDestroy {
     }
 
     this.log('StorageEvent.ForcedLogout', event.newValue);
+    this.triggerForcedLogout('storage-event');
+  };
 
-    if (this.shouldHandleForcedLogoutSignal(event.newValue)) {
-      this.triggerForcedLogout('storage-event');
+  private readonly windowFocusHandler = () => {
+    this.revalidateAuthSession('window-focus');
+  };
+
+  private readonly visibilityChangeHandler = () => {
+    if (document.visibilityState === 'visible') {
+      this.revalidateAuthSession('visibility-visible');
     }
   };
 
@@ -81,22 +90,26 @@ export class AppComponent implements OnInit, OnDestroy {
     });
 
     window.addEventListener('storage', this.storageEventHandler);
+    window.addEventListener('focus', this.windowFocusHandler);
+    document.addEventListener('visibilitychange', this.visibilityChangeHandler);
 
     this.registerLogoutBroadcastChannel();
     this.registerAuthStateHandlers();
-    this.startAuthStateMonitor();
+    this.startSessionRecheck();
   }
 
   ngOnDestroy(): void {
     window.removeEventListener('storage', this.storageEventHandler);
-
-    if (this.authStateMonitorId !== null) {
-      window.clearInterval(this.authStateMonitorId);
-      this.authStateMonitorId = null;
-    }
+    window.removeEventListener('focus', this.windowFocusHandler);
+    document.removeEventListener('visibilitychange', this.visibilityChangeHandler);
 
     if (this.logoutBroadcastChannel) {
       this.logoutBroadcastChannel.close();
+    }
+
+    if (this.sessionRecheckIntervalId !== null) {
+      window.clearInterval(this.sessionRecheckIntervalId);
+      this.sessionRecheckIntervalId = null;
     }
 
     this.subscriptions.unsubscribe();
@@ -210,17 +223,14 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.authService.manager.events.addUserSignedOut(() => {
       this.log('RegisterAuthStateHandlers.UserSignedOut.Event');
-      this.handleLogoutviaids(true);
     });
 
     this.authService.manager.events.addAccessTokenExpired(() => {
       this.log('RegisterAuthStateHandlers.AccessTokenExpired.Event');
-      this.handleLogoutviaids(true);
     });
 
     this.authService.manager.events.addSilentRenewError((error: unknown) => {
       this.log('RegisterAuthStateHandlers.SilentRenewError.Event', error);
-      this.handleLogoutviaids(true);
     });
   }
 
@@ -310,14 +320,6 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  private startAuthStateMonitor() {
-    this.authStateMonitorId = window.setInterval(() => {
-      this.checkForForcedLogout();
-    }, 1000);
-
-    this.checkForForcedLogout();
-  }
-
   private registerLogoutBroadcastChannel() {
     if (!('BroadcastChannel' in window)) {
       this.log('BroadcastChannel.NotSupported');
@@ -334,16 +336,65 @@ export class AppComponent implements OnInit, OnDestroy {
     this.log('BroadcastChannel.Registered');
   }
 
-  private checkForForcedLogout() {
-    if (this.logoutInProgress) {
+  private startSessionRecheck() {
+    this.sessionRecheckIntervalId = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        this.revalidateAuthSession('interval');
+      }
+    }, this.sessionRecheckMinIntervalMs);
+
+    this.log('SessionRecheck.Started', {
+      intervalMs: this.sessionRecheckMinIntervalMs
+    });
+  }
+
+  private async revalidateAuthSession(reason: string) {
+    if (this.logoutInProgress || this.sessionRecheckInProgress) {
+      this.log('SessionRecheck.Skipped', {
+        reason,
+        logoutInProgress: this.logoutInProgress,
+        sessionRecheckInProgress: this.sessionRecheckInProgress
+      });
       return;
     }
 
-    const forcedLogoutSignal = window.localStorage.getItem(this.forcedLogoutSignalKey);
+    if (!this.authService.isAuthenticated() || !this.authService.manager?.signinSilent) {
+      this.log('SessionRecheck.SkippedNotAuthenticated', {
+        reason,
+        isAuthenticated: this.authService.isAuthenticated()
+      });
+      return;
+    }
 
-    if (this.shouldHandleForcedLogoutSignal(forcedLogoutSignal)) {
-      this.log('AuthStateMonitor.ForcedLogoutSignalDetected', forcedLogoutSignal);
-      this.triggerForcedLogout('signal-present');
+    const now = Date.now();
+    if (now - this.lastSessionRecheckAt < this.sessionRecheckMinIntervalMs) {
+      this.log('SessionRecheck.SkippedThrottled', {
+        reason,
+        msSinceLastCheck: now - this.lastSessionRecheckAt
+      });
+      return;
+    }
+
+    this.sessionRecheckInProgress = true;
+    this.lastSessionRecheckAt = now;
+
+    this.log('SessionRecheck.Start', {
+      reason,
+      href: window.location.href,
+      userName: this.authService.user?.profile?.name
+    });
+
+    try {
+      await this.authService.manager.signinSilent();
+      this.log('SessionRecheck.Success', reason);
+    } catch (error) {
+      this.log('SessionRecheck.Error', {
+        reason,
+        error: error
+      });
+      this.triggerForcedLogout('session-recheck-failed:' + reason);
+    } finally {
+      this.sessionRecheckInProgress = false;
     }
   }
 
@@ -361,43 +412,6 @@ export class AppComponent implements OnInit, OnDestroy {
     });
 
     this.handleLogoutviaids(true);
-  }
-
-  private shouldHandleForcedLogoutSignal(forcedLogoutSignal: string | null): boolean {
-    if (!forcedLogoutSignal) {
-      return false;
-    }
-
-    try {
-      const parsedSignal = JSON.parse(forcedLogoutSignal);
-      const timestamp = parsedSignal?.timestamp ? Date.parse(parsedSignal.timestamp) : NaN;
-
-      if (Number.isNaN(timestamp)) {
-        window.localStorage.removeItem(this.forcedLogoutSignalKey);
-
-        this.log('AuthStateMonitor.InvalidForcedLogoutSignalRemoved', forcedLogoutSignal);
-
-        return false;
-      }
-
-      const isRecent = Date.now() - timestamp <= this.forcedLogoutSignalMaxAgeMs;
-
-      if (!isRecent) {
-        window.localStorage.removeItem(this.forcedLogoutSignalKey);
-
-        this.log('AuthStateMonitor.StaleForcedLogoutSignalRemoved', forcedLogoutSignal);
-
-        return false;
-      }
-
-      return true;
-    } catch (error) {
-      window.localStorage.removeItem(this.forcedLogoutSignalKey);
-
-      this.log('AuthStateMonitor.ForcedLogoutSignalParseError', error);
-
-      return false;
-    }
   }
 
   private log(stage: string, payload?: unknown) {

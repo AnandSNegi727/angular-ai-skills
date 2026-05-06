@@ -8,6 +8,7 @@
 <script language = "javascript" type ="text/javascript">
     var query = window.location.search.toLowerCase();
     var shouldRedirectToLogin = query.indexOf('frontchannel=1') === -1 && query.indexOf('spalogout=1') === -1;
+    var returnUrl = '';
     var logoutSignalKey = 'logout-initiated-from';
     var logoutSignalValue = 'OasisLoyaltyWebApp';
     var loyaltyUiLoggedOutUrl = '<%= LoyaltyUiLoggedOutUrl %>';
@@ -21,6 +22,16 @@
                 console.log(logoutLogPrefix + '[' + stage + ']');
             }
         } catch (e) {
+        }
+    }
+
+    function initializeReturnUrl() {
+        try {
+            var params = new URLSearchParams(window.location.search);
+            returnUrl = params.get('returnUrl') || '';
+            logSessionOut('InitializeReturnUrl', returnUrl);
+        } catch (e) {
+            logSessionOut('InitializeReturnUrl.Error', e);
         }
     }
 
@@ -166,6 +177,7 @@
 //   window.history.back();
 //   window.location.href = "Login.aspx";
 // }
+    initializeReturnUrl();
     notifyLoyaltyUiLogout();
     logSessionOut('BeforeRedirectDecision', {
         href: window.location.href,
@@ -182,9 +194,14 @@
             });
         });
     } else {
+        if (query.indexOf('spalogout=1') >= 0 && returnUrl) {
+            logSessionOut('RedirectToReturnUrl', returnUrl);
+            window.location.href = returnUrl;
+        } else {
         notifyLoyaltyUiByIframe(function() {
             logSessionOut('FrontChannelComplete', 'Angular logout notification attempted without top-level redirect.');
         });
+        }
     }
  document.onkeydown = my_onkeydown_handler;
  function my_onkeydown_handler() {
