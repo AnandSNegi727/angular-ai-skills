@@ -29,6 +29,7 @@ import { writeLogoutTrace } from 'src/app/utils/logout-trace';
 })
 export class AutoConfigurationComponent {
   private readonly logoutLogPrefix = '[LogoutSync][LoyaltyUI][AutoConfiguration]';
+  private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
 closecompslippreview() {
   this.child.closecompslippreview()
 }
@@ -332,6 +333,8 @@ previewcompslip() {
       userName: this.authService.user?.profile?.name,
       href: window.location.href
     });
+    sessionStorage.setItem(this.logoutCallbackExpectedKey, 'true');
+    writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.LogoutCallbackMarked');
     this.authService.notifyOtherTabs();
     writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.NotifyOtherTabs');
     this.authService.signout();

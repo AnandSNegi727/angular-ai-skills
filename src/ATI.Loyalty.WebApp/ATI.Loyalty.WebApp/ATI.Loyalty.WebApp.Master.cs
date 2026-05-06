@@ -27,6 +27,7 @@ using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Shared.Enum;
 using Microsoft.Owin.Security;
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -418,6 +419,13 @@ namespace ATI.Loyalty.WebApp
             if (hasUserSession && requestAuthenticated && hasCookieTicket)
             {
                 return false;
+            }
+
+            if (!hasUserSession && hasCookieTicket)
+            {
+                LoggingManager.WriteInfo("[LogoutSync][WebApp][Master][EnsureAuthenticatedSession] OWIN cookie exists but UserSessionData is missing. Redirecting to Login.aspx so the web app can rebuild session state from IDS claims.");
+                Response.Redirect(LOGIN_PAGE, true);
+                return true;
             }
 
             try

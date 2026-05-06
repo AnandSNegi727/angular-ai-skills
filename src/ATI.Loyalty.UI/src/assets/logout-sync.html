@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Logout Sync</title>
+</head>
+<body>
+  <script>
+    (function () {
+      var logoutPayload = {
+        timestamp: new Date().toISOString(),
+        source: 'logout-sync.html'
+      };
+
+      try {
+        window.localStorage.setItem('loyaltyui.forceLogout', JSON.stringify(logoutPayload));
+      } catch (e) {
+      }
+
+      try {
+        var channel = new BroadcastChannel('loyaltyui.logout');
+        channel.postMessage(logoutPayload);
+        channel.close();
+      } catch (e) {
+      }
+
+      try {
+        Object.keys(window.localStorage)
+          .filter(function (key) {
+            return key.indexOf('oidc.user:') === 0 ||
+              key.indexOf('oidc.') === 0 ||
+              key.indexOf('signin.') === 0 ||
+              key.indexOf('signout.') === 0 ||
+              key.indexOf('_at_loyalty_ui') === 0;
+          })
+          .forEach(function (key) {
+            window.localStorage.removeItem(key);
+          });
+      } catch (e) {
+      }
+
+      document.body.innerHTML = 'Logout sync completed';
+    })();
+  </script>
+</body>
+</html>

@@ -19,7 +19,7 @@ const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     includeIdTokenInSilentRenew: false,
     silent_redirect_uri: window.location.origin + '/ati.loyaltyui/assets/silent-renew.html',
     userStore: new WebStorageStateStore({ store: window.localStorage }),
-    monitorSession: true,
+    monitorSession: false,
 };
 export const environment = {
   production: false,

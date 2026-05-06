@@ -6,10 +6,11 @@
 
 <head id="HeadSessionOut"  runat="server">
 <script language = "javascript" type ="text/javascript">
-    var shouldRedirectToLogin = window.location.search.toLowerCase().indexOf('frontchannel=1') === -1;
-<<<<<<< Updated upstream
+    var query = window.location.search.toLowerCase();
+    var shouldRedirectToLogin = query.indexOf('frontchannel=1') === -1 && query.indexOf('spalogout=1') === -1;
     var logoutSignalKey = 'logout-initiated-from';
     var logoutSignalValue = 'OasisLoyaltyWebApp';
+    var loyaltyUiLoggedOutUrl = '<%= LoyaltyUiLoggedOutUrl %>';
     var logoutLogPrefix = '[LogoutSync][WebApp][SessionOutJs]';
 
     function logSessionOut(stage, payload) {
@@ -27,34 +28,136 @@
         try {
             if (!window.localStorage) {
                 logSessionOut('NotifyLoyaltyUiLogout.NoLocalStorage');
-                return;
-            }
+            } else {
+                logSessionOut('NotifyLoyaltyUiLogout.Start', {
+                    href: window.location.href,
+                    search: window.location.search,
+                    shouldRedirectToLogin: shouldRedirectToLogin
+                });
 
-            logSessionOut('NotifyLoyaltyUiLogout.Start', {
-                href: window.location.href,
-                search: window.location.search,
-                shouldRedirectToLogin: shouldRedirectToLogin
-            });
-
-            for (var i = window.localStorage.length - 1; i >= 0; i--) {
-                var key = window.localStorage.key(i);
-                if (key && key.indexOf('oidc.user:') === 0) {
-                    logSessionOut('NotifyLoyaltyUiLogout.RemoveOidcUser', key);
-                    window.localStorage.removeItem(key);
+                for (var i = window.localStorage.length - 1; i >= 0; i--) {
+                    var key = window.localStorage.key(i);
+                    if (key && key.indexOf('oidc.user:') === 0) {
+                        logSessionOut('NotifyLoyaltyUiLogout.RemoveOidcUser', key);
+                        window.localStorage.removeItem(key);
+                    }
                 }
-            }
 
-            window.localStorage.setItem(logoutSignalKey, logoutSignalValue);
-            logSessionOut('NotifyLoyaltyUiLogout.SignalWritten', {
-                key: logoutSignalKey,
-                value: logoutSignalValue
-            });
+                window.localStorage.setItem(logoutSignalKey, logoutSignalValue);
+                logSessionOut('NotifyLoyaltyUiLogout.SignalWritten', {
+                    key: logoutSignalKey,
+                    value: logoutSignalValue
+                });
+            }
         } catch (e) {
             logSessionOut('NotifyLoyaltyUiLogout.Error', e);
         }
     }
-=======
->>>>>>> Stashed changes
+
+    function notifyLoyaltyUiByIframe(callback) {
+        if (!loyaltyUiLoggedOutUrl) {
+            logSessionOut('NotifyLoyaltyUiByIframe.Skipped', 'No LoyaltyUiLoggedOutUrl configured.');
+            callback();
+            return;
+        }
+
+        try {
+            var syncUrl = loyaltyUiLoggedOutUrl +
+                (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
+                'ts=' + new Date().getTime();
+
+            var iframe = document.createElement('iframe');
+            var completed = false;
+
+            var cleanup = function (stage, payload) {
+                if (completed) {
+                    return;
+                }
+
+                completed = true;
+                window.clearTimeout(timeoutId);
+
+                if (iframe.parentNode) {
+                    iframe.parentNode.removeChild(iframe);
+                }
+
+                logSessionOut(stage, payload);
+                callback();
+            };
+
+            var timeoutId = window.setTimeout(function () {
+                cleanup('NotifyLoyaltyUiByIframe.Timeout', syncUrl);
+            }, 1500);
+
+            iframe.style.display = 'none';
+            iframe.src = syncUrl;
+
+            iframe.onload = function () {
+                cleanup('NotifyLoyaltyUiByIframe.Load', syncUrl);
+            };
+
+            iframe.onerror = function (error) {
+                cleanup('NotifyLoyaltyUiByIframe.Error', error);
+            };
+
+            if (!document.body) {
+                logSessionOut('NotifyLoyaltyUiByIframe.NoBodyYet');
+
+                window.setTimeout(function () {
+                    notifyLoyaltyUiByIframe(callback);
+                }, 0);
+
+                return;
+            }
+
+            document.body.appendChild(iframe);
+            logSessionOut('NotifyLoyaltyUiByIframe.Appended', syncUrl);
+        } catch (e) {
+            logSessionOut('NotifyLoyaltyUiByIframe.Exception', e);
+            callback();
+        }
+    }
+
+    function notifyLoyaltyUiByPopup(callback) {
+        if (!loyaltyUiLoggedOutUrl) {
+            logSessionOut('NotifyLoyaltyUiPopup.Skipped', 'No LoyaltyUiLoggedOutUrl configured.');
+            callback();
+            return;
+        }
+
+        try {
+            var syncUrl = loyaltyUiLoggedOutUrl +
+                (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
+                'ts=' + new Date().getTime();
+
+            var popup = window.open(
+                syncUrl,
+                '_blank',
+                'width=1,height=1,left=-10000,top=-10000'
+            );
+
+            if (!popup) {
+                logSessionOut('NotifyLoyaltyUiPopup.BlockedOrNotOpened', syncUrl);
+                callback();
+                return;
+            }
+
+            logSessionOut('NotifyLoyaltyUiPopup.Opened', syncUrl);
+            window.setTimeout(function () {
+                try {
+                    popup.close();
+                    logSessionOut('NotifyLoyaltyUiPopup.Closed');
+                } catch (e) {
+                    logSessionOut('NotifyLoyaltyUiPopup.CloseError', e);
+                }
+
+                callback();
+            }, 1500);
+        } catch (e) {
+            logSessionOut('NotifyLoyaltyUiPopup.Exception', e);
+            callback();
+        }
+    }
    
 //     function ClearHistory()
 // {
@@ -67,15 +170,21 @@
     logSessionOut('BeforeRedirectDecision', {
         href: window.location.href,
         referrer: document.referrer,
-        shouldRedirectToLogin: shouldRedirectToLogin
+        shouldRedirectToLogin: shouldRedirectToLogin,
+        loyaltyUiLoggedOutUrl: loyaltyUiLoggedOutUrl
     });
     window.history.forward(1);
     if (shouldRedirectToLogin) {
-<<<<<<< Updated upstream
-        logSessionOut('RedirectToLogin', 'Login.aspx');
-=======
->>>>>>> Stashed changes
-        window.location.href = "Login.aspx";
+        notifyLoyaltyUiByPopup(function () {
+            notifyLoyaltyUiByIframe(function() {
+                logSessionOut('RedirectToLogin', 'Login.aspx');
+                window.location.href = "Login.aspx";
+            });
+        });
+    } else {
+        notifyLoyaltyUiByIframe(function() {
+            logSessionOut('FrontChannelComplete', 'Angular logout notification attempted without top-level redirect.');
+        });
     }
  document.onkeydown = my_onkeydown_handler;
  function my_onkeydown_handler() {

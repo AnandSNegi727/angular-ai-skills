@@ -18,6 +18,8 @@ import { readLogoutTrace, writeLogoutTrace } from '../utils/logout-trace';
 })
 export class InitializerService {
   private readonly logoutLogPrefix = '[LogoutSync][LoyaltyUI][Initializer]';
+  private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
+  private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
 
   constructor(
     private router: Router,
@@ -63,7 +65,7 @@ export class InitializerService {
       environment.web_api_url = eapiurl;
       environment.web_app_frontchannel_logout_url = appConfig.WEBAPP_FRONTCHANNEL_LOGOUT_URL
         || appConfig.webappFrontChannelLogoutUrl
-        || 'http://localhost:49773/SessionOut.aspx?frontchannel=1';
+        || 'http://localhost:49773/SessionOut.aspx?spalogout=1';
       this.log('Authenticate.SettingsUpdated', {
         authority: environment.OIDC_CLIENT_SETTINGS.authority,
         postLogoutRedirectUri: environment.OIDC_CLIENT_SETTINGS.post_logout_redirect_uri,
@@ -136,6 +138,11 @@ export class InitializerService {
           console.log(error);
         }
       }
+
+      if (this.authService.isAuthenticated()) {
+        window.localStorage.removeItem(this.forcedLogoutSignalKey);
+        this.log('Authenticate.ForcedLogoutSignalCleared');
+      }
       this.log('Authenticate.End', {
         isAuthenticated: this.authService.isAuthenticated(),
         returnUrl: sessionStorage.getItem('returnUrl')
@@ -205,7 +212,7 @@ export class InitializerService {
 
   private isLogoutCallback(): boolean {
     const params = new URLSearchParams(window.location.search);
-    return params.has('state') && !params.has('code');
+    return this.isLogoutCallbackExpected() && params.has('state') && !params.has('code');
   }
 
   private isLoggedOutRoute(): boolean {
@@ -272,17 +279,51 @@ export class InitializerService {
       isLoggedInFlag: this.storage.ls.getItem('isLoggedIn', true)
     });
     try {
+      this.authService.notifyOtherTabs();
+      this.log('ClearLoggedOutState.NotifyOtherTabs');
+    } catch (error) {
+      this.log('ClearLoggedOutState.NotifyOtherTabs.Error', error);
+    }
+    try {
       await this.authService.manager?.removeUser();
       this.log('ClearLoggedOutState.RemoveUser.Success');
     } catch (error) {
       this.log('ClearLoggedOutState.RemoveUser.Error', error);
     }
 
+    this.removeOidcStorageEntries();
     this.authService.clearSessionTimeout();
     this.authService.setUserDetails(null);
     this.storage.ls.deleteItem('isLoggedIn', true);
     sessionStorage.removeItem('returnUrl');
+    sessionStorage.removeItem(this.logoutCallbackExpectedKey);
     this.log('ClearLoggedOutState.End');
+  }
+
+  private isLogoutCallbackExpected(): boolean {
+    return sessionStorage.getItem(this.logoutCallbackExpectedKey) === 'true';
+  }
+
+  private removeOidcStorageEntries() {
+    try {
+      const removedKeys: string[] = [];
+      const prefixes = ['oidc.user:', 'oidc.', 'signin.', 'signout.'];
+      for (let index = window.localStorage.length - 1; index >= 0; index--) {
+        const key = window.localStorage.key(index);
+        if (!key) {
+          continue;
+        }
+
+        if (prefixes.some((prefix) => key.indexOf(prefix) === 0)) {
+          removedKeys.push(key);
+          window.localStorage.removeItem(key);
+        }
+      }
+
+      this.log('ClearLoggedOutState.RemoveOidcStorageEntries', removedKeys);
+    } catch (error) {
+      this.log('ClearLoggedOutState.RemoveOidcStorageEntries.Error', error);
+    }
   }
 
   private getQueryParamsSnapshot() {
