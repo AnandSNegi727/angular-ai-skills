@@ -90,17 +90,17 @@ export class AppComponent implements OnInit, OnDestroy {
     });
 
     window.addEventListener('storage', this.storageEventHandler);
-    //window.addEventListener('focus', this.windowFocusHandler);
-    //document.addEventListener('visibilitychange', this.visibilityChangeHandler);
+    window.addEventListener('focus', this.windowFocusHandler);
+    document.addEventListener('visibilitychange', this.visibilityChangeHandler);
 
     this.registerLogoutBroadcastChannel();
     this.registerAuthStateHandlers();
-    //this.startSessionRecheck();
+    this.startSessionRecheck();
   }
 
   ngOnDestroy(): void {
-    //window.removeEventListener('storage', this.storageEventHandler);
-    //window.removeEventListener('focus', this.windowFocusHandler);
+    window.removeEventListener('storage', this.storageEventHandler);
+    window.removeEventListener('focus', this.windowFocusHandler);
     document.removeEventListener('visibilitychange', this.visibilityChangeHandler);
 
     if (this.logoutBroadcastChannel) {
@@ -392,7 +392,7 @@ export class AppComponent implements OnInit, OnDestroy {
         reason,
         error: error
       });
-      //this.triggerForcedLogout('session-recheck-failed:' + reason);
+      this.triggerForcedLogout('session-recheck-failed:' + reason);
     } finally {
       this.sessionRecheckInProgress = false;
     }
