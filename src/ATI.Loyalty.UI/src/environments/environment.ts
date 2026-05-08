@@ -10,7 +10,7 @@ const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     authority: 'https://olty-dev16-rhel.dev.local/identityserver',
     client_id: 'loyalty.ui.client',
     redirect_uri: window.location.origin+'/ati.loyaltyui',
-    post_logout_redirect_uri: window.location.origin+'/ati.loyaltyui',
+    post_logout_redirect_uri: window.location.origin+'/ati.loyaltyui/assets/logout-sync.html',
     response_type: 'code',
     scope: 'openid profile admin_ui_profile loyalty.api loyalty.backend loyalty.property loyalty.management loyalty.marketing',
     filterProtocolClaims: true,
@@ -20,6 +20,7 @@ const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     silent_redirect_uri: window.location.origin + '/ati.loyaltyui/assets/silent-renew.html',
     userStore: new WebStorageStateStore({ store: window.localStorage }),
     monitorSession: false,
+    
 };
 export const environment = {
   production: false,

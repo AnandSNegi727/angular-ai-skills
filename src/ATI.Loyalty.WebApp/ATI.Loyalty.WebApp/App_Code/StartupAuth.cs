@@ -58,7 +58,9 @@ namespace ATI.Loyalty.WebApp
                 AuthenticationType = _signInAsAuthenticationType,
                 ExpireTimeSpan = TimeSpan.FromMinutes(info == null || info.AppTimeOut <= 0 ? DefaultTimeInMinAdd : info.AppTimeOut),
                 SlidingExpiration = false,
-                CookieName = string.IsNullOrWhiteSpace(_cookieName) ? "ATI.Loyalty.WebApp.Auth" : _cookieName
+                CookieName = string.IsNullOrWhiteSpace(_cookieName) ? "ATI.Loyalty.WebApp.Auth" : _cookieName,
+                CookieSameSite=Microsoft.Owin.SameSiteMode.None,
+                CookieSecure = CookieSecureOption.Always
             });
 
             JwtSecurityTokenHandler.DefaultMapInboundClaims = false;

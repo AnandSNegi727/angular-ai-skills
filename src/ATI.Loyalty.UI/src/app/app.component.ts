@@ -36,6 +36,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private sessionRecheckIntervalId: number | null = null;
   private sessionRecheckInProgress = false;
   private lastSessionRecheckAt = 0;
+  private forcedLogoutMonitorId: number | null = null;
 
   title = 'ATI.Loyalty.UI';
   apiUrl: string = 'Comp';
@@ -58,6 +59,7 @@ export class AppComponent implements OnInit, OnDestroy {
       this.revalidateAuthSession('visibility-visible');
     }
   };
+  
 
   constructor(
     private translate: TranslateService,
@@ -90,12 +92,13 @@ export class AppComponent implements OnInit, OnDestroy {
     });
 
     window.addEventListener('storage', this.storageEventHandler);
-    window.addEventListener('focus', this.windowFocusHandler);
-    document.addEventListener('visibilitychange', this.visibilityChangeHandler);
+    //window.addEventListener('focus', this.windowFocusHandler);
+    //document.addEventListener('visibilitychange', this.visibilityChangeHandler);
 
     this.registerLogoutBroadcastChannel();
     this.registerAuthStateHandlers();
-    this.startSessionRecheck();
+    //this.startSessionRecheck();
+    this.startForcedLogoutMonitor();
   }
 
   ngOnDestroy(): void {
@@ -111,9 +114,12 @@ export class AppComponent implements OnInit, OnDestroy {
       window.clearInterval(this.sessionRecheckIntervalId);
       this.sessionRecheckIntervalId = null;
     }
-
+if (this.forcedLogoutMonitorId !== null) {
+  window.clearInterval(this.forcedLogoutMonitorId);
+  this.forcedLogoutMonitorId = null;
+}
     this.subscriptions.unsubscribe();
-  }
+}
 
   updateSideNavVisibility(url: string) {
     const hiddenRoutes = ['/loggedout', '/updateconfiguration'];
@@ -392,7 +398,7 @@ export class AppComponent implements OnInit, OnDestroy {
         reason,
         error: error
       });
-      this.triggerForcedLogout('session-recheck-failed:' + reason);
+      //this.triggerForcedLogout('session-recheck-failed:' + reason);
     } finally {
       this.sessionRecheckInProgress = false;
     }
@@ -413,7 +419,24 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.handleLogoutviaids(true);
   }
+private startForcedLogoutMonitor() {
+  this.forcedLogoutMonitorId = window.setInterval(() => {
+    if (this.logoutInProgress) {
+      return;
+    }
 
+    const signal = window.localStorage.getItem(this.forcedLogoutSignalKey);
+
+    if (!signal) {
+      return;
+    }
+
+    this.log('ForcedLogoutMonitor.SignalDetected', signal);
+    this.triggerForcedLogout('forced-logout-monitor');
+  }, 1000);
+
+  this.log('ForcedLogoutMonitor.Started');
+}
   private log(stage: string, payload?: unknown) {
     writeLogoutTrace(this.logoutLogPrefix, stage, payload);
   }

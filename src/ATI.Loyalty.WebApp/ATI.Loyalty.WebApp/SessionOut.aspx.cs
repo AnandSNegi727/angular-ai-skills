@@ -118,6 +118,8 @@ namespace ATI.Loyalty.WebApp
                     if (isFrontChannelLogout)
                     {
                         ExpireLocalAuthCookie();
+                        ExpireCookie("ASP.NET_SessionId");
+                        Context.GetOwinContext().Authentication.SignOut(CookieAuthenticationType);
                     }
                     else
                     {
@@ -154,6 +156,32 @@ namespace ATI.Loyalty.WebApp
             else
             {
                 LogLogout("Logout.Audit", "No LoginUserName found in session, so no logout audit row was written.");
+            }
+        }
+        private void ExpireCookie(string cookieName)
+        {
+            try
+            {
+                var expiredCookie = new HttpCookie(cookieName, string.Empty)
+                {
+                    Expires = DateTime.UtcNow.AddDays(-1),
+                    HttpOnly = true,
+                    Path = "/"
+                };
+
+                Response.Cookies.Set(expiredCookie);
+
+                LogLogout(
+                    "Logout.CookieExpired",
+                    string.Format("Expired cookie '{0}' with Path=/", cookieName));
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteWarning(
+                    string.Format(
+                        "[LogoutSync][WebApp][SessionOut][Logout.CookieExpired] Failed for cookie '{0}': {1}",
+                        cookieName,
+                        ex));
             }
         }
 

@@ -72,6 +72,14 @@
             return;
         }
 
+        if (!document.body) {
+            logSessionOut('NotifyLoyaltyUiByIframe.NoBodyYet');
+            window.setTimeout(function () {
+                notifyLoyaltyUiByIframe(callback);
+            }, 0);
+            return;
+        }
+
         try {
             var syncUrl = loyaltyUiLoggedOutUrl +
                 (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
@@ -79,6 +87,7 @@
 
             var iframe = document.createElement('iframe');
             var completed = false;
+            var timeoutId = null;
 
             var cleanup = function (stage, payload) {
                 if (completed) {
@@ -86,7 +95,10 @@
                 }
 
                 completed = true;
-                window.clearTimeout(timeoutId);
+
+                if (timeoutId !== null) {
+                    window.clearTimeout(timeoutId);
+                }
 
                 if (iframe.parentNode) {
                     iframe.parentNode.removeChild(iframe);
@@ -96,7 +108,7 @@
                 callback();
             };
 
-            var timeoutId = window.setTimeout(function () {
+            timeoutId = window.setTimeout(function () {
                 cleanup('NotifyLoyaltyUiByIframe.Timeout', syncUrl);
             }, 1500);
 
@@ -110,16 +122,6 @@
             iframe.onerror = function (error) {
                 cleanup('NotifyLoyaltyUiByIframe.Error', error);
             };
-
-            if (!document.body) {
-                logSessionOut('NotifyLoyaltyUiByIframe.NoBodyYet');
-
-                window.setTimeout(function () {
-                    notifyLoyaltyUiByIframe(callback);
-                }, 0);
-
-                return;
-            }
 
             document.body.appendChild(iframe);
             logSessionOut('NotifyLoyaltyUiByIframe.Appended', syncUrl);
@@ -186,22 +188,38 @@
         loyaltyUiLoggedOutUrl: loyaltyUiLoggedOutUrl
     });
     window.history.forward(1);
-    if (shouldRedirectToLogin) {
-        notifyLoyaltyUiByPopup(function () {
-            notifyLoyaltyUiByIframe(function() {
-                logSessionOut('RedirectToLogin', 'Login.aspx');
-                window.location.href = "Login.aspx";
-            });
-        });
-    } else {
-        if (query.indexOf('spalogout=1') >= 0 && returnUrl) {
+    if (query.indexOf('idslogout=1') >= 0) {
+
+        var syncUrl = loyaltyUiLoggedOutUrl +
+            (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
+            'returnTo=' + encodeURIComponent('http://localhost:49773/Login.aspx') +
+            '&ts=' + new Date().getTime();
+
+        logSessionOut('RedirectTopLevelToLoyaltyUiSync', syncUrl);
+
+        window.location.href = syncUrl;
+
+    } else if (query.indexOf('spalogout=1') >= 0 && returnUrl) {
+
+        notifyLoyaltyUiByIframe(function () {
             logSessionOut('RedirectToReturnUrl', returnUrl);
             window.location.href = returnUrl;
-        } else {
-        notifyLoyaltyUiByIframe(function() {
-            logSessionOut('FrontChannelComplete', 'Angular logout notification attempted without top-level redirect.');
         });
-        }
+
+    } else {
+
+        notifyLoyaltyUiByIframe(function () {
+
+            logSessionOut(
+                'FrontChannelComplete',
+                'Angular logout notification attempted without top-level redirect.'
+            );
+
+            if (shouldRedirectToLogin) {
+                logSessionOut('RedirectToLogin', 'Login.aspx');
+                window.location.href = 'Login.aspx';
+            }
+        });
     }
  document.onkeydown = my_onkeydown_handler;
  function my_onkeydown_handler() {

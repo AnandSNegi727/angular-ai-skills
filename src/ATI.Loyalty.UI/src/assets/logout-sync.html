@@ -6,41 +6,43 @@
 </head>
 <body>
   <script>
-    (function () {
-      var logoutPayload = {
+(function () {
+    var params = new URLSearchParams(window.location.search);
+    var returnTo = params.get('returnTo');
+
+    var payload = {
         timestamp: new Date().toISOString(),
-        source: 'logout-sync.html'
-      };
+        source: 'logout-sync.html',
+        href: window.location.href
+    };
 
-      try {
-        window.localStorage.setItem('loyaltyui.forceLogout', JSON.stringify(logoutPayload));
-      } catch (e) {
-      }
+    localStorage.setItem('loyaltyui.forceLogout', JSON.stringify(payload));
+    localStorage.setItem('loyaltyui.logoutSyncDebug', JSON.stringify(payload));
 
-      try {
-        var channel = new BroadcastChannel('loyaltyui.logout');
-        channel.postMessage(logoutPayload);
-        channel.close();
-      } catch (e) {
-      }
-
-      try {
-        Object.keys(window.localStorage)
-          .filter(function (key) {
+    Object.keys(localStorage)
+        .filter(function (key) {
             return key.indexOf('oidc.user:') === 0 ||
-              key.indexOf('oidc.') === 0 ||
-              key.indexOf('signin.') === 0 ||
-              key.indexOf('signout.') === 0 ||
-              key.indexOf('_at_loyalty_ui') === 0;
-          })
-          .forEach(function (key) {
-            window.localStorage.removeItem(key);
-          });
-      } catch (e) {
-      }
+                   key.indexOf('oidc.') === 0 ||
+                   key.indexOf('signin.') === 0 ||
+                   key.indexOf('signout.') === 0 ||
+                   key.indexOf('_at_loyalty_ui') === 0;
+        })
+        .forEach(function (key) {
+            localStorage.removeItem(key);
+        });
 
-      document.body.innerHTML = 'Logout sync completed';
-    })();
-  </script>
+    try {
+        var channel = new BroadcastChannel('loyaltyui.logout');
+        channel.postMessage(payload);
+        channel.close();
+    } catch (e) {}
+
+    if (returnTo) {
+        window.location.href = returnTo;
+    } else {
+        document.body.innerHTML = 'logout-sync completed';
+    }
+})();
+</script>
 </body>
 </html>
