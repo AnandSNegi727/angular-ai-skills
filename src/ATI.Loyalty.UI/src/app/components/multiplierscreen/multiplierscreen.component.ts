@@ -901,8 +901,10 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         }
       }
     } catch (error) {
-      this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
-      (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
+      if (this.authService.isAuthenticated()) {
+        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+        (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
+      }
     }
   }
   showPreviewText() {

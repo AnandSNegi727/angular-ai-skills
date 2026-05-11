@@ -93,7 +93,7 @@
                color="undefined"
                size="medium"
                (handleClick)="confirmForCopy()"
-               [isDisabled]="!isBuildRulePermission"
+               [isDisabled]="!isBuildRulePermission || disableEditButtonByGroup"
                [isDanger]="false">
       <mat-icon svgIcon="at-copy"></mat-icon>
       <span>Copy</span>

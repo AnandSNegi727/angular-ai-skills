@@ -1308,9 +1308,11 @@ export class RewardruleformComponent implements OnInit {
       }
     }
     catch (error) {
-      this.showLoader = false;
-      this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
-      (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
+      if (this.authService.isAuthenticated()) {
+        this.showLoader = false;
+        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+        (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
+      }
     }
   }
 

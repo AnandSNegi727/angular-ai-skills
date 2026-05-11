@@ -1421,8 +1421,10 @@ export class RewardRuleCriteriaComponent {
         }
       }
     } catch (error) {
-      this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
-      (document.querySelector('#error-criteria-snackbar-wrapper button') as HTMLElement).click();
+      if (this.authService.isAuthenticated()) {
+        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+        (document.querySelector('#error-criteria-snackbar-wrapper button') as HTMLElement).click();
+      }
     }
   }
   validateLabelsAgainstList(labels: string, fullList: { UniqueID: string, Value: any }[]): boolean {
