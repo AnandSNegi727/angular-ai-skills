@@ -102,8 +102,7 @@ export class RewardRuleListComponent implements OnInit {
   bulkActionTooltip: string = '';
   rewardRuleData: any = '';
   isBlueHighlightRequired: boolean=false;
-  disableEditButtonByStatus: boolean=false;
-  disableEditButtonByGroup: boolean=false;
+  disableEditButtonByStatus: boolean=false;  
   copyPopupModelConfig: IPopUpDialogData;
   statusList: any[] = [];
   statusSelected: FormControl = new FormControl();
@@ -242,8 +241,6 @@ export class RewardRuleListComponent implements OnInit {
                 item.propertyNames = this.setProperties(item.properties.join(", "));
                 item.label = item.ruleStatus;
                 item.state = this.rewardruleHelper.getRuleStateByStatus(item.ruleStatus);
-                this.editAction.actionDisabled=item.isGroupAndRewardEarningRule;
-                this.copyAction.actionDisabled=item.isGroupAndRewardEarningRule;
               })
               this.tableDataorignal = this.tableData;
 
@@ -726,13 +723,11 @@ export class RewardRuleListComponent implements OnInit {
 
   openSummary(ruleDetail: any) {
     if (ruleDetail?.currentrowvalue?.ruleId > 0) {
-      this.disableEditButtonByStatus = false;
-      this.disableEditButtonByGroup = false;
+      this.disableEditButtonByStatus = false;      
       this.selectedItem = ruleDetail?.currentrowvalue;
       this.getRewardRuleData(ruleDetail?.currentrowvalue?.ruleId);
-      if (ruleDetail.currentrowvalue.ruleStatus === 'Active' || ruleDetail.currentrowvalue.isGroupAndRewardEarningRule) {
-        this.disableEditButtonByStatus = true;
-        this.disableEditButtonByGroup = true;
+      if (ruleDetail.currentrowvalue.ruleStatus === 'Active') {
+        this.disableEditButtonByStatus = true;        
       }
     }
   }
