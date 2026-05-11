@@ -1,9 +1,21 @@
+using ATI.EAPI.Framework.GracefulShutdown;
+using ATI.Loyalty.API.Common;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Business.Manager.Interface;
-using UnityContainer = ATI.Loyalty.Common.Container;
-using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using ATI.Loyalty.Common.Data2.DAL.Repositories;
+using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Constants.Configuration;
+using ATI.Loyalty.Shared.Interfaces;
+using ATI.Loyalty.UniMergeService.Business.Common;
+using ATI.Loyalty.UniMergeService.Business.Interfaces;
+using ATI.Loyalty.UniMergeService.Business.Publisher;
+using ATI.Loyalty.UniMergeService.Shared;
+using ATI.Loyalty.UniMergeService.Shared.Entities;
+using ATI.Loyalty.UniMergeService.Shared.Interfaces;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 using OasisLoyalty.UniMergeService.Business.ConfigProvider;
 using OasisLoyalty.UniMergeService.Business.Logger;
 using OasisLoyalty.UniMergeService.Business.Threads;
@@ -11,18 +23,8 @@ using OasisLoyalty.UniMergeService.Business.TransactionFactory;
 using OasisLoyalty.UniMergeService.Business.TransactionSource;
 using OasisLoyalty.UniMergeService.Business.TransactionStausUpdater;
 using OasisLoyalty.UniMergeService.DAL;
-using ATI.Loyalty.UniMergeService.Shared;
-using ATI.Loyalty.UniMergeService.Shared.Entities;
-using ATI.Loyalty.UniMergeService.Shared.Interfaces;
-using ATI.Loyalty.UniMergeService.Business.Interfaces;
-using ATI.Loyalty.UniMergeService.Business.Common;
-using ATI.Loyalty.Common.Data2.Helper;
-using ATI.Loyalty.Common.Data2.DAL.Abstractions;
-using ATI.Loyalty.Common.Data2.DAL.Repositories;
-using Microsoft.Extensions.Configuration;
-using ATI.Loyalty.API.Common;
 using ILogger = Serilog.ILogger;
-using ATI.Loyalty.UniMergeService.Business.Publisher;
+using UnityContainer = ATI.Loyalty.Common.Container;
 
 namespace OasisLoyalty.UniMergeService.ServiceHost
 {
@@ -43,11 +45,12 @@ namespace OasisLoyalty.UniMergeService.ServiceHost
         /// Initializes a new instance of the <see cref = "UniMergeWinService"/> class.
         /// </summary>
         /// <param name = "serviceName">Name of the service.</param>
-        public UniMergeWinService(ILogger logger, IConfiguration configuration, ATI.Loyalty.API.Common.Factory.IBusFactory busFactory)
+        public UniMergeWinService(ILogger logger, IConfiguration configuration, ATI.Loyalty.API.Common.Factory.IBusFactory busFactory, IHostApplicationLifetime hostApplicationLifetime, IGracefulShutdownManager gracefulShutdownManager)
         {
             _logger = logger;
             _configuration = configuration;
-            _busFactory = busFactory;            
+            _busFactory = busFactory;
+            hostApplicationLifetime.UseGracefulShutdown(gracefulShutdownManager, logger);
         }
 
 #endregion
