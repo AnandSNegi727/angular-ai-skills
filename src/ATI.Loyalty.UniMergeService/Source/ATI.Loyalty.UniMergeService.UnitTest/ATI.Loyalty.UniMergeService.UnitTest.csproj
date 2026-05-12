@@ -9,7 +9,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="ATI.Loyalty.Common" Version="1.0.0-38-Daily" />
-		<PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-153-Daily" />
+		<PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-161-Daily" />
 		<PackageReference Include="ATI.Loyalty.Shared" Version="1.0.0-14-Daily" />
 		<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-35-Daily" />
 		<PackageReference Include="Moq" Version="4.18.4" />

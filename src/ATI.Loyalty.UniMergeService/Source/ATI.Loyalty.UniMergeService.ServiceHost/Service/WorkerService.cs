@@ -1,4 +1,5 @@
-﻿using ATI.Loyalty.API.Common.Factory;
+﻿using ATI.EAPI.Framework.GracefulShutdown;
+using ATI.Loyalty.API.Common.Factory;
 using ATI.Loyalty.Common.Data2.Helper;
 using ATI.Loyalty.Common.Engine;
 using Microsoft.Extensions.Configuration;
@@ -36,14 +37,15 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost.Service
             , ILogger logger,
             IServiceProvider serviceProvider
             , IHostApplicationLifetime hostApplicationLifetime            
-            , IRepositoryHelper repositoryHelper)
+            , IRepositoryHelper repositoryHelper
+            , IGracefulShutdownManager gracefulShutdownManager)
         {
             _logger = logger.ForContext<WorkerService>();
             _configuration = configiration;
             _hostApplicationLifetime = hostApplicationLifetime;           
             _bus = busFactory.GetBus();
             _repositoryHelper = repositoryHelper;
-            uniMergeWinService = new UniMergeWinService(logger, configiration, busFactory);
+            uniMergeWinService = new UniMergeWinService(logger, configiration, busFactory, hostApplicationLifetime, gracefulShutdownManager);
         }
 
         /// <summary>

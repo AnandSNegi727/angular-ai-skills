@@ -1155,7 +1155,7 @@ export class RewardRuleEligibilityComponent {
   }
   
   async editModeProcessInEligibilityForm() {
-    try {     
+    try {
       let ruleid:number;
       let ruleDetails:any;
       let rulestatus:string;
@@ -1168,7 +1168,7 @@ export class RewardRuleEligibilityComponent {
         ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
         ruleid = ruleDetails.ruleId;
         rulestatus = ruleDetails.ruleStatus;
-      }      
+      }
 
       let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
@@ -1186,7 +1186,7 @@ export class RewardRuleEligibilityComponent {
           });
         }
         this.editResponseData = getallResponse.result.single;
-        this.editResponseData.ruleStatus = rulestatus;   
+        this.editResponseData.ruleStatus = rulestatus;
         if (this.editResponseData.reward != null) {
           switch (this.editResponseData.reward.rewardType) {
             case RewardRuleConstant.BUCKETEARNING:
@@ -1199,7 +1199,7 @@ export class RewardRuleEligibilityComponent {
               this.editResponseData.reward.rewardType = EnumRewardType.Multiplier;
               break;
           }
-        }   
+        }
         if (this.editResponseData.playerEligibility != undefined && this.editResponseData.playerEligibility != null) {
           let meetCondition: boolean = this.editResponseData.playerEligibility.meetsAllConditions;
           this.eligibilityForm.get("selectedRadioOption")?.setValue(meetCondition ? 'AND' : 'OR');
@@ -1217,8 +1217,10 @@ export class RewardRuleEligibilityComponent {
         }
       }
     } catch (error) {
-      this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
-      (document.querySelector('#error-eligibility-snackbar-wrapper button') as HTMLElement).click();
+      if (this.authService.isAuthenticated()) {
+        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+        (document.querySelector('#error-eligibility-snackbar-wrapper button') as HTMLElement).click();
+      }
     }
   }
   bindcontrolwithdata(actualdatafromapi: string[]) {

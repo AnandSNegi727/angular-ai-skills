@@ -35,8 +35,8 @@ const fullMockRewardRule: RewardRule = {
       isBucketEarningFixed: true,
       amount: 100,
       threshold: 10,
-      maxAwardCountPerPromotion: 5,
-      maxAwardCountPerDay: 2
+      maxPeriodicAwardCountPerPromotion: 5,
+      maxPeriodicAwardCountPerDay: 2
     },
     multiPlierReward: {
     } as any,
@@ -105,8 +105,8 @@ describe('PeriodicAwardComponent', () => {
           isBucketEarningFixed: true,
           amount: 100,
           threshold: 10,
-          maxAwardCountPerPromotion: 5,
-          maxAwardCountPerDay: 2
+          maxPeriodicAwardCountPerPromotion: 5,
+          maxPeriodicAwardCountPerDay: 2
         },
         multiPlierReward: {} as any,
         bucketEarningReward: {} as any,

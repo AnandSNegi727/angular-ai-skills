@@ -151,8 +151,10 @@ export class RewardrulepreviewComponent implements OnInit {
           }
         });
       } catch (error) {
-        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
-        (document.querySelector(this.errorMessageToast) as HTMLElement).click();
+        if (this.authService.isAuthenticated()) {
+          this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+          (document.querySelector(this.errorMessageToast) as HTMLElement).click();
+        }
       }
 
     }
@@ -222,9 +224,11 @@ export class RewardrulepreviewComponent implements OnInit {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
           this.authService.signout();
         }
-        this.showLoader = false;
-        this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
-        (document.querySelector(this.errorMessageToast) as HTMLElement).click();
+        else {
+          this.showLoader = false;
+          this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+          (document.querySelector(this.errorMessageToast) as HTMLElement).click();
+        }
       }
     });
   }
@@ -704,7 +708,8 @@ export class RewardrulepreviewComponent implements OnInit {
         if (response?.result?.single?.baseBucketViewList?.length > 0) {
           this.bucketViewList = response.result.single.baseBucketViewList;
           var accountType = this.bucketViewList.find(x => x.bucketViewDisplayName == this.periodicAwardData.accountName)?.accountType;
-          this.periodicAwardText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.periodicAwardData, accountType);
+          var currencySymbol = this.bucketViewList?.find(x => x.bucketViewDisplayName == this.periodicAwardData.accountName)?.currencySymbol;
+          this.periodicAwardText = this.rewardruleHelper.getPreviewTextForPeriodicAward(this.periodicAwardData, accountType,currencySymbol);
         }
       },
       error: (err: any) => {
