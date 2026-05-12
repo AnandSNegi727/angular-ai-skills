@@ -1,16 +1,11 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
+using System.Collections.Specialized;
+using System.Configuration;
 using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using System.Web.Security;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Utils;
 using Microsoft.Owin.Security;
-using System.Configuration;
-using System.Collections.Specialized;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -23,9 +18,13 @@ namespace ATI.Loyalty.WebApp
         private const string FRONT_CHANNEL_LOGOUT_VALUE = "1";
         private const string SPA_LOGOUT_FLAG = "spalogout";
         private const string SPA_LOGOUT_VALUE = "1";
+        private const string CONTINUE_IDS_LOGOUT_FLAG = "continueIdsLogout";
+        private const string CONTINUE_IDS_LOGOUT_VALUE = "1";
         private const string OIDC_AUTHENTICATION_TYPE = "oidc";
+
         private static readonly string CookieAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"] ?? "cookies";
         private static readonly string CookieAuthenticationName = ConfigurationManager.AppSettings["Oidc:CookieName"] ?? "ATI.Loyalty.WebApp.Auth";
+
         protected string LoyaltyUiLoggedOutUrl
         {
             get
@@ -39,10 +38,12 @@ namespace ATI.Loyalty.WebApp
             bool isPostLogoutCallback = string.Equals(Request.QueryString[POST_LOGOUT_CALLBACK_FLAG], POST_LOGOUT_CALLBACK_VALUE, StringComparison.Ordinal);
             bool isFrontChannelLogout = string.Equals(Request.QueryString[FRONT_CHANNEL_LOGOUT_FLAG], FRONT_CHANNEL_LOGOUT_VALUE, StringComparison.Ordinal);
             bool isSpaLogout = string.Equals(Request.QueryString[SPA_LOGOUT_FLAG], SPA_LOGOUT_VALUE, StringComparison.Ordinal);
+            bool continueIdsLogout = string.Equals(Request.QueryString[CONTINUE_IDS_LOGOUT_FLAG], CONTINUE_IDS_LOGOUT_VALUE, StringComparison.Ordinal);
+
             LogLogout(
                 "Page_Load.Start",
                 string.Format(
-                    "RawUrl={0}; Url={1}; Query={2}; Referrer={3}; IsPostLogoutCallback={4}; IsFrontChannelLogout={5}; IsSpaLogout={6}; IDS={7}",
+                    "RawUrl={0}; Url={1}; Query={2}; Referrer={3}; IsPostLogoutCallback={4}; IsFrontChannelLogout={5}; IsSpaLogout={6}; ContinueIdsLogout={7}; IDS={8}",
                     Request.RawUrl,
                     Request.Url,
                     FormatCollection(Request.QueryString),
@@ -50,9 +51,11 @@ namespace ATI.Loyalty.WebApp
                     isPostLogoutCallback,
                     isFrontChannelLogout,
                     isSpaLogout,
+                    continueIdsLogout,
                     WebAppPageHelper.IsIDSLoginEnabled()));
 
-            Logout(isPostLogoutCallback, isFrontChannelLogout, isSpaLogout);
+            Logout(isPostLogoutCallback, isFrontChannelLogout, isSpaLogout, continueIdsLogout);
+
             LogLogout(
                 "Page_Load.AfterLogout",
                 string.Format(
@@ -60,6 +63,7 @@ namespace ATI.Loyalty.WebApp
                     Session == null || Session.Keys == null ? 0 : Session.Keys.Count,
                     Session == null ? null : Session["LoginUserName"],
                     Session == null ? null : Session["DefaultProp"]));
+
             Session.Clear();
             Session.Abandon();
 
@@ -67,14 +71,16 @@ namespace ATI.Loyalty.WebApp
             Response.Cache.SetExpires(DateTime.Now.AddSeconds(-1));
             Response.Cache.SetNoStore();
             Session["ADGroupList"] = null;
-            LogLogout("Page_Load.End", "Session cleared, abandoned, and response cache disabled.");
 
+            LogLogout("Page_Load.End", "Session cleared, abandoned, and response cache disabled.");
         }
-        private void Logout(bool isPostLogoutCallback, bool isFrontChannelLogout, bool isSpaLogout)
+
+        private void Logout(bool isPostLogoutCallback, bool isFrontChannelLogout, bool isSpaLogout, bool continueIdsLogout)
         {
             long propertyID = 0;
             string user = null;
             string ipAddress = base.Context.Request.UserHostAddress;
+
             try
             {
                 if (Session["DefaultProp"] != null)
@@ -95,14 +101,16 @@ namespace ATI.Loyalty.WebApp
             LogLogout(
                 "Logout.Start",
                 string.Format(
-                    "User={0}; PropertyId={1}; IpAddress={2}; IDS={3}; IsPostLogoutCallback={4}; IsFrontChannelLogout={5}; IsSpaLogout={6}",
+                    "User={0}; PropertyId={1}; IpAddress={2}; IDS={3}; IsPostLogoutCallback={4}; IsFrontChannelLogout={5}; IsSpaLogout={6}; ContinueIdsLogout={7}",
                     user,
                     propertyID,
                     ipAddress,
                     WebAppPageHelper.IsIDSLoginEnabled(),
                     isPostLogoutCallback,
                     isFrontChannelLogout,
-                    isSpaLogout));
+                    isSpaLogout,
+                    continueIdsLogout));
+
             if (WebAppPageHelper.IsIDSLoginEnabled())
             {
                 if (isPostLogoutCallback || isFrontChannelLogout || isSpaLogout)
@@ -115,20 +123,23 @@ namespace ATI.Loyalty.WebApp
                             FormatCollection(Request.QueryString),
                             isFrontChannelLogout,
                             isSpaLogout));
-                    if (isFrontChannelLogout)
-                    {
-                        ExpireLocalAuthCookie();
-                        ExpireCookie("ASP.NET_SessionId");
-                        Context.GetOwinContext().Authentication.SignOut(CookieAuthenticationType);
-                    }
-                    else
-                    {
-                        Context.GetOwinContext().Authentication.SignOut(CookieAuthenticationType);
-                    }
+
+                    ExpireLocalAuthCookie();
+                    ExpireCookie("ASP.NET_SessionId");
+                    Context.GetOwinContext().Authentication.SignOut(CookieAuthenticationType);
                 }
                 else
                 {
-                    string postLogoutRedirectUri = ResolveUrl(string.Format("http://localhost:49773/SessionOut.aspx?{0}={1}", POST_LOGOUT_CALLBACK_FLAG, POST_LOGOUT_CALLBACK_VALUE));
+                    if (!continueIdsLogout)
+                    {
+                        LogLogout(
+                            "Logout.WaitingForAngularSync",
+                            "Initial logout request reached. SessionOut.aspx JavaScript should redirect top-level to Angular logout-sync first, then return with continueIdsLogout=1.");
+                        return;
+                    }
+
+                    string postLogoutRedirectUri = "http://localhost:49773/SessionOut.aspx?" + POST_LOGOUT_CALLBACK_FLAG + "=" + POST_LOGOUT_CALLBACK_VALUE;
+
                     LogLogout(
                         "Logout.RedirectToIds",
                         string.Format(
@@ -136,10 +147,12 @@ namespace ATI.Loyalty.WebApp
                             OIDC_AUTHENTICATION_TYPE,
                             CookieAuthenticationType,
                             postLogoutRedirectUri));
+
                     Context.GetOwinContext().Authentication.SignOut(
                         new AuthenticationProperties { RedirectUri = postLogoutRedirectUri },
                         OIDC_AUTHENTICATION_TYPE,
                         CookieAuthenticationType);
+
                     Context.ApplicationInstance.CompleteRequest();
                     LogLogout("Logout.RedirectToIds", "CompleteRequest invoked after federated sign-out.");
                     return;
@@ -158,6 +171,7 @@ namespace ATI.Loyalty.WebApp
                 LogLogout("Logout.Audit", "No LoginUserName found in session, so no logout audit row was written.");
             }
         }
+
         private void ExpireCookie(string cookieName)
         {
             try
@@ -171,9 +185,7 @@ namespace ATI.Loyalty.WebApp
 
                 Response.Cookies.Set(expiredCookie);
 
-                LogLogout(
-                    "Logout.CookieExpired",
-                    string.Format("Expired cookie '{0}' with Path=/", cookieName));
+                LogLogout("Logout.CookieExpired", string.Format("Expired cookie '{0}' with Path=/", cookieName));
             }
             catch (Exception ex)
             {

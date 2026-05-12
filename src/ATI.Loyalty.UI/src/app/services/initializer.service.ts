@@ -21,6 +21,8 @@ export class InitializerService {
   private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
 
+  private readonly forcedLogoutSignalMaxAgeMs = 15000;
+
   constructor(
     private router: Router,
     private common: CommonTranslateService,
@@ -63,14 +65,12 @@ export class InitializerService {
       }
       environment.OIDC_CLIENT_SETTINGS.authority = idsurl;
       environment.web_api_url = eapiurl;
-      environment.web_app_frontchannel_logout_url = appConfig.WEBAPP_FRONTCHANNEL_LOGOUT_URL
-        || appConfig.webappFrontChannelLogoutUrl
-        || 'http://localhost:49773/SessionOut.aspx?spalogout=1';
+      environment.web_app_logout_url = appConfig.WEBAPP_URL + environment.web_app_logout_url;
       this.log('Authenticate.SettingsUpdated', {
         authority: environment.OIDC_CLIENT_SETTINGS.authority,
         postLogoutRedirectUri: environment.OIDC_CLIENT_SETTINGS.post_logout_redirect_uri,
         silentRedirectUri: environment.OIDC_CLIENT_SETTINGS.silent_redirect_uri,
-        webAppFrontchannelLogoutUrl: environment.web_app_frontchannel_logout_url
+        webAppLogoutUrl: environment.web_app_logout_url
       });
 
       //Updating IDS url which will come from Pipeline
@@ -140,8 +140,7 @@ export class InitializerService {
       }
 
       if (this.authService.isAuthenticated()) {
-        window.localStorage.removeItem(this.forcedLogoutSignalKey);
-        this.log('Authenticate.ForcedLogoutSignalCleared');
+        this.clearStaleForcedLogoutSignal();
       }
       this.log('Authenticate.End', {
         isAuthenticated: this.authService.isAuthenticated(),
@@ -226,6 +225,7 @@ export class InitializerService {
       params: this.getQueryParamsSnapshot()
     });
     try {
+      
       await this.authService.manager?.signoutRedirectCallback();
       this.log('HandleLogoutCallback.SignoutRedirectCallback.Success');
     } catch (error) {
@@ -237,9 +237,9 @@ export class InitializerService {
   }
 
   private redirectToWebAppLogout() {
-    const logoutUrl = environment.web_app_frontchannel_logout_url;
+    const logoutUrl = environment.web_app_logout_url;
     if (!logoutUrl) {
-      this.log('RedirectToWebAppLogout.Skipped', 'No web_app_frontchannel_logout_url configured.');
+      this.log('RedirectToWebAppLogout.Skipped', 'No web_app_logout_url configured.');
       window.history.replaceState({}, document.title, window.location.pathname);
       this.log('HandleLogoutCallback.HistoryReplaced', { pathname: window.location.pathname });
       this.router.navigateByUrl('/loggedout');
@@ -309,6 +309,33 @@ export class InitializerService {
       this.log('ClearLoggedOutState.RemoveOidcStorageEntries', removedKeys);
     } catch (error) {
       this.log('ClearLoggedOutState.RemoveOidcStorageEntries.Error', error);
+    }
+  }
+
+  private clearStaleForcedLogoutSignal() {
+    const signal = window.localStorage.getItem(this.forcedLogoutSignalKey);
+    if (!signal) {
+      return;
+    }
+
+    try {
+      const parsedSignal = JSON.parse(signal);
+      const timestamp = parsedSignal?.timestamp ? Date.parse(parsedSignal.timestamp) : NaN;
+
+      if (Number.isNaN(timestamp)) {
+        this.log('Authenticate.ForcedLogoutSignalKeptInvalid', signal);
+        return;
+      }
+
+      if (Date.now() - timestamp > this.forcedLogoutSignalMaxAgeMs) {
+        window.localStorage.removeItem(this.forcedLogoutSignalKey);
+        this.log('Authenticate.StaleForcedLogoutSignalCleared', signal);
+        return;
+      }
+
+      this.log('Authenticate.FreshForcedLogoutSignalPreserved', signal);
+    } catch (error) {
+      this.log('Authenticate.ForcedLogoutSignalParseErrorPreserved', error);
     }
   }
 

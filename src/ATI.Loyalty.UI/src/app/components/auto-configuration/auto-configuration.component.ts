@@ -335,9 +335,11 @@ previewcompslip() {
     });
     sessionStorage.setItem(this.logoutCallbackExpectedKey, 'true');
     writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.LogoutCallbackMarked');
+    
+    //this.authService.signout();
+    window.location.href = environment.web_app_logout_url;
     this.authService.notifyOtherTabs();
     writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.NotifyOtherTabs');
-    this.authService.signout();
     writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.SignoutRedirectTriggered');
   }
 }

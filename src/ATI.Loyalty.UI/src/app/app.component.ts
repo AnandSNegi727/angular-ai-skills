@@ -11,6 +11,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '@aristocrat/components/auth';
 import { filter, Subscription } from 'rxjs';
 import { writeLogoutTrace } from './utils/logout-trace';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -182,7 +183,8 @@ if (this.forcedLogoutMonitorId !== null) {
 
     this.log('HandleLogout.NotifyOtherTabs');
 
-    this.authService.signout();
+    //this.authService.signout();
+    window.location.href = environment.web_app_logout_url;
 
     this.log('HandleLogout.SignoutRedirectTriggered');
   }

@@ -10,7 +10,7 @@ const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     authority: 'https://olty-dev16-rhel.dev.local/identityserver',
     client_id: 'loyalty.ui.client',
     redirect_uri: window.location.origin+'/ati.loyaltyui',
-    post_logout_redirect_uri: window.location.origin+'/ati.loyaltyui/assets/logout-sync.html',
+    post_logout_redirect_uri: window.location.origin+'/ati.loyaltyui/loggedout',
     response_type: 'code',
     scope: 'openid profile admin_ui_profile loyalty.api loyalty.backend loyalty.property loyalty.management loyalty.marketing',
     filterProtocolClaims: true,
@@ -36,7 +36,7 @@ export const environment = {
   web_backendeapi_url:'/loyalty.backendapi/api/v1/',
   web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
   web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
-  web_app_frontchannel_logout_url:'',
+  web_app_logout_url:'/SessionOut.aspx?continueIdsLogout=1',
   propertyCode:'MC',
   userid:1,//Default
   isAutoConfigAllowed:false,

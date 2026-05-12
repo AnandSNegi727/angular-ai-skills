@@ -1,13 +1,12 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="SessionOut.aspx.cs" Inherits="ATI.Loyalty.WebApp.SessionOut" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="SessionOut.aspx.cs" Inherits="ATI.Loyalty.WebApp.SessionOut" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-<html xmlns="http://www.w3.org/1999/xhtml" >
-
-<head id="HeadSessionOut"  runat="server">
-<script language = "javascript" type ="text/javascript">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="HeadSessionOut" runat="server">
+<script language="javascript" type="text/javascript">
     var query = window.location.search.toLowerCase();
-    var shouldRedirectToLogin = query.indexOf('frontchannel=1') === -1 && query.indexOf('spalogout=1') === -1;
+    var shouldRedirectToLogin = query.indexOf('frontchannel=1') === -1 && query.indexOf('spalogout=1') === -1 && query.indexOf('continueidslogout=1') === -1;
     var returnUrl = '';
     var logoutSignalKey = 'logout-initiated-from';
     var logoutSignalValue = 'OasisLoyaltyWebApp';
@@ -131,89 +130,46 @@
         }
     }
 
-    function notifyLoyaltyUiByPopup(callback) {
-        if (!loyaltyUiLoggedOutUrl) {
-            logSessionOut('NotifyLoyaltyUiPopup.Skipped', 'No LoyaltyUiLoggedOutUrl configured.');
-            callback();
-            return;
-        }
-
-        try {
-            var syncUrl = loyaltyUiLoggedOutUrl +
-                (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
-                'ts=' + new Date().getTime();
-
-            var popup = window.open(
-                syncUrl,
-                '_blank',
-                'width=1,height=1,left=-10000,top=-10000'
-            );
-
-            if (!popup) {
-                logSessionOut('NotifyLoyaltyUiPopup.BlockedOrNotOpened', syncUrl);
-                callback();
-                return;
-            }
-
-            logSessionOut('NotifyLoyaltyUiPopup.Opened', syncUrl);
-            window.setTimeout(function () {
-                try {
-                    popup.close();
-                    logSessionOut('NotifyLoyaltyUiPopup.Closed');
-                } catch (e) {
-                    logSessionOut('NotifyLoyaltyUiPopup.CloseError', e);
-                }
-
-                callback();
-            }, 1500);
-        } catch (e) {
-            logSessionOut('NotifyLoyaltyUiPopup.Exception', e);
-            callback();
-        }
-    }
-   
-//     function ClearHistory()
-// {
-//   var backlen=history.length;
-//   history.go(-backlen);
-//   window.history.back();
-//   window.location.href = "Login.aspx";
-// }
     initializeReturnUrl();
     notifyLoyaltyUiLogout();
+
     logSessionOut('BeforeRedirectDecision', {
         href: window.location.href,
         referrer: document.referrer,
         shouldRedirectToLogin: shouldRedirectToLogin,
         loyaltyUiLoggedOutUrl: loyaltyUiLoggedOutUrl
     });
-    window.history.forward(1);
-    if (query.indexOf('idslogout=1') >= 0) {
 
-        var syncUrl = loyaltyUiLoggedOutUrl +
+    window.history.forward(1);
+
+    if (query.indexOf('continueidslogout=1') === -1 &&
+        query.indexOf('frontchannel=1') === -1 &&
+        query.indexOf('idslogout=1') === -1 &&
+        query.indexOf('spalogout=1') === -1) {
+
+        var syncBeforeIdsUrl = loyaltyUiLoggedOutUrl +
+            (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
+            'returnTo=' + encodeURIComponent('http://localhost:49773/SessionOut.aspx?continueIdsLogout=1') +
+            '&ts=' + new Date().getTime();
+
+        logSessionOut('RedirectTopLevelToLoyaltyUiSyncBeforeIdsLogout', syncBeforeIdsUrl);
+        window.location.href = syncBeforeIdsUrl;
+    } else if (query.indexOf('idslogout=1') >= 0) {
+        var syncAfterIdsUrl = loyaltyUiLoggedOutUrl +
             (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
             'returnTo=' + encodeURIComponent('http://localhost:49773/Login.aspx') +
             '&ts=' + new Date().getTime();
 
-        logSessionOut('RedirectTopLevelToLoyaltyUiSync', syncUrl);
-
-        window.location.href = syncUrl;
-
+        logSessionOut('RedirectTopLevelToLoyaltyUiSyncAfterIdsLogout', syncAfterIdsUrl);
+        window.location.href = syncAfterIdsUrl;
     } else if (query.indexOf('spalogout=1') >= 0 && returnUrl) {
-
         notifyLoyaltyUiByIframe(function () {
             logSessionOut('RedirectToReturnUrl', returnUrl);
             window.location.href = returnUrl;
         });
-
     } else {
-
         notifyLoyaltyUiByIframe(function () {
-
-            logSessionOut(
-                'FrontChannelComplete',
-                'Angular logout notification attempted without top-level redirect.'
-            );
+            logSessionOut('FrontChannelComplete', 'Angular logout notification attempted without top-level redirect.');
 
             if (shouldRedirectToLogin) {
                 logSessionOut('RedirectToLogin', 'Login.aspx');
@@ -221,31 +177,30 @@
             }
         });
     }
- document.onkeydown = my_onkeydown_handler;
- function my_onkeydown_handler() {
-     switch (event.keyCode) {
-         case 116: // 'F5'
-             event.returnValue = false;
-             event.keyCode = 0;
-             //window.status = "We have disabled F5";
-             break;
-     }
- }
- document.onmousedown = disableclick;
- status = "Right Click is not allowed";
- function disableclick(e) {
-     if (event.button == 2) {
-         alert(status);
-         return false;
-     }
- }
 
+    document.onkeydown = my_onkeydown_handler;
+    function my_onkeydown_handler() {
+        switch (event.keyCode) {
+            case 116:
+                event.returnValue = false;
+                event.keyCode = 0;
+                break;
+        }
+    }
+
+    document.onmousedown = disableclick;
+    status = 'Right Click is not allowed';
+    function disableclick(e) {
+        if (event.button == 2) {
+            alert(status);
+            return false;
+        }
+    }
 </script>
 </head>
 <body>
     <form id="form1" runat="server">
     <div>
-    
     </div>
     </form>
 </body>
