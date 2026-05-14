@@ -1,12 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { AuthService } from '@aristocrat/components/auth';
+import { ATStorageService } from '@aristocrat/components/services/storage';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ErrorhandlerService {
-  constructor(private authService: AuthService) { }
+  constructor(private authService: AuthService,private storage: ATStorageService) { }
   public handleError(error: HttpErrorResponse): void {
     let errorMsg = '';
     if (error.error instanceof ErrorEvent) {
@@ -25,7 +26,7 @@ export class ErrorhandlerService {
     switch (error.status) {
       case 401:
         console.error('Authentication failed '+error.message);
-        this.authService.signout();
+        this.handleUnauthorized();
         break;
       case 403:
         console.error('Forbidden error '+error.message);
@@ -39,6 +40,27 @@ export class ErrorhandlerService {
       default:
         console.error('Exception occured '+error.message);
         break;
+    }
+  }
+
+  private async handleUnauthorized(): Promise<void> {
+    try {
+      const user = await this.authService.manager.getUser();
+      const idToken = user?.id_token;
+
+      await this.authService.manager.clearStaleState();
+      await new Promise(resolve => setTimeout(resolve, 500));
+      this.storage.ls.deleteItem('logout-initiated-from', false);
+      document.body.classList.remove('no-action');
+
+      await this.authService.manager.signoutRedirect({
+        id_token_hint: idToken
+      });
+
+    } catch (error) {
+      console.error('Signout error:', error);
+      await this.authService.manager.removeUser();
+      await this.authService.manager.clearStaleState();
     }
   }
 }

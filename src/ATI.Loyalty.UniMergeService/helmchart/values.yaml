@@ -130,4 +130,17 @@ affinity:
             values:
               - app # app key is set when nodes are mentioned under worker nodes text box of jenkins pipeline.
               - loyalty # for narrowing down the search criteria based on loyalty nodes.
+terminationGracePeriodSeconds: 30
+healthCheck:
+  livenessProbe:
+    initialDelaySeconds: 60
+    periodSeconds: 30            
+    timeoutSeconds: 15
+    failureThreshold: 3
+  readinessProbe:
+    initialDelaySeconds: 60
+    periodSeconds: 30            
+    timeoutSeconds: 15
+    failureThreshold: 2
+    successThreshold: 1               
 

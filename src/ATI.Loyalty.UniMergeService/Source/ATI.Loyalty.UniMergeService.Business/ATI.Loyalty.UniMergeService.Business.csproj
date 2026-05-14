@@ -9,11 +9,11 @@
   <ItemGroup>
     <PackageReference Include="Ati.Buckets.Gateway.Client" Version="1.0.0-24-Daily" />
     <PackageReference Include="ATI.Loyalty.Common" Version="1.0.0-38-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Bus" Version="1.0.0-57-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-126-Daily" />
-    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-153-Daily" />
-    <PackageReference Include="ATI.Loyalty.Models" Version="1.0.0-357-Daily" />	
-	<PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-137-Daily" />	
+    <PackageReference Include="ATI.Loyalty.Common.Bus" Version="1.0.0-60-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common.Business" Version="1.0.0-136-Daily" />
+    <PackageReference Include="ATI.Loyalty.Common.Data2" Version="1.0.0-161-Daily" />
+    <PackageReference Include="ATI.Loyalty.Models" Version="1.0.0-362-Daily" />	
+	<PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-195-Daily" />	
 	<PackageReference Include="ATI.Loyalty.Shared" Version="1.0.0-14-Daily" />	
 	<PackageReference Include="ATI.Loyalty.UniMergeService.Shared" Version="1.0.0-35-Daily" />	
 	<PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
