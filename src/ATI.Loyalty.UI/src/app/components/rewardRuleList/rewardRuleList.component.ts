@@ -50,7 +50,7 @@ export class RewardRuleListComponent implements OnInit {
     actionDisabled: false
   }
   activeStatusDetail: any = {
-    actionName: 'Active',
+    actionName: 'Make Active',
     actionDisabled: false
   }
   awaitingapprovalStatusDetail: any = {

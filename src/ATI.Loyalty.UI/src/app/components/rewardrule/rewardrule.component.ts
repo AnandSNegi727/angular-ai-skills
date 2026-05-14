@@ -65,7 +65,18 @@ export class RewardruleComponent {
       this.rewardRuleService.getRewardRuleById(urlname).subscribe({
         next: (response: any) => {
           let responseData = response.result.single;
-          console.log("responseData:", responseData);
+          var ruleData: RewardRule = responseData;
+          ruleData = responseData;
+          this.rewardruleHelper.completedSteps = [0];
+          if (ruleData?.playerEligibility != null) {
+            this.rewardruleHelper.completedSteps = [0, 1];
+          }
+          if (ruleData?.criteria != null) {
+            this.rewardruleHelper.completedSteps = [0, 1, 2];
+          }
+          if (ruleData?.reward?.rewardType != null) {
+            this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+          }
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -73,9 +84,6 @@ export class RewardruleComponent {
           }
         }
       });
-      //this.completedSteps = [0, 1, 2, 3, 4]
-      this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4]
-      //this.completedSteps=this.rewardruleHelper.completedSteps
     }
   }
 

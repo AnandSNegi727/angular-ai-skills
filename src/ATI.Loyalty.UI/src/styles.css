@@ -49,7 +49,7 @@
 
 #custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-icon-suffix {
   order: 3;
-  padding: 0px 0px 10px 0px;
+  padding: 0px 0px 10px 0px !important;
   height: 38px;
 }
 
@@ -541,8 +541,6 @@ app-bucketearning .columncustomformula {
     width:100% !important;
 }
 .at-tooltip-dark .mdc-tooltip__surface {
-  background-color: #263238CC !important;
-  color: #ffffff !important;
   font-size: 13px;
   padding: 8px 10px;
   border-radius: 4px;
