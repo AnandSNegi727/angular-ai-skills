@@ -49,7 +49,7 @@
 
 #custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-icon-suffix {
   order: 3;
-  padding: 0px 0px 10px 0px;
+  padding: 0px 0px 10px 0px !important;
   height: 38px;
 }
 
@@ -524,4 +524,24 @@ app-bucketearning .columncustomformula {
 .custom-select .mat-mdc-select-arrow-wrapper,
 .custom-select .mat-select-arrow-wrapper {
   margin-left: auto !important;
+}
+.time-picker .segment {
+  color: var(--mat-sidenav-content-text-color, var(--mat-app-on-background)) !important;
+}
+
+.time-picker .time-input:focus-within {
+  border: 1px solid var(--border-border-primary) !important;
+}
+.time-picker {
+  width:100% !important;
+}
+.mdc-tooltip--multiline .mat-mdc-tooltip-surface{
+    min-width:100% !important;
+    max-width:100% !important;
+    width:100% !important;
+}
+.at-tooltip-dark .mdc-tooltip__surface {
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 4px;
 }

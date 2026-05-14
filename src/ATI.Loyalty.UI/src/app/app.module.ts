@@ -65,6 +65,7 @@ import { RewardRuleListComponent } from './components/rewardRuleList/rewardRuleL
 import { ReactiveFormsModule } from '@angular/forms';
 import { ATDatePickerModule } from '@aristocrat/components/atoms/date-picker';
 import { ATDateTimePickerModule } from '@aristocrat/components/atoms/date-time-picker';
+import { ATTimePickerModule } from '@aristocrat/components/atoms/time-picker';
 import { ATCheckboxModule } from '@aristocrat/components/atoms/checkbox';
 import { ATTableModule } from '@aristocrat/components/molecules/table';
 import {ATProgressStepperModule} from '@aristocrat/components/molecules/progress-stepper';
@@ -84,6 +85,7 @@ import { SummaryScreenComponent } from './components/summary-screen/summary-scre
 import { PeriodicAwardComponent } from './components/periodic-award/periodic-award.component';
 import { EnvironmentConfig } from '@aristocrat/components/cookie-auth';
 import { ATTextAreaModule } from '@aristocrat/components/atoms/text-area';
+import { ATTooltipModule } from '@aristocrat/components/atoms/tooltip';
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
 }
@@ -129,6 +131,7 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     AppRoutingModule,
     ATTitleModule,
     HttpClientModule,
+    ATTooltipModule,
     ATFileUploaderModule,
     ATButtonModule,
     ATTableModule,
@@ -151,6 +154,7 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     MatDialogModule,
     ATDatePickerModule,
     ATDateTimePickerModule,
+    ATTimePickerModule,
     ReactiveFormsModule,
     ATCheckboxModule,
     ATAccordionModule,
