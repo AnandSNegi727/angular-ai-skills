@@ -801,6 +801,7 @@ export class RewardRuleListComponent implements OnInit {
     else {
       let value = JSON.stringify({ ruleId: this.selectedItem.ruleId, ruleStatus: this.selectedItem.ruleStatus })
       this.rewardRuleService.setRewardRuleEditDataInLocalStorage(RewardRuleConstant.EDITMODE, value);
+      console.log(localStorage.getItem(RewardRuleConstant.EDITMODE));
       this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
     }
   }

@@ -533,5 +533,17 @@ app-bucketearning .columncustomformula {
   border: 1px solid var(--border-border-primary) !important;
 }
 .time-picker {
-  width:12rem !important;
+  width:100% !important;
+}
+.mdc-tooltip--multiline .mat-mdc-tooltip-surface{
+    min-width:100% !important;
+    max-width:100% !important;
+    width:100% !important;
+}
+.at-tooltip-dark .mdc-tooltip__surface {
+  background-color: #263238CC !important;
+  color: #ffffff !important;
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 4px;
 }

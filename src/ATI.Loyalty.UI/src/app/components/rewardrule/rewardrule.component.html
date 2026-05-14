@@ -1,13 +1,12 @@
 <h4 class="main-heading">{{isEditModeEnable() ? 'Update Rule' : 'Create Rule'}}</h4>
-<div  id="stepperWrapper" class="mystepper">
-<at-progress-stepper
-  [steps]="steps"
-  [currentStep]="currentStep"
-  [clickableSteps]="clickableSteps"
-  [showSelectedStepContent]="showSelectedStepContent"
-  [completedSteps]="rewardruleHelper.completedSteps"
-  (stepClicked)="onStepClicked($event)"
-></at-progress-stepper>
+<div id="stepperWrapper" class="mystepper">
+  {{rewardruleHelper.completedSteps}}
+  <at-progress-stepper [steps]="steps"
+                       [currentStep]="currentStep"
+                       [clickableSteps]="clickableSteps"
+                       [showSelectedStepContent]="showSelectedStepContent"
+                       [completedSteps]="rewardruleHelper.completedSteps"
+                       (stepClicked)="onStepClicked($event)"></at-progress-stepper>
 </div>
 
 <app-rewardruleform #overviewComp [hidden]="componentToShow !== 'rewardruleoverview'"  
