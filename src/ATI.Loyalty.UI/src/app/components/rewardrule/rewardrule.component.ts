@@ -53,15 +53,10 @@ export class RewardruleComponent {
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     if (this.isEditModeEnable()) {
-      let ruleid: number;
       let ruleDetails: any;
-      let rulestatus: string;
       ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
-      ruleid = ruleDetails.ruleId;
-      rulestatus = ruleDetails.ruleStatus;
-      console.log(ruleDetails);
 
-      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
       this.rewardRuleService.getRewardRuleById(urlname).subscribe({
         next: (response: any) => {
           let responseData = response.result.single;
