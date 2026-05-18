@@ -233,6 +233,27 @@ export class RewardruleformComponent implements OnInit {
   addRewardRuleRow() {
     if (this.restrictionRows.length >= 50) return;
     const group = this.createRewardRuleGroup();
+    group.valueChanges.subscribe(() => {
+
+      if (
+        !this.isAddRestrictionControl.value ||
+        this.rewardRuleRestrictions.length <= 1
+      ) {
+        return;
+      }
+
+      this.rewardRuleRestrictions.controls.forEach(ctrl => {
+
+        ctrl.updateValueAndValidity({
+          onlySelf: true,
+          emitEvent: false
+        });
+
+      });
+
+    });
+
+
     const startCtrl = group.get('restrictionStartDateTime') as FormControl;
     const endCtrl = group.get('restrictionEndDateTime') as FormControl;
     const startConfig = this.getStartDateConfig(startCtrl);
@@ -253,6 +274,7 @@ export class RewardruleformComponent implements OnInit {
       endConfig
     });
     this.rewardRuleRestrictions.push(group);
+    this.setupOverlapValidation();
     // reset default value after render
     setTimeout(() => {
 
@@ -282,7 +304,6 @@ export class RewardruleformComponent implements OnInit {
       {
         validators: [
           this.startEndDateValidatorFactory(this.rewardRuleOverviewForm), // example for start < end
-          this.dateTimeOverlapValidator.bind(this) // row-level overlap validator
         ]
       });
     return group;
@@ -291,6 +312,7 @@ export class RewardruleformComponent implements OnInit {
   removeRewardRuleRow(index: number) {
     this.rewardRuleRestrictions.removeAt(index);
     this.restrictionRows.splice(index, 1);
+      this.setupOverlapValidation();
   }
 
   setRestrictionMinMaxDates(): void {
@@ -446,28 +468,6 @@ export class RewardruleformComponent implements OnInit {
     };
   }
 
-  dateTimeOverlapValidator(group: AbstractControl) {
-    const index = this.rewardRuleRestrictions.controls.indexOf(group as FormGroup);
-    const currentStart = group.get('restrictionStartDateTime')?.value;
-    const currentEnd = group.get('restrictionEndDateTime')?.value;
-    if (!currentStart || !currentEnd) return null;
-    const currentStartDate = new Date(currentStart);
-    const currentEndDate = new Date(currentEnd);
-    for (let i = 0; i < this.rewardRuleRestrictions.length; i++) {
-      if (i === index) continue; // skip self
-      const other = this.rewardRuleRestrictions.at(i);
-      const otherStart = other.get('restrictionStartDateTime')?.value;
-      const otherEnd = other.get('restrictionEndDateTime')?.value;
-      if (!otherStart || !otherEnd) continue;
-      const oStart = new Date(otherStart);
-      const oEnd = new Date(otherEnd);
-      if (currentStartDate < oEnd && currentEndDate > oStart) {
-        return { overlapWithAnother: true };
-      }
-    }
-    return null;
-  }
-
   getStartDateConfig(control: FormControl): IDateTimePickerConfig {
     return {
       id: 'restrictionStartDtTime',
@@ -525,7 +525,6 @@ export class RewardruleformComponent implements OnInit {
       }
       ctrl.setValidators([
         this.startEndDateValidatorFactory(this.rewardRuleOverviewForm), // start < end
-        this.dateTimeOverlapValidator.bind(this) // row-level overlap
       ]);
       ctrl.updateValueAndValidity({ onlySelf: true, emitEvent: false });
     });
@@ -554,12 +553,14 @@ export class RewardruleformComponent implements OnInit {
       this.rewardRuleOverviewForm.get('rewardRuleStartDateTime')?.markAsDirty();
       this.rewardRuleOverviewForm.get('rewardRuleStartDateTime')?.markAsTouched();
       this.updateCustomErrorMsgForRewardRuleStartDtTime();
+      this.setRestrictionMinMaxDates();
       this.updateActivationDays();
     });
     this.rewardRuleOverviewForm.get('rewardRuleEndDateTime')?.statusChanges.subscribe((v: any) => {
       this.rewardRuleOverviewForm.get('rewardRuleEndDateTime')?.markAsDirty();
       this.rewardRuleOverviewForm.get('rewardRuleEndDateTime')?.markAsTouched();
       this.updateCustomErrorMsgForRewardRuleEndDtTime();
+      this.setRestrictionMinMaxDates();
       this.updateActivationDays();
     });
     this.activationSchedule.valueChanges.subscribe(val => {
@@ -604,6 +605,7 @@ export class RewardruleformComponent implements OnInit {
       .pipe(distinctUntilChanged())
       .subscribe((isChecked: any) => {
         this.onCheckboxChange(isChecked);
+        this.setupOverlapValidation();
       });
   }
 
@@ -1417,6 +1419,115 @@ export class RewardruleformComponent implements OnInit {
     if (modifier?.toUpperCase() === 'AM' && hours === 12) hours = 0;
 
     return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+  }
+
+  private setupOverlapValidation(): void {
+
+    const restrictions = this.rewardRuleRestrictions;
+
+    // 1️⃣ Restriction OFF => sab validators remove
+    if (!this.isAddRestrictionControl.value) {
+
+      restrictions.controls.forEach(ctrl => {
+
+        ctrl.clearValidators();
+
+        ctrl.setValidators([
+          this.startEndDateValidatorFactory(this.rewardRuleOverviewForm)
+        ]);
+
+        ctrl.updateValueAndValidity({
+          emitEvent: false
+        });
+      });
+
+      return;
+    }
+
+    // 2️⃣ Sirf 1 row => overlap validator ki need nahi
+    if (restrictions.length <= 1) {
+
+      restrictions.controls.forEach(ctrl => {
+
+        ctrl.clearValidators();
+
+        ctrl.setValidators([
+          this.startEndDateValidatorFactory(this.rewardRuleOverviewForm)
+        ]);
+
+        ctrl.updateValueAndValidity({
+          emitEvent: false
+        });
+      });
+
+      return;
+    }
+
+    // 3️⃣ 2+ rows => overlap validator add karo
+    restrictions.controls.forEach(ctrl => {
+
+      ctrl.clearValidators();
+
+      ctrl.setValidators([
+        this.startEndDateValidatorFactory(this.rewardRuleOverviewForm),
+        this.dateTimeOverlapValidator.bind(this)
+      ]);
+
+      ctrl.updateValueAndValidity({
+        emitEvent: false
+      });
+    });
+  }
+
+  dateTimeOverlapValidator(group: AbstractControl): ValidationErrors | null {
+
+    // Restriction OFF
+    if (!this.isAddRestrictionControl.value) {
+      return null;
+    }
+
+    // 1 row only
+    if (this.rewardRuleRestrictions.length <= 1) {
+      return null;
+    }
+
+    const index =
+      this.rewardRuleRestrictions.controls.indexOf(group as FormGroup);
+
+    const currentStart = group.get('restrictionStartDateTime')?.value
+
+    const currentEnd = group.get('restrictionEndDateTime')?.value
+
+    if (!currentStart || !currentEnd) {
+      return null;
+    }
+
+    for (let i = 0; i < this.rewardRuleRestrictions.length; i++) {
+
+      if (i === index) continue;
+
+      const other = this.rewardRuleRestrictions.at(i);
+
+      const otherStart = other.get('restrictionStartDateTime')?.value
+
+      const otherEnd = other.get('restrictionEndDateTime')?.value
+
+      if (!otherStart || !otherEnd) {
+        continue;
+      }
+
+      const overlap =
+        currentStart < otherEnd &&
+        currentEnd > otherStart;
+
+      if (overlap) {
+        return {
+          overlapWithAnother: true
+        };
+      }
+    }
+
+    return null;
   }
 }
 interface RestrictionRows {

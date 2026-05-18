@@ -145,6 +145,14 @@ export class RewardRuleListComponent implements OnInit {
         this.getRewardRules();
         this.statusList = this.rewardruleHelper.getDefaultStatusList();
         this.statusSelected.setValue('active');
+
+        this.searchBarConfig.control?.valueChanges.subscribe(value => {
+          if (value && value.length > 150) {
+            this.searchBarConfig.control?.setValue(value.substring(0, 150), {
+              emitEvent: false
+            });
+          }
+        });
       }
     }
   }
