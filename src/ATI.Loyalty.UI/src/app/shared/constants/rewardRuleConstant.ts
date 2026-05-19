@@ -4,7 +4,7 @@ export const RewardRuleConstant = {
   EXPORTACTION: 'Export',
   AllSTATUS: 'All',
   ACTIVESTATUS: 'Active',
-  AWAITINGAPPROVAL: 'Awaiting Approval',
+  AWAITINGAPPROVAL: 'Awaiting approval',
   DRAFT: 'Draft',
   INDRAFT: 'In Draft',
   INACTIVE: 'Inactive',

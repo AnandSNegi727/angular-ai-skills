@@ -116,8 +116,8 @@ export class RewardRuleHelper {
         let statsList: any[] = [];
         statsList = [
             { label: RewardRuleConstant.AllSTATUS, value: 'all' },
-            { label: RewardRuleConstant.ACTIVESTATUS, value: 'active' },
-            { label: RewardRuleConstant.AWAITINGAPPROVAL, value: 'awaiting approval' },
+          { label: RewardRuleConstant.ACTIVESTATUS, value: 'active' },
+          { label: this.toTitleCase(RewardRuleConstant.AWAITINGAPPROVAL), value: 'awaiting approval' },
             { label: RewardRuleConstant.INDRAFT, value: 'draft' },
             { label: RewardRuleConstant.INACTIVE, value: 'inactive' },
         ]
@@ -524,5 +524,13 @@ export class RewardRuleHelper {
   );
 
   return { buttons };
-}
+  }
+
+  toTitleCase(str: string): string {
+    if (!str) return "";
+    return str
+      .trim()
+      .toLowerCase()
+      .replace(/\b\w/g, c => c.toUpperCase());
+  }
 }
