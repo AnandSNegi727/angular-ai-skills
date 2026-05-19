@@ -54,7 +54,8 @@
                       <div *ngIf="control.controlType === 'DropDown'"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
                            style="padding:0px 0px 20px 9px">
-                        <at-dropdown id="custom-dropdown" [formControlName]="control.controlName"
+
+                        <at-dropdown id="custom-dropdown" [formControl]="getFormControl(control.controlName)"
                                      [options]="dropdownOriginalLists[control.controlName]"
                                      [config]="control.config" (handleEvents)="onOperatorChange(group.displayName, $event)">
                         </at-dropdown>

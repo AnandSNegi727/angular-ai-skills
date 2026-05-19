@@ -1004,5 +1004,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         break;
     }
   }
+
+  getFormControl(controlName: string): FormControl {
+    return this.rewardRuleMultiplierForm.get(controlName) as FormControl;
+  }
   // #endregion
 }

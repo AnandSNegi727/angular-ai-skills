@@ -1327,6 +1327,10 @@ export class RewardruleformComponent implements OnInit {
             this.setValidatorForActivationStartEndTime(element as FormControl);
           }
         }
+
+        if (this.atLeastOneDaySelected()) {
+          this.rewardRuleOverviewForm.get('isAddRestriction')?.enable();
+        }
         if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) { 
           this.rewardRuleOverviewForm.get('isAddRestriction')?.setValue(true);
           this.rewardRuleOverviewForm.get('isAddRestriction')?.enable();
