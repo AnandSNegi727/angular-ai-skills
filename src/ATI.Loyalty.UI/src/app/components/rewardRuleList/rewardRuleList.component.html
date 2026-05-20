@@ -91,16 +91,22 @@ atTooltipPosition="below"
   </div>
   <div id="tertiary-btn" style="display:flex;float:right;padding-right:12px;margin-top:-20px">
     <at-button type="tertiary"
+               atTooltip="{{disableCopyEditButtonByGroup ? 'Corporate reward matrix rule cannot be modified or copied' : undefined}}"
+               atTooltipPosition="below"
+               [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'"
                ariaLabel="Default Button"
                color="undefined"
                size="medium"
                (handleClick)="confirmForCopy()"
-               [isDisabled]="!isBuildRulePermission"
+               [isDisabled]="!isBuildRulePermission || disableCopyEditButtonByGroup"
                [isDanger]="false">
       <mat-icon svgIcon="at-copy"></mat-icon>
       <span>Copy</span>
     </at-button>
     <at-button type="tertiary"
+               atTooltip="{{disableCopyEditButtonByGroup ? 'Corporate reward matrix rule cannot be modified or copied' : undefined}}"
+               atTooltipPosition="below"
+               [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'"
                ariaLabel="Default Button"
                color="undefined"
                size="medium"
