@@ -494,22 +494,12 @@ app-bucketearning .columncustomformula {
   margin-right: 18px !important;
   margin-top: 76px !important;
 }
-  .mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
-    height: 38px !important;
-  }
-
-
-.cdk-overlay-container .at-snackbar-warning.mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
-  background-color: rgb(248, 178, 47) !important;
-}
+  
 .cdk-overlay-container .mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
   color: #000 !important;
 }
 .cdk-overlay-container .mat-mdc-snack-bar-container .mdc-snackbar__label {
   font-size: 15px !important;
-}
-.snackbar-message[_ngcontent-ng-c3524272133] {    
-    font-size: 13px !important;
 }
 
 

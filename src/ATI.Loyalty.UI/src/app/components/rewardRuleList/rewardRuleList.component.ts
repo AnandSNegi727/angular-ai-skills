@@ -102,7 +102,8 @@ export class RewardRuleListComponent implements OnInit {
   bulkActionTooltip: string = '';
   rewardRuleData: any = '';
   isBlueHighlightRequired: boolean=false;
-  disableEditButtonByStatus: boolean=false;  
+  disableEditButtonByStatus: boolean=false;
+  disableCopyEditButtonByGroup: boolean=false;
   copyPopupModelConfig: IPopUpDialogData;
   statusList: any[] = [];
   statusSelected: FormControl = new FormControl();
@@ -630,7 +631,7 @@ export class RewardRuleListComponent implements OnInit {
 
       if (this.finalDataToSave != undefined && this.finalDataToSave.length > 0) {     
 
-        const allowedActions = [RewardRuleConstant.SENDFORAPPROVAL, RewardRuleConstant.ACTIVESTATUS, RewardRuleConstant.MAKEINACTIVE];
+        const allowedActions = [RewardRuleConstant.SENDFORAPPROVAL, RewardRuleConstant.MAKEACTIVE, RewardRuleConstant.MAKEINACTIVE];
         const exists = this.finalDataToSave.some(rule => rule.isGroupAndRewardEarningRule === true);
         
         let actionName: string = selectedAction.innerText.replaceAll('\n', '');
@@ -640,11 +641,7 @@ export class RewardRuleListComponent implements OnInit {
           (document.querySelector(this.warningMessageToast) as HTMLElement).click();
           this.showLoader = false;
         }
-        else {
-          if (exists && !allowedActions.includes(actionName)) {
-            const nonGroupRewardRules = this.finalDataToSave.filter(rule => !rule.isGroupAndRewardEarningRule);
-            this.finalDataToSave = nonGroupRewardRules;
-          }
+        else{       
           for (let index = 0; index < this.finalDataToSave.length; index++) {
             const element = this.finalDataToSave[index];
             RuleStatus.push({
@@ -669,8 +666,8 @@ export class RewardRuleListComponent implements OnInit {
             ).subscribe({
               next: (res: any) => {
                 this.getRewardRules(this.statusSelected?.value);
-                if (exists && !allowedActions.includes(actionName)) {
-                  this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGSTATUSERRORMESSAGE;
+                if (!res.success) {
+                  this.warningSnackbarConfig.message = res.errors[0].message;
                   (document.querySelector(this.warningMessageToast) as HTMLElement).click();
                 }
                 else
@@ -683,7 +680,12 @@ export class RewardRuleListComponent implements OnInit {
                 }
                 else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
                   if (err.error.errors?.length > 0) {
-                    this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+                    if (RuleStatus.length == 1) {
+                      this.errorSnackbarConfig.message = err.error.errors[0].message;
+                    }
+                    else {
+                      this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
+                    }
                     (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
                   }
                 }
@@ -729,14 +731,15 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
 
-  openSummary(ruleDetail: any) {
+  openSummary(ruleDetail: any) {    
     if (ruleDetail?.currentrowvalue?.ruleId > 0) {
-      this.disableEditButtonByStatus = false;      
+      this.disableEditButtonByStatus = false;       
       this.selectedItem = ruleDetail?.currentrowvalue;
       this.getRewardRuleData(ruleDetail?.currentrowvalue?.ruleId);
-      if (ruleDetail.currentrowvalue.ruleStatus === 'Active') {
-        this.disableEditButtonByStatus = true;        
+      if (ruleDetail.currentrowvalue.ruleStatus === 'Active' || ruleDetail.currentrowvalue.isGroupAndRewardEarningRule) {
+        this.disableEditButtonByStatus = true;            
       }
+      this.disableCopyEditButtonByGroup = ruleDetail.currentrowvalue.isGroupAndRewardEarningRule ? true : false;
     }
   }
 
