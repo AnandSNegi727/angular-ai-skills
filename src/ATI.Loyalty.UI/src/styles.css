@@ -495,7 +495,7 @@ app-bucketearning .columncustomformula {
   margin-top: 76px !important;
 }
   .mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
-    height: 38px !important;
+    height: auto !important;
   }
 
 
@@ -547,4 +547,9 @@ app-bucketearning .columncustomformula {
 }
 .snackbar-message{
     max-width:100% !important;
+}
+
+.time-section .period-toggle .period-option {
+  align-items: center;
+  justify-content: center;
 }
