@@ -110,7 +110,7 @@ export class BucketearningComponent {
     this.valueConfig = this.rewardruleHelper.getDefaultInputConfig("Value", true, RewardRuleConstant.DOLLARPREFIXTEXT)
     this.pendingHourConfig = this.rewardruleHelper.getDefaultInputConfig("Pending Hours", true, undefined)
     this.variableValueConfig = this.rewardruleHelper.getDefaultInputConfig("Value",true,RewardRuleConstant.DOLLARPREFIXTEXT)
-    this.reinvestmentRate = this.rewardruleHelper.getDefaultInputConfig("Reinvestment Rate",true,RewardRuleConstant.PERCENTAGEPREFIXTEXT);
+    this.reinvestmentRate = this.rewardruleHelper.getDefaultInputConfig("Reinvestment Rate",false,RewardRuleConstant.PERCENTAGEPREFIXTEXT);
   }
   ngOnChanges(changes: SimpleChanges) {
     if (changes[RewardRuleConstant.REWARDRULECHNAGEDATATEXT]) {

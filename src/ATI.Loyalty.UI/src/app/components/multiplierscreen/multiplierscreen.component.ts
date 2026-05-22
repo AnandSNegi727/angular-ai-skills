@@ -61,7 +61,6 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   maxBaseEarningConfig: IInputFieldConfig = {
     id: "maxBaseEarningConfig",
     label: "Max Base Earning",
-    extraLabel: "required",
     width: "100%",
     height: "44px",
     type: "text",
