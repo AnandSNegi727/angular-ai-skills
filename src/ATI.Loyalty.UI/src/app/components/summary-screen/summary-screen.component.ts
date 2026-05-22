@@ -322,7 +322,7 @@ export class SummaryScreenComponent {
     this.groupAndRewardEarningName = '';
     if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.isGroupAndRewardEarningRule) {
       this.groupAndRewardEarningName = 'Group And Reward Earning'
-      this.plainTextbucketearning = '***Verbaige***';//TODO
+      this.plainTextbucketearning = 'This rule grabs active group matrix';
     }
 else if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.rewards != undefined
       && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.MULTIPLIER) {

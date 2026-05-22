@@ -153,7 +153,8 @@ export class RewardRuleHelper {
             message: messageshow,
             buttonText: '',
             hideAfter: hideafterValue,
-            closeable : true
+            closeable : true,
+            autoDismiss:false
         }
         return warningSnackBar;
     }
