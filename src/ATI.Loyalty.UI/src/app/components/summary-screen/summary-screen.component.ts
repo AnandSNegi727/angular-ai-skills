@@ -188,17 +188,19 @@ export class SummaryScreenComponent {
     this.meetEligibilityonditionText = '';
     this.meetCriteriaConditionText = '';
     this.plainTextbucketearning = undefined;
-    if (this.previewerewardruledata.meetAnyPreAction) {
-      this.meetEligibilityonditionText = this.meetallconditionsText;
+    if (this.previewerewardruledata.meetAnyPreAction != null) {
+      if (this.previewerewardruledata.meetAnyPreAction) {
+        this.meetEligibilityonditionText = this.meetallconditionsText;
+      } else {
+        this.meetEligibilityonditionText = this.meetanyconditionsText;
+      }
     }
-    else {
-      this.meetEligibilityonditionText = this.meetanyconditionsText;
-    }
-    if (this.previewerewardruledata.meetAnyRuleFormula) {
-      this.meetCriteriaConditionText = this.meetallconditionsText;
-    }
-    else {
-      this.meetCriteriaConditionText = this.meetanyconditionsText;
+    if (this.previewerewardruledata.meetAnyRuleFormula != null) {
+      if (this.previewerewardruledata.meetAnyRuleFormula) {
+        this.meetCriteriaConditionText = this.meetallconditionsText;
+      } else {
+        this.meetCriteriaConditionText = this.meetanyconditionsText;
+      }
     }
 
     this.modifiedProperty = this.actualProperty = '';

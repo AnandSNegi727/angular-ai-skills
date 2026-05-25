@@ -1124,9 +1124,9 @@ export class RewardRuleEligibilityComponent {
 
     return group.controls.some((c: any) => c.controlName === controlName);
   }
-
   public checkDirtyAndConfirmNavigation() {
-    if (this.eligibilityForm.dirty) {
+    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
+    if (hasUnsavedChanges || this.eligibilityForm.touched) {
       (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
       this.isStepperClick = true;
       this.confirmNavigation.emit(false);
@@ -1153,7 +1153,7 @@ export class RewardRuleEligibilityComponent {
     }
     return false;
   }
-  
+
   async editModeProcessInEligibilityForm() {
     try {
       let ruleid:number;
@@ -1418,5 +1418,9 @@ export class RewardRuleEligibilityComponent {
         this.backFromEligibility();
         break;
     }
+  }
+
+  getFormControl(controlName: string): FormControl {
+    return this.eligibilityForm.get(controlName) as FormControl;
   }
 }

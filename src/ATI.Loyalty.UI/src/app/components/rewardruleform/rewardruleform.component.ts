@@ -342,6 +342,9 @@ export class RewardruleformComponent implements OnInit {
     if (!errors) return;
     if (errors['required']) {
       config.customErrorMessage = 'Restriction Start Date & Time is required.';
+    } else if (errors['invalidLeapYear']) {
+      // Let the shared date-time picker render its built-in leap-year message.
+      config.customErrorMessage = undefined;
     } else if (errors['endBeforeStart']) {
       config.customErrorMessage = 'End Date & Time must be after Start Date & Time.';
     } else if (errors['invalidDate']) {
@@ -356,6 +359,9 @@ export class RewardruleformComponent implements OnInit {
     if (!errors) return;
     if (errors['required']) {
       config.customErrorMessage = 'Restriction End Date & Time is required.';
+    } else if (errors['invalidLeapYear']) {
+      // Let the shared date-time picker render its built-in leap-year message.
+      config.customErrorMessage = undefined;
     } else if (errors['invalidDate']) {
       config.customErrorMessage = 'Invalid date format. Expected: ' + config.dateFormat;
     } else {
@@ -369,6 +375,15 @@ export class RewardruleformComponent implements OnInit {
     const regex = /^(\d{2})\/(\d{2})\/(\d{4})\s+\d{1,2}:\d{2}\s+[AP]M$/i;
     const match = rawValue.match(regex);
     if (!match) return { invalidDate: true };
+
+    // Leap-year validation (minimal): ensure Feb 29 is only allowed in leap years.
+    const month = Number(match[1]);
+    const day = Number(match[2]);
+    const year = Number(match[3]);
+    if (month === 2 && day === 29) {
+      const isLeapYear = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+      if (!isLeapYear) return { invalidLeapYear: true };
+    }
     return null;
   }
 
@@ -615,7 +630,10 @@ export class RewardruleformComponent implements OnInit {
     if (!errors) {
       return;
     }
-    if (errors['required']) {
+    if (errors['invalidLeapYear']) {
+      // Let SharedUI show its built-in leap-year message.
+      this.rewardRuleStartDtTimeConfig.customErrorMessage = undefined;
+    }else if (errors['required']) {
       this.rewardRuleStartDtTimeConfig.customErrorMessage = 'Reward Rule Start Date & Time is required.';
     } else if (errors['invalidDate']) {
       this.rewardRuleStartDtTimeConfig.customErrorMessage = 'Invalid date format. Expected: ' + this.rewardRuleStartDtTimeConfig.dateFormat;
@@ -634,7 +652,10 @@ export class RewardruleformComponent implements OnInit {
     if (!errors) {
       return;
     }
-    if (errors['required']) {
+    if (errors['invalidLeapYear']) {
+      // Let SharedUI show its built-in leap-year message.
+      this.rewardRuleEndDtTimeConfig.customErrorMessage = undefined;
+    }else if (errors['required']) {
       this.rewardRuleEndDtTimeConfig.customErrorMessage = 'Reward Rule End Date & Time is required.';
     } else if (errors['invalidDate']) {
       this.rewardRuleEndDtTimeConfig.customErrorMessage = 'Invalid date format. Expected: ' + this.rewardRuleEndDtTimeConfig.dateFormat;
@@ -1326,6 +1347,10 @@ export class RewardruleformComponent implements OnInit {
             }
             this.setValidatorForActivationStartEndTime(element as FormControl);
           }
+        }
+
+        if (this.atLeastOneDaySelected()) {
+          this.rewardRuleOverviewForm.get('isAddRestriction')?.enable();
         }
         if (this.editResponseData.rewardRuleRestrictions != undefined && this.editResponseData.rewardRuleRestrictions != null && this.editResponseData.rewardRuleRestrictions.length > 0) { 
           this.rewardRuleOverviewForm.get('isAddRestriction')?.setValue(true);

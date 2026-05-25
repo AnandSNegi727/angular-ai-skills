@@ -1507,4 +1507,8 @@ export class RewardRuleCriteriaComponent {
         break;
     }
   }
+
+  getFormControl(controlName: string): FormControl {
+    return this.categoryForm.get(controlName) as FormControl;
+  }
 }

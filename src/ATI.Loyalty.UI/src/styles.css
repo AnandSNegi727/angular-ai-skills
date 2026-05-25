@@ -538,3 +538,8 @@ app-bucketearning .columncustomformula {
 .snackbar-message{
     max-width:100% !important;
 }
+
+.time-section .period-toggle .period-option {
+  align-items: center;
+  justify-content: center;
+}
