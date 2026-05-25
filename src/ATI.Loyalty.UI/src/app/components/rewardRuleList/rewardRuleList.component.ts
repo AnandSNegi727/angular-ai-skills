@@ -107,6 +107,7 @@ export class RewardRuleListComponent implements OnInit {
   copyPopupModelConfig: IPopUpDialogData;
   statusList: any[] = [];
   statusSelected: FormControl = new FormControl();
+  groupAndRewardToolTipMessage:string=RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
   @ViewChild('popup') popupRef!: ElementRef;
 
   constructor(private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,

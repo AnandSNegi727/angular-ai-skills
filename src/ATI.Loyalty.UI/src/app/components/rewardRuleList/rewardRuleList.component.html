@@ -91,7 +91,7 @@ atTooltipPosition="below"
   </div>
   <div id="tertiary-btn" style="display:flex;float:right;padding-right:12px;margin-top:-20px">
     <at-button type="tertiary"
-               atTooltip="{{disableCopyEditButtonByGroup ? 'Corporate reward matrix rule cannot be modified or copied' : undefined}}"
+               atTooltip="{{disableCopyEditButtonByGroup ? this.groupAndRewardToolTipMessage: undefined}}"
                atTooltipPosition="below"
                [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'"
                ariaLabel="Default Button"
@@ -104,7 +104,7 @@ atTooltipPosition="below"
       <span>Copy</span>
     </at-button>
     <at-button type="tertiary"
-               atTooltip="{{disableCopyEditButtonByGroup ? 'Corporate reward matrix rule cannot be modified or copied' : undefined}}"
+               atTooltip="{{disableCopyEditButtonByGroup ? this.groupAndRewardToolTipMessage : undefined}}"
                atTooltipPosition="below"
                [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'"
                ariaLabel="Default Button"

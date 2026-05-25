@@ -78,8 +78,8 @@ export const RewardRuleConstant = {
   REWARDRULEUPDATEDMESSAGE: 'Rule have been updated successfully.',
   DATEFORMAT: 'yyyy-MM-dd',
   MAXSORTORDER: 4,
-  GROUPREWARDEARNINGGENERICERRORMESSAGE: 'Corporate reward matrix rule cannot be modified or copied',
-  GROUPREWARDEARNINGSTATUSERRORMESSAGE: 'For corporate reward matrix rule, only the statuses Active, Inactive, and Send for Approval can be changed'
+  GROUPREWARDEARNINGGENERICERRORMESSAGE: 'Group Reward Matrix Rule cannot be modified or copied',
+  GROUPREWARDEARNINGSTATUSERRORMESSAGE: 'For Group Reward Matrix Rule, only the statuses Active, Inactive, and Send for Approval can be changed'
 }
 
 export enum EnumRewardType{
