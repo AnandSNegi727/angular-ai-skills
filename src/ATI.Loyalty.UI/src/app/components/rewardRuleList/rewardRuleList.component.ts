@@ -396,7 +396,7 @@ export class RewardRuleListComponent implements OnInit {
         }
         else {
           let actioName: string = ruleDetail.selectedvalue.innerText.replaceAll('\n', '');
-          const allowedActions = [RewardRuleConstant.SENDFORAPPROVAL, RewardRuleConstant.ACTIVESTATUS, RewardRuleConstant.MAKEINACTIVE];
+          const allowedActions = [RewardRuleConstant.SENDFORAPPROVAL, RewardRuleConstant.MAKEACTIVE, RewardRuleConstant.MAKEINACTIVE];
           if (ruleDetail.currentrowvalue.isGroupAndRewardEarningRule && (actioName===RewardRuleConstant.EDITMODE || actioName === RewardRuleConstant.COPY)) {
             this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
             (document.querySelector(this.warningMessageToast) as HTMLElement).click();
