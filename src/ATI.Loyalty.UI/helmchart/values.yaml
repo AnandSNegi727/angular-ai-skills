@@ -2,141 +2,223 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
+# Static LoyaltyUI replica count used when autoscaling is disabled.
 replicaCount: 1
 
 image:
+  # Container image repository for the LoyaltyUI workload.
   repository: cxs-docker-repository/cxs-docker-dev/loyaltyui
+  # Container image tag to deploy when Chart.appVersion is not used.
   tag: latest
+  # Kubernetes image pull policy for the UI container.
   pullPolicy: IfNotPresent
 
 defaultSettings:
-  # name of the private registry secret to create
-  # if set then include name in imagePullSecrets
+  # Creates this docker-registry Secret and makes it available for image pulls when set.
+  # registrySecret: loyaltyuiregsecret
   registrySecret: loyaltyuiregsecret
 
 service:
+  # Kubernetes Service type used to expose the HTTPS endpoint.
   type: ClusterIP
+  # Service and container port used for HTTPS traffic.
   httpsPort: 443
 
-
-# provide the private registry details for defaultSettings.registrySecret
 privateRegistry:
+  # Registry host prepended to image.repository when a private registry is used.
+  # registryUrl: us-west1-docker.pkg.dev
   registryUrl: us-west1-docker.pkg.dev
+  # Registry username used to create defaultSettings.registrySecret.
+  # registryUser: _json_key_base64
   registryUser: _json_key_base64
+  # Registry password or JSON key content used to create defaultSettings.registrySecret.
   registryPasswd: ~
 
-# Optionally specify an array of imagePullSecrets
-# Secrets must be exist in the namespace
-# ref: https://kubernetes.io/docs/concepts/containers/images/#specifying-imagepullsecrets-on-a-pod
+# Existing image pull Secrets attached to the UI pod.
 imagePullSecrets:
   - name: loyaltyuiregsecret
 
+# Kubernetes namespace where all chart resources are created.
 namespace: loyaltyapp
+
+# Optional short name override used by Helm helper templates.
 nameOverride: ""
+
+# Optional full release name override used by Helm helper templates.
 fullnameOverride: ""
 
 serviceAccount:
+  # Creates a dedicated ServiceAccount for this release when true.
   create: true
+  # Extra annotations added to the generated ServiceAccount.
   annotations: {}
+  # Existing ServiceAccount name to use when create is false.
   name: ""
 
+# Extra annotations added to the pod template.
 podAnnotations: {}
 
+# Pod-level security context applied to the workload.
 podSecurityContext: {}
 
+# Container-level security context applied to the UI container.
 securityContext: {}
 
-
 ingress:
+  # Creates an Ingress resource when true.
   enabled: true
+  # IngressClass name for clusters using spec.ingressClassName.
   className: ""
   annotations:
+    # Legacy ingress class annotation used by older NGINX ingress controllers.
     kubernetes.io/ingress.class: "nginx"
-    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"    
+    # Sends traffic to the service over HTTPS.
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+    # Enables regex matching for the configured ingress path.
     nginx.ingress.kubernetes.io/use-regex: "true"
+    # Prefix forwarded to the UI for URL generation.
     nginx.ingress.kubernetes.io/x-forwarded-prefix: /ati.loyaltyui
   hosts:
+    # External DNS name routed to LoyaltyUI.
+    # - host: loyaltyui.example.com
     - host: loyaltyui
       paths:
+        # URL path exposed by the ingress controller.
+        # - path: /ati.loyaltyui
         - path: /ati.loyaltyui
+          # Kubernetes ingress path matching behavior.
           pathType: Prefix
   tls:
+    # Enables ingress TLS; rendered secret name comes from tlsCertificate.secret.
     - secretName: loyaltyui-secret-tls
       hosts:
+        # Hostnames covered by ingress TLS.
+        # - loyaltyui.example.com
         - loyaltyui
 
-# Certificate details to establish ssl with Ingress
 tlsCertificate:
+  # TLS certificate PEM content mounted for NGINX and used to create the chart TLS Secret.
+  # certificate: |-
+  #   -----BEGIN CERTIFICATE-----
+  #   ...
+  #   -----END CERTIFICATE-----
   certificate: ""
+  # TLS private key PEM content mounted for NGINX and used to create the chart TLS Secret.
+  # key: |-
+  #   -----BEGIN PRIVATE KEY-----
+  #   ...
+  #   -----END PRIVATE KEY-----
   key: ""
+  # Secret suffix used for the UI TLS Secret.
   secret: loyaltyui-secret-tls
-# Certificate details to establish ssl with IDS to get token. loyaltyui acts as client and recieves token from IDS. The certificate should be in .pem format.
+
 rootCertificate:
+  # Root CA certificate PEM content trusted by the init container.
+  # certificate: |-
+  #   -----BEGIN CERTIFICATE-----
+  #   ...
+  #   -----END CERTIFICATE-----
   certificate: ""
+  # Secret suffix used for the mounted root CA Secret.
   secret: loyaltyui-secret-rootca
 
-#specify resource limits on pod/containers
 resources:
   limits:
-    cpu: "1"
-    memory: "1Gi"
+    # Maximum allowed CPU for the LoyaltyUI container.
+    cpu: "400m"
+    # Maximum allowed / required max RAM for the LoyaltyUI container.
+    memory: "900Mi"
   requests:
-    cpu: "500m"
-    memory: "512Mi"
+    # Minimum reserved CPU for scheduling the LoyaltyUI container.
+    cpu: "300m"
+    # Same as limit so scheduling uses required max RAM for the LoyaltyUI container.
+    memory: "900Mi"
 
-apiUrl: "https://fwcorp.loyaltyapi.debian.dev.local"  #need to change after
+# Backend API base URL exposed to the UI container.
+# apiUrl: https://loyaltyapi.example.com
+apiUrl: "https://fwcorp.loyaltyapi.debian.dev.local"
 
+# EAPI base URL written to app-config.json and exposed to the UI container.
+# eapiApiUrl: https://eapi.example.com
 eapiApiUrl: ""
 
+# NGINX version exposed to the UI container.
 nginixVersion: "1.25.3"
 
+# NJS module version exposed to the UI container.
 njsVersion: "0.5.3"
 
 auth:
   identityServer:
-     clientId: "loyalty"
-     clientSecret: ""
-     authority: "wildcard.fwcorp.debian.dev.local"
-
+    # OIDC client id used by LoyaltyUI.
+    clientId: "loyalty"
+    # OIDC client secret supplied to LoyaltyUI when required by the IDS configuration.
+    clientSecret: ""
+    # IDS authority URL or host consumed by UI configuration.
+    # authority: https://ids.example.com/identityserver
+    authority: "wildcard.fwcorp.debian.dev.local"
 
 autoscaling:
+  # Creates an HPA when true; deployment replicas use replicaCount when false.
   enabled: true
+  # Minimum LoyaltyUI pod count allowed by the HPA.
   minReplicas: 1
+  # Maximum LoyaltyUI pod count allowed by the HPA.
   maxReplicas: 5
+  # Average CPU utilization percentage that triggers HPA scaling.
   targetCPUUtilizationPercentage: 80
+  # Average memory utilization percentage that triggers HPA scaling.
   targetMemoryUtilizationPercentage: 80
 
-
+# Node labels required for pod placement.
 nodeSelector: {}
 
+# Tolerations allowing pods to run on tainted nodes.
 tolerations: []
 
+# Affinity rules for pod scheduling.
 affinity: {}
 
 livenessProbe:
   httpGet:
+    # Protocol used for the liveness endpoint.
     scheme: HTTPS
+    # HTTP path Kubernetes uses for liveness checks.
     path: /ati.loyaltyui
+    # Container port used for liveness checks.
     port: 443
+  # Delay before Kubernetes starts liveness checks after container start.
   initialDelaySeconds: 120
+  # Interval between liveness checks.
   periodSeconds: 120
+  # Timeout for each liveness check.
   timeoutSeconds: 30
 
 readinessProbe:
   httpGet:
+    # Protocol used for the readiness endpoint.
     scheme: HTTPS
+    # HTTP path Kubernetes uses for readiness checks.
     path: /ati.loyaltyui
+    # Container port used for readiness checks.
     port: 443
+  # Delay before Kubernetes starts readiness checks after container start.
   initialDelaySeconds: 120
+  # Interval between readiness checks.
   periodSeconds: 120
+  # Timeout for each readiness check.
   timeoutSeconds: 30
 
 initContainers:
   volumeMountPaths:
+    # Mount path where root CA certificates are read by the init container.
     rootCertificate: /usr/local/share/ca-certificates
+    # Shared certificate mount path populated by the init container.
     sharedCertificate: /etc/ssl/certs_mount
 
 containers:
   volumeMountPaths:
+    # Mount path for the UI TLS certificate Secret.
     certificate: /usr/local/share/ca-certificates
+    # Shared certificate mount path consumed by the UI container.
     sharedCertificate: /etc/ssl/certs

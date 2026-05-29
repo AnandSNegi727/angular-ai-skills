@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Values.logfileconfiguration.volumeclaimname | quote }}
+  name: {{ .Values.logFileConfiguration.volumeclaimname | quote }}
   labels: {{- include "loyaltyunimergeservice.labels"  . | nindent 8 }}
 spec:
   storageClassName: local-path
   accessModes:
-   - {{ .Values.logfileconfiguration.accessmode }}
+   - {{ .Values.logFileConfiguration.accessmode }}
   resources:
     requests:
-      storage: {{ .Values.logfileconfiguration.storage }}
+      storage: {{ .Values.logFileConfiguration.storage }}
