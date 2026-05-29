@@ -205,7 +205,7 @@ export class SummaryScreenComponent {
 
     this.modifiedProperty = this.actualProperty = '';
     this.actualProperty = this.previewerewardruledata.overviewSchedule.properties;
-    this.modifiedProperty = this.previewerewardruledata.isGroupAndRewardEarningRule? RewardRuleConstant.ALLPROPERTIES:this.actualProperty;
+    this.modifiedProperty = this.actualProperty;
     this.windowWidth = window.innerWidth;
     if (this.windowWidth > this.desktopWidth) {
       this.propertylength = this.defaultDesktopMaxLength;

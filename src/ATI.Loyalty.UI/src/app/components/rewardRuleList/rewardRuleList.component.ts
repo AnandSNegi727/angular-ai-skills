@@ -248,7 +248,7 @@ export class RewardRuleListComponent implements OnInit {
               this.tableData.forEach(item => {
                 item.startDateTime = this.datePipe.transform(item.startDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
                 item.endDateTime = this.datePipe.transform(item.endDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
-                item.propertyNames = item.isGroupAndRewardEarningRule ? RewardRuleConstant.ALLPROPERTIES : this.setProperties(item.properties.join(", "));
+                item.propertyNames = this.setProperties(item.properties.join(", "));
                 item.label = item.ruleStatus;
                 item.state = this.rewardruleHelper.getRuleStateByStatus(item.ruleStatus);
               })
