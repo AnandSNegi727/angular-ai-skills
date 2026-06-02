@@ -210,7 +210,8 @@ export class RewardruleformComponent implements OnInit {
       this.rewardRuleStartDtTimeConfig.control = this.rewardRuleOverviewForm.get('rewardRuleStartDateTime') as FormControl;
       this.rewardRuleEndDtTimeConfig.control = this.rewardRuleOverviewForm.get('rewardRuleEndDateTime') as FormControl;
       this.ruleNameErrorMessages = {
-        required: 'Rule Name is required.'
+        required: 'Rule Name is required.',
+        maxlength: 'Rule Name exceeds the maximum allowed length of 150 characters.'
       };
       this.propertyErrorMessages = {
         required: 'Property Name is required.'
