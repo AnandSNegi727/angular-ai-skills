@@ -19,6 +19,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { PermissionDialogComponent } from 'src/app/shared-components/permission-dialog/permission-dialog.component';
 import { CompslipComponent } from '../compslip/compslip.component';
+import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 
 @Component({
   selector: 'app-auto-configuration',
@@ -45,7 +46,7 @@ previewcompslip() {
   checkboxItems: { label: string, isChecked: boolean }[] = [];
   fileUploaderConfig: IFileUploadConfig;
   locationDropdownConfig: IDropdownConfig;
-  confgiList: any = jsonConfigListData;
+  confgiList: any = JSON.parse(JSON.stringify(jsonConfigListData));
   ddlconfgiList: any = jsonfiluploadConfigData;
   configureselection: any[] = [];
   fileinstance: File;
@@ -116,6 +117,7 @@ previewcompslip() {
   }
 
   public ngOnInit(): void {
+    this.confgiList.configurations = this.confgiList.configurations.filter((x: any) => x.name !== RewardRuleConstant.REWARDRULELISTSHEETNAME);
     this.locationDropdownConfig = {
       id:"",
       placeholder: 'Configuration',
