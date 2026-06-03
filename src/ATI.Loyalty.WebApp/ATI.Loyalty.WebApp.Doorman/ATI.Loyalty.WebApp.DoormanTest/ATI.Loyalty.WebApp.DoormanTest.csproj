@@ -2799,8 +2799,6 @@
     <Content Include="Images\NoImage.png" />
     <Content Include="Images\PreviousMonth.png" />
     <Content Include="JS\jquery.min.js" />
-    <Content Include="ManageRewardsRule.aspx" />
-    <Content Include="ManageRewardsRuleList.aspx" />
     <Content Include="ManageDoormanCalendar.aspx" />
     <Content Include="ProgressTest.aspx" />
     <Content Include="RadioButton.aspx" />
@@ -3041,20 +3039,6 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="htmlDay.cs" />
-    <Compile Include="ManageRewardsRule.aspx.cs">
-      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageRewardsRule.aspx.designer.cs">
-      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageRewardsRuleList.aspx.cs">
-      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageRewardsRuleList.aspx.designer.cs">
-      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
-    </Compile>
     <Compile Include="ProgressTest.aspx.cs">
       <DependentUpon>ProgressTest.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
