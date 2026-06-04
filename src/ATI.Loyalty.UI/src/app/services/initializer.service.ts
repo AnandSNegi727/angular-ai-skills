@@ -65,12 +65,17 @@ export class InitializerService {
       }
       environment.OIDC_CLIENT_SETTINGS.authority = idsurl;
       environment.web_api_url = eapiurl;
-      environment.web_app_logout_url = appConfig.WEBAPP_URL + environment.web_app_logout_url;
+      environment.web_app_url = appConfig.WEBAPP_URL || environment.web_app_url;
+      environment.web_app_heartbeat_path = appConfig.WEBAPP_HEARTBEAT_PATH || environment.web_app_heartbeat_path;
+      environment.heartbeat_interval_seconds = Number(appConfig.HEARTBEAT_INTERVAL_SECONDS || environment.heartbeat_interval_seconds);
+      environment.web_app_logout_url = environment.web_app_url + environment.web_app_logout_url;
       this.log('Authenticate.SettingsUpdated', {
         authority: environment.OIDC_CLIENT_SETTINGS.authority,
         postLogoutRedirectUri: environment.OIDC_CLIENT_SETTINGS.post_logout_redirect_uri,
         silentRedirectUri: environment.OIDC_CLIENT_SETTINGS.silent_redirect_uri,
-        webAppLogoutUrl: environment.web_app_logout_url
+        webAppLogoutUrl: environment.web_app_logout_url,
+        webAppHeartbeatUrl: `${environment.web_app_url}${environment.web_app_heartbeat_path}`,
+        heartbeatIntervalSeconds: environment.heartbeat_interval_seconds
       });
 
       //Updating IDS url which will come from Pipeline

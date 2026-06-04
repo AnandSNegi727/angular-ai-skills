@@ -88,6 +88,8 @@ apiUrl: "https://fwcorp.loyaltyapi.debian.dev.local"  #need to change after
 
 eapiApiUrl: ""
 
+webappUrl: ""
+
 nginixVersion: "1.25.3"
 
 njsVersion: "0.5.3"

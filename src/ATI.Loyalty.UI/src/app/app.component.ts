@@ -12,6 +12,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { filter, Subscription } from 'rxjs';
 import { writeLogoutTrace } from './utils/logout-trace';
 import { environment } from 'src/environments/environment';
+import { WebappHeartbeatService } from './services/webapp-heartbeat.service';
 
 @Component({
   selector: 'app-root',
@@ -68,7 +69,8 @@ export class AppComponent implements OnInit, OnDestroy {
     private common: CommonTranslateService,
     private snackbar: SnackbarService,
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private webappHeartbeatService: WebappHeartbeatService
   ) {
     this.subscriptions.add(
       this.router.events
@@ -100,6 +102,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.registerAuthStateHandlers();
     //this.startSessionRecheck();
     this.startForcedLogoutMonitor();
+    this.startWebappHeartbeat();
   }
 
   ngOnDestroy(): void {
@@ -115,12 +118,13 @@ export class AppComponent implements OnInit, OnDestroy {
       window.clearInterval(this.sessionRecheckIntervalId);
       this.sessionRecheckIntervalId = null;
     }
-if (this.forcedLogoutMonitorId !== null) {
-  window.clearInterval(this.forcedLogoutMonitorId);
-  this.forcedLogoutMonitorId = null;
-}
+    this.webappHeartbeatService.stop();
+    if (this.forcedLogoutMonitorId !== null) {
+      window.clearInterval(this.forcedLogoutMonitorId);
+      this.forcedLogoutMonitorId = null;
+    }
     this.subscriptions.unsubscribe();
-}
+  }
 
   updateSideNavVisibility(url: string) {
     const hiddenRoutes = ['/loggedout', '/updateconfiguration'];
@@ -182,6 +186,8 @@ if (this.forcedLogoutMonitorId !== null) {
     this.authService.notifyOtherTabs();
 
     this.log('HandleLogout.NotifyOtherTabs');
+
+    this.webappHeartbeatService.stop();
 
     //this.authService.signout();
     window.location.href = environment.web_app_logout_url;
@@ -275,6 +281,8 @@ if (this.forcedLogoutMonitorId !== null) {
       hasUser: !!this.authService.user,
       isLoggedInFlag: this.storage.ls.getItem('isLoggedIn', true)
     });
+
+    this.webappHeartbeatService.stop();
 
     try {
       await this.authService.manager?.removeUser();
@@ -421,24 +429,48 @@ if (this.forcedLogoutMonitorId !== null) {
 
     this.handleLogoutviaids(true);
   }
-private startForcedLogoutMonitor() {
-  this.forcedLogoutMonitorId = window.setInterval(() => {
-    if (this.logoutInProgress) {
+  private startForcedLogoutMonitor() {
+    this.forcedLogoutMonitorId = window.setInterval(() => {
+      if (this.logoutInProgress) {
+        return;
+      }
+
+      const signal = window.localStorage.getItem(this.forcedLogoutSignalKey);
+
+      if (!signal) {
+        return;
+      }
+
+      this.log('ForcedLogoutMonitor.SignalDetected', signal);
+      this.triggerForcedLogout('forced-logout-monitor');
+    }, 1000);
+
+    this.log('ForcedLogoutMonitor.Started');
+  }
+
+  private startWebappHeartbeat() {
+    if (this.isLoggedOutRoute()) {
+      this.log('WebappHeartbeat.SkippedLoggedOutRoute');
       return;
     }
 
-    const signal = window.localStorage.getItem(this.forcedLogoutSignalKey);
-
-    if (!signal) {
+    if (!this.authService.isAuthenticated()) {
+      this.log('WebappHeartbeat.SkippedNotAuthenticated');
       return;
     }
 
-    this.log('ForcedLogoutMonitor.SignalDetected', signal);
-    this.triggerForcedLogout('forced-logout-monitor');
-  }, 1000);
+    this.webappHeartbeatService.start();
+    this.log('WebappHeartbeat.Started', {
+      intervalSeconds: environment.heartbeat_interval_seconds,
+      webAppUrl: environment.web_app_url,
+      heartbeatPath: environment.web_app_heartbeat_path
+    });
+  }
 
-  this.log('ForcedLogoutMonitor.Started');
-}
+  private isLoggedOutRoute(): boolean {
+    return window.location.pathname.toLowerCase().endsWith('/loggedout');
+  }
+
   private log(stage: string, payload?: unknown) {
     writeLogoutTrace(this.logoutLogPrefix, stage, payload);
   }

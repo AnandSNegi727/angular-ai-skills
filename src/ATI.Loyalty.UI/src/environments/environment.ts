@@ -36,7 +36,10 @@ export const environment = {
   web_backendeapi_url:'/loyalty.backendapi/api/v1/',
   web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
   web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
+  web_app_url:'',
+  web_app_heartbeat_path:'/live?source=loyaltyui',
   web_app_logout_url:'/SessionOut.aspx?continueIdsLogout=1',
+  heartbeat_interval_seconds:60,
   propertyCode:'MC',
   userid:1,//Default
   isAutoConfigAllowed:false,
