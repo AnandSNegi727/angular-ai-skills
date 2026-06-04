@@ -49,7 +49,7 @@
 
 #custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-icon-suffix {
   order: 3;
-  padding: 0px 0px 10px 0px;
+  padding: 0px 0px 10px 0px !important;
   height: 38px;
 }
 
@@ -494,22 +494,12 @@ app-bucketearning .columncustomformula {
   margin-right: 18px !important;
   margin-top: 76px !important;
 }
-  .mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
-    height: 38px !important;
-  }
-
-
-.cdk-overlay-container .at-snackbar-warning.mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
-  background-color: rgb(248, 178, 47) !important;
-}
+  
 .cdk-overlay-container .mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
   color: #000 !important;
 }
 .cdk-overlay-container .mat-mdc-snack-bar-container .mdc-snackbar__label {
   font-size: 15px !important;
-}
-.snackbar-message[_ngcontent-ng-c3524272133] {    
-    font-size: 13px !important;
 }
 
 
@@ -524,4 +514,32 @@ app-bucketearning .columncustomformula {
 .custom-select .mat-mdc-select-arrow-wrapper,
 .custom-select .mat-select-arrow-wrapper {
   margin-left: auto !important;
+}
+.time-picker .segment {
+  color: var(--mat-sidenav-content-text-color, var(--mat-app-on-background)) !important;
+}
+
+.time-picker .time-input:focus-within {
+  border: 1px solid var(--border-border-primary) !important;
+}
+.time-picker {
+  width:100% !important;
+}
+.mdc-tooltip--multiline .mat-mdc-tooltip-surface{
+    min-width:100% !important;
+    max-width:100% !important;
+    width:100% !important;
+}
+.at-tooltip-dark .mdc-tooltip__surface {
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+.snackbar-message{
+    max-width:100% !important;
+}
+
+.time-section .period-toggle .period-option {
+  align-items: center;
+  justify-content: center;
 }

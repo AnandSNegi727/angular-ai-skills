@@ -1,7 +1,7 @@
 <form [formGroup]="periodicAwardForm">
   <div class="periodic-conatiner">
     <div class="small-column">
-      <at-dropdown [config]="bucketTypeConfig" formControlName="accountName"
+      <at-dropdown [config]="bucketTypeConfig" [formControl]="getFormControl('accountName')"
                    [options]="bucketTypeList ?? []"
                    [errors]="bucketTypeErrorMessages" (handleEvents)="setCurrencySymbol($event)"></at-dropdown>
     </div>

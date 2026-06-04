@@ -992,11 +992,8 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGESOCIALTYPES") { ObjGroupPermissionInfo.MANAGESOCIALTYPES = true; }
                         //Entity for Flex rule
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWREWARDRULES") { ObjGroupPermissionInfo.VIEWREWARDSRULES = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPFLEXRULES") { ObjGroupPermissionInfo.VIEWPROPREWARDSRULES = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BUILDPROPRULES") { ObjGroupPermissionInfo.BUILDPROPRULES = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "APPROVEPROPRULE") { ObjGroupPermissionInfo.APPROVEPROPRULE = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "INACTIVATERULES") { ObjGroupPermissionInfo.INACTIVATERULES = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "INACTIVATEPROPRULES") { ObjGroupPermissionInfo.INACTIVATEPROPRULES = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWPROPFLEXRULES") { ObjGroupPermissionInfo.VIEWPROPREWARDSRULES = true; }                        
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "INACTIVATERULES") { ObjGroupPermissionInfo.INACTIVATERULES = true; }                        
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "COPYFLEXRULES") { ObjGroupPermissionInfo.COPYREWARDSRULES = true; }
 
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "SHOWBUCKETAWARDS") { ObjGroupPermissionInfo.SHOWBUCKETAWARDS = true; }
@@ -1225,8 +1222,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == ADJUST_REWARD_MATRIX) { ObjGroupPermissionInfo.ADJUSTREWARDMATRIX = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == VIEW_CONTACT_INFORMATION) { ObjGroupPermissionInfo.VIEWCONTACTINFORMATION = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == INACTIVE_ACCOUNT_AUTH) { ObjGroupPermissionInfo.INACTIVEACCOUNTAUTH = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "BUCKETAWARDSTABDISPLAYEXPORT") { ObjGroupPermissionInfo.BUCKETAWARDSTABDISPLAYEXPORT = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "ALLOWBASERULEOPTION") { ObjGroupPermissionInfo.ALLOWBASERULEOPTION = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "BUCKETAWARDSTABDISPLAYEXPORT") { ObjGroupPermissionInfo.BUCKETAWARDSTABDISPLAYEXPORT = true; }                        
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "VIEWKIOSKPROMOTIONSTAB") { ObjGroupPermissionInfo.VIEWKIOSKPROMOTIONSTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper().Trim() == "EDITOTHERPROMOEXPIRATION") { ObjGroupPermissionInfo.EDITOTHERPROMOEXPIRATION = true; }
 
@@ -1702,8 +1698,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.ADDPROPEXCLUSIONPLAYER = false;
             objGroupPermissionInfo.DELETEPROPEXCLUSIONPLAYER = false;
 
-            objGroupPermissionInfo.BUCKETAWARDSTABDISPLAYEXPORT = false;
-            objGroupPermissionInfo.ALLOWBASERULEOPTION = false;
+            objGroupPermissionInfo.BUCKETAWARDSTABDISPLAYEXPORT = false;            
             objGroupPermissionInfo.VIEWKIOSKPROMOTIONSTAB = false;
             objGroupPermissionInfo.EDITOTHERPROMOEXPIRATION = false;
 

@@ -178,3 +178,13 @@ html, body {
   width: 20px !important;
   top: 10px !important;
 }
+
+.mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
+     height: 38px !important; 
+  }
+.cdk-overlay-container .at-snackbar-warning.mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
+  background-color: rgb(248, 178, 47) !important;
+}
+.snackbar-message[_ngcontent-ng-c3524272133] {    
+    font-size: 13px !important;
+}

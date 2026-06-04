@@ -188,17 +188,19 @@ export class SummaryScreenComponent {
     this.meetEligibilityonditionText = '';
     this.meetCriteriaConditionText = '';
     this.plainTextbucketearning = undefined;
-    if (this.previewerewardruledata.meetAnyPreAction) {
-      this.meetEligibilityonditionText = this.meetallconditionsText;
+    if (this.previewerewardruledata.meetAnyPreAction != null) {
+      if (this.previewerewardruledata.meetAnyPreAction) {
+        this.meetEligibilityonditionText = this.meetallconditionsText;
+      } else {
+        this.meetEligibilityonditionText = this.meetanyconditionsText;
+      }
     }
-    else {
-      this.meetEligibilityonditionText = this.meetanyconditionsText;
-    }
-    if (this.previewerewardruledata.meetAnyRuleFormula) {
-      this.meetCriteriaConditionText = this.meetallconditionsText;
-    }
-    else {
-      this.meetCriteriaConditionText = this.meetanyconditionsText;
+    if (this.previewerewardruledata.meetAnyRuleFormula != null) {
+      if (this.previewerewardruledata.meetAnyRuleFormula) {
+        this.meetCriteriaConditionText = this.meetallconditionsText;
+      } else {
+        this.meetCriteriaConditionText = this.meetanyconditionsText;
+      }
     }
 
     this.modifiedProperty = this.actualProperty = '';
@@ -320,7 +322,7 @@ export class SummaryScreenComponent {
     this.groupAndRewardEarningName = '';
     if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.isGroupAndRewardEarningRule) {
       this.groupAndRewardEarningName = 'Group And Reward Earning'
-      this.plainTextbucketearning = '***Verbaige***';//TODO
+      this.plainTextbucketearning = 'This rule grabs active group matrix';
     }
 else if (this.previewerewardruledata != undefined && this.previewerewardruledata != null && this.previewerewardruledata.rewards != undefined
       && this.previewerewardruledata.rewards != null && this.previewerewardruledata.rewards.rewardType===RewardRuleConstant.MULTIPLIER) {

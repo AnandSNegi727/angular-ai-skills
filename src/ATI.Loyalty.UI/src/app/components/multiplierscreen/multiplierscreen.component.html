@@ -24,12 +24,12 @@
               </at-input-field>
             </div>
             <div class="column">
-              <at-dropdown [config]="baseBucketViewConfig" formControlName="basebucket"
+              <at-dropdown [config]="baseBucketViewConfig" [formControl]="getFormControl('basebucket')"
                            [errors]="baseBucketViewErrorMessages"
                            [options]="bucketTypeList ?? []" (handleEvents)="handleBaseBucketViewEvent($event)"></at-dropdown>
             </div>
             <div class="column">
-              <at-dropdown [config]="targetBucketView" formControlName="targetbucket"
+              <at-dropdown [config]="targetBucketView" [formControl]="getFormControl('targetbucket')"
                            [errors]="targetBucketViewErrorMessages"
                            [options]="targetbucketTypeList ?? []" (handleEvents)="handleTargetBucketViewEvent($event)"></at-dropdown>
             </div>
@@ -55,8 +55,10 @@
               </at-checkbox>
               <div style="margin-left: 155px;
                                             margin-top: -19px;">
-                <span class="info-icon active-tooltip-wrapper"
-                      data-tooltip="If max earning for tier left blank it will be equal to max base earning.">
+                <span class="info-icon"
+                     atTooltip="If max earning for tier left blank it will be equal to max base earning."
+                     atTooltipPosition="below"
+                     [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'">
                   <span class="material-icons" style="font-size: 16px;">info</span>
                 </span>
               </div>

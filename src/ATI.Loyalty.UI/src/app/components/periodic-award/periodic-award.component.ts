@@ -377,4 +377,8 @@ export class PeriodicAwardComponent {
   get maxAwardCountPerPromotionControl(): FormControl {
     return this.periodicAwardForm.get('limits.maxPeriodicAwardCountPerPromotion') as FormControl;
   }
+
+  getFormControl(controlName: string): FormControl {
+    return this.periodicAwardForm.get(controlName) as FormControl;
+  }
 }

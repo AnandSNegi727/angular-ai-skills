@@ -8,6 +8,10 @@ import { RewardRuleEligibilityComponent } from '../reward-rule-eligibility/rewar
 import { RewardrulepreviewComponent } from '../rewardrulepreview/rewardrulepreview.component';
 import { RewardRuleCriteriaComponent } from '../reward-rule-criteria/reward-rule-criteria.component';
 import { RewardruleService } from 'src/app/services/rewardrule.service';
+import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
+import { environment } from '../../../environments/environment';
+import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
+import { AuthService } from '@aristocrat/components/auth';
 @Component({
   selector: 'app-rewardrule',
   templateUrl: './rewardrule.component.html',
@@ -43,15 +47,38 @@ export class RewardruleComponent {
   pendingStepIndex: number = -1;
 
   rewardRuleData: RewardRule = {} as RewardRule;
-  constructor(public rewardruleHelper: RewardRuleHelper, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService) {
+  constructor(public rewardruleHelper: RewardRuleHelper, public authService: AuthService, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService) {
   }
 
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     if (this.isEditModeEnable()) {
-      //this.completedSteps = [0, 1, 2, 3, 4]
-      this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4]
-      //this.completedSteps=this.rewardruleHelper.completedSteps
+      let ruleDetails: any;
+      ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
+
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
+      this.rewardRuleService.getRewardRuleById(urlname).subscribe({
+        next: (response: any) => {
+          let responseData = response.result.single;
+          var ruleData: RewardRule = responseData;
+          ruleData = responseData;
+          this.rewardruleHelper.completedSteps = [0];
+          if (ruleData?.playerEligibility != null) {
+            this.rewardruleHelper.completedSteps = [0, 1];
+          }
+          if (ruleData?.criteria != null) {
+            this.rewardruleHelper.completedSteps = [0, 1, 2];
+          }
+          if (ruleData?.reward?.rewardType != null) {
+            this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+          }
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
+        }
+      });
     }
   }
 

@@ -38,7 +38,9 @@
       </at-button>
     </div>
     <div class="custom-col flex-end" style="padding-right:0px;">
-      <at-button disabledInteractive [title]="bulkActionTooltip" id="cutom-small-button"
+      <at-button disabledInteractive [atTooltip]="bulkActionTooltip"
+atTooltipPosition="below"
+[atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'" id="cutom-small-button"
                  type="secondary"
                  [isDisabled]="isBulkActionDisable"
                  size="small" [isMatMenuRequired]="true"
@@ -89,16 +91,22 @@
   </div>
   <div id="tertiary-btn" style="display:flex;float:right;padding-right:12px;margin-top:-20px">
     <at-button type="tertiary"
+               atTooltip="{{disableCopyEditButtonByGroup ? this.groupAndRewardToolTipMessage: undefined}}"
+               atTooltipPosition="below"
+               [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'"
                ariaLabel="Default Button"
                color="undefined"
                size="medium"
                (handleClick)="confirmForCopy()"
-               [isDisabled]="!isBuildRulePermission"
+               [isDisabled]="!isBuildRulePermission || disableCopyEditButtonByGroup"
                [isDanger]="false">
       <mat-icon svgIcon="at-copy"></mat-icon>
       <span>Copy</span>
     </at-button>
     <at-button type="tertiary"
+               atTooltip="{{disableCopyEditButtonByGroup ? this.groupAndRewardToolTipMessage : undefined}}"
+               atTooltipPosition="below"
+               [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'"
                ariaLabel="Default Button"
                color="undefined"
                size="medium"

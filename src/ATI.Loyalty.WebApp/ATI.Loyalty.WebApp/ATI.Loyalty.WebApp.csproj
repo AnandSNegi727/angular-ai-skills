@@ -3229,8 +3229,6 @@
     <Content Include="Images\Rewards\buttonRewards_aster.png" />
     <Content Include="Images\Rewards\buttonRewards_divide.png" />
     <Content Include="LinkPlayer_Popup.aspx" />
-    <Content Include="ManageRewardsRule.aspx" />
-    <Content Include="ManageRewardsRuleList.aspx" />
     <Content Include="RuleIcons\AddRecord.gif" />
     <Content Include="RuleIcons\add_new_aft_itm_bt.gif" />
     <Content Include="RuleIcons\And_bt.gif" />
@@ -5458,20 +5456,6 @@
     </Compile>
     <Compile Include="LinkPlayer_Popup.aspx.designer.cs">
       <DependentUpon>LinkPlayer_Popup.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageRewardsRule.aspx.cs">
-      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageRewardsRule.aspx.designer.cs">
-      <DependentUpon>ManageRewardsRule.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ManageRewardsRuleList.aspx.cs">
-      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ManageRewardsRuleList.aspx.designer.cs">
-      <DependentUpon>ManageRewardsRuleList.aspx</DependentUpon>
     </Compile>
     <Compile Include="SystemHealthMonitor.aspx.cs">
       <DependentUpon>SystemHealthMonitor.aspx</DependentUpon>
