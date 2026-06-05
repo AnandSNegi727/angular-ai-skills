@@ -79,7 +79,9 @@ export const RewardRuleConstant = {
   DATEFORMAT: 'yyyy-MM-dd',
   MAXSORTORDER: 4,
   GROUPREWARDEARNINGGENERICERRORMESSAGE: 'Group Reward Matrix Rule cannot be modified or copied',
-  GROUPREWARDEARNINGSTATUSERRORMESSAGE: 'For Group Reward Matrix Rule, only the statuses Active, Inactive, and Send for Approval can be changed'
+  GROUPREWARDEARNINGSTATUSERRORMESSAGE: 'For Group Reward Matrix Rule, only the statuses Active, Inactive, and Send for Approval can be changed',
+  RULENAMEREQUIREDERRORMESSAGE: 'Rule Name is required.',
+  RULENAMEMAXLENGTHERRORMESSAGE: 'Rule Name exceeds the maximum allowed length of 150 characters.',
 }
 
 export enum EnumRewardType{

@@ -210,8 +210,8 @@ export class RewardruleformComponent implements OnInit {
       this.rewardRuleStartDtTimeConfig.control = this.rewardRuleOverviewForm.get('rewardRuleStartDateTime') as FormControl;
       this.rewardRuleEndDtTimeConfig.control = this.rewardRuleOverviewForm.get('rewardRuleEndDateTime') as FormControl;
       this.ruleNameErrorMessages = {
-        required: 'Rule Name is required.',
-        maxlength: 'Rule Name exceeds the maximum allowed length of 150 characters.'
+        required: RewardRuleConstant.RULENAMEREQUIREDERRORMESSAGE,
+        maxlength: RewardRuleConstant.RULENAMEMAXLENGTHERRORMESSAGE
       };
       this.propertyErrorMessages = {
         required: 'Property Name is required.'
@@ -1158,7 +1158,7 @@ export class RewardruleformComponent implements OnInit {
       rulestatus = RewardRuleConstant.DRAFT;
     }
     else {
-      ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
+      ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
       ruleid = ruleDetails.ruleId;
       rulestatus = ruleDetails.ruleStatus;
     }
@@ -1248,7 +1248,7 @@ export class RewardruleformComponent implements OnInit {
         rulestatus = RewardRuleConstant.DRAFT;
       }
       else {
-        ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+        ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
         ruleid = ruleDetails.ruleId;
         rulestatus = ruleDetails.ruleStatus;
       } 

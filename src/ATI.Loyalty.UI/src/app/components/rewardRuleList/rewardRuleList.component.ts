@@ -128,8 +128,8 @@ export class RewardRuleListComponent implements OnInit {
       this.unAuthorizedPopUpClose();
     }
     else {
-      this.rewardRuleService.removeKeyFromLocalStorage(RewardRuleConstant.EDITMODE);
-      this.rewardRuleService.removeKeyFromLocalStorage(RewardRuleConstant.COPY);
+      this.rewardRuleService.removeKeyFromSessionStorage(RewardRuleConstant.EDITMODE);
+      this.rewardRuleService.removeKeyFromSessionStorage(RewardRuleConstant.COPY);
       this.isViewRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
       if (this.isViewRewardRulePermission) {
         this.isBuildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
@@ -198,7 +198,7 @@ export class RewardRuleListComponent implements OnInit {
 
   editModeForExternalRules(ruleId:number,ruleStatus:string) {
     let value = JSON.stringify({ ruleId: ruleId, ruleStatus: ruleStatus })
-    this.rewardRuleService.setRewardRuleEditDataInLocalStorage(RewardRuleConstant.EDITMODE, value);
+    this.rewardRuleService.setRewardRuleEditDataInSessionStorage(RewardRuleConstant.EDITMODE, value);
     this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
   }
 
@@ -460,7 +460,7 @@ export class RewardRuleListComponent implements OnInit {
               }
               else {
                 value = JSON.stringify({ ruleId: ruleDetail.currentrowvalue.ruleId, ruleStatus: ruleDetail.currentrowvalue.ruleStatus })
-                this.rewardRuleService.setRewardRuleEditDataInLocalStorage(actioName, value);
+                this.rewardRuleService.setRewardRuleEditDataInSessionStorage(actioName, value);
                 this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
               }
             }
@@ -838,7 +838,7 @@ export class RewardRuleListComponent implements OnInit {
         next: (res: any) => {
           let newruleid = res?.result?.single[0]?.right;
           let value = JSON.stringify({ ruleId: newruleid, ruleStatus: RewardRuleConstant.DRAFT })
-          this.rewardRuleService.setRewardRuleEditDataInLocalStorage(RewardRuleConstant.COPY, value);
+          this.rewardRuleService.setRewardRuleEditDataInSessionStorage(RewardRuleConstant.COPY, value);
           this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
 
         },
@@ -862,7 +862,7 @@ export class RewardRuleListComponent implements OnInit {
     }
     else {
       let value = JSON.stringify({ ruleId: this.selectedItem.ruleId, ruleStatus: this.selectedItem.ruleStatus })
-      this.rewardRuleService.setRewardRuleEditDataInLocalStorage(RewardRuleConstant.EDITMODE, value);
+      this.rewardRuleService.setRewardRuleEditDataInSessionStorage(RewardRuleConstant.EDITMODE, value);
       this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
     }
   }

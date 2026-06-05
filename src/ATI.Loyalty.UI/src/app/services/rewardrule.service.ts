@@ -73,10 +73,10 @@ export class RewardruleService {
     return data;
   }
 
-  setRewardRuleEditDataInLocalStorage(key: string, value: any) {
+  setRewardRuleEditDataInSessionStorage(key: string, value: any) {
     sessionStorage.setItem(key, btoa(value.toString()))
   }
-  getRewardRuleEditDataFromLocalStorage(keys: string[]): any {
+  getRewardRuleEditDataFromSessionStorage(keys: string[]): any {
     let ruleDetail: any;
     for (const key of keys) {
       ruleDetail = sessionStorage.getItem(key);
@@ -86,7 +86,7 @@ export class RewardruleService {
     }
     return (ruleDetail != undefined && ruleDetail != null && ruleDetail != '') ? atob(ruleDetail) : ''
   }
-  removeKeyFromLocalStorage(key: string) {
+  removeKeyFromSessionStorage(key: string) {
     sessionStorage.removeItem(key);
   }
   isEditOrCopyModeEnable(): boolean {
