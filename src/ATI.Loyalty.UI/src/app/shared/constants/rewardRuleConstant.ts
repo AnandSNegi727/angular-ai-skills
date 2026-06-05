@@ -83,6 +83,10 @@ export const RewardRuleConstant = {
   ALLPROPERTIES:'All Properties',
   RULENAMEREQUIREDERRORMESSAGE: 'Rule Name is required.',
   RULENAMEMAXLENGTHERRORMESSAGE: 'Rule Name exceeds the maximum allowed length of 150 characters.',
+  GROUPANDREWARDS: 'GroupAndReward',
+  MULTIPLIERRULES: 'MultiplierRules',
+  RULEID: 'ruleid',
+  RULESTATUS: 'rulestatus'
 }
 
 export enum EnumRewardType{

@@ -148,10 +148,10 @@ export class RewardRuleListComponent implements OnInit {
 
         //rule list for group and reward : multiplier
         this.route.queryParams.subscribe((params: any) => {
-          if (params['GroupAndReward']) {
-            var groupAndReward: string = params['GroupAndReward'];
+          if (params[RewardRuleConstant.GROUPANDREWARDS]) {
+            var groupAndReward: string = params[RewardRuleConstant.GROUPANDREWARDS];
 
-            if (groupAndReward == 'MultiplierRules') {
+            if (groupAndReward == RewardRuleConstant.MULTIPLIERRULES) {
               this.isGroupAndReward = true;
             } else {
               this.isGroupAndReward = false;
@@ -180,9 +180,9 @@ export class RewardRuleListComponent implements OnInit {
         //edit rule for group and reward : multiplier
         if (this.isBuildRulePermission) {
           this.route.queryParams.subscribe((params: any) => {
-            if (params['ruleid'] && params['rulestatus']) {
-              var ruleId: number = params['ruleid'];
-              var ruleStatus: string = params['rulestatus'];
+            if (params[RewardRuleConstant.RULEID] && params[RewardRuleConstant.RULESTATUS]) {
+              var ruleId: number = params[RewardRuleConstant.RULEID];
+              var ruleStatus: string = params[RewardRuleConstant.RULESTATUS];
               if (ruleId > 0 && ruleStatus != "") {
                 this.editModeForExternalRules(ruleId, ruleStatus);
               }
