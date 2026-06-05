@@ -37,7 +37,14 @@ export class RewardRuleHelper {
             default:
                 return [selectedStatus];
         }
-    }
+  }
+  getFilterForGroupAndRewards() {
+        return [
+          RewardRuleConstant.DRAFT.toLowerCase(),
+          RewardRuleConstant.INACTIVE.toLowerCase(),
+          RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase()
+        ];
+  }
     getRuleStateByStatus(ruleStatus: string): string {
         let rleStatus: string = '';
 
