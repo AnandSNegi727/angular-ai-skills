@@ -261,7 +261,7 @@ export class RewardRuleListComponent implements OnInit {
         var filters: RewardRuleListSearchFilter = {
           ruleName: this.rewardRuleData != undefined && this.rewardRuleData != null && this.rewardRuleData != '' ?
             this.rewardRuleData.ruleName : this.searchBarConfig.control?.value,
-          RewardRuleStatusNames: this.isGroupAndReward ? this.rewardruleHelper.getFilterForGroupAndRewards() : ((this.rewardRuleData != undefined && this.rewardRuleData != null && this.rewardRuleData != '') ?
+          RewardRuleStatusNames: this.isGroupAndReward ? this.rewardruleHelper.getFilterForGroupAndRewards(selectedStatus) : ((this.rewardRuleData != undefined && this.rewardRuleData != null && this.rewardRuleData != '') ?
             [this.rewardRuleData.status] : this.rewardruleHelper.getFilterBySelectedStatus(selectedStatus)),
           startDate: '',
           endDate: '',
