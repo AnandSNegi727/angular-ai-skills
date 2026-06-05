@@ -80,7 +80,7 @@ export const RewardRuleConstant = {
   MAXSORTORDER: 4,
   GROUPREWARDEARNINGGENERICERRORMESSAGE: 'Group Reward Matrix Rule cannot be modified or copied',
   GROUPREWARDEARNINGSTATUSERRORMESSAGE: 'For Group Reward Matrix Rule, only the statuses Active, Inactive, and Send for Approval can be changed',
-  ALLPROPERTIES:'All Properties'
+  ALLPROPERTIES:'All Properties',
   RULENAMEREQUIREDERRORMESSAGE: 'Rule Name is required.',
   RULENAMEMAXLENGTHERRORMESSAGE: 'Rule Name exceeds the maximum allowed length of 150 characters.',
 }
