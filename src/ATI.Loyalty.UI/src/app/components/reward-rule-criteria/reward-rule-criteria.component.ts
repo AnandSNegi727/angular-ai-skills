@@ -296,7 +296,7 @@ export class RewardRuleCriteriaComponent {
           rulestatus = RewardRuleConstant.DRAFT;
         }
         else {
-          ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+          ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
           ruleid = ruleDetails.ruleId;
           rulestatus = ruleDetails.ruleStatus;
         }
@@ -979,7 +979,7 @@ export class RewardRuleCriteriaComponent {
           rulestatus = RewardRuleConstant.DRAFT;
         }
         else {
-          ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+          ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
           ruleid = ruleDetails.ruleId;
           rulestatus = ruleDetails.ruleStatus;
         }
@@ -1277,7 +1277,7 @@ export class RewardRuleCriteriaComponent {
         rulestatus = RewardRuleConstant.DRAFT;
       }
       else {
-        ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromLocalStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
+        ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]))
         ruleid = ruleDetails.ruleId;
         rulestatus = ruleDetails.ruleStatus;
       }
