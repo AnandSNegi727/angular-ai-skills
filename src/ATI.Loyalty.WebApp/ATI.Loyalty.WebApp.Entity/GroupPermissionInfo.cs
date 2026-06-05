@@ -2237,35 +2237,14 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <value>
         ///   <c>true</c> if viewproprewardsrules; otherwise, <c>false</c>.
         /// </value>
-        public bool VIEWPROPREWARDSRULES { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is buildproprules.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if buildproprules; otherwise, <c>false</c>.
-        /// </value>
-        public bool BUILDPROPRULES { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is approveproprule.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if approveproprule; otherwise, <c>false</c>.
-        /// </value>
-        public bool APPROVEPROPRULE { get; set; }
+        public bool VIEWPROPREWARDSRULES { get; set; }        
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is inactivaterules.
         /// </summary>
         /// <value>
         ///   <c>true</c> if inactivaterules; otherwise, <c>false</c>.
         /// </value>
-        public bool INACTIVATERULES { get; set; }
-        /// <summary>
-        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is inactivateproprules.
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if inactivateproprules; otherwise, <c>false</c>.
-        /// </value>
-        public bool INACTIVATEPROPRULES { get; set; }
+        public bool INACTIVATERULES { get; set; }        
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is copyrewardsrules.
         /// </summary>
@@ -3345,12 +3324,7 @@ namespace ATI.Loyalty.WebApp.Entity
         /// <summary>
         /// Allows user to export bucket awards assigned to a player and bucket awards that are not assigned to a player.
         /// </summary>
-        public bool BUCKETAWARDSTABDISPLAYEXPORT { get; set; }
-
-        /// <summary>
-        /// ALLOW BASE RULE OPTION
-        /// </summary>
-        public bool ALLOWBASERULEOPTION { get; set; }
+        public bool BUCKETAWARDSTABDISPLAYEXPORT { get; set; }        
 
         /// <summary>
         /// VIEW KIOSKP ROMOTIONS TAB
