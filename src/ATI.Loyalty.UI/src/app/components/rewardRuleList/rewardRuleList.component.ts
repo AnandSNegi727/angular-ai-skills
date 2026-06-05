@@ -184,7 +184,7 @@ export class RewardRuleListComponent implements OnInit {
               var ruleId: number = params[RewardRuleConstant.RULEID];
               var ruleStatus: string = params[RewardRuleConstant.RULESTATUS];
               if (ruleId > 0 && ruleStatus != "") {
-                this.editModeForExternalRules(ruleId, ruleStatus);
+                this.redirectToRewardRuleForm(ruleId, ruleStatus, RewardRuleConstant.EDITMODE);
               }
             }
           });
@@ -194,12 +194,6 @@ export class RewardRuleListComponent implements OnInit {
 
       }
     }
-  }
-
-  editModeForExternalRules(ruleId:number,ruleStatus:string) {
-    let value = JSON.stringify({ ruleId: ruleId, ruleStatus: ruleStatus })
-    this.rewardRuleService.setRewardRuleEditDataInSessionStorage(RewardRuleConstant.EDITMODE, value);
-    this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
   }
 
   windowWidth: number;
@@ -459,9 +453,7 @@ export class RewardRuleListComponent implements OnInit {
                 this.confirmForCopy();
               }
               else {
-                value = JSON.stringify({ ruleId: ruleDetail.currentrowvalue.ruleId, ruleStatus: ruleDetail.currentrowvalue.ruleStatus })
-                this.rewardRuleService.setRewardRuleEditDataInSessionStorage(actioName, value);
-                this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
+                this.redirectToRewardRuleForm(ruleDetail.currentrowvalue.ruleId, ruleDetail.currentrowvalue.ruleStatus, actioName);
               }
             }
             else {
@@ -837,10 +829,7 @@ export class RewardRuleListComponent implements OnInit {
       ).subscribe({
         next: (res: any) => {
           let newruleid = res?.result?.single[0]?.right;
-          let value = JSON.stringify({ ruleId: newruleid, ruleStatus: RewardRuleConstant.DRAFT })
-          this.rewardRuleService.setRewardRuleEditDataInSessionStorage(RewardRuleConstant.COPY, value);
-          this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
-
+          this.redirectToRewardRuleForm(newruleid, RewardRuleConstant.DRAFT, RewardRuleConstant.COPY);
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -861,11 +850,16 @@ export class RewardRuleListComponent implements OnInit {
       (document.querySelector(this.warningMessageToast) as HTMLElement).click();
     }
     else {
-      let value = JSON.stringify({ ruleId: this.selectedItem.ruleId, ruleStatus: this.selectedItem.ruleStatus })
-      this.rewardRuleService.setRewardRuleEditDataInSessionStorage(RewardRuleConstant.EDITMODE, value);
-      this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
+      this.redirectToRewardRuleForm(this.selectedItem.ruleId, this.selectedItem.ruleStatus, RewardRuleConstant.EDITMODE);
     }
   }
+
+  redirectToRewardRuleForm(ruleId: number, ruleStatus: string,actionName:string) {
+    let value = JSON.stringify({ ruleId: ruleId, ruleStatus: ruleStatus })
+    this.rewardRuleService.setRewardRuleEditDataInSessionStorage(actionName, value);
+    this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
+  }
+
   confirmForCopy() {
     {    
     if (this.selectedItem.isGroupAndRewardEarningRule) {
