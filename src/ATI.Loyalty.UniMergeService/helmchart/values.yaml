@@ -52,9 +52,9 @@ ingress:
   annotations:
     kubernetes.io/ingress.class: "nginx"
     nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
-    nginx.ingress.kubernetes.io/rewrite-target: /$2
-    nginx.ingress.kubernetes.io/use-regex: "true"
     nginx.ingress.kubernetes.io/x-forwarded-prefix: /loyalty.unimergeservice
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      rewrite ^/loyalty.unimergeservice/(live|ready)$ /$1 break;
   hosts:
     - host: loyaltyunimergeservice.local
       paths:
