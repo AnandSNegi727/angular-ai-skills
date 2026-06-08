@@ -51,7 +51,7 @@ atTooltipPosition="below"
     </div>
   </div>
   <div class="custom-verbiage" *ngIf="isGroupAndReward">
-    Results only display rules where the Reward Type=Multiplier and Rule Status is Not Active. Select and Existing rule to edit, copy or create a new rule to Configure the multiplier
+    Results display only rules where the Reward Type is Multiplier and the Rule Status is not Active. Select an existing rule to edit or copy, or create a new rule to configure a multiplier.
   </div>
   <div class="list-container mt-3">
     <at-custom-table id="custom-table" [ngClass]="isBlueHighlightRequired ? 'blue-highlighted' : 'yellow-highlighted'" [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
