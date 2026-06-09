@@ -143,7 +143,7 @@ apiUrl: "https://fwcorp.loyaltyapi.debian.dev.local"
 eapiApiUrl: ""
 
 #Webapp base URL exposed to the UI container.
-webAppApiUrl: "https://fwcorp.webapp.debian.dev.local:9091/OasisLoyalty/"
+webAppUrl: "https://fwcorp.webapp.debian.dev.local:9091/OasisLoyalty/"
 
 # NGINX version exposed to the UI container.
 nginixVersion: "1.25.3"

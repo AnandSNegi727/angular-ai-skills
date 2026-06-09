@@ -83,9 +83,7 @@ spec:
             - name: NJS_VERSION
               value: {{ .Values.njsVersion | quote }}           
             - name: IDENTITY_SERVER_URL
-              value: {{ .Values.auth.identityServer.authority | quote }}           
-            - name: WEBAPP_URL
-              value: {{ .Values.webAppApiUrl | quote }}
+              value: {{ .Values.auth.identityServer.authority | quote }}
       volumes:
         - name: app-config
           configMap:
