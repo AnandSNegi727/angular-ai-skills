@@ -142,6 +142,9 @@ apiUrl: "https://fwcorp.loyaltyapi.debian.dev.local"
 # eapiApiUrl: https://eapi.example.com
 eapiApiUrl: ""
 
+#Webapp base URL exposed to the UI container.
+webAppApiUrl: "https://fwcorp.webapp.debian.dev.local:9091/OasisLoyalty/"
+
 # NGINX version exposed to the UI container.
 nginixVersion: "1.25.3"
 
@@ -166,7 +169,7 @@ autoscaling:
   # Maximum LoyaltyUI pod count allowed by the HPA.
   maxReplicas: 5
   # Average CPU utilization percentage that triggers HPA scaling.
-  targetCPUUtilizationPercentage: 80
+  targetCpuUtilizationPercentage: 80
   # Average memory utilization percentage that triggers HPA scaling.
   targetMemoryUtilizationPercentage: 80
 

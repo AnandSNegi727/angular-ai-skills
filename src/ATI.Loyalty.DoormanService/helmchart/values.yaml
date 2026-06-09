@@ -143,7 +143,7 @@ auth:
 
 time:
   # Time zone identifier exposed through the TZ environment variable.
-  zoneinfo: "America/Los_Angeles"
+  zoneInfo: "America/Los_Angeles"
 
 configurationSource:
   # Configuration Service host without scheme; templates add https://.
@@ -152,15 +152,15 @@ configurationSource:
 
 logFileConfiguration:
   # PersistentVolumeClaim name used for application log storage.
-  volumeclaimname: "loyaltydoormanservice-logfile-claim"
+  volumeClaimName: "loyaltydoormanservice-logfile-claim"
   # Container mount path where application logs are written.
   path: "/var/log"
   # Access mode for the log PersistentVolume and claim.
-  accessmode: "ReadWriteOnce"
+  accessMode: "ReadWriteOnce"
   # Storage requested for the log PersistentVolume and claim.
   storage: "100Mi"
   # Node host path backing the log PersistentVolume.
-  hostpath: "/var/logs/aristocratlogs"
+  hostPath: "/var/logs/aristocratlogs"
 
 autoscaling:
   # Creates an HPA when true; deployment replicas use minReplicas when false.
@@ -170,7 +170,7 @@ autoscaling:
   # Maximum Doorman pod count allowed by the HPA.
   maxReplicas: 5
   # Average CPU utilization percentage that triggers HPA scaling.
-  targetCPUUtilizationPercentage: 80
+  targetCpuUtilizationPercentage: 80
   # Average memory utilization percentage that triggers HPA scaling.
   targetMemoryUtilizationPercentage: 80
 

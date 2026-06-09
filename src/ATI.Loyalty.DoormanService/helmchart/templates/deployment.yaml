@@ -84,7 +84,7 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
           env:
             - name: TZ
-              value: {{.Values.time.zoneinfo | quote}}
+              value: {{.Values.time.zoneInfo | quote}}
             - name: LOYALTYENV_HTTPS_PORT
               value: "443"
             - name: ASPNETCORE_URLS
@@ -127,7 +127,7 @@ spec:
           emptyDir: {}
         - name: log-file-mount
           persistentVolumeClaim:
-            claimName: {{ .Values.logFileConfiguration.volumeclaimname | quote }}
+            claimName: {{ .Values.logFileConfiguration.volumeClaimName | quote }}
       
       {{- with .Values.nodeSelector }}
       nodeSelector:
