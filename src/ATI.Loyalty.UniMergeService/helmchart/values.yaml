@@ -2,145 +2,220 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-replicaCount: 1
-
 image:
+  # Container image repository for the Unimerge workload.
   repository: cxs-docker-repository/cxs-docker-dev/loyaltyunimergeservice
+  # Container image tag to deploy when Chart.appVersion is not used.
   tag: "0.1.0-1-OasisLoyalty15.1-Daily"
+  # Kubernetes image pull policy for the application container.
   pullPolicy: IfNotPresent
 
 defaultSettings:
-  # name of the private registry secret to create
-  # if set then include name in imagePullSecrets
+  # Creates this docker-registry Secret and makes it available for image pulls when set.
+  # registrySecret: registry-creds
   registrySecret: ~
 
-# provide the private registry details for defaultSettings.registrySecret
 privateRegistry:
+  # Registry host prepended to image.repository when a private registry is used.
+  # registryUrl: us-west1-docker.pkg.dev
   registryUrl: us-west1-docker.pkg.dev
+  # Registry username used to create defaultSettings.registrySecret.
+  # registryUser: _json_key
   registryUser: _json_key
+  # Registry password or JSON key content used to create defaultSettings.registrySecret.
   registryPasswd: ~
 
-# Optionally specify an array of imagePullSecrets
-# Secrets must be exist in the namespace
-# ref: https://kubernetes.io/docs/concepts/containers/images/#specifying-imagepullsecrets-on-a-pod
+# Existing image pull Secrets to attach to the pod instead of creating one from privateRegistry.
 imagePullSecrets:
   # - name: registry-creds
 
+# Kubernetes namespace where all chart resources are created.
 namespace: default
+
+# Optional short name override used by Helm helper templates.
 nameOverride: ""
+
+# Optional full release name override used by Helm helper templates.
 fullnameOverride: ""
 
 serviceAccount:
+  # Creates a dedicated ServiceAccount for this release when true.
   create: true
+  # Extra annotations added to the generated ServiceAccount.
   annotations: {}
+  # Existing ServiceAccount name to use when create is false.
   name: ""
 
+# Extra annotations added to the pod template.
 podAnnotations: {}
 
+# Pod-level security context applied to the workload.
 podSecurityContext: {}
 
+# Container-level security context applied to the application container.
 securityContext: {}
 
 service:
+  # Kubernetes Service type used to expose the HTTPS endpoint.
   type: ClusterIP
-  httpPort: 80
+  # Service port used by ingress, tests, and in-cluster HTTPS traffic.
   httpsPort: 443
 
 ingress:
+  # Creates an Ingress resource when true.
   enabled: true
+  # IngressClass name for clusters using spec.ingressClassName.
   className: ""
   annotations:
+    # Legacy ingress class annotation used by older NGINX ingress controllers.
     kubernetes.io/ingress.class: "nginx"
+    # Sends traffic to the service over HTTPS.
     nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+    # Rewrites regex capture group 2 to the upstream path.
     nginx.ingress.kubernetes.io/rewrite-target: /$2
+    # Enables regex matching for the configured ingress path.
     nginx.ingress.kubernetes.io/use-regex: "true"
+    # Prefix forwarded to the service for URL generation.
     nginx.ingress.kubernetes.io/x-forwarded-prefix: /loyalty.unimergeservice
   hosts:
+    # External DNS name routed to Unimerge.
+    # - host: loyaltyunimergeservice.example.com
     - host: loyaltyunimergeservice.local
       paths:
+        # URL path pattern exposed by the ingress controller.
+        # - path: /loyalty.unimergeservice(/|$)(.*)
         - path: /loyalty.unimergeservice(/|$)(.*)
+          # Kubernetes ingress path matching behavior.
           pathType: ImplementationSpecific
-  tls: 
+  tls:
+    # Enables ingress TLS; rendered secret name comes from tlsCertificate.secret.
     - secretName: loyaltyunimergeservice-secret-tls
       hosts:
+        # Hostnames covered by ingress TLS.
+        # - loyaltyunimergeservice.example.com
         - loyaltyunimergeservice.local
 
-# Certificate details to establish ssl with Ingress
 tlsCertificate:
+  # TLS certificate PEM content mounted for Kestrel and used to create the chart TLS Secret.
+  # certificate: |-
+  #   -----BEGIN CERTIFICATE-----
+  #   ...
+  #   -----END CERTIFICATE-----
   certificate: ""
+  # TLS private key PEM content mounted for Kestrel and used to create the chart TLS Secret.
+  # key: |-
+  #   -----BEGIN PRIVATE KEY-----
+  #   ...
+  #   -----END PRIVATE KEY-----
   key: ""
+  # Secret suffix used for the application TLS Secret.
   secret: loyaltyunimergeservice-secret-tls
-# Certificate details to establish ssl with IDS to get token. loyaltyunimergeservice acts as client and recieves token from IDS. The certificate should be in .pem format.
+
 rootCertificate:
+  # Root CA certificate PEM content trusted by the container for IDS/configuration calls.
+  # certificate: |-
+  #   -----BEGIN CERTIFICATE-----
+  #   ...
+  #   -----END CERTIFICATE-----
   certificate: ""
+  # Secret suffix used for the mounted root CA Secret.
   secret: loyaltyunimergeservice-secret-rootca
 
-#specify resource limits on pod/containers
 resources:
   limits:
-    cpu: "1"
-    memory: "1Gi"
+    # Maximum allowed CPU for the Unimerge container.
+    cpu: "200m"
+    # Maximum allowed / required max RAM for the Unimerge container.
+    memory: "500Mi"
   requests:
-    cpu: "500m"
-    memory: "512Mi"
+    # Minimum reserved CPU for scheduling the Unimerge container.
+    cpu: "100m"
+    # Same as limit so scheduling uses required max RAM for the Unimerge container.
+    memory: "500Mi"
 
-#Identitity server parameters 
 auth:
   identityServer:
-     authority: ""
-     clientSecret: ""
-     
-#Timezone
-time:
-  zoneinfo: "America/Los_Angeles"
-#Async service variables
-AsyncResponseHostName: ""
-AsyncResponsePort: 8792
+    # IDS authority host without scheme; templates add https:// and /identityserver.
+    # authority: ids.example.com
+    authority: ""
+    # IDS client secret supplied to Unimerge.
+    clientSecret: ""
 
-#Configuration Service parameters
+time:
+  # Time zone identifier exposed through the TZ environment variable.
+  zoneInfo: "America/Los_Angeles"
+
 configurationSource:
+  # Configuration Service host without scheme; templates add https://.
+  # server: configuration.example.com
   server: ""
 
-logfileconfiguration:
-  volumeclaimname: "loyaltyunimergeservice-logfile-claim"
+logFileConfiguration:
+  # PersistentVolumeClaim name used for application log storage.
+  volumeClaimName: "loyaltyunimergeservice-logfile-claim"
+  # Container mount path where application logs are written.
   path: "/var/log"
-  accessmode: "ReadWriteOnce"
+  # Access mode for the log PersistentVolume and claim.
+  accessMode: "ReadWriteOnce"
+  # Storage requested for the log PersistentVolume and claim.
   storage: "100Mi"
-  hostpath: "/var/logs/aristocratlogs"
+  # Node host path backing the log PersistentVolume.
+  hostPath: "/var/logs/aristocratlogs"
 
 autoscaling:
+  # Creates an HPA when true; deployment replicas use minReplicas when false.
   enabled: true
+  # Minimum Unimerge pod count and static replica count when autoscaling is disabled.
   minReplicas: 1
+  # Maximum Unimerge pod count allowed by the HPA.
   maxReplicas: 5
-  targetCPUUtilizationPercentage: 80
+  # Average CPU utilization percentage that triggers HPA scaling.
+  targetCpuUtilizationPercentage: 80
+  # Average memory utilization percentage that triggers HPA scaling.
   targetMemoryUtilizationPercentage: 80
 
+# Node labels required for pod placement.
 nodeSelector: {}
 
+# Tolerations allowing pods to run on tainted nodes.
 tolerations: []
 
-#To ensure that pods are scheduled on worker nodes only. Not on redis or ELK nodes.
 affinity:
   nodeAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
       nodeSelectorTerms:
         - matchExpressions:
-          - key: type #this label is added automatically while creating cluster via jenkins pipeline.
+          # Node label key used to restrict scheduling to application workers.
+          - key: type
+            # Label selector operator for accepted node types.
             operator: In
+            # Accepted node label values for Unimerge scheduling.
             values:
-              - app # app key is set when nodes are mentioned under worker nodes text box of jenkins pipeline.
-              - loyalty # for narrowing down the search criteria based on loyalty nodes.
-terminationGracePeriodSeconds: 30
+              - app
+              - loyalty
+
+podSpec:
+  # Grace period Kubernetes gives the pod and app before forced termination.
+  terminationGracePeriodSeconds: 30
+
 healthCheck:
   livenessProbe:
+    # Delay before Kubernetes starts liveness checks after container start.
     initialDelaySeconds: 60
-    periodSeconds: 30            
+    # Interval between liveness checks.
+    periodSeconds: 30
+    # Timeout for each liveness check.
     timeoutSeconds: 15
+    # Consecutive liveness failures before the container is restarted.
     failureThreshold: 3
   readinessProbe:
+    # Delay before Kubernetes starts readiness checks after container start.
     initialDelaySeconds: 60
-    periodSeconds: 30            
+    # Interval between readiness checks.
+    periodSeconds: 30
+    # Timeout for each readiness check.
     timeoutSeconds: 15
+    # Consecutive readiness failures before the pod is marked unavailable.
     failureThreshold: 2
-    successThreshold: 1               
-
+    # Consecutive readiness successes required to mark the pod available.
+    successThreshold: 1
