@@ -669,6 +669,11 @@
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <Content Include="Images\btnConfigLink.png" />
+    <Content Include="Images\btnDelete.png" />
+    <Content Include="Images\btnDeleteDisble.png" />
+    <Content Include="Images\btnEdit.png" />
+    <Content Include="Images\btnEditDisable.png" />
     <Content Include="PlayerTransactionArchival.aspx" />
     <Content Include="Authorization_Popup.aspx" />
     <Content Include="AwardDefinition_Popup.aspx" />
