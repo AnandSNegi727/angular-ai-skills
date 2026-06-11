@@ -262,7 +262,7 @@
     <value>Periodic Award</value>
   </data>
   <data name="PERIODICMULTIPLIER" xml:space="preserve">
-    <value>Periodic Multiplier</value>
+    <value>Multiplier</value>
   </data>
   <data name="REMOVE_SUCCESS" xml:space="preserve">
     <value>Removed successfully from group</value>
@@ -340,7 +340,7 @@
     <value>Please select Periodic Award</value>
   </data>
   <data name="VALIDATION_PERIODIC_MULTIPLIER_SELECTION" xml:space="preserve">
-    <value>Please select Periodic Multiplier</value>
+    <value>Please add Multiplier</value>
   </data>
   <data name="VALIDATION_REWARDS_SELECTION" xml:space="preserve">
     <value>Please select Reward</value>

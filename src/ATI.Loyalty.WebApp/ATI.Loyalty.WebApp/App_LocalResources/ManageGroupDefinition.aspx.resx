@@ -201,6 +201,12 @@
   <data name="GROUPSAVED" xml:space="preserve">
     <value>Group saved successfully</value>
   </data>
+  <data name="GROUPDATECHANGEWARNING" xml:space="preserve">
+    <value>Changing group dates may affect configured options. Still want to Continue?</value>
+  </data>
+  <data name="GROUPPROPERTIESCHANGEWARNING" xml:space="preserve">
+    <value>Changing group properties may affect configured options. Still want to Continue?</value>
+  </data>
   <data name="MANAGEGROUPDEFINITION" xml:space="preserve">
     <value>Manage Group Definition</value>
   </data>

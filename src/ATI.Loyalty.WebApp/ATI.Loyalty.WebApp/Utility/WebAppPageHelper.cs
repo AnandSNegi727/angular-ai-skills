@@ -691,5 +691,19 @@ namespace ATI.Loyalty.WebApp.Utils
 
             return result;
         }
+
+        public static string GetLoyaltyUIBaseUrl()
+        {
+            string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING]?.ConnectionString;
+
+            if (string.IsNullOrEmpty(loyaltyDBConnectionString))
+                return string.Empty;
+
+            ATI.Loyalty.Common.Data.SystemSettingsDal systemSettingDal = new ATI.Loyalty.Common.Data.SystemSettingsDal(loyaltyDBConnectionString);
+
+            string autoConfigUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
+
+            return autoConfigUrl ?? string.Empty;
+        }
     }
 }

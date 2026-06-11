@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Web.UI;
 using System.Web.UI.WebControls;
 using Api.ResponseModel;
 using Ati.Buckets.Models.BO.TripConfiguration.TripCriteria;
@@ -64,7 +65,12 @@ namespace ATI.Loyalty.WebApp
         private const string WEBSITEVALIDATION = "WEBSITEVALIDATION";
         private const string GROUPSAVED = "GROUPSAVED";
         private const string CONTACTADMINONERROR = "ContactAdminOnError";
+        private const string GROUPDATECHANGEWARNING = "GROUPDATECHANGEWARNING";
+        private const string GROUPPROPERTIESCHANGEWARNING = "GROUPPROPERTIESCHANGEWARNING";
         #endregion
+
+        private const string PENDINGGROUPFORSAVE = "PendingGroupForSave";
+        private const string PENDINGGROUPHASSTARTED = "PendingGroupHasStarted";
 
         private GroupPermissionInfo groupPermission = null;
         private PropertyManager _objPropertyManager = new PropertyManager();
@@ -663,6 +669,13 @@ namespace ATI.Loyalty.WebApp
             return propertyIds;
         }
 
+        private void ShowValidationModal(string message)
+        {
+            lblValidationMessage.Text = message;
+            upValidationModal.Update();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowValidationModal", "ShowValidationModal();", true);
+        }
+
         private bool ValidateForm()
         {
             lblMessageGroup.ForeColor = System.Drawing.Color.Red;
@@ -734,6 +747,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnSave_Click(object sender, EventArgs e)
         {
             bool hasGroupStarted = false;
+            var oldGroup = (Group)Session["GroupInfo"];
             if (ValidateForm())
             {
                 lblMessageGroup.Text = String.Empty;
@@ -790,33 +804,32 @@ namespace ATI.Loyalty.WebApp
 
                 try
                 {
-
-                    var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForCreation);
-                    lblMessageGroup.ForeColor = System.Drawing.Color.Green;
-                    lblMessageGroup.Text = Localize(GROUPSAVED);
-
-                    groupForCreation.GroupMasterID = Convert.ToInt32(res);
-                    Session["GroupMasterId"] = groupForCreation.GroupMasterID;
-                    GroupEditId = groupForCreation.GroupMasterID;
-                    groupForCreation = CheckGroupEndDate(groupForCreation);
-                    Session["GroupInfo"] = groupForCreation;
-
-                    if (!chkActive.Checked && hasGroupStarted)
+                    if (oldGroup != null)
                     {
-                        txtGroupEndDate.Text = groupForCreation.EndDate.Value.Date.ToString();
-                        //Remove Group Benefits
-                        GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
-                        benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                        benefitsAssignmentRequest.CurrentDate = GetCurrentDefaultPropertyDateTime();
-                        benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
-                        benefitsAssignmentRequest.GroupMasterID = groupForCreation.GroupMasterID;
-                        benefitsAssignmentRequest.RemoveGroupBenefits = true;
-                        ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
-                        //Expiration process
-                        ExpireGroupTransactionsRequestMessage groupTransactionsRequestMessage = new ExpireGroupTransactionsRequestMessage();
-                        groupTransactionsRequestMessage.UserId = (int)ApiHelper.SessionUserId;
-                        ApiHelper.RestApiAccess.PostPublisherMessage(groupTransactionsRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.ExpireGroupTransactions);
+                        bool startDateChanged = oldGroup.StartDate.HasValue && groupForCreation.StartDate.HasValue
+                                                && oldGroup.StartDate.Value.Date != groupForCreation.StartDate.Value.Date;
+                        bool endDateChanged = oldGroup.EndDate.HasValue && groupForCreation.EndDate.HasValue
+                                              && oldGroup.EndDate.Value.Date != groupForCreation.EndDate.Value.Date;
+                        if (startDateChanged || endDateChanged)
+                        {
+                            Session[PENDINGGROUPFORSAVE] = groupForCreation;
+                            Session[PENDINGGROUPHASSTARTED] = hasGroupStarted;
+                            ShowValidationModal(Localize(GROUPDATECHANGEWARNING));
+                            return;
+                        }
+
+                        bool propertiesChanged = oldGroup.GroupProperties != null && groupForCreation.GroupProperties != null
+                                                 && !oldGroup.GroupProperties.OrderBy(p => p).SequenceEqual(groupForCreation.GroupProperties.OrderBy(p => p));
+                        if (propertiesChanged)
+                        {
+                            Session[PENDINGGROUPFORSAVE] = groupForCreation;
+                            Session[PENDINGGROUPHASSTARTED] = hasGroupStarted;
+                            ShowValidationModal(Localize(GROUPPROPERTIESCHANGEWARNING));
+                            return;
+                        }
                     }
+
+                    SaveGroup(groupForCreation, hasGroupStarted);
                 }
                 catch (Exception ex)
                 {
@@ -873,6 +886,76 @@ namespace ATI.Loyalty.WebApp
         {
             DateTime.TryParse(textDate, out DateTime dateTime);
             return dateTime;
+        }
+
+        protected void btnContinue_Click(object sender, EventArgs e)
+        {
+            var groupForCreation = (Group)Session[PENDINGGROUPFORSAVE];
+            bool hasGroupStarted = Session[PENDINGGROUPHASSTARTED] != null && (bool)Session[PENDINGGROUPHASSTARTED];
+            if (groupForCreation != null)
+            {
+                Session[PENDINGGROUPFORSAVE] = null;
+                Session[PENDINGGROUPHASSTARTED] = null;
+                try
+                {
+                    SaveGroup(groupForCreation, hasGroupStarted);
+                    upValidationModal.Update();
+                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "HideValidationModal", "HideValidationModal();", true);
+                }
+                catch (Exception ex)
+                {
+                    LoggingManager.WriteError(ex.ToString());
+                    bool errorParsedSuccessfully = false;
+                    ErrorModel errorModel = null;
+                    try
+                    {
+                        errorParsedSuccessfully = WebAppPageHelper.TryParseHttpResponseExceptionMessage(ex.Message, out errorModel);
+                    }
+                    catch (Exception parsingException)
+                    {
+                        ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, parsingException.ToString());
+                    }
+                    if (errorParsedSuccessfully && errorModel != null && !string.IsNullOrWhiteSpace(errorModel.ErrorCode)
+                                                                      && errorModel.ErrorCode.Equals(((int)ErrorMessageEnum.GroupAlreadyExist).ToString()))
+                    {
+                        lblMessageGroup.Text = Localize(GROUPNAMEVALIDATION);
+                    }
+                    else
+                    {
+                        lblMessageGroup.Text = Globalize(CONTACTADMINONERROR);
+                    }
+                }
+            }
+        }
+
+        private void SaveGroup(Group groupForCreation, bool hasGroupStarted)
+        {
+            var res = ApiHelper.RestApiAccess.CreateOrUpdateGroup(groupForCreation);
+            lblMessageGroup.ForeColor = System.Drawing.Color.Green;
+            lblMessageGroup.Text = Localize(GROUPSAVED);
+
+            groupForCreation.GroupMasterID = Convert.ToInt32(res);
+            Session["GroupMasterId"] = groupForCreation.GroupMasterID;
+            GroupEditId = groupForCreation.GroupMasterID;
+            groupForCreation = CheckGroupEndDate(groupForCreation);
+            Session["GroupInfo"] = groupForCreation;
+
+            if (!chkActive.Checked && hasGroupStarted)
+            {
+                txtGroupEndDate.Text = groupForCreation.EndDate.Value.Date.ToString();
+                //Remove Group Benefits
+                GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
+                benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
+                benefitsAssignmentRequest.CurrentDate = GetCurrentDefaultPropertyDateTime();
+                benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
+                benefitsAssignmentRequest.GroupMasterID = groupForCreation.GroupMasterID;
+                benefitsAssignmentRequest.RemoveGroupBenefits = true;
+                ApiHelper.RestApiAccess.PostPublisherMessage(benefitsAssignmentRequest, GroupBenefits, MessageType.GroupBenefits);
+                //Expiration process
+                ExpireGroupTransactionsRequestMessage groupTransactionsRequestMessage = new ExpireGroupTransactionsRequestMessage();
+                groupTransactionsRequestMessage.UserId = (int)ApiHelper.SessionUserId;
+                ApiHelper.RestApiAccess.PostPublisherMessage(groupTransactionsRequestMessage, BusConstant.RoutingKey.TransactionAdjustments, MessageType.ExpireGroupTransactions);
+            }
         }
     }
 }
