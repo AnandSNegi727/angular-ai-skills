@@ -1,4 +1,5 @@
 ﻿using ATI.EAPI.Framework.Http.Extensions;
+using ATI.Loyalty.API.Common.Extensions;
 using ATI.Loyalty.UniMergeService.ServiceHost.Helper;
 using ATI.Loyalty.UniMergeService.Shared.Interfaces;
 using CoreWCF;
@@ -39,7 +40,8 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
             IWebHostEnvironment env,
             ILoggerFactory loggerFactory,
             ServiceSettings serviceSettings)
-        {           
+        {
+            app.ConfigureForwardedHeaders();
             loggerFactory.AddSerilog(Log.Logger, dispose: true);
 
             if (env.IsDevelopment())

@@ -1,4 +1,5 @@
 ﻿using ATI.EAPI.Framework.Http.Extensions;
+using ATI.Loyalty.API.Common.Extensions;
 using ATI.Loyalty.Doorman.Common.ServiceContract;
 using ATI.Loyalty.Doorman.Service.Helper;
 using CoreWCF;
@@ -35,6 +36,7 @@ namespace ATI.Loyalty.Doorman.Service
             ILoggerFactory loggerFactory,
             ServiceSettings serviceSettings)
         {
+            app.ConfigureForwardedHeaders();
             loggerFactory.AddSerilog(Log.Logger, dispose: true);
 
             if (env.IsDevelopment())
