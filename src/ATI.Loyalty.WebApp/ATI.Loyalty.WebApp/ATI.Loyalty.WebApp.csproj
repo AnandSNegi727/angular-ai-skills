@@ -669,7 +669,6 @@
       <LastGenOutput>Error.aspx.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <Content Include="Images\Screenshot 2026-06-04 174613.jpg" />
     <Content Include="PlayerTransactionArchival.aspx" />
     <Content Include="Authorization_Popup.aspx" />
     <Content Include="AwardDefinition_Popup.aspx" />
