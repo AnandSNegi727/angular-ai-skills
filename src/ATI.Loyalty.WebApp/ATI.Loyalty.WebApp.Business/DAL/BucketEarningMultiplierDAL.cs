@@ -1,26 +1,26 @@
-using BUSINESS.DAL.Interface;
+using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Shared.Helpers;
+using ATI.Loyalty.Doorman.Data;
+using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.DAL.Interface;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using ConnectionString = BUSINESS.Config.ConnectionString;
-using ATI.Loyalty.Common.Shared.Entity;
 
 namespace BUSINESS.DAL
 {
     public class BucketEarningMultiplierDAL : IBucketEarningMultiplierDAL
     {
         #region Procs
-
         private const string UspUcPlMultipliersMrg = "RewardRule.usp_UCXPointMultiplier_mrg";
         private const string UspUcXPointMultipliersSel = "RewardRule.usp_UCXPointMultiplier_sel";
         private const string UspUcXPointMultiplierScheduleGet = "RewardRule.USP_UC_X_PointMultiplierSchedule_Get";
         private const string UspUcXPointPointMultiplierScheduleInsert = "RewardRule.usp_UCXPointMultiplierSchedule_mrg";
-
+        private const string usp_UC_X_Tier_GetAllByFilter = "dbo.usp_UC_X_Tier_GetAllByFilter";
         #endregion Procs
-
         public long AddOrUpdateMultiplier(BucketEarningMultiplier bucketEarningMultiplier)
         {
             using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
@@ -140,7 +140,6 @@ namespace BUSINESS.DAL
                 }
             }
         }
-
         public bool AddOrUpdateSchedule(BucketEarningMultiplierSchedule schedule)
         {
             using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
@@ -437,18 +436,15 @@ namespace BUSINESS.DAL
                 }
                 return true;
             }
-        }
+        }       
 
-        public List<BucketEarningMultiplier> GetAllMultipliers(long? multiplierID = null)
+        public List<BucketEarningMultiplierExt> GetAllMultipliers(long? multiplierID = null)
         {
-            List<BucketEarningMultiplier> bucketEarningMultipliers = new List<BucketEarningMultiplier>();
+            List<BucketEarningMultiplierExt> bucketEarningMultipliers = new List<BucketEarningMultiplierExt>();
             List<MultiplierMappedTier> multiplierTiers = new List<MultiplierMappedTier>();
             SqlDataReader reader = null;
-
             using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
             {
-
-
                 using (SqlCommand command = new SqlCommand { CommandText = UspUcXPointMultipliersSel, CommandType = CommandType.StoredProcedure, Connection = connection })
                 {
                     if (multiplierID != null)
@@ -460,18 +456,16 @@ namespace BUSINESS.DAL
                     {
                         command.Connection.Open();
                     }
-
                     reader = command.ExecuteReader();
-
                     while (reader.HasRows)
                     {
                         while (reader.Read())
                         {
-                            BucketEarningMultiplier multiplier = new BucketEarningMultiplier();
+                            BucketEarningMultiplierExt multiplier = new BucketEarningMultiplierExt();
                             multiplier.ID = Convert.ToInt64(reader["PointMultiplierID"]);
                             multiplier.Name = (reader["Name"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["Name"]);
-                            multiplier.Multiplier = Convert.ToInt32(reader["Multiplier"]);
-                            multiplier.MaxBaseEarning = Convert.ToDecimal(reader["MaxEarningLimit"]);
+                            multiplier.Multiplier = reader["Multiplier"] != DBNull.Value? Convert.ToInt32(reader["Multiplier"]):0;
+                            multiplier.MaxBaseEarning = reader["MaxEarningLimit"] != DBNull.Value ? Convert.ToDecimal(reader["MaxEarningLimit"]):0;
                             if (reader["BaseBucketViewID"] != DBNull.Value)
                             {
                                 multiplier.BaseBucketViewID = Convert.ToInt32(reader["BaseBucketViewID"]);
@@ -479,11 +473,7 @@ namespace BUSINESS.DAL
                             if (reader["TargetBucketViewID"] != DBNull.Value)
                             {
                                 multiplier.TargetBucketViewID = Convert.ToInt32(reader["TargetBucketViewID"]);
-                            }
-                            if (reader["PointMultiplierStatusID"] != DBNull.Value)
-                            {
-                                multiplier.StatusID = Convert.ToInt64(reader["PointMultiplierStatusID"]);
-                            }
+                            }                            
                             if (reader["TimeFrameID"] != DBNull.Value)
                             {
                                 multiplier.TimeFrameID = Convert.ToInt64(reader["TimeFrameID"]);
@@ -492,44 +482,14 @@ namespace BUSINESS.DAL
                             {
                                 multiplier.IsTierFilterEnabled = Convert.ToBoolean(reader["IsTierFilterEnabled"]);
                             }
-                            if (reader["IsAssetFilterEnabled"] != DBNull.Value)
+                            if (reader["RewardRuleStatusName"] != DBNull.Value)
                             {
-                                multiplier.IsAssetFilterEnabled = Convert.ToBoolean(reader["IsAssetFilterEnabled"]);
+                                multiplier.RewardRuleStatusName =reader["RewardRuleStatusName"].ToString();
                             }
-                            if (reader["IsAssetFilterEnabled"] != DBNull.Value)
+                            if (reader["RuleID"] != DBNull.Value)
                             {
-                                multiplier.IsGameFilterEnabled = Convert.ToBoolean(reader["IsGameFilterEnabled"]);
-                            }
-                            multiplier.GameFilterText = (reader["GameFilterText"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["GameFilterText"]);
-                            if (reader["IsAssetFilterEnabled"] != DBNull.Value)
-                            {
-                                multiplier.IsUserGroupFilterEnabled = Convert.ToBoolean(reader["IsUserGroupFilterEnabled"]);
-                            }
-                            multiplier.UserGroupID = (reader["UserGroupID"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["UserGroupID"]);
-                            if (reader["AssetGroupID"] != DBNull.Value)
-                            {
-                                multiplier.AssetGroupID = Convert.ToInt64(reader["AssetGroupID"]);
-                            }
-                            if (reader["IsAssetGroupIncluded"] != DBNull.Value)
-                            {
-                                multiplier.IsAssetGroupIncluded = Convert.ToBoolean(reader["IsAssetGroupIncluded"]);
-                            }
-                            if (reader["GenderID"] != DBNull.Value)
-                            {
-                                multiplier.GenderID = Convert.ToInt64(reader["GenderID"]);
-                            }
-                            if (reader["AgeFilterTypeID"] != DBNull.Value)
-                            {
-                                multiplier.AgeFilterTypeID = Convert.ToByte(reader["AgeFilterTypeID"]);
-                            }
-                            if (reader["FromAge"] != DBNull.Value)
-                            {
-                                multiplier.FromAge = Convert.ToByte(reader["FromAge"]);
-                            }
-                            if (reader["ToAge"] != DBNull.Value)
-                            {
-                                multiplier.ToAge = Convert.ToByte(reader["ToAge"]);
-                            }
+                                multiplier.RuleID = Convert.ToInt64(reader["RuleID"]);
+                            }                            
                             bucketEarningMultipliers.Add(multiplier);
                         }
 
@@ -552,7 +512,6 @@ namespace BUSINESS.DAL
                             });
                         }
                     }
-
                     if (multiplierTiers.Any())
                     {
                         bucketEarningMultipliers.ForEach(item =>
@@ -567,12 +526,9 @@ namespace BUSINESS.DAL
                         });
                     }
                 }
-
                 return bucketEarningMultipliers;
             }
         }
-
-
         public BucketEarningMultiplierSchedule GetMultiplierSchedule(Int64 pointMultiplierId)
         {
 
@@ -762,5 +718,39 @@ namespace BUSINESS.DAL
             }
             return bucketEarningMultiplierSchedule;
         }
+
+        public List<TierObject> GetActiveTier()
+        {
+            List<TierObject> tierCollections = new List<TierObject>();            
+            SqlDataReader reader = null;
+            using (SqlConnection connection = new SqlConnection(ConnectionString.LoyaltyConnectionString))
+            {
+                using (SqlCommand command = new SqlCommand { CommandText = usp_UC_X_Tier_GetAllByFilter, CommandType = CommandType.StoredProcedure, Connection = connection })
+                {
+                    command.Parameters.Add(new SqlParameter { ParameterName = "@Active", Value = 1, SqlDbType = SqlDbType.Int });
+
+                    if (command.Connection.State != ConnectionState.Open)
+                    {
+                        command.Connection.Open();
+                    }
+                    reader = command.ExecuteReader();
+                    while (reader.HasRows)
+                    {
+                        while (reader.Read())
+                        {
+                            TierObject tierInstance = new TierObject();
+                            tierInstance.TierID = Convert.ToInt64(reader["TierID"]);
+                            tierInstance.TierName = (reader["TierName"] == DBNull.Value) ? string.Empty : Convert.ToString(reader["TierName"]);
+                            
+                            tierCollections.Add(tierInstance);
+                        }
+
+                        reader.NextResult();
+                    }                    
+                }
+                return tierCollections;
+            }
+        }
+
     }
 }

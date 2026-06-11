@@ -317,10 +317,57 @@
         </div>
     </div>
 
+
+    <%--Modal for Validation Errors--%>
+    <div id="ValidationErrorModal" class="modal fade">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h4 class="modal-title">Warning</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <asp:UpdatePanel runat="server" ID="upValidationModal" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="form-group col-12 col-md-12 text-center">
+                                    <asp:Label ID="lblValidationMessage" runat="server"></asp:Label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <div class="row pt-2">
+                                <div class="col-12">                                    
+                                    <asp:Button ID="btnContinue" runat="server" Text="Continue" CssClass="btn btn-sm btn-info" OnClick="btnContinue_Click"  /> 
+                                    <asp:Button ID="btnValidationOK" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="return HideValidationModal();" />                                    
+                                </div>
+                            </div>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div>
+        </div>
+    </div>
+
+
     <script type="text/javascript">
 
         function ShowWarningModal() {
             setTimeout(function () { $("#ViewWarningModal").modal({ backdrop: 'static', keyboard: false }); }, 200);
+        };
+
+        function ShowValidationModal() {
+            setTimeout(function () {
+                $("#ValidationErrorModal").modal({ backdrop: 'static', keyboard: false });
+            }, 200);
+        };
+
+        function HideValidationModal() {
+            $('#ValidationErrorModal').modal('hide');
+            $('.modal-backdrop').hide();
+            return false;
         };
 
     </script>

@@ -388,6 +388,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         public bool AddBenefitPermission = true;
+        public bool BuildRulesPermission = true;
         #endregion Properties
 
         protected void Page_Load(object sender, EventArgs e)
@@ -418,6 +419,11 @@ namespace ATI.Loyalty.WebApp
                         btnCancel.Enabled = false;
                         AddBenefitPermission = false;
                     }
+                    if (!_objGroupPermission.BUILDRULES)
+                    {
+                        BuildRulesPermission = false;
+                    }
+
                     DisableNonConfigurableControls();
                     if (!IsPostBack)
                     {
@@ -478,13 +484,6 @@ namespace ATI.Loyalty.WebApp
 
                     if (benefit != null)
                     {
-                        if (benefit.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
-                        {
-                            if (!(selectedBenefit.GroupMultiplier == Convert.ToDecimal(txtGroupMultiplier.Text.Trim())))
-                            {
-                                isChanged = true;
-                            }
-                        }
 
                         if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
                         {
@@ -510,7 +509,7 @@ namespace ATI.Loyalty.WebApp
 
                 List<long?> selectedPeriodicMultipliers = (from benefit in benefits
                                                            join benefitTypeId in benefitTypeIds on benefit.BenefitID equals benefitTypeId.BenefitID
-                                                           where benefit.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName())
+                                                           where benefit.BenefitName.IsIn(FixedBenefits.Multiplier.GetDisplayName())
                                                            select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
 
                 List<long?> selectedOffers = (from benefit in benefits
@@ -716,6 +715,7 @@ namespace ATI.Loyalty.WebApp
                     var benefitOffers = new List<SearchOffer>();
                     var benefitAwards = new List<SearchAward>();
                     SelectedPrizesInDB = new List<long>();
+                    List<long> pointmultiplierIds = new List<long>();
                     foreach (var selectedBenefit in selectedBenfits)
                     {
                         var benefit = Benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
@@ -739,17 +739,15 @@ namespace ATI.Loyalty.WebApp
                             {
                                 benefitAwards.Add(new SearchAward() { AwardId = Convert.ToInt64(selectedBenefit.OtherBenefitTypeID), AwardName = selectedBenefit.OtherBenefitTypeName });
                             }
-                            else if (benefit.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
-                            {
-                                txtGroupMultiplier.Text = selectedBenefit.GroupMultiplier.HasValue ? selectedBenefit.GroupMultiplier.Value.ToString() : "1.0";
-                            }
-                            else if (benefit.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()))
+                            else if (benefit.BenefitName.IsIn(FixedBenefits.Multiplier.GetDisplayName()))
                             {
                                 for (int i = 0; i < ddlPeriodicMultiplier.Items.Count; i++)
                                 {
                                     if (Convert.ToInt64(ddlPeriodicMultiplier.Items[i].Value) == selectedBenefit.OtherBenefitTypeID)
                                         ddlPeriodicMultiplier.Items[i].Selected = true;
                                 }
+
+                                pointmultiplierIds.Add(selectedBenefit.OtherBenefitTypeID.Value);
                             }
                             else if (benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName()))
                             {                              
@@ -796,6 +794,11 @@ namespace ATI.Loyalty.WebApp
                     }
                     rptConfigureBenefits.DataSource = dtConfigureBenefits;
                     rptConfigureBenefits.DataBind();
+
+                    if (pointmultiplierIds.Any())
+                    {
+                        BindPeriodicMultiplierPreview(pointmultiplierIds);
+                    }
                 }
             }
             catch (Exception ex)
@@ -806,6 +809,73 @@ namespace ATI.Loyalty.WebApp
 
 
         #region Private Methods
+        private void BindPeriodicMultiplierPreview(IEnumerable<long> periodicMultiplierIds)
+        {
+            var selectedMultiplierIds = periodicMultiplierIds?.ToList() ?? new List<long>();
+            if (!selectedMultiplierIds.Any())
+            {
+                rptPeriodicMultiplier.DataSource = new List<BucketEarningMultiplierExt>();
+                rptPeriodicMultiplier.DataBind();
+                return;
+            }
+
+            var objBucketEarningMultiplierDAL = new BucketEarningMultiplierDAL();
+            var lstPeriodicMultipliers = objBucketEarningMultiplierDAL.GetAllMultipliers()?.FindAll(x => x.StatusID != 4).ToList();// all statuses except inactive
+            var filteredList = lstPeriodicMultipliers != null
+                ? lstPeriodicMultipliers.OrderBy(x => x.Name).Where(x => selectedMultiplierIds.Contains(x.ID)).ToList()
+                : new List<BucketEarningMultiplierExt>();
+
+            var tiers = objBucketEarningMultiplierDAL.GetActiveTier();
+
+            filteredList.ForEach(x =>
+            {
+                string TierData = string.Empty;
+                string prevText = string.Empty;
+                if (x.IsTierFilterEnabled)
+                {
+                    x.bucketEarningMultiplierTiers.ForEach(q =>
+                    {
+                        string name = tiers.Where(y => y.TierID == q.TierID).FirstOrDefault().TierName;
+                        TierData = TierData + $"<strong>{name}</strong> $<strong>{q.MaxTierEarning}</strong> ";
+                    });
+                }
+                if (x.MaxBaseEarning > 0)
+                {
+                    prevText = $"Player gets <strong>{x.Multiplier}x</strong> multiplier on their " +
+                                    $"<strong>{GetTargetBucketViewDisplayName(x.TargetBucketViewID)}</strong> based on earning in " +
+                                    $"<strong>{GetTargetBucketViewDisplayName(x.BaseBucketViewID)}</strong>," +
+                                    $"with Max Base Earning of " +
+                                    $"$<strong>{x.MaxBaseEarning}</strong><br/>{TierData.Trim()}";
+                }
+                else
+                {
+                    prevText = $"Player gets <strong>{x.Multiplier}x</strong> multiplier on their " +
+                                $"<strong>{GetTargetBucketViewDisplayName(x.TargetBucketViewID)}</strong> based on earning in " +
+                                $"<strong>{GetTargetBucketViewDisplayName(x.BaseBucketViewID)}</strong><br/>{TierData.Trim()}";
+                }
+
+                x.MultiplierText = prevText;
+            });
+
+            rptPeriodicMultiplier.DataSource = filteredList;
+            rptPeriodicMultiplier.DataBind();
+        }
+
+        private string GetTargetBucketViewDisplayName(int targetBucketViewID)
+        {
+            string targetBucketView = string.Empty;
+            List<BucketViewInfo> BucketViewCollection = BucketApiHandler.ApiAccess.GetAllBucketViews()
+                 ?.Where(x => (!x.PrimaryBucketViewId.HasValue || x.PrimaryBucketViewId == 0))?.ToList();
+
+            var bucketInfos = BucketViewCollection.Where(x => x.Id == targetBucketViewID).FirstOrDefault();
+
+            if (bucketInfos != null)
+            {
+                targetBucketView = bucketInfos.DisplayName;
+            }
+
+            return targetBucketView;
+        }
         private void rewardMatrixStatus(IEnumerable<GroupBenefit> groupBenefits)
         {
             if (ddlRewards.SelectedValue == "-1")
@@ -1170,11 +1240,6 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = Localize("VALIDATION_DISCOUNT_SELECTION");
                         return false;
                     }
-                    else if (item.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()) && string.IsNullOrWhiteSpace(txtGroupMultiplier.Text))
-                    {
-                        lblErrorMessage.Text = Localize("VALIDATION_GROUP_MULTIPLIER");
-                        return false;
-                    }
                     else if (item.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName()) && (uc_AdvanceOfferSearch.SelectedOffers == null || uc_AdvanceOfferSearch.SelectedOffers.Count == 0))
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_OFFER_SELECTION");
@@ -1185,7 +1250,10 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = Localize("VALIDATION_PRIZEEVENT_SELECTION");
                         return false;
                     }
-                    else if (item.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && (ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE || ddlPeriodicMultiplier.SelectedValue.IsNullOrEmpty()))
+                    else if (item.BenefitName.IsIn(FixedBenefits.Multiplier.GetDisplayName())
+                        && (rptPeriodicMultiplier == null
+                            || rptPeriodicMultiplier.Items == null
+                            || rptPeriodicMultiplier.Items.Count == 0))
                     {
                         lblErrorMessage.Text = Localize("VALIDATION_PERIODIC_MULTIPLIER_SELECTION");
                         return false;
@@ -1237,6 +1305,41 @@ namespace ATI.Loyalty.WebApp
             {
                 string DiscountCiteriaID = e.CommandArgument.ToString();
 
+            }
+        }
+
+        protected void rptPeriodicMultiplier_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            try
+            {
+                if (e.CommandName == "Edit")
+                {
+                    long ruleId = Convert.ToInt64(e.CommandArgument);
+                    string baseUrl = WebAppPageHelper.GetLoyaltyUIBaseUrl();
+                    string angularAppUrl = "" + baseUrl + "/rewardrulelist?ruleid=" + ruleId + "&rulestatus=inactive";
+                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
+                }
+                else if (e.CommandName == "Delete")
+                {
+                    var args = e.CommandArgument.ToString().Split(',');
+                    long id = Convert.ToInt64(args[0]);
+                    var itemToRemove = ddlPeriodicMultiplier.Items.FindByValue(id.ToString());
+                    if (itemToRemove != null)
+                    {
+                        ddlPeriodicMultiplier.Items.Remove(itemToRemove);
+                    }
+
+                    var remainingIds = ddlPeriodicMultiplier.Items.Cast<ListItem>()
+                        .Where(x => x.Selected)
+                        .Select(x => Convert.ToInt64(x.Value))
+                        .ToList();
+
+                    BindPeriodicMultiplierPreview(remainingIds);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
 
@@ -1300,19 +1403,21 @@ namespace ATI.Loyalty.WebApp
                             }
                             ToggleStatusForTransportationManagement();
                         }
-                        else if (item.Text.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()) && txtGroupMultiplier.Text.IsNullOrEmpty())
-                        {
-                            divGroupMultiplier.Visible = true;
-                            txtGroupMultiplier.Text = "1.0";
-                        }
                         else if (item.Text.IsIn(FixedBenefits.Offers.GetDisplayName()))
                         {
                             divOffers.Visible = true;
                         }
-                        else if (item.Text.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && (ddlPeriodicMultiplier.SelectedValue.IsNullOrEmpty() || ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE))
+                        else if (item.Text.IsIn(FixedBenefits.Multiplier.GetDisplayName()) && (ddlPeriodicMultiplier.SelectedValue.IsNullOrEmpty() || ddlPeriodicMultiplier.SelectedValue == GlobalConstants.NEGONE))
                         {
                             divPeriodicMultiplier.Visible = true;
                             BindPeriodicMultiplier();
+
+                            if (!selectedBenfits.Any(x => x.BenefitID == Convert.ToInt32(item.Value)))
+                            {
+                                rptPeriodicMultiplier.DataSource = null;
+                                rptPeriodicMultiplier.DataBind();
+                            }
+                           
                         }
                         else if (item.Text.IsIn(FixedBenefits.PrizeEvent.GetDisplayName()) && lbPrizeEvent.SelectedItem == null)
                         {
@@ -1344,16 +1449,11 @@ namespace ATI.Loyalty.WebApp
                         {
                             divTransportationManagement.Visible = false;
                         }
-                        else if (item.Text.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()))
-                        {
-                            txtGroupMultiplier.Text = string.Empty;
-                            divGroupMultiplier.Visible = false;
-                        }
                         else if (item.Text.IsIn(FixedBenefits.Offers.GetDisplayName()))
                         {
                             divOffers.Visible = false;
                         }
-                        else if (item.Text.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()))
+                        else if (item.Text.IsIn(FixedBenefits.Multiplier.GetDisplayName()))
                         {
                             ddlPeriodicMultiplier.ClearSelection();
                             divPeriodicMultiplier.Visible = false;
@@ -1437,6 +1537,18 @@ namespace ATI.Loyalty.WebApp
                 lblTransportationStatus.AddCssClass("btn-circle btn-sm bg-danger ml-3");
             }
         }
+        
+
+        protected void btnDelete_Click(object sender, EventArgs e)
+        {
+            HideValidationModal();            
+            btnSave_Click(sender, e);            
+        }
+
+        private void HideValidationModal()
+        {
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "HideValidationModal", "HideValidationModal();", true);
+        }
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
@@ -1452,7 +1564,7 @@ namespace ATI.Loyalty.WebApp
             List<int> previousBenfits = this.GroupSelectedBenefit;
             DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
             if (ValidateControls())
-            {
+            {                
                 GroupOptionBenefitRequest groupOptionBenefitRequestRemove = new GroupOptionBenefitRequest();
                 IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
                 if (SelectedBenefits.Count > 0)
@@ -1557,15 +1669,8 @@ namespace ATI.Loyalty.WebApp
                                 }
                             }
                         }
-                        //Add GroupMultiplier
-                        else if (item.BenefitName.IsIn(FixedBenefits.GroupMultiplier.GetDisplayName()) && !string.IsNullOrWhiteSpace(txtGroupMultiplier.Text))
-                        {
-
-                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, GroupMultiplier = Convert.ToDecimal(txtGroupMultiplier.Text) });
-
-                        }
-                        //Add PeriodicMultiplier
-                        else if (item.BenefitName.IsIn(FixedBenefits.PeriodicMultiplier.GetDisplayName()) && ddlPeriodicMultiplier.SelectedValue != GlobalConstants.NEGONE)
+                        //Add Multiplier
+                        else if (item.BenefitName.IsIn(FixedBenefits.Multiplier.GetDisplayName()) && ddlPeriodicMultiplier.SelectedValue != GlobalConstants.NEGONE)
                         {
 
                             foreach (ListItem periodicMultiplier in ddlPeriodicMultiplier.Items)
@@ -4096,6 +4201,13 @@ namespace ATI.Loyalty.WebApp
             }
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "TransportationManagement", "HideModal('TRANSPORTATIONMANAGEMENT');", true);
             ToggleStatusForTransportationManagement();
+        }                
+
+        protected void lkbConfigMultiplier_Click(object sender, EventArgs e)
+        {
+            string baseUrl = WebAppPageHelper.GetLoyaltyUIBaseUrl();
+            string angularAppUrl = "" + baseUrl + "/rewardrulelist?GroupAndReward=MultiplierRules";
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
         }
 
         protected void rptRewardMatrix_ItemDataBound(object sender, RepeaterItemEventArgs e)
