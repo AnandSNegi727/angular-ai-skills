@@ -969,7 +969,6 @@
     <Content Include="ManageCampaignEdit.aspx" />
     <Content Include="CampaignManagement.aspx" />
     <Content Include="ChartImages\Placeholder.htm" />
-    <Content Include="ConfigBaseReinvestment.aspx" />
     <Content Include="ConfigDetailsScreen.aspx" />
     <Content Include="ConfigPointToCash.aspx" />
     <Content Include="ConfigTierExpiration.aspx" />
@@ -4490,13 +4489,6 @@
     </Compile>
     <Compile Include="CompingGroupPermission.aspx.designer.cs">
       <DependentUpon>CompingGroupPermission.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ConfigBaseReinvestment.aspx.cs">
-      <DependentUpon>ConfigBaseReinvestment.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ConfigBaseReinvestment.aspx.designer.cs">
-      <DependentUpon>ConfigBaseReinvestment.aspx</DependentUpon>
     </Compile>
     <Compile Include="ConfigDetailsScreen.aspx.cs">
       <DependentUpon>ConfigDetailsScreen.aspx</DependentUpon>
@@ -8486,9 +8478,6 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="App_LocalResources\OutletPosMapping.aspx.resx" />
-    <Content Include="App_LocalResources\ConfigBaseReinvestment.aspx.resx">
-      <SubType>Designer</SubType>
-    </Content>
     <Content Include="App_LocalResources\ManageOutlet.aspx.resx" />
     <Content Include="App_LocalResources\DashBoardBucketAwards.aspx.resx">
       <SubType>Designer</SubType>

@@ -522,7 +522,6 @@
     <Compile Include="DAL\IDeliveryPlayerEnrollmentDAL.cs" />
     <Compile Include="DAL\LetterTemplateTokenDAL.cs" />
     <Compile Include="DAL\LogoDAL.cs" />
-    <Compile Include="DAL\ManageBaseReinvestmentDal.cs" />
     <Compile Include="DAL\ManageCampaignDAL.cs" />
     <Compile Include="DAL\ManageEarnedExchangeDAL.cs" />
     <Compile Include="DAL\ManageExternalCampaignDAL.cs" />
