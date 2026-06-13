@@ -149,7 +149,7 @@
 
         var syncBeforeIdsUrl = loyaltyUiLoggedOutUrl +
             (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
-            'returnTo=' + encodeURIComponent('http://localhost:49773/SessionOut.aspx?continueIdsLogout=1') +
+            'returnTo=' + encodeURIComponent('http://localhost:52000/SessionOut.aspx?continueIdsLogout=1') +
             '&ts=' + new Date().getTime();
 
         logSessionOut('RedirectTopLevelToLoyaltyUiSyncBeforeIdsLogout', syncBeforeIdsUrl);
@@ -157,7 +157,7 @@
     } else if (query.indexOf('idslogout=1') >= 0) {
         var syncAfterIdsUrl = loyaltyUiLoggedOutUrl +
             (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
-            'returnTo=' + encodeURIComponent('http://localhost:49773/Login.aspx') +
+            'returnTo=' + encodeURIComponent('http://localhost:52000/Login.aspx') +
             '&ts=' + new Date().getTime();
 
         logSessionOut('RedirectTopLevelToLoyaltyUiSyncAfterIdsLogout', syncAfterIdsUrl);

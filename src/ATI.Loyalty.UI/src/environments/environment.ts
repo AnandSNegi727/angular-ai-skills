@@ -39,6 +39,8 @@ export const environment = {
   web_app_url:'',
   web_app_heartbeat_path:'/live?source=loyaltyui',
   web_app_logout_url:'/SessionOut.aspx?continueIdsLogout=1',
+  web_app_spa_logout_url:'/SessionOut.aspx?spalogout=1',
+  web_app_login_url:'/Login.aspx',
   heartbeat_interval_seconds:60,
   propertyCode:'MC',
   userid:1,//Default

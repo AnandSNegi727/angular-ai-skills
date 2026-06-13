@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@aristocrat/components/auth';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-logged-out',
@@ -27,11 +28,8 @@ export class LoggedOutComponent implements OnInit {
     if (returnTo) {
       console.log('[LogoutSync][LoyaltyUI][LoggedOutComponent][RedirectToReturnTo]', returnTo);
       window.location.href = returnTo;
+      return;
     }
-  }
-
-  signIn(): void {
-    this.authService.login();
   }
 
   private getReturnToUrl(): string | null {
@@ -43,12 +41,8 @@ export class LoggedOutComponent implements OnInit {
         return null;
       }
 
-      // Keep this intentionally strict for logout redirects.
-      // Add other trusted local/dev origins here only when needed.
-      const allowedReturnPrefixes = [
-        'http://localhost:49773/',
-        'https://localhost:49773/'
-      ];
+      const webAppUrl = (environment.web_app_url || '').replace(/\/+$/, '');
+      const allowedReturnPrefixes = webAppUrl ? [`${webAppUrl}/`] : [];
 
       if (!allowedReturnPrefixes.some((prefix) => returnTo.startsWith(prefix))) {
         console.warn('[LogoutSync][LoyaltyUI][LoggedOutComponent][ReturnToRejected]', returnTo);

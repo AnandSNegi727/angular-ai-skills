@@ -19,6 +19,7 @@ using System.Linq;
 using System.Text;
 using System.Web;
 using System.Web.UI;
+using Microsoft.Owin.Security;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -38,6 +39,7 @@ namespace ATI.Loyalty.WebApp
         private const string DOMAINNAME = "DomainName";
         private const string OASIS_LOYALTY = "Oasis Loyalty";
         private const string ASPNETSESSIONID = "ASP.NET_SessionId";
+        private const string OIDC_AUTHENTICATION_TYPE = "oidc";
 
         #endregion Private Variables
 
@@ -1269,7 +1271,12 @@ namespace ATI.Loyalty.WebApp
             LoggingManager.WriteInfo("IDS login is enabled. Entering IDS login");
             if (!Request.IsAuthenticated)
             {
-                HttpContext.Current.GetOwinContext().Authentication.Challenge();
+                string authenticationType = ConfigurationManager.AppSettings["Oidc:AuthenticationType"] ?? OIDC_AUTHENTICATION_TYPE;
+                HttpContext.Current.GetOwinContext().Authentication.Challenge(
+                    new AuthenticationProperties { RedirectUri = "Login.aspx" },
+                    authenticationType);
+                Context.ApplicationInstance.CompleteRequest();
+                return;
             }
             if (Request.IsAuthenticated)
             {

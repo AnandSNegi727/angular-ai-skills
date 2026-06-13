@@ -189,8 +189,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.webappHeartbeatService.stop();
 
-    //this.authService.signout();
-    window.location.href = environment.web_app_logout_url;
+    this.authService.signout();
 
     this.log('HandleLogout.SignoutRedirectTriggered');
   }

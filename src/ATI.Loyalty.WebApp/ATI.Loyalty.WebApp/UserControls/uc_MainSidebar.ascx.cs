@@ -856,7 +856,7 @@ namespace ATI.Loyalty.WebApp.UserControls
                     {
                         string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
                         SystemSettingsDal systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
-                        string manageRewardRuleUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
+                        string manageRewardRuleUrl = "http://localhost:4200/ati.loyaltyui";// systemSettingDal.GetSettingByName("AutoConfig.Address");
                         manageRewardRuleUrl = $"{manageRewardRuleUrl}/rewardrulelist";
 
                         menuBuilder.Append($"<a href='{manageRewardRuleUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");

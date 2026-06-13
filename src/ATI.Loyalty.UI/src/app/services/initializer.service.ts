@@ -68,12 +68,16 @@ export class InitializerService {
       environment.web_app_url = appConfig.WEBAPP_URL || environment.web_app_url;
       environment.web_app_heartbeat_path = appConfig.WEBAPP_HEARTBEAT_PATH || environment.web_app_heartbeat_path;
       environment.heartbeat_interval_seconds = Number(appConfig.HEARTBEAT_INTERVAL_SECONDS || environment.heartbeat_interval_seconds);
-      environment.web_app_logout_url = environment.web_app_url + environment.web_app_logout_url;
+      environment.web_app_logout_url = this.toAbsoluteWebAppUrl(environment.web_app_logout_url);
+      environment.web_app_spa_logout_url = this.toAbsoluteWebAppUrl(appConfig.webappFrontChannelLogoutUrl || environment.web_app_spa_logout_url);
+      environment.web_app_login_url = this.toAbsoluteWebAppUrl(appConfig.WEBAPP_LOGIN_URL || environment.web_app_login_url);
       this.log('Authenticate.SettingsUpdated', {
         authority: environment.OIDC_CLIENT_SETTINGS.authority,
         postLogoutRedirectUri: environment.OIDC_CLIENT_SETTINGS.post_logout_redirect_uri,
         silentRedirectUri: environment.OIDC_CLIENT_SETTINGS.silent_redirect_uri,
         webAppLogoutUrl: environment.web_app_logout_url,
+        webAppSpaLogoutUrl: environment.web_app_spa_logout_url,
+        webAppLoginUrl: environment.web_app_login_url,
         webAppHeartbeatUrl: `${environment.web_app_url}${environment.web_app_heartbeat_path}`,
         heartbeatIntervalSeconds: environment.heartbeat_interval_seconds
       });
@@ -82,15 +86,15 @@ export class InitializerService {
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS)
       this.log('Authenticate.AuthServiceSettingsApplied');
 
-      if (this.isLoggedOutRoute()) {
-        this.log('Authenticate.LoggedOutRouteDetected');
-        await this.clearLoggedOutState();
-        return;
-      }
-
       if (this.isLogoutCallback()) {
         this.log('Authenticate.LogoutCallbackDetected', this.getQueryParamsSnapshot());
         await this.handleLogoutCallback();
+        return;
+      }
+
+      if (this.isLoggedOutRoute()) {
+        this.log('Authenticate.LoggedOutRouteDetected');
+        await this.clearLoggedOutState();
         return;
       }
 
@@ -242,7 +246,7 @@ export class InitializerService {
   }
 
   private redirectToWebAppLogout() {
-    const logoutUrl = environment.web_app_logout_url;
+    const logoutUrl = environment.web_app_spa_logout_url || environment.web_app_logout_url;
     if (!logoutUrl) {
       this.log('RedirectToWebAppLogout.Skipped', 'No web_app_logout_url configured.');
       window.history.replaceState({}, document.title, window.location.pathname);
@@ -252,7 +256,7 @@ export class InitializerService {
       return;
     }
 
-    const returnUrl = `${window.location.origin}/ati.loyaltyui/loggedout`;
+    const returnUrl = environment.web_app_login_url || `${window.location.origin}/ati.loyaltyui/loggedout`;
     const separator = logoutUrl.includes('?') ? '&' : '?';
     const finalUrl = `${logoutUrl}${separator}returnUrl=${encodeURIComponent(returnUrl)}&ts=${Date.now()}`;
 
@@ -262,6 +266,23 @@ export class InitializerService {
       finalUrl
     });
     window.location.href = finalUrl;
+  }
+
+  private toAbsoluteWebAppUrl(url: string): string {
+    if (!url) {
+      return '';
+    }
+
+    if (/^https?:\/\//i.test(url)) {
+      return url;
+    }
+
+    const webAppUrl = (environment.web_app_url || '').replace(/\/+$/, '');
+    if (!webAppUrl) {
+      return url;
+    }
+
+    return `${webAppUrl}/${url.replace(/^\/+/, '')}`;
   }
 
   private async clearLoggedOutState() {

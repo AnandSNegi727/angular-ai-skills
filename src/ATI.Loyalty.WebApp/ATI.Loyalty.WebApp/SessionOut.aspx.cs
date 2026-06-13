@@ -22,6 +22,7 @@ namespace ATI.Loyalty.WebApp
         private const string CONTINUE_IDS_LOGOUT_VALUE = "1";
         private const string OIDC_AUTHENTICATION_TYPE = "oidc";
 
+        private static readonly string WebAppPostLogoutRedirectUri = ConfigurationManager.AppSettings["Oidc:PostLogoutRedirectUri"] ?? string.Empty;
         private static readonly string CookieAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"] ?? "cookies";
         private static readonly string CookieAuthenticationName = ConfigurationManager.AppSettings["Oidc:CookieName"] ?? "ATI.Loyalty.WebApp.Auth";
 
@@ -138,7 +139,9 @@ namespace ATI.Loyalty.WebApp
                         return;
                     }
 
-                    string postLogoutRedirectUri = "http://localhost:49773/SessionOut.aspx?" + POST_LOGOUT_CALLBACK_FLAG + "=" + POST_LOGOUT_CALLBACK_VALUE;
+                    string postLogoutRedirectUri = string.IsNullOrWhiteSpace(WebAppPostLogoutRedirectUri)
+                        ? BuildAbsoluteUrl("Login.aspx")
+                        : WebAppPostLogoutRedirectUri;
 
                     LogLogout(
                         "Logout.RedirectToIds",
@@ -195,6 +198,11 @@ namespace ATI.Loyalty.WebApp
                         cookieName,
                         ex));
             }
+        }
+
+        private string BuildAbsoluteUrl(string relativeUrl)
+        {
+            return new Uri(Request.Url, ResolveUrl(relativeUrl)).ToString();
         }
 
         private static void LogLogout(string stage, string message)
