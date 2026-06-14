@@ -440,6 +440,9 @@ export class AppComponent implements OnInit, OnDestroy {
       isLoggedInFlag: this.storage.ls.getItem('isLoggedIn', true)
     });
 
+    window.localStorage.removeItem(this.forcedLogoutSignalKey);
+    this.log('TriggerForcedLogout.SignalCleared', reason);
+
     this.handleLogoutviaids(true);
   }
   private startForcedLogoutMonitor() {

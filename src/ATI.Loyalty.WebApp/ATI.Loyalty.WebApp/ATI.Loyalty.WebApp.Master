@@ -92,6 +92,88 @@
 
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
+    <script type="text/javascript">
+        window.LoyaltyUiAllowedOrigin = '<%= LoyaltyUiAllowedOriginForScript %>';
+        window.WebAppUnifiedLogoutUrl = '<%= UnifiedLogoutUrlForScript %>';
+        window.WebAppLogoutTraceBufferKey = 'webapp.logout.trace.buffer';
+
+        function appendWebAppLogoutTrace(stage, payload) {
+            var entry = {
+                stage: stage,
+                payload: payload || {},
+                timestampUtc: new Date().toISOString()
+            };
+
+            try {
+                var existing = [];
+                var raw = window.localStorage ? window.localStorage.getItem(window.WebAppLogoutTraceBufferKey) : null;
+
+                if (raw) {
+                    existing = JSON.parse(raw) || [];
+                }
+
+                existing.push(entry);
+
+                if (existing.length > 250) {
+                    existing = existing.slice(existing.length - 250);
+                }
+
+                if (window.localStorage) {
+                    window.localStorage.setItem(window.WebAppLogoutTraceBufferKey, JSON.stringify(existing));
+                }
+            } catch (storageError) {
+            }
+
+            try {
+                console.log('[LogoutSync][WebApp][Browser][' + stage + ']', entry);
+            } catch (consoleError) {
+            }
+        }
+
+        function replayWebAppLogoutTrace() {
+            try {
+                if (!window.localStorage) {
+                    return;
+                }
+
+                var raw = window.localStorage.getItem(window.WebAppLogoutTraceBufferKey);
+                if (!raw) {
+                    return;
+                }
+
+                var entries = JSON.parse(raw) || [];
+                if (!entries.length) {
+                    return;
+                }
+
+                console.log('[LogoutSync][WebApp][Browser][TraceBuffer.Replayed]', entries);
+            } catch (replayError) {
+            }
+        }
+
+        function navigateToUnifiedLogout(event, source) {
+            if (event) {
+                if (event.preventDefault) {
+                    event.preventDefault();
+                }
+
+                if (event.stopPropagation) {
+                    event.stopPropagation();
+                }
+            }
+
+            appendWebAppLogoutTrace('NavigateToUnifiedLogout', {
+                source: source || 'unknown',
+                logoutUrl: window.WebAppUnifiedLogoutUrl,
+                href: window.location.href
+            });
+
+            window.location.href = window.WebAppUnifiedLogoutUrl || 'SessionOut.aspx';
+            return false;
+        }
+
+        replayWebAppLogoutTrace();
+    </script>
 </head>
 <body onkeydown="checkkey(event);" onload="ValidateSearch1('PATRON MATCH');doTimer('ctl00_hidnTimeOutPeriod');"
     onkeypress="doTimer('ctl00_hidnTimeOutPeriod');" onmouseup="doTimer('ctl00_hidnTimeOutPeriod');"
@@ -366,7 +448,7 @@
                         </a>
                         <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow" style="left: 0px; right: inherit;">
                             <li>
-                                <a href="SessionOut.aspx" class="dropdown-item" id="ctl00_lnkLogout">
+                                <a href="<%= UnifiedLogoutUrl %>" class="dropdown-item" id="ctl00_lnkLogout" onclick="return navigateToUnifiedLogout(event, 'header-user-dropdown');">
                                     <i class="fas fa-sign-out-alt"></i>
                                     Logout
                                 </a>
@@ -374,7 +456,7 @@
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a href="SessionOut.aspx" class="nav-link header-logout-link" id="lnkHeaderLogout">
+                        <a href="<%= UnifiedLogoutUrl %>" class="nav-link header-logout-link" id="lnkHeaderLogout" onclick="return navigateToUnifiedLogout(event, 'header-direct-link');">
                             <i class="fas fa-sign-out-alt"></i>
                             <span>Logout</span>
                         </a>
@@ -766,7 +848,7 @@
                         <div class="row pt-2">
                             <div class="col-12">
                                 <input type="button" id="Button1" value="Yes" class="btn btn-sm btn-info" onclick="doTimer('ctl00_hidnTimeOutPeriod');" />
-                                <asp:Button ID="btnNo" runat="server" CssClass="btn btn-sm btn-secondary" OnClick="btnNo_Click" Text="No" />
+                                <input type="button" id="btnNo" value="No" class="btn btn-sm btn-secondary" onclick="triggerTimeoutLogout('timeout-prompt-no-click'); return false;" />
                             </div>
                         </div>
                     </div>

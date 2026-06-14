@@ -628,6 +628,46 @@ namespace ATI.Loyalty.WebApp.Utils
             return ConfigurationManager.AppSettings["IsIDSLoginEnabled"] == "Y" ? true : false;
         }
 
+        public static string GetUnifiedLogoutUrl(HttpRequest request)
+        {
+            string configuredLogoutPath = ConfigurationManager.AppSettings["WebApp:LogoutPath"];
+            Uri absoluteUri;
+
+            if (!string.IsNullOrWhiteSpace(configuredLogoutPath))
+            {
+                if (Uri.TryCreate(configuredLogoutPath, UriKind.Absolute, out absoluteUri))
+                {
+                    return absoluteUri.ToString();
+                }
+
+                return VirtualPathUtility.ToAbsolute(
+                    configuredLogoutPath.StartsWith("~/", StringComparison.Ordinal)
+                        ? configuredLogoutPath
+                        : "~/" + configuredLogoutPath.TrimStart('/'));
+            }
+
+            return VirtualPathUtility.ToAbsolute("~/SessionOut.aspx");
+        }
+
+        public static void RedirectToUnifiedLogout(HttpContext context, string stage)
+        {
+            if (context == null)
+            {
+                return;
+            }
+
+            string logoutUrl = GetUnifiedLogoutUrl(context.Request);
+
+            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo(string.Format(
+                "[LogoutSync][WebApp][RedirectToUnifiedLogout][{0}] Redirecting to {1}; RawUrl={2}",
+                stage,
+                logoutUrl,
+                context.Request == null ? string.Empty : context.Request.RawUrl));
+
+            context.Response.Redirect(logoutUrl, false);
+            context.ApplicationInstance.CompleteRequest();
+        }
+
         public static int GetFunctionIdByName(string functionName, string adGroupList)
         {
             string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING].ConnectionString;

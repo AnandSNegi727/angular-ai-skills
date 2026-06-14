@@ -25,7 +25,12 @@ function loadXMLDoc(url, txtObj, divObj, btnObj) {
                 }
                 catch (e) {
                     window.history.forward(1);
-                    window.location.href = "SessionOut.aspx";
+                    if (typeof window.redirectToUnifiedLogout === "function") {
+                        window.redirectToUnifiedLogout("AjaxUtility.loadXMLDoc.DomUpdateError");
+                    }
+                    else {
+                        window.location.href = "SessionOut.aspx";
+                    }
                 }
                 //alert(xmlhttp.responseText);
             }

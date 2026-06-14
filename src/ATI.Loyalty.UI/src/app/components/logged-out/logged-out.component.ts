@@ -15,31 +15,32 @@ export class LoggedOutComponent implements OnInit {
   constructor(private authService: AuthService) {}
 
   ngOnInit(): void {
-  const returnTo = this.getReturnToUrl();
+    const returnTo = this.getReturnToUrl();
 
-  const payload = {
-    timestamp: new Date().toISOString(),
-    source: 'logged-out-component',
-    href: window.location.href
-  };
+    const payload = {
+      timestamp: new Date().toISOString(),
+      source: 'logged-out-component',
+      href: window.location.href
+    };
 
-  this.writeLogoutSignal(payload);
-  this.removeOidcStorageEntries();
-  this.notifyAngularTabs(payload);
+    this.writeLogoutSignal(payload);
+    this.removeOidcStorageEntries();
+    this.notifyAngularTabs(payload);
+    this.scheduleLogoutSignalCleanup();
 
-  if (returnTo) {
-    window.location.replace(returnTo);
-    return;
+    if (returnTo) {
+      window.location.replace(returnTo);
+      return;
+    }
+
+    const redirectToIdsLogin =
+      new URLSearchParams(window.location.search).get('redirectToIdsLogin') === '1';
+
+    if (redirectToIdsLogin) {
+      this.redirectToIdsLogin();
+      return;
+    }
   }
-
-  const redirectToIdsLogin =
-    new URLSearchParams(window.location.search).get('redirectToIdsLogin') === '1';
-
-  if (redirectToIdsLogin) {
-    this.redirectToIdsLogin();
-    return;
-  }
-}
 
   private redirectToIdsLogin(): void {
   if (window.self !== window.top) {
@@ -132,6 +133,17 @@ export class LoggedOutComponent implements OnInit {
     } catch (error) {
       console.error('[LogoutSync][LoyaltyUI][LoggedOutComponent][LogoutSignalWriteError]', error);
     }
+  }
+
+  private scheduleLogoutSignalCleanup(): void {
+    window.setTimeout(() => {
+      try {
+        window.localStorage.removeItem(this.forcedLogoutSignalKey);
+        console.log('[LogoutSync][LoyaltyUI][LoggedOutComponent][LogoutSignalCleared]');
+      } catch (error) {
+        console.error('[LogoutSync][LoyaltyUI][LoggedOutComponent][LogoutSignalClearError]', error);
+      }
+    }, 2000);
   }
 
   private notifyAngularTabs(payload: Record<string, string>): void {

@@ -39,10 +39,17 @@ namespace ATI.Loyalty.WebApp
                 DefaultTimeInMinAdd = 60;//The default value, in minutes, to be appended to the default web application timeout value when IDS is activated
             }
             ConfigInfo info = ConfigDetailsDAL.Get("AppTimeOut");
+
+            int appTimeoutMinutes = info == null || info.AppTimeOut <= 0
+                ? DefaultTimeInMinAdd
+                : info.AppTimeOut;
+
+            int cookieTimeoutMinutes = appTimeoutMinutes + DefaultTimeInMinAdd;
+
             LogOidc(
                 "ConfigureAuth.Start",
                 string.Format(
-                    "ClientId={0}; Authority={1}; RedirectUri={2}; PostLogoutRedirectUri={3}; ResponseType={4}; Scope={5}; CookieName={6}; AppTimeout={7}; DefaultExtraMinutes={8}",
+                    "ClientId={0}; Authority={1}; RedirectUri={2}; PostLogoutRedirectUri={3}; ResponseType={4}; Scope={5}; CookieName={6}; AppTimeout={7}; DefaultExtraMinutes={8}; CookieTimeoutMinutes={9}",
                     _clientId,
                     _authority,
                     _redirectUri,
@@ -50,13 +57,14 @@ namespace ATI.Loyalty.WebApp
                     _responseType,
                     _scope,
                     _cookieName,
-                    info == null ? string.Empty : info.AppTimeOut.ToString(),
-                    DefaultTimeInMinAdd));
+                    appTimeoutMinutes,
+                    DefaultTimeInMinAdd,
+                    cookieTimeoutMinutes));
             app.SetDefaultSignInAsAuthenticationType(_signInAsAuthenticationType);
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
                 AuthenticationType = _signInAsAuthenticationType,
-                ExpireTimeSpan = TimeSpan.FromMinutes(info == null || info.AppTimeOut <= 0 ? DefaultTimeInMinAdd : info.AppTimeOut),
+                ExpireTimeSpan = TimeSpan.FromMinutes(cookieTimeoutMinutes),
                 SlidingExpiration = false,
                 CookieName = string.IsNullOrWhiteSpace(_cookieName) ? "ATI.Loyalty.WebApp.Auth" : _cookieName,
                 CookieSameSite=Microsoft.Owin.SameSiteMode.None,

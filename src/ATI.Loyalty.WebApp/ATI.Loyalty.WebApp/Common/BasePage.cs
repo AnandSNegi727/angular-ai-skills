@@ -6,6 +6,7 @@ using System.Web.UI;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Entity;
 using ATI.Loyalty.WebApp.MessageControls;
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp.CommonBase
 {
@@ -36,6 +37,12 @@ namespace ATI.Loyalty.WebApp.CommonBase
 			bool isValid = false;
 			if (Session[GlobalConstants.USER_SESSION_DATA] == null)
 			{
+				if (WebAppPageHelper.IsIDSLoginEnabled())
+				{
+					WebAppPageHelper.RedirectToUnifiedLogout(Context, "BasePage.ValidatePageOnInitialization.UserSessionMissing");
+					return isValid;
+				}
+
 				Response.Redirect(GlobalConstants.LOGIN_PAGE_NAME, false);
 			}
 			else

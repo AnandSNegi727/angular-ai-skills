@@ -54,7 +54,7 @@ export const environment = {
   web_app_logout_url: APP_URLS.webAppContinueIdsLogoutPath,
   web_app_spa_logout_url: APP_URLS.webAppSpaLogoutPath,
   web_app_login_url: APP_URLS.webAppLoginPath,
-  heartbeat_interval_seconds:60,
+  heartbeat_interval_seconds:30,
   propertyCode:'MC',
   userid:1,//Default
   isAutoConfigAllowed:false,

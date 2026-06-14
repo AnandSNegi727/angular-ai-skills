@@ -1,4 +1,4 @@
-using Ati.Buckets.Models.BO.Point;
+﻿using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
 using BUSINESS;
 using BUSINESS.Manager;
@@ -110,6 +110,55 @@ namespace ATI.Loyalty.WebApp
             get { return hidnTimeOutPeriod.Value; }
         }
 
+        public string LoyaltyUiAllowedOrigin
+        {
+            get
+            {
+                string configuredOrigin = ConfigurationManager.AppSettings["LoyaltyUi:Origin"];
+                if (!string.IsNullOrWhiteSpace(configuredOrigin))
+                {
+                    return configuredOrigin.Trim().TrimEnd('/');
+                }
+
+                string loyaltyUiBaseUrl = ConfigurationManager.AppSettings["LoyaltyUi:BaseUrl"];
+                if (!string.IsNullOrWhiteSpace(loyaltyUiBaseUrl))
+                {
+                    Uri loyaltyUiUri;
+                    if (Uri.TryCreate(loyaltyUiBaseUrl.Trim(), UriKind.Absolute, out loyaltyUiUri))
+                    {
+                        return loyaltyUiUri.GetLeftPart(UriPartial.Authority).TrimEnd('/');
+                    }
+                }
+
+                string loyaltyUiLoggedOutUrl = ConfigurationManager.AppSettings["LoyaltyUi:LoggedOutUrl"];
+                if (!string.IsNullOrWhiteSpace(loyaltyUiLoggedOutUrl))
+                {
+                    Uri loyaltyUiLoggedOutUri;
+                    if (Uri.TryCreate(loyaltyUiLoggedOutUrl.Trim(), UriKind.Absolute, out loyaltyUiLoggedOutUri))
+                    {
+                        return loyaltyUiLoggedOutUri.GetLeftPart(UriPartial.Authority).TrimEnd('/');
+                    }
+                }
+
+                return string.Empty;
+            }
+        }
+
+        public string LoyaltyUiAllowedOriginForScript
+        {
+            get { return HttpUtility.JavaScriptStringEncode(LoyaltyUiAllowedOrigin); }
+        }
+
+        public string UnifiedLogoutUrl
+        {
+            get { return WebAppPageHelper.GetUnifiedLogoutUrl(Request); }
+        }
+
+        public string UnifiedLogoutUrlForScript
+        {
+            get { return HttpUtility.JavaScriptStringEncode(UnifiedLogoutUrl); }
+        }
+
         /// <summary>
         /// Handles the Load event of the Page control.
         /// </summary>
@@ -120,6 +169,20 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 LoggingManager.WriteInfo("Master load start");
+                if (IsPostBack)
+                {
+                    LoggingManager.WriteInfo(
+                        string.Format(
+                            "[LogoutSync][WebApp][Master][Page_Load.PostBack] RawUrl={0}; EventTarget={1}; EventArgument={2}; hidnTimeOutPeriod={3}; hidnWaitPeriod={4}; hdnReset={5}; Referrer={6}",
+                            Request.RawUrl,
+                            Request.Form["__EVENTTARGET"],
+                            Request.Form["__EVENTARGUMENT"],
+                            Request.Form[hidnTimeOutPeriod.UniqueID],
+                            Request.Form[hidnWaitPeriod.UniqueID],
+                            Request.Form[hdnReset.UniqueID],
+                            Request.UrlReferrer));
+                }
+
                 if (EnsureAuthenticatedSession())
                 {
                     return;
@@ -131,7 +194,10 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 if (Session[USER_SESSION_DATA] == null)
-                    Response.Redirect(LOGIN_PAGE);
+                {
+                    RedirectToLoginOrUnifiedLogout("PageLoad.UserSessionMissing.Initial");
+                    return;
+                }
 
                 #region EARNING RULE PROGRESS CHECK
                 if (!IsPostBack)
@@ -214,13 +280,19 @@ namespace ATI.Loyalty.WebApp
                 lblVersion.Text = ConfigurationManager.AppSettings[APP_VERSION];
 
                 if (Session[USER_SESSION_DATA] == null)
-                    Response.Redirect(SESSION_OUT_PAGE);
+                {
+                    RedirectToLoginOrUnifiedLogout("PageLoad.UserSessionMissing.VersionBlock");
+                    return;
+                }
                 objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 lblLogged.Text = LOGGED_IN_LABEL + objSessionInfo.LoginName;
                 #endregion
 
                 if (Session[USER_SESSION_DATA] == null)
-                    Response.Redirect(LOGIN_PAGE);
+                {
+                    RedirectToLoginOrUnifiedLogout("PageLoad.UserSessionMissing.PostVersionBlock");
+                    return;
+                }
 
 
 
@@ -439,8 +511,8 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteWarning("Master EnsureAuthenticatedSession SignOut failed: " + ex);
             }
 
-            LoggingManager.WriteInfo("[LogoutSync][WebApp][Master][EnsureAuthenticatedSession] Redirecting to SessionOut.aspx because local session/auth is incomplete.");
-            Response.Redirect(SESSION_OUT_PAGE, true);
+            LoggingManager.WriteInfo("[LogoutSync][WebApp][Master][EnsureAuthenticatedSession] Redirecting to unified logout because local session/auth is incomplete.");
+            WebAppPageHelper.RedirectToUnifiedLogout(Context, "EnsureAuthenticatedSession.IncompleteLocalAuth");
             return true;
         }
 
@@ -744,12 +816,22 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnNo_Click(object sender, EventArgs e)
         {
+            LoggingManager.WriteInfo(
+                string.Format(
+                    "[LogoutSync][WebApp][Master][TimeoutPrompt.NoClicked] RawUrl={0}; EventTarget={1}; EventArgument={2}; hidnTimeOutPeriod.Before={3}; hidnWaitPeriod.Before={4}; hdnReset={5}; Referrer={6}",
+                    Request.RawUrl,
+                    Request.Form["__EVENTTARGET"],
+                    Request.Form["__EVENTARGUMENT"],
+                    hidnTimeOutPeriod.Value,
+                    hidnWaitPeriod.Value,
+                    hdnReset.Value,
+                    Request.UrlReferrer));
+
             hidnTimeOutPeriod.Value = "";
             hidnWaitPeriod.Value = "";
-            Logout();
-            Session.Clear();
-            Session.Abandon();
-            Response.Redirect("Login.aspx");
+
+            LoggingManager.WriteInfo("[LogoutSync][WebApp][Master][TimeoutPrompt.NoClicked] Redirecting to unified logout.");
+            WebAppPageHelper.RedirectToUnifiedLogout(Context, "TimeoutPrompt.NoClicked");
         }
         #endregion
 
@@ -1395,6 +1477,17 @@ namespace ATI.Loyalty.WebApp
                 objLoginManager.USP_UC_L_OverrideLog_LoginResult(user, OASIS_LOYALTY, "Successful", propertyID, ipAddress, true);
                 Session["LoginUserName"] = null;
             }
+        }
+
+        private void RedirectToLoginOrUnifiedLogout(string stage)
+        {
+            if (WebAppPageHelper.IsIDSLoginEnabled())
+            {
+                WebAppPageHelper.RedirectToUnifiedLogout(Context, stage);
+                return;
+            }
+
+            Response.Redirect(LOGIN_PAGE, true);
         }
 
         protected void lnkCloseDashboard_OnClick(object sender, EventArgs e)

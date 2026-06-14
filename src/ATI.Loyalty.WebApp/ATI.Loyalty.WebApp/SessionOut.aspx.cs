@@ -2,6 +2,7 @@ using System;
 using System.Collections.Specialized;
 using System.Configuration;
 using System.Web;
+using System.Web.Caching;
 using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Utils;
@@ -20,7 +21,12 @@ namespace ATI.Loyalty.WebApp
         private const string SPA_LOGOUT_VALUE = "1";
         private const string CONTINUE_IDS_LOGOUT_FLAG = "continueIdsLogout";
         private const string CONTINUE_IDS_LOGOUT_VALUE = "1";
+        private const string LOGOUT_FLOW_ID_FLAG = "logoutFlowId";
+        private const string LOGOUT_FLOW_ID_CONTEXT_KEY = "LogoutSync.WebApp.LogoutFlowId";
         private const string OIDC_AUTHENTICATION_TYPE = "oidc";
+        private const string LOYALTY_UI_LOGGED_OUT_URL_APP_SETTING = "LoyaltyUi:LoggedOutUrl";
+        private const string OIDC_ID_TOKEN_COOKIE_NAME = "ATI.Loyalty.WebApp.IdToken";
+        private const string OIDC_LOGOUT_ID_TOKEN_COOKIE_NAME = "ATI.Loyalty.WebApp.LogoutIdToken";
 
         private static readonly string WebAppPostLogoutRedirectUri = ConfigurationManager.AppSettings["Oidc:PostLogoutRedirectUri"] ?? string.Empty;
         private static readonly string CookieAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"] ?? "cookies";
@@ -28,12 +34,15 @@ namespace ATI.Loyalty.WebApp
 
         protected string LoyaltyUiLoggedOutUrl
         {
-            get { return JavaScriptEncode(BuildLoyaltyUiUrl("LoyaltyUi:LoggedOutPath", "/loggedout", "LoyaltyUi:LoggedOutUrl")); }
+            get
+            {
+                return HttpUtility.JavaScriptStringEncode(ConfigurationManager.AppSettings[LOYALTY_UI_LOGGED_OUT_URL_APP_SETTING] ?? string.Empty);
+            }
         }
 
         protected string ContinueIdsLogoutUrl
         {
-            get { return JavaScriptEncode(BuildWebAppUrl("WebApp:ContinueIdsLogoutPath", "/SessionOut.aspx?continueIdsLogout=1")); }
+            get { return JavaScriptEncode(AppendLogoutFlowId(BuildWebAppUrl("WebApp:ContinueIdsLogoutPath", "/SessionOut.aspx?continueIdsLogout=1"))); }
         }
 
         protected string WebAppLoginUrl
@@ -51,16 +60,21 @@ namespace ATI.Loyalty.WebApp
             LogLogout(
                 "Page_Load.Start",
                 string.Format(
-                    "RawUrl={0}; Url={1}; Query={2}; Referrer={3}; IsPostLogoutCallback={4}; IsFrontChannelLogout={5}; IsSpaLogout={6}; ContinueIdsLogout={7}; IDS={8}",
+                    "RawUrl={0}; Url={1}; Query={2}; Referrer={3}; HttpMethod={4}; EventTarget={5}; EventArgument={6}; IsPostLogoutCallback={7}; IsFrontChannelLogout={8}; IsSpaLogout={9}; ContinueIdsLogout={10}; IDS={11}",
                     Request.RawUrl,
                     Request.Url,
                     FormatCollection(Request.QueryString),
                     Request.UrlReferrer,
+                    Request.HttpMethod,
+                    Request.Form["__EVENTTARGET"],
+                    Request.Form["__EVENTARGUMENT"],
                     isPostLogoutCallback,
                     isFrontChannelLogout,
                     isSpaLogout,
                     continueIdsLogout,
                     WebAppPageHelper.IsIDSLoginEnabled()));
+
+            CaptureLogoutIdTokenHandoff(isPostLogoutCallback, isFrontChannelLogout, isSpaLogout, continueIdsLogout);
 
             Logout(isPostLogoutCallback, isFrontChannelLogout, isSpaLogout, continueIdsLogout);
 
@@ -133,6 +147,8 @@ namespace ATI.Loyalty.WebApp
                             isSpaLogout));
 
                     ExpireLocalAuthCookie();
+                    ExpireCookie(OIDC_ID_TOKEN_COOKIE_NAME);
+                    ExpireCookie(OIDC_LOGOUT_ID_TOKEN_COOKIE_NAME);
                     ExpireCookie("ASP.NET_SessionId");
                     Context.GetOwinContext().Authentication.SignOut(CookieAuthenticationType);
                 }
@@ -146,17 +162,23 @@ namespace ATI.Loyalty.WebApp
                         return;
                     }
 
-                    string postLogoutRedirectUri = string.IsNullOrWhiteSpace(WebAppPostLogoutRedirectUri)
-                        ? BuildAbsoluteUrl("Login.aspx")
-                        : WebAppPostLogoutRedirectUri;
+                    string postLogoutRedirectUri = BuildWebAppUrl("WebApp:PostIdsLogoutCallbackPath", "/SessionOut.aspx?idslogout=1");
+
+                    if (string.IsNullOrWhiteSpace(postLogoutRedirectUri))
+                    {
+                        postLogoutRedirectUri = string.IsNullOrWhiteSpace(WebAppPostLogoutRedirectUri)
+                            ? BuildAbsoluteUrl("SessionOut.aspx?idslogout=1")
+                            : WebAppPostLogoutRedirectUri;
+                    }
 
                     LogLogout(
                         "Logout.RedirectToIds",
                         string.Format(
-                            "Signing out via OIDC. OidcAuthType={0}; CookieAuthType={1}; RedirectUri={2}",
+                            "Signing out via OIDC. OidcAuthType={0}; CookieAuthType={1}; RedirectUri={2}; ConfiguredPostLogoutRedirectUri={3}",
                             OIDC_AUTHENTICATION_TYPE,
                             CookieAuthenticationType,
-                            postLogoutRedirectUri));
+                            postLogoutRedirectUri,
+                            WebAppPostLogoutRedirectUri));
 
                     Context.GetOwinContext().Authentication.SignOut(
                         new AuthenticationProperties { RedirectUri = postLogoutRedirectUri },
@@ -205,6 +227,184 @@ namespace ATI.Loyalty.WebApp
                         cookieName,
                         ex));
             }
+        }
+
+        private void CaptureLogoutIdTokenHandoff(bool isPostLogoutCallback, bool isFrontChannelLogout, bool isSpaLogout, bool continueIdsLogout)
+        {
+            if (!WebAppPageHelper.IsIDSLoginEnabled() || isPostLogoutCallback || isFrontChannelLogout || isSpaLogout)
+            {
+                return;
+            }
+
+            string idToken = TryResolveIdTokenForLogout();
+            if (string.IsNullOrWhiteSpace(idToken))
+            {
+                LogLogout(
+                    "Logout.HandoffIdToken",
+                    string.Format(
+                        "No id_token available to preserve before federated logout. ContinueIdsLogout={0}",
+                        continueIdsLogout));
+                return;
+            }
+
+            try
+            {
+                string logoutFlowId = GetOrCreateLogoutFlowId();
+
+                var handoffCookie = new HttpCookie(OIDC_LOGOUT_ID_TOKEN_COOKIE_NAME, idToken)
+                {
+                    HttpOnly = true,
+                    Secure = Request.IsSecureConnection,
+                    Path = "/",
+                    Expires = DateTime.UtcNow.AddMinutes(10)
+                };
+
+                Response.Cookies.Set(handoffCookie);
+
+                if (continueIdsLogout && Session != null)
+                {
+                    Session["OidcIdToken"] = idToken;
+                }
+
+                Response.Cookies.Set(new HttpCookie(OIDC_ID_TOKEN_COOKIE_NAME, idToken)
+                {
+                    HttpOnly = true,
+                    Secure = Request.IsSecureConnection,
+                    Path = "/",
+                    Expires = DateTime.UtcNow.AddMinutes(10)
+                });
+
+                HttpRuntime.Cache.Insert(
+                    GetLogoutFlowCacheKey(logoutFlowId),
+                    idToken,
+                    null,
+                    DateTime.UtcNow.AddMinutes(10),
+                    Cache.NoSlidingExpiration);
+
+                LogLogout(
+                    "Logout.HandoffIdToken",
+                    string.Format(
+                        "Preserved id_token in logout handoff cookie. IdTokenLength={0}; ContinueIdsLogout={1}; SessionRehydrated={2}; LogoutFlowId={3}",
+                        idToken.Length,
+                        continueIdsLogout,
+                        continueIdsLogout && Session != null,
+                        logoutFlowId));
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteWarning(
+                    string.Format(
+                        "[LogoutSync][WebApp][SessionOut][Logout.HandoffIdToken] Failed: {0}",
+                        ex));
+            }
+        }
+
+        private string TryResolveIdTokenForLogout()
+        {
+            try
+            {
+                var authResult = Context.GetOwinContext()
+                    .Authentication
+                    .AuthenticateAsync(CookieAuthenticationType)
+                    .GetAwaiter()
+                    .GetResult();
+
+                string idTokenFromAuth;
+                if (authResult != null &&
+                    authResult.Properties != null &&
+                    authResult.Properties.Dictionary != null &&
+                    authResult.Properties.Dictionary.TryGetValue("id_token", out idTokenFromAuth) &&
+                    !string.IsNullOrWhiteSpace(idTokenFromAuth))
+                {
+                    return idTokenFromAuth;
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteWarning(
+                    string.Format(
+                        "[LogoutSync][WebApp][SessionOut][TryResolveIdTokenForLogout.AuthenticateAsync] Failed: {0}",
+                        ex));
+            }
+
+            if (Session != null)
+            {
+                string idTokenFromSession = Convert.ToString(Session["OidcIdToken"]);
+                if (!string.IsNullOrWhiteSpace(idTokenFromSession))
+                {
+                    return idTokenFromSession;
+                }
+            }
+
+            if (Request != null && Request.Cookies != null)
+            {
+                HttpCookie idTokenCookie = Request.Cookies[OIDC_ID_TOKEN_COOKIE_NAME];
+                if (idTokenCookie != null && !string.IsNullOrWhiteSpace(idTokenCookie.Value))
+                {
+                    return idTokenCookie.Value;
+                }
+
+                HttpCookie logoutIdTokenCookie = Request.Cookies[OIDC_LOGOUT_ID_TOKEN_COOKIE_NAME];
+                if (logoutIdTokenCookie != null && !string.IsNullOrWhiteSpace(logoutIdTokenCookie.Value))
+                {
+                    return logoutIdTokenCookie.Value;
+                }
+            }
+
+            string logoutFlowId = Request == null || Request.QueryString == null
+                ? string.Empty
+                : Convert.ToString(Request.QueryString[LOGOUT_FLOW_ID_FLAG]);
+
+            if (!string.IsNullOrWhiteSpace(logoutFlowId))
+            {
+                string cachedIdToken = Convert.ToString(HttpRuntime.Cache[GetLogoutFlowCacheKey(logoutFlowId)]);
+                if (!string.IsNullOrWhiteSpace(cachedIdToken))
+                {
+                    return cachedIdToken;
+                }
+            }
+
+            return string.Empty;
+        }
+
+        private string AppendLogoutFlowId(string baseUrl)
+        {
+            string logoutFlowId = GetOrCreateLogoutFlowId();
+            if (string.IsNullOrWhiteSpace(baseUrl) || string.IsNullOrWhiteSpace(logoutFlowId))
+            {
+                return baseUrl;
+            }
+
+            return baseUrl + (baseUrl.IndexOf('?') >= 0 ? "&" : "?") + LOGOUT_FLOW_ID_FLAG + "=" + HttpUtility.UrlEncode(logoutFlowId);
+        }
+
+        private string GetOrCreateLogoutFlowId()
+        {
+            if (Context != null && Context.Items[LOGOUT_FLOW_ID_CONTEXT_KEY] != null)
+            {
+                return Convert.ToString(Context.Items[LOGOUT_FLOW_ID_CONTEXT_KEY]);
+            }
+
+            string logoutFlowId = Request == null || Request.QueryString == null
+                ? string.Empty
+                : Convert.ToString(Request.QueryString[LOGOUT_FLOW_ID_FLAG]);
+
+            if (string.IsNullOrWhiteSpace(logoutFlowId))
+            {
+                logoutFlowId = Guid.NewGuid().ToString("N");
+            }
+
+            if (Context != null)
+            {
+                Context.Items[LOGOUT_FLOW_ID_CONTEXT_KEY] = logoutFlowId;
+            }
+
+            return logoutFlowId;
+        }
+
+        private static string GetLogoutFlowCacheKey(string logoutFlowId)
+        {
+            return "LogoutSync.WebApp.LogoutFlow." + logoutFlowId;
         }
 
         private string BuildAbsoluteUrl(string relativeUrl)

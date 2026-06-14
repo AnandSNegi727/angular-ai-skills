@@ -25,6 +25,8 @@ namespace ATI.Loyalty.WebApp
 {
     public partial class Login : System.Web.UI.Page
     {
+        private const string OIDC_ID_TOKEN_SESSION_KEY = "OidcIdToken";
+        private const string OIDC_ID_TOKEN_COOKIE_NAME = "ATI.Loyalty.WebApp.IdToken";
         #region Private Variables
 
         private const string APP_VERSION = "AppVersion";
@@ -1288,6 +1290,13 @@ namespace ATI.Loyalty.WebApp
                 if (idTokenClaim.Value != null)
                 {
                     var idToken = idTokenClaim.Value;
+                    Session[OIDC_ID_TOKEN_SESSION_KEY] = idToken;
+                    Response.Cookies.Set(new HttpCookie(OIDC_ID_TOKEN_COOKIE_NAME, idToken)
+                    {
+                        HttpOnly = true,
+                        Secure = Request.IsSecureConnection,
+                        Path = "/"
+                    });
                     var handler = new JwtSecurityTokenHandler();
                     var token = handler.ReadJwtToken(idToken);
                 }

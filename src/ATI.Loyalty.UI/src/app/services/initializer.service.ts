@@ -20,8 +20,7 @@ export class InitializerService {
   private readonly logoutLogPrefix = '[LogoutSync][LoyaltyUI][Initializer]';
   private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
-
-  private readonly forcedLogoutSignalMaxAgeMs = 15000;
+  private readonly authServiceSignoutPatchedKey = '__loyaltyUiSignoutPatched';
 
   constructor(
     private router: Router,
@@ -71,7 +70,7 @@ export class InitializerService {
       environment.urls.webAppHeartbeatPath = appConfig.WEBAPP_HEARTBEAT_PATH || environment.urls.webAppHeartbeatPath;
       environment.web_app_url = environment.urls.webAppBaseUrl;
       environment.web_app_heartbeat_path = environment.urls.webAppHeartbeatPath;
-      environment.heartbeat_interval_seconds = Number(appConfig.HEARTBEAT_INTERVAL_SECONDS || environment.heartbeat_interval_seconds);
+      environment.heartbeat_interval_seconds = 30;
 
       environment.urls.webAppContinueIdsLogoutPath = appConfig.WEBAPP_CONTINUE_IDS_LOGOUT_PATH || environment.urls.webAppContinueIdsLogoutPath;
       environment.urls.webAppSpaLogoutPath = appConfig.WEBAPP_SPA_LOGOUT_PATH || environment.urls.webAppSpaLogoutPath;
@@ -94,6 +93,7 @@ export class InitializerService {
       //Updating IDS url which will come from Pipeline
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS)
       this.log('Authenticate.AuthServiceSettingsApplied');
+      this.patchAuthServiceSignout();
 
       if (this.isLogoutCallback()) {
         this.log('Authenticate.LogoutCallbackDetected', this.getQueryParamsSnapshot());
@@ -157,9 +157,7 @@ export class InitializerService {
         }
       }
 
-      if (this.authService.isAuthenticated()) {
-        this.clearStaleForcedLogoutSignal();
-      }
+      this.clearForcedLogoutSignalAfterBootstrap();
       this.log('Authenticate.End', {
         isAuthenticated: this.authService.isAuthenticated(),
         returnUrl: sessionStorage.getItem('returnUrl')
@@ -325,6 +323,59 @@ export class InitializerService {
     return sessionStorage.getItem(this.logoutCallbackExpectedKey) === 'true';
   }
 
+  private patchAuthServiceSignout() {
+    const authServiceWithPatchState = this.authService as AuthService & {
+      [key: string]: unknown;
+    };
+
+    if (authServiceWithPatchState[this.authServiceSignoutPatchedKey]) {
+      return;
+    }
+
+    authServiceWithPatchState[this.authServiceSignoutPatchedKey] = true;
+    this.authService.signout = () => {
+      void this.handlePatchedSignout();
+    };
+
+    this.log('Authenticate.AuthServiceSignoutPatched');
+  }
+
+  private async handlePatchedSignout() {
+    const expectsLogoutCallback = this.isLogoutCallbackExpected();
+
+    this.log('PatchedSignout.Start', {
+      expectsLogoutCallback,
+      href: window.location.href,
+      isAuthenticated: this.authService.isAuthenticated()
+    });
+
+    if (expectsLogoutCallback) {
+      try {
+        const user = await this.authService.manager?.getUser();
+        const idToken = user?.id_token || this.authService.user?.id_token;
+
+        await this.authService.manager?.clearStaleState();
+
+        await this.authService.manager?.signoutRedirect(
+          idToken ? { id_token_hint: idToken } : undefined
+        );
+
+        this.log('PatchedSignout.FederatedRedirectTriggered', {
+          hasIdTokenHint: !!idToken
+        });
+        return;
+      } catch (error) {
+        this.log('PatchedSignout.FederatedRedirectError', error);
+      }
+    }
+
+    await this.clearLoggedOutState();
+
+    const fallbackUrl = environment.web_app_logout_url || environment.web_app_login_url || `${window.location.origin}/ati.loyaltyui`;
+    this.log('PatchedSignout.FallbackRedirect', fallbackUrl);
+    window.location.replace(fallbackUrl);
+  }
+
   private removeOidcStorageEntries() {
     try {
       const removedKeys: string[] = [];
@@ -347,7 +398,7 @@ export class InitializerService {
     }
   }
 
-  private clearStaleForcedLogoutSignal() {
+  private clearForcedLogoutSignalAfterBootstrap() {
     const signal = window.localStorage.getItem(this.forcedLogoutSignalKey);
     if (!signal) {
       return;
@@ -358,19 +409,25 @@ export class InitializerService {
       const timestamp = parsedSignal?.timestamp ? Date.parse(parsedSignal.timestamp) : NaN;
 
       if (Number.isNaN(timestamp)) {
-        this.log('Authenticate.ForcedLogoutSignalKeptInvalid', signal);
-        return;
-      }
-
-      if (Date.now() - timestamp > this.forcedLogoutSignalMaxAgeMs) {
         window.localStorage.removeItem(this.forcedLogoutSignalKey);
-        this.log('Authenticate.StaleForcedLogoutSignalCleared', signal);
+        this.log('Authenticate.ForcedLogoutSignalClearedInvalid', signal);
         return;
       }
 
-      this.log('Authenticate.FreshForcedLogoutSignalPreserved', signal);
+      if (this.isLoggedOutRoute()) {
+        this.log('Authenticate.ForcedLogoutSignalRetainedOnLoggedOutRoute', signal);
+        return;
+      }
+
+      window.localStorage.removeItem(this.forcedLogoutSignalKey);
+
+      this.log('Authenticate.ForcedLogoutSignalClearedAfterBootstrap', {
+        ageMs: Date.now() - timestamp,
+        signal
+      });
     } catch (error) {
-      this.log('Authenticate.ForcedLogoutSignalParseErrorPreserved', error);
+      window.localStorage.removeItem(this.forcedLogoutSignalKey);
+      this.log('Authenticate.ForcedLogoutSignalParseErrorCleared', error);
     }
   }
 

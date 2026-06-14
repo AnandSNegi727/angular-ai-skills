@@ -7,6 +7,7 @@ using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.CommonBase;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using BUSINESS.DAL;
 using System;
 using System.Collections.Generic;
@@ -138,7 +139,7 @@ namespace ATI.Loyalty.WebApp
         protected void Page_Load(object sender, EventArgs e)
         {
             try
-            {               
+            {
                 _Deceased = false;
                 _TempPlayer = false;
                 _IsMergeVictim = false;
@@ -151,7 +152,14 @@ namespace ATI.Loyalty.WebApp
                 }
                 if (base.Session[USER_SESSION_DATA] == null)
                 {
+                    if (WebAppPageHelper.IsIDSLoginEnabled())
+                    {
+                        WebAppPageHelper.RedirectToUnifiedLogout(Context, "AjaxUtility.PageLoad.UserSessionMissing");
+                        return;
+                    }
+
                     Response.Redirect("~/Login.aspx");
+                    return;
                 }
 
                 if (Request.QueryString[PARENT] != null)
@@ -310,259 +318,259 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                         if (_MenuName.ContainsCaseCompared("ManageContactInformation"))
-                    {
-                        if ((PlayerId != 0) && (Session["DisableotherFunctionsEditPatron"] == null))
                         {
-                            strmenue = LI_TAG + strChildClass + " ><a href='#' onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + 1 + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                            if ((PlayerId != 0) && (Session["DisableotherFunctionsEditPatron"] == null))
+                            {
+                                strmenue = LI_TAG + strChildClass + " ><a href='#' onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + 1 + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                            }
+                            else
+                            {
+                                strmenue = "<li><a>" + _DisplayName + CLOSING_TAGS;
+                            }
                         }
                         else
-                        {
-                            strmenue = "<li><a>" + _DisplayName + CLOSING_TAGS;
-                        }
-                    }
-                    else
                             if (_MenuName.ContainsCaseCompared("ViewComment_Popup"))
-                    {
-                        PlayerRestriction restriction = IsExcluded(Restrictions.PlayerComment, _propertyId, PlayerId, _objGroupPermission.DAPOVERRIDE);
-                        if (restriction.IsRestricted || _Deceased || _IsMergeVictim)
-                        {
-                            string message = restriction.IsRestricted ? string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, restriction.ExclusionPlan.ExclusionPlanName) : GlobalConstants.FUNCTIONNOTALLOWED;
-                            message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
-                            strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
-                        }
-                        else
-                        {
-                            if ((Session["CommentHeader"] != null) && (Session["DisableotherFunctionsEditPatron"] == null))
                             {
-                                strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow1('#dialog3','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + Session["CommentHeader"].ToString() + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                            }
-                        }
-                    }
-                    else if (_MenuName.ContainsCaseCompared("ManagePlayerInterests_Popup"))
-                    {
-                        PlayerRestriction restriction = IsExcluded(Restrictions.PlayerInterest, _propertyId, PlayerId, _objGroupPermission.DAPOVERRIDE);
-                        if (!restriction.IsRestricted && !_Deceased && !_IsMergeVictim)
-                        {
-                            if ((Session["PlayerID"] != null) && (Session["DisableotherFunctionsEditPatron"] == null))
-                                strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow1('#dialog3','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + 1 + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                            else
-                                strmenue = LI_TAG + strChildClass + " ><a>" + _DisplayName + CLOSING_TAGS;
-                        }
-                        else
-                        {
-                            string message = restriction.IsRestricted ? string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, restriction.ExclusionPlan.ExclusionPlanName) : GlobalConstants.FUNCTIONNOTALLOWED;
-                            message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
-                            strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
-                        }
-                    }
-                    else if (_MenuName.ContainsCaseCompared("PlayerTransactionLog_Popup"))
-                    {
-                        if (Session["str_UniversalPlayerID"] != null && (Session["DisableotherFunctionsEditPatron"] == null))
-                        {
-                            strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow1('#dialog3','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','Player Transaction Log - " + Session["str_UniversalPlayerID"].ToString() + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                        }
-                    }
-                    else if (_MenuName.Contains("ViewConfigurableExclusion_Popup"))
-                    {
-                        if (_Deceased || _IsMergeVictim)
-                        {
-                            strmenue = LI_TAG + strChildClass + INACTIVEPLAYER_MESSAGE + _DisplayName + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                        }
-                        else if (Session["str_UniversalPlayerID"] != null && (Session["DisableotherFunctionsEditPatron"] == null))
-                        {
-                            strmenue = "<li" + strChildClass + " ><a onclick=\"LaunchBootstrapModal('MasterPopUp','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + Globalize(CONFIGURABLE_EXCLUSION_HEADER_KEY).Replace(SINGLE_QUOTE, REPLACE_SINGLE_QUOTE) + Session["str_UniversalPlayerID"].ToString() + "','" + PlayerId + "','700')\">" + _DisplayName + "</a></li>";
-                        }
-                    }
-                    else if (_MenuName.Contains("ViewTierInformation_Popup"))
-                    {
-                        if (Session["str_UniversalPlayerID"] != null && (Session["DisableotherFunctionsEditPatron"] == null))
-                        {
-                            strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                        }
-                        else
-                        {
-                            strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + 0 + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                        }
-                    }
-                    else if (_MenuName.ContainsCaseCompared("_Popup"))
-                    {
-                        #region popup menus
-                        int EditPatronCheck = 0;
-                        if (
-                            (!_TempPlayer && !_Deceased && !IsMenuRestricted(_MenuName) && !_IsMergeVictim) ||
-                            (_MenuName.ContainsCaseCompared("PushPlayerEnrollment_Popup")) ||                            
-                            (_MenuName.ContainsCaseCompared("SelectPrintCardNumber_Popup") && !_Deceased && !IsMenuRestricted(_MenuName)) ||
-                            (!_TempPlayer && !_Deceased && !_IsMergeVictim && _MenuName.ContainsCaseCompared("PropertyPlay_Popup"))
-                           )
-                        {
-                            if (isMergeBlocked(_MenuName))
-                            {
-                                string message = GlobalConstants.FUNCTIONNOTALLOWED;
-                                strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
-                            }
-                            else
-                            {
-                                if (_MenuName.ContainsCaseCompared("DeleteDAPAccount_Popup"))
+                                PlayerRestriction restriction = IsExcluded(Restrictions.PlayerComment, _propertyId, PlayerId, _objGroupPermission.DAPOVERRIDE);
+                                if (restriction.IsRestricted || _Deceased || _IsMergeVictim)
                                 {
-                                    if (_objGroupPermission.DELETEDAPACCOUNT || _objGroupPermission.DELETEPROPDAP)
+                                    string message = restriction.IsRestricted ? string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, restriction.ExclusionPlan.ExclusionPlanName) : GlobalConstants.FUNCTIONNOTALLOWED;
+                                    message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+                                    strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
+                                }
+                                else
+                                {
+                                    if ((Session["CommentHeader"] != null) && (Session["DisableotherFunctionsEditPatron"] == null))
                                     {
-                                        if (Session["DisableotherFunctionsEditPatron"] == null)
-                                            strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                                        else
-                                            strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-
+                                        strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow1('#dialog3','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + Session["CommentHeader"].ToString() + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
                                     }
                                 }
-                                else if (_MenuName.ContainsCaseCompared("PinEntry_Popup"))
+                            }
+                            else if (_MenuName.ContainsCaseCompared("ManagePlayerInterests_Popup"))
+                            {
+                                PlayerRestriction restriction = IsExcluded(Restrictions.PlayerInterest, _propertyId, PlayerId, _objGroupPermission.DAPOVERRIDE);
+                                if (!restriction.IsRestricted && !_Deceased && !_IsMergeVictim)
                                 {
-                                    if (_DisplayName == RESET_PIN)
-                                    {
-                                        if (_IsPinLocked)
-                                        {
-                                            strmenue = LI_TAG + strChildClass + BADPIN_MESSAGE + _DisplayName + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                                        }
-                                        else
-                                        {
-                                            if (Session[PLAYER_PIN_INFO] != null)
-                                            {
-                                                ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
-                                                if (!String.IsNullOrWhiteSpace(objPin.Pin))
-                                                {
-                                                    if (Session["DisableotherFunctionsEditPatron"] == null)
-                                                        strmenue = "<li" + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + "')\">" + _DisplayName + "</a></li>";
-                                                    else
-                                                        strmenue = "<li" + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + "')\">" + _DisplayName + "</a></li>";
-                                                }
-                                            }
-                                        }
-                                    }
-
-                                    else if (_DisplayName == ADD_PIN)
-                                    {
-                                        if (Session[PLAYER_PIN_INFO] == null)
-                                        {
-                                            strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                                        }
-                                        else if (Session[PLAYER_PIN_INFO] != null)
-                                        {
-                                            ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
-                                            if (String.IsNullOrWhiteSpace(objPin.Pin))
-                                            {
-                                                strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                                            }
-                                        }
-                                    }
+                                    if ((Session["PlayerID"] != null) && (Session["DisableotherFunctionsEditPatron"] == null))
+                                        strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow1('#dialog3','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + 1 + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                    else
+                                        strmenue = LI_TAG + strChildClass + " ><a>" + _DisplayName + CLOSING_TAGS;
                                 }
-                                else if ((_Deceased || IsMenuRestricted(_MenuName)) && (_MenuName.ContainsCaseCompared("PushPlayerEnrollment_Popup")))
+                                else
                                 {
-                                    if (PlayerId != 0)
+                                    string message = restriction.IsRestricted ? string.Format(GlobalConstants.CONFIGURABLE_EXCLUSION_MESSAGE, restriction.ExclusionPlan.ExclusionPlanName) : GlobalConstants.FUNCTIONNOTALLOWED;
+                                    message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+                                    strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
+                                }
+                            }
+                            else if (_MenuName.ContainsCaseCompared("PlayerTransactionLog_Popup"))
+                            {
+                                if (Session["str_UniversalPlayerID"] != null && (Session["DisableotherFunctionsEditPatron"] == null))
+                                {
+                                    strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow1('#dialog3','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','Player Transaction Log - " + Session["str_UniversalPlayerID"].ToString() + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                }
+                            }
+                            else if (_MenuName.Contains("ViewConfigurableExclusion_Popup"))
+                            {
+                                if (_Deceased || _IsMergeVictim)
+                                {
+                                    strmenue = LI_TAG + strChildClass + INACTIVEPLAYER_MESSAGE + _DisplayName + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                }
+                                else if (Session["str_UniversalPlayerID"] != null && (Session["DisableotherFunctionsEditPatron"] == null))
+                                {
+                                    strmenue = "<li" + strChildClass + " ><a onclick=\"LaunchBootstrapModal('MasterPopUp','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + Globalize(CONFIGURABLE_EXCLUSION_HEADER_KEY).Replace(SINGLE_QUOTE, REPLACE_SINGLE_QUOTE) + Session["str_UniversalPlayerID"].ToString() + "','" + PlayerId + "','700')\">" + _DisplayName + "</a></li>";
+                                }
+                            }
+                            else if (_MenuName.Contains("ViewTierInformation_Popup"))
+                            {
+                                if (Session["str_UniversalPlayerID"] != null && (Session["DisableotherFunctionsEditPatron"] == null))
+                                {
+                                    strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                }
+                                else
+                                {
+                                    strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + 0 + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                }
+                            }
+                            else if (_MenuName.ContainsCaseCompared("_Popup"))
+                            {
+                                #region popup menus
+                                int EditPatronCheck = 0;
+                                if (
+                                    (!_TempPlayer && !_Deceased && !IsMenuRestricted(_MenuName) && !_IsMergeVictim) ||
+                                    (_MenuName.ContainsCaseCompared("PushPlayerEnrollment_Popup")) ||
+                                    (_MenuName.ContainsCaseCompared("SelectPrintCardNumber_Popup") && !_Deceased && !IsMenuRestricted(_MenuName)) ||
+                                    (!_TempPlayer && !_Deceased && !_IsMergeVictim && _MenuName.ContainsCaseCompared("PropertyPlay_Popup"))
+                                   )
+                                {
+                                    if (isMergeBlocked(_MenuName))
                                     {
-                                        string message = RestrictedMessage(_MenuName);
-                                        message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+                                        string message = GlobalConstants.FUNCTIONNOTALLOWED;
                                         strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
                                     }
                                     else
                                     {
-                                        if (Session["DisableotherFunctionsEditPatron"] == null)
-                                            strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                        if (_MenuName.ContainsCaseCompared("DeleteDAPAccount_Popup"))
+                                        {
+                                            if (_objGroupPermission.DELETEDAPACCOUNT || _objGroupPermission.DELETEPROPDAP)
+                                            {
+                                                if (Session["DisableotherFunctionsEditPatron"] == null)
+                                                    strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                                else
+                                                    strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+
+                                            }
+                                        }
+                                        else if (_MenuName.ContainsCaseCompared("PinEntry_Popup"))
+                                        {
+                                            if (_DisplayName == RESET_PIN)
+                                            {
+                                                if (_IsPinLocked)
+                                                {
+                                                    strmenue = LI_TAG + strChildClass + BADPIN_MESSAGE + _DisplayName + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                                }
+                                                else
+                                                {
+                                                    if (Session[PLAYER_PIN_INFO] != null)
+                                                    {
+                                                        ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
+                                                        if (!String.IsNullOrWhiteSpace(objPin.Pin))
+                                                        {
+                                                            if (Session["DisableotherFunctionsEditPatron"] == null)
+                                                                strmenue = "<li" + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + "')\">" + _DisplayName + "</a></li>";
+                                                            else
+                                                                strmenue = "<li" + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + "')\">" + _DisplayName + "</a></li>";
+                                                        }
+                                                    }
+                                                }
+                                            }
+
+                                            else if (_DisplayName == ADD_PIN)
+                                            {
+                                                if (Session[PLAYER_PIN_INFO] == null)
+                                                {
+                                                    strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                                }
+                                                else if (Session[PLAYER_PIN_INFO] != null)
+                                                {
+                                                    ATI.Loyalty.PlayerPin.PlayerPin objPin = (ATI.Loyalty.PlayerPin.PlayerPin)Session[PLAYER_PIN_INFO];
+                                                    if (String.IsNullOrWhiteSpace(objPin.Pin))
+                                                    {
+                                                        strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        else if ((_Deceased || IsMenuRestricted(_MenuName)) && (_MenuName.ContainsCaseCompared("PushPlayerEnrollment_Popup")))
+                                        {
+                                            if (PlayerId != 0)
+                                            {
+                                                string message = RestrictedMessage(_MenuName);
+                                                message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+                                                strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
+                                            }
+                                            else
+                                            {
+                                                if (Session["DisableotherFunctionsEditPatron"] == null)
+                                                    strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                                else
+                                                    strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                            }
+                                        }
+                                        else if (_MenuName.ContainsCaseCompared("AdjustPlayerTier_Popup"))
+                                        {
+                                            if (Session["DisableotherFunctionsEditPatron"] == null)
+                                                strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                            else
+                                                strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                        }
                                         else
-                                            strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                        {
+                                            if (Session["DisableotherFunctionsEditPatron"] == null)
+                                                strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                            else
+                                                strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+
+                                        }
                                     }
-                                }
-                                else if (_MenuName.ContainsCaseCompared("AdjustPlayerTier_Popup"))
-                                {
-                                    if (Session["DisableotherFunctionsEditPatron"] == null)
-                                        strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                                    else
-                                        strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
                                 }
                                 else
                                 {
-                                    if (Session["DisableotherFunctionsEditPatron"] == null)
-                                        strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + PlayerId + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                    string message = RestrictedMessage(_MenuName);
+                                    message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+                                    strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
+                                }
+                                #endregion  popup menus
+                            }
+                            else if (_MenuName.ContainsCaseCompared("_DAP"))
+                            {
+                                if ((PlayerId != 0) && (Session["DisableotherFunctionsEditPatron"] == null))
+                                {
+                                    if (isMergeBlocked(_MenuName))
+                                    {
+                                        strmenue = LI_TAG + strChildClass + INACTIVEPLAYER_MESSAGE + _DisplayName + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                    }
                                     else
-                                        strmenue = LI_TAG + strChildClass + " ><a onclick=\"launchWindow('#dialog1','" + _MenuName + ".aspx?Child=" + _AccessMenuId + "','" + _DisplayName + "','" + EditPatronCheck + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-
+                                    {
+                                        strmenue = "<li><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName + CLOSING_TAGS;
+                                    }
+                                }
+                                else
+                                {
+                                    strmenue = "<li><a href='#'>" + _DisplayName + CLOSING_TAGS;
                                 }
                             }
-                        }
-                        else
-                        {
-                            string message = RestrictedMessage(_MenuName);
-                            message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
-                            strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
-                        }
-                        #endregion  popup menus
-                    }
-                    else if (_MenuName.ContainsCaseCompared("_DAP"))
-                    {
-                        if ((PlayerId != 0) && (Session["DisableotherFunctionsEditPatron"] == null))
-                        {
-                            if (isMergeBlocked(_MenuName))
+                            else if (_MenuName.ContainsCaseCompared("HotelReservationHistory"))
                             {
-                                strmenue = LI_TAG + strChildClass + INACTIVEPLAYER_MESSAGE + _DisplayName + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                if ((PlayerId != 0) && (Session["DisableotherFunctionsEditPatron"] == null))
+                                {
+                                    strmenue = "<li><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName + CLOSING_TAGS;
+                                }
+                                else
+                                {
+                                    strmenue = "<li><a href='#'>" + _DisplayName + CLOSING_TAGS;
+                                }
+                            }
+                            else if (_DisplayName == "Edit Patron Data" && (_Deceased || IsMenuRestricted(_MenuName) || _IsMergeVictim))
+                            {
+                                if (PlayerId != 0)
+                                {
+                                    string message = RestrictedMessage(_MenuName);
+                                    message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
+                                    strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
+                                }
+                                else
+                                {
+                                    strmenue = "<li><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName + CLOSING_TAGS;
+                                }
+                            }
+                            else if (_MenuName.ContainsCaseCompared("PurgeException"))
+                            {
+                                strmenue = "<li " + strChildClass + "><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName.Replace("Comp Dollar", ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameComps) + CLOSING_TAGS;
+                            }
+                            //Custome Content
+                            else if (customcontentID != 0)
+                            {
+                                strmenue = "<li" + strChildClass + " ><span class='customcontent-menu' onclick=\"launchWindow('#dialog1','" + "CustomContent.aspx?ContentID=" + customcontentID + "','" + _DisplayName + "','" + 1 + "')\">" + _DisplayName + "</span></li>";
                             }
                             else
                             {
-                                strmenue = "<li><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName + CLOSING_TAGS;
+                                if (isMergeBlocked(_MenuName))
+                                {
+                                    strmenue = LI_TAG + strChildClass + INACTIVEPLAYER_MESSAGE + _DisplayName + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
+                                }
+                                else
+                                {
+                                    if (_DisplayName == "Edit Patron Data")
+                                    {
+                                        strmenue = "<li " + strChildClass + "><span class='customcontent-menu' onclick=\"EditEnrollPlayer()\">" + _DisplayName + "</span></li>";
+                                    }
+                                    else
+                                    {
+                                        strmenue = "<li " + strChildClass + "><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName + CLOSING_TAGS;
+                                    }
+                                }
                             }
-                        }
-                        else
-                        {
-                            strmenue = "<li><a href='#'>" + _DisplayName + CLOSING_TAGS;
-                        }
-                    }
-                    else if (_MenuName.ContainsCaseCompared("HotelReservationHistory"))
-                    {
-                        if ((PlayerId != 0) && (Session["DisableotherFunctionsEditPatron"] == null))
-                        {
-                            strmenue = "<li><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName + CLOSING_TAGS;
-                        }
-                        else
-                        {
-                            strmenue = "<li><a href='#'>" + _DisplayName + CLOSING_TAGS;
-                        }
-                    }
-                    else if (_DisplayName == "Edit Patron Data" && (_Deceased || IsMenuRestricted(_MenuName) || _IsMergeVictim))
-                    {
-                        if (PlayerId != 0)
-                        {
-                            string message = RestrictedMessage(_MenuName);
-                            message = message.Replace(GlobalConstants.SINGLE_QUOTE, GlobalConstants.REPLACE_SINGLE_QUOTE);
-                            strmenue = string.Format(INACTIVE_PLAYER_BOOTSTRAP_MENU, strChildClass, _DisplayName, message);
-                        }
-                        else
-                        {
-                            strmenue = "<li><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName + CLOSING_TAGS;
-                        }
-                    }
-                    else if (_MenuName.ContainsCaseCompared("PurgeException"))
-                    {
-                        strmenue = "<li " + strChildClass + "><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName.Replace("Comp Dollar", ATI.Loyalty.WebApp.Global.DisplayName.DisplayNameComps) + CLOSING_TAGS;
-                    }
-                    //Custome Content
-                    else if (customcontentID != 0)
-                    {
-                        strmenue = "<li" + strChildClass + " ><span class='customcontent-menu' onclick=\"launchWindow('#dialog1','" + "CustomContent.aspx?ContentID=" + customcontentID + "','" + _DisplayName + "','" + 1 + "')\">" + _DisplayName + "</span></li>";
-                    }
-                    else
-                    {
-                        if (isMergeBlocked(_MenuName))
-                        {
-                            strmenue = LI_TAG + strChildClass + INACTIVEPLAYER_MESSAGE + _DisplayName + CLOSING_BRACKETS + _DisplayName + CLOSING_TAGS;
-                        }
-                        else
-                        {
-                            if (_DisplayName == "Edit Patron Data")
-                            {
-                                strmenue = "<li " + strChildClass + "><span class='customcontent-menu' onclick=\"EditEnrollPlayer()\">" + _DisplayName + "</span></li>";
-                            }
-                            else
-                            {
-                                strmenue = "<li " + strChildClass + "><a href='" + _MenuName + ".aspx?Child=" + _AccessMenuId + " '>" + _DisplayName + CLOSING_TAGS;
-                            }
-                        }
-                    }
                     #endregion 'hasAccess'
                 }
             }
@@ -753,7 +761,40 @@ namespace ATI.Loyalty.WebApp
         [WebMethod(EnableSession = true)]
         public static string RestoreServerSession()
         {
-            return SESSION_RESET;
+            DateTime activityUtc = DateTime.UtcNow;
+            HttpContext context = HttpContext.Current;
+            string sessionId = context != null && context.Session != null ? context.Session.SessionID : string.Empty;
+            bool hasUserSessionData = context != null && context.Session != null && context.Session[USER_SESSION_DATA] != null;
+            bool hasLoginUserName = context != null && context.Session != null && context.Session["LoginUserName"] != null;
+            bool hasDefaultProperty = context != null && context.Session != null && context.Session["DefaultProp"] != null;
+            bool isNewSession = context != null && context.Session != null && context.Session.IsNewSession;
+
+            if (context != null && context.Session != null)
+            {
+                context.Session["LastActivityUtc"] = activityUtc;
+                context.Session["LastActivitySource"] = "WebAppDoTimer";
+            }
+
+            string trace = string.Format(
+                "[HeartbeatSync][WebApp][Server][RestoreServerSession] SessionId={0}; HasUserSessionData={1}; HasLoginUserName={2}; HasDefaultProp={3}; IsNewSession={4}; LastActivityUtc={5:o}; SessionSlid=True",
+                sessionId,
+                hasUserSessionData,
+                hasLoginUserName,
+                hasDefaultProperty,
+                isNewSession,
+                activityUtc);
+
+            LoggingManager.WriteInfo(trace);
+
+            return string.Format(
+                "{0}; SessionId={1}; HasUserSessionData={2}; HasLoginUserName={3}; HasDefaultProp={4}; IsNewSession={5}; LastActivityUtc={6:o}; SessionSlid=True",
+                SESSION_RESET,
+                sessionId,
+                hasUserSessionData,
+                hasLoginUserName,
+                hasDefaultProperty,
+                isNewSession,
+                activityUtc);
         }
     }
 }

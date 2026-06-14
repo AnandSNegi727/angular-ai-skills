@@ -45,17 +45,9 @@ export class ErrorhandlerService {
 
   private async handleUnauthorized(): Promise<void> {
     try {
-      const user = await this.authService.manager.getUser();
-      const idToken = user?.id_token;
-
-      await this.authService.manager.clearStaleState();
-      await new Promise(resolve => setTimeout(resolve, 500));
       this.storage.ls.deleteItem('logout-initiated-from', false);
       document.body.classList.remove('no-action');
-
-      await this.authService.manager.signoutRedirect({
-        id_token_hint: idToken
-      });
+      this.authService.signout();
 
     } catch (error) {
       console.error('Signout error:', error);
