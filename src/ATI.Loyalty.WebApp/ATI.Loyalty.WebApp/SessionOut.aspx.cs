@@ -28,10 +28,17 @@ namespace ATI.Loyalty.WebApp
 
         protected string LoyaltyUiLoggedOutUrl
         {
-            get
-            {
-                return ConfigurationManager.AppSettings["LoyaltyUi:LoggedOutUrl"] ?? string.Empty;
-            }
+            get { return JavaScriptEncode(BuildLoyaltyUiUrl("LoyaltyUi:LoggedOutPath", "/loggedout", "LoyaltyUi:LoggedOutUrl")); }
+        }
+
+        protected string ContinueIdsLogoutUrl
+        {
+            get { return JavaScriptEncode(BuildWebAppUrl("WebApp:ContinueIdsLogoutPath", "/SessionOut.aspx?continueIdsLogout=1")); }
+        }
+
+        protected string WebAppLoginUrl
+        {
+            get { return JavaScriptEncode(BuildWebAppUrl("WebApp:LoginPath", "/Login.aspx")); }
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -203,6 +210,63 @@ namespace ATI.Loyalty.WebApp
         private string BuildAbsoluteUrl(string relativeUrl)
         {
             return new Uri(Request.Url, ResolveUrl(relativeUrl)).ToString();
+        }
+
+        private string BuildWebAppUrl(string pathKey, string fallbackPath)
+        {
+            string webAppBaseUrl = ConfigurationManager.AppSettings["WebApp:BaseUrl"];
+            if (string.IsNullOrWhiteSpace(webAppBaseUrl))
+            {
+                webAppBaseUrl = WebAppPostLogoutRedirectUri;
+            }
+
+            string configuredPath = ConfigurationManager.AppSettings[pathKey];
+            return CombineUrl(webAppBaseUrl, string.IsNullOrWhiteSpace(configuredPath) ? fallbackPath : configuredPath);
+        }
+
+        private string BuildLoyaltyUiUrl(string pathKey, string fallbackPath, string legacyAbsoluteUrlKey)
+        {
+            string loyaltyUiBaseUrl = ConfigurationManager.AppSettings["LoyaltyUi:BaseUrl"];
+            string configuredPath = ConfigurationManager.AppSettings[pathKey];
+
+            if (!string.IsNullOrWhiteSpace(loyaltyUiBaseUrl))
+            {
+                return CombineUrl(loyaltyUiBaseUrl, string.IsNullOrWhiteSpace(configuredPath) ? fallbackPath : configuredPath);
+            }
+
+            string legacyAbsoluteUrl = ConfigurationManager.AppSettings[legacyAbsoluteUrlKey];
+            if (!string.IsNullOrWhiteSpace(legacyAbsoluteUrl))
+            {
+                return legacyAbsoluteUrl;
+            }
+
+            return string.Empty;
+        }
+
+        private string CombineUrl(string baseUrl, string pathOrUrl)
+        {
+            if (string.IsNullOrWhiteSpace(pathOrUrl))
+            {
+                return string.Empty;
+            }
+
+            Uri absoluteUri;
+            if (Uri.TryCreate(pathOrUrl, UriKind.Absolute, out absoluteUri))
+            {
+                return absoluteUri.ToString();
+            }
+
+            if (string.IsNullOrWhiteSpace(baseUrl))
+            {
+                return BuildAbsoluteUrl(pathOrUrl.TrimStart('/'));
+            }
+
+            return string.Format("{0}/{1}", baseUrl.TrimEnd('/'), pathOrUrl.TrimStart('/'));
+        }
+
+        private static string JavaScriptEncode(string value)
+        {
+            return HttpUtility.JavaScriptStringEncode(value ?? string.Empty);
         }
 
         private static void LogLogout(string stage, string message)

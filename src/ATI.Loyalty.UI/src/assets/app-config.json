@@ -5,5 +5,8 @@
   "EAPI_DNS": "olty-dev16-rhel.dev.local",
   "WEBAPP_URL": "http://localhost:52000",
   "WEBAPP_HEARTBEAT_PATH": "/live?source=loyaltyui",
-  "HEARTBEAT_INTERVAL_SECONDS": 60
+  "HEARTBEAT_INTERVAL_SECONDS": 60,
+  "WEBAPP_CONTINUE_IDS_LOGOUT_PATH": "/SessionOut.aspx?continueIdsLogout=1",
+  "WEBAPP_SPA_LOGOUT_PATH": "/SessionOut.aspx?spalogout=1",
+  "WEBAPP_LOGIN_PATH": "/Login.aspx"
 }

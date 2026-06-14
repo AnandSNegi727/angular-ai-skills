@@ -64,13 +64,22 @@ export class InitializerService {
         this.log('Authenticate.AppConfig.LocalFallback', appConfig);
       }
       environment.OIDC_CLIENT_SETTINGS.authority = idsurl;
+      environment.urls.idsAuthority = idsurl;
       environment.web_api_url = eapiurl;
-      environment.web_app_url = appConfig.WEBAPP_URL || environment.web_app_url;
-      environment.web_app_heartbeat_path = appConfig.WEBAPP_HEARTBEAT_PATH || environment.web_app_heartbeat_path;
+
+      environment.urls.webAppBaseUrl = appConfig.WEBAPP_URL || environment.urls.webAppBaseUrl || environment.web_app_url;
+      environment.urls.webAppHeartbeatPath = appConfig.WEBAPP_HEARTBEAT_PATH || environment.urls.webAppHeartbeatPath;
+      environment.web_app_url = environment.urls.webAppBaseUrl;
+      environment.web_app_heartbeat_path = environment.urls.webAppHeartbeatPath;
       environment.heartbeat_interval_seconds = Number(appConfig.HEARTBEAT_INTERVAL_SECONDS || environment.heartbeat_interval_seconds);
-      environment.web_app_logout_url = this.toAbsoluteWebAppUrl(environment.web_app_logout_url);
-      environment.web_app_spa_logout_url = this.toAbsoluteWebAppUrl(appConfig.webappFrontChannelLogoutUrl || environment.web_app_spa_logout_url);
-      environment.web_app_login_url = this.toAbsoluteWebAppUrl(appConfig.WEBAPP_LOGIN_URL || environment.web_app_login_url);
+
+      environment.urls.webAppContinueIdsLogoutPath = appConfig.WEBAPP_CONTINUE_IDS_LOGOUT_PATH || environment.urls.webAppContinueIdsLogoutPath;
+      environment.urls.webAppSpaLogoutPath = appConfig.WEBAPP_SPA_LOGOUT_PATH || environment.urls.webAppSpaLogoutPath;
+      environment.urls.webAppLoginPath = appConfig.WEBAPP_LOGIN_PATH || environment.urls.webAppLoginPath;
+
+      environment.web_app_logout_url = this.toAbsoluteWebAppUrl(environment.urls.webAppContinueIdsLogoutPath || environment.web_app_logout_url);
+      environment.web_app_spa_logout_url = this.toAbsoluteWebAppUrl(appConfig.webappFrontChannelLogoutUrl || environment.urls.webAppSpaLogoutPath || environment.web_app_spa_logout_url);
+      environment.web_app_login_url = this.toAbsoluteWebAppUrl(appConfig.WEBAPP_LOGIN_URL || environment.urls.webAppLoginPath || environment.web_app_login_url);
       this.log('Authenticate.SettingsUpdated', {
         authority: environment.OIDC_CLIENT_SETTINGS.authority,
         postLogoutRedirectUri: environment.OIDC_CLIENT_SETTINGS.post_logout_redirect_uri,
@@ -277,7 +286,7 @@ export class InitializerService {
       return url;
     }
 
-    const webAppUrl = (environment.web_app_url || '').replace(/\/+$/, '');
+    const webAppUrl = (environment.urls.webAppBaseUrl || environment.web_app_url || '').replace(/\/+$/, '');
     if (!webAppUrl) {
       return url;
     }

@@ -81,8 +81,8 @@ export class WebappHeartbeatService {
   }
 
   private getHeartbeatUrl(): string {
-    const webAppUrl = (environment.web_app_url || '').replace(/\/+$/, '');
-    const heartbeatPath = environment.web_app_heartbeat_path || '';
+    const webAppUrl = (environment.urls?.webAppBaseUrl || environment.web_app_url || '').replace(/\/+$/, '');
+    const heartbeatPath = environment.urls?.webAppHeartbeatPath || environment.web_app_heartbeat_path || '';
 
     if (!webAppUrl || !heartbeatPath) {
       return '';

@@ -149,7 +149,7 @@
 
         var syncBeforeIdsUrl = loyaltyUiLoggedOutUrl +
             (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
-            'returnTo=' + encodeURIComponent('http://localhost:52000/SessionOut.aspx?continueIdsLogout=1') +
+            'returnTo=' + encodeURIComponent('<%= ContinueIdsLogoutUrl %>') +
             '&ts=' + new Date().getTime();
 
         logSessionOut('RedirectTopLevelToLoyaltyUiSyncBeforeIdsLogout', syncBeforeIdsUrl);
@@ -157,7 +157,7 @@
     } else if (query.indexOf('idslogout=1') >= 0) {
         var syncAfterIdsUrl = loyaltyUiLoggedOutUrl +
             (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
-            'returnTo=' + encodeURIComponent('http://localhost:52000/Login.aspx') +
+            'returnTo=' + encodeURIComponent('<%= WebAppLoginUrl %>') +
             '&ts=' + new Date().getTime();
 
         logSessionOut('RedirectTopLevelToLoyaltyUiSyncAfterIdsLogout', syncAfterIdsUrl);
@@ -172,8 +172,8 @@
             logSessionOut('FrontChannelComplete', 'Angular logout notification attempted without top-level redirect.');
 
             if (shouldRedirectToLogin) {
-                logSessionOut('RedirectToLogin', 'Login.aspx');
-                window.location.href = 'Login.aspx';
+                logSessionOut('RedirectToLogin', '<%= WebAppLoginUrl %>');
+                window.location.href = '<%= WebAppLoginUrl %>';
             }
         });
     }

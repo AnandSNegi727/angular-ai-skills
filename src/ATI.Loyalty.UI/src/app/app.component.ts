@@ -128,7 +128,8 @@ export class AppComponent implements OnInit, OnDestroy {
 
   updateSideNavVisibility(url: string) {
     const hiddenRoutes = ['/loggedout', '/updateconfiguration'];
-    this.showSideNav = !hiddenRoutes.includes(url);
+    const normalizedUrl = (url || '').split('?')[0].toLowerCase();
+    this.showSideNav = !hiddenRoutes.some((route) => normalizedUrl.endsWith(route));
 
     this.log('UpdateSideNavVisibility', {
       url,
@@ -269,10 +270,17 @@ export class AppComponent implements OnInit, OnDestroy {
     this.logoutInProgress = true;
 
     this.clearAuthState().finally(() => {
-      this.log('HandleLogoutViaIds.NavigateLoggedOut');
-      this.router.navigateByUrl('/loggedout');
-      this.logoutInProgress = false;
-    });
+  this.log('HandleLogoutViaIds.NavigateLoggedOutForIdsLogin');
+
+  this.router.navigate(['/loggedout'], {
+    queryParams: {
+      source: 'webapp-forced',
+      redirectToIdsLogin: '1'
+    }
+  });
+
+  this.logoutInProgress = false;
+});
   }
 
   private async clearAuthState() {
@@ -419,6 +427,12 @@ export class AppComponent implements OnInit, OnDestroy {
       return;
     }
 
+    if (this.isLoggedOutRoute()) {
+      this.log('TriggerForcedLogout.SkippedLoggedOutRoute', reason);
+      window.localStorage.removeItem(this.forcedLogoutSignalKey);
+      return;
+    }
+
     this.log('TriggerForcedLogout', {
       reason,
       href: window.location.href,
@@ -437,6 +451,12 @@ export class AppComponent implements OnInit, OnDestroy {
       const signal = window.localStorage.getItem(this.forcedLogoutSignalKey);
 
       if (!signal) {
+        return;
+      }
+
+      if (this.isLoggedOutRoute()) {
+        this.log('ForcedLogoutMonitor.ClearSignalOnLoggedOutRoute', signal);
+        window.localStorage.removeItem(this.forcedLogoutSignalKey);
         return;
       }
 
@@ -461,8 +481,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.webappHeartbeatService.start();
     this.log('WebappHeartbeat.Started', {
       intervalSeconds: environment.heartbeat_interval_seconds,
-      webAppUrl: environment.web_app_url,
-      heartbeatPath: environment.web_app_heartbeat_path
+      webAppUrl: environment.urls?.webAppBaseUrl || environment.web_app_url,
+      heartbeatPath: environment.urls?.webAppHeartbeatPath || environment.web_app_heartbeat_path
     });
   }
 

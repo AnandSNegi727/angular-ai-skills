@@ -6,18 +6,30 @@
 // const mock = '/mock';
 // const baseUrl = '/user-access-control/api/v1/';
 import { UserManager, UserManagerSettings, WebStorageStateStore } from 'oidc-client';
+
+const APP_URLS = {
+  idsAuthority: 'https://olty-dev16-rhel.dev.local/identityserver',
+  loyaltyUiBaseUrl: window.location.origin + '/ati.loyaltyui',
+  loyaltyUiLoggedOutUrl: window.location.origin + '/ati.loyaltyui/loggedout',
+  webAppBaseUrl: 'http://localhost:52000',
+  webAppContinueIdsLogoutPath: '/SessionOut.aspx?continueIdsLogout=1',
+  webAppSpaLogoutPath: '/SessionOut.aspx?spalogout=1',
+  webAppLoginPath: '/Login.aspx',
+  webAppHeartbeatPath: '/live?source=loyaltyui'
+};
+
 const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
-    authority: 'https://olty-dev16-rhel.dev.local/identityserver',
+    authority: APP_URLS.idsAuthority,
     client_id: 'loyalty.ui.client',
-    redirect_uri: window.location.origin+'/ati.loyaltyui',
-    post_logout_redirect_uri: window.location.origin+'/ati.loyaltyui/loggedout',
+    redirect_uri: APP_URLS.loyaltyUiBaseUrl,
+    post_logout_redirect_uri: APP_URLS.loyaltyUiLoggedOutUrl,
     response_type: 'code',
     scope: 'openid profile admin_ui_profile loyalty.api loyalty.backend loyalty.property loyalty.management loyalty.marketing',
     filterProtocolClaims: true,
     loadUserInfo: true,
     automaticSilentRenew: true,
     includeIdTokenInSilentRenew: false,
-    silent_redirect_uri: window.location.origin + '/ati.loyaltyui/assets/silent-renew.html',
+    silent_redirect_uri: APP_URLS.loyaltyUiBaseUrl + '/assets/silent-renew.html',
     userStore: new WebStorageStateStore({ store: window.localStorage }),
     monitorSession: false,
     
@@ -36,11 +48,12 @@ export const environment = {
   web_backendeapi_url:'/loyalty.backendapi/api/v1/',
   web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
   web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
-  web_app_url:'',
-  web_app_heartbeat_path:'/live?source=loyaltyui',
-  web_app_logout_url:'/SessionOut.aspx?continueIdsLogout=1',
-  web_app_spa_logout_url:'/SessionOut.aspx?spalogout=1',
-  web_app_login_url:'/Login.aspx',
+  urls: APP_URLS,
+  web_app_url: APP_URLS.webAppBaseUrl,
+  web_app_heartbeat_path: APP_URLS.webAppHeartbeatPath,
+  web_app_logout_url: APP_URLS.webAppContinueIdsLogoutPath,
+  web_app_spa_logout_url: APP_URLS.webAppSpaLogoutPath,
+  web_app_login_url: APP_URLS.webAppLoginPath,
   heartbeat_interval_seconds:60,
   propertyCode:'MC',
   userid:1,//Default
