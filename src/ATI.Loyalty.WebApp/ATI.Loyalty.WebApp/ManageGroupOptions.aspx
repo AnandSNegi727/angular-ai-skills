@@ -192,17 +192,17 @@
                                                                                     <div style="max-height: 250px; overflow-y: auto; overflow-x: hidden;">
                                                                                         <table class="table table-bordered table-sm text-nowrap" id="tblPeriodicMultiplier" style="width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0;">
                                                                                             <colgroup>
-                                                                                                <col style="width: 33%;" />
-                                                                                                <col style="width: 43%;" />
-                                                                                                <col style="width: 12%; min-width: 95px;" />
-                                                                                                <col style="width: 12%; min-width: 95px;" />
+                                                                                                <col style="width: 35%;" />
+                                                                                                <col style="width: 35%;" />
+                                                                                                <col style="width: 15%; min-width: 95px;" />
+                                                                                                <col style="width: 15%; min-width: 95px;" />
                                                                                             </colgroup>
                                                                                             <thead>
                                                                                                 <tr>
-                                                                                                    <th style="width: 33%; position: sticky; top: 0; z-index: 2; background-color: #fff;">Multiplier</th>
-                                                                                                    <th style="width: 43%; position: sticky; top: 0; z-index: 2; background-color: #fff;">Rule Name</th>
-                                                                                                    <th class="text-center" style="width: 12%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff; white-space: normal;">Status</th>
-                                                                                                    <th class="text-center" style="width: 12%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff;">Action</th>
+                                                                                                    <th style="width: 35%; position: sticky; top: 0; z-index: 2; background-color: #fff;">Multiplier</th>
+                                                                                                    <th style="width: 35%; position: sticky; top: 0; z-index: 2; background-color: #fff;">Rule Name</th>
+                                                                                                    <th class="text-center" style="width: 15%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff; white-space: normal;">Status</th>
+                                                                                                    <th class="text-center" style="width: 15%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff;">Action</th>
                                                                                                 </tr>
                                                                                             </thead>
                                                                                             <tbody id="tblPeriodicMultiplierBody">
@@ -1010,8 +1010,8 @@
                         <div class="modal-footer">
                             <div class="row pt-2">
                                 <div class="col-12">
-                                    <asp:Button ID="btnDelete" runat="server" Text="Remove" CssClass="btn btn-sm btn-info" OnClick="btnDelete_Click" OnClientClick="return HandleContinue();" />
                                     <asp:Button ID="btnCancelDelete" runat="server" Text="Cancel" CssClass="btn btn-sm btn-secondary" OnClientClick="return HideValidationModal();" />
+                                    <asp:Button ID="btnDelete" runat="server" Text="Remove" CssClass="btn btn-sm btn-info" OnClick="btnDelete_Click" OnClientClick="return HandleContinue();" />                                    
                                 </div>
                             </div>
                         </div>

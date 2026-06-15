@@ -415,7 +415,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         public bool AddBenefitPermission = true;
-        public bool BuildRulesPermission = true;
+        public bool BuildRulesPermission = false;
         #endregion Properties
 
         protected void Page_Load(object sender, EventArgs e)
@@ -446,9 +446,9 @@ namespace ATI.Loyalty.WebApp
                         btnCancel.Enabled = false;
                         AddBenefitPermission = false;
                     }
-                    if (!_objGroupPermission.BUILDRULES)
+                    if (_objGroupPermission.BUILDRULES && _objGroupPermission.VIEWREWARDSRULES)
                     {
-                        BuildRulesPermission = false;
+                        BuildRulesPermission = true;
                     }
 
                     DisableNonConfigurableControls();

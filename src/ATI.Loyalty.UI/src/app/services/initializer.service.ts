@@ -16,8 +16,6 @@ import { CommonTranslateService } from '../../common/services/common-translate.s
   providedIn: 'root',
 })
 export class InitializerService {
-  private readonly returnUrlSessionKey = 'returnUrl';
-
   constructor(
     private router: Router,
     private common: CommonTranslateService,
@@ -54,17 +52,33 @@ export class InitializerService {
       //Updating IDS url which will come from Pipeline
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS)
 
-      if (!this.authService.isAuthenticated()) {
-        this.storeReturnUrl();
-      }
+      // 🔥 STEP 1: Capture initial URL BEFORE login redirect
+      const hashPath = window.location.hash;   // 🔥 MAIN FIX
+      const currentPath = hashPath ? hashPath.replace('#', '') : window.location.pathname;
 
+      if (!this.authService.isAuthenticated()) {
+        if (!sessionStorage.getItem('returnUrl')) {
+          if (currentPath && currentPath !== '/ati.loyaltyui') {
+            sessionStorage.setItem('returnUrl', currentPath);
+          }
+        }
+      }
       await this.appInitializer.verifyAuthentication();   
 
       await this.initialWork();
 
       if (this.authService.isAuthenticated()) {
-        const returnUrl = this.getStoredReturnUrl();
+        let returnUrl = sessionStorage.getItem('returnUrl');
         if (returnUrl) {
+          sessionStorage.removeItem('returnUrl');
+          // 🔥 REMOVE BASE PATH
+          if (returnUrl.startsWith('/ati.loyaltyui')) {
+            returnUrl = returnUrl.replace('/ati.loyaltyui', '');
+          }
+          // fallback
+          if (!returnUrl || returnUrl === '/' || currentPath.includes('rewardrulelist')) {
+            returnUrl = '/rewardrulelist';
+          }
           this.router.navigateByUrl(returnUrl).then(() => {
             this.common.postLoginNavigation$.next(returnUrl ?? ""); // notify component
           });
@@ -82,52 +96,6 @@ export class InitializerService {
     } catch (error) {
       return Promise.reject(error);
     }
-  }
-
-  private storeReturnUrl(): void {
-    if (sessionStorage.getItem(this.returnUrlSessionKey)) {
-      return;
-    }
-
-    const returnUrl = this.getCurrentAppUrl();
-    if (returnUrl && returnUrl !== '/') {
-      sessionStorage.setItem(this.returnUrlSessionKey, returnUrl);
-    }
-  }
-
-  private getStoredReturnUrl(): string | null {
-    const savedReturnUrl = sessionStorage.getItem(this.returnUrlSessionKey);
-    if (!savedReturnUrl) {
-      return null;
-    }
-
-    sessionStorage.removeItem(this.returnUrlSessionKey);
-
-    return this.normalizeAppUrl(savedReturnUrl) ?? '/rewardrulelist';
-  }
-
-  private getCurrentAppUrl(): string | null {
-    const hashPath = window.location.hash?.replace(/^#/, '');
-    if (hashPath?.startsWith('/')) {
-      return this.normalizeAppUrl(hashPath);
-    }
-
-    return this.normalizeAppUrl(`${window.location.pathname}${window.location.search}`);
-  }
-
-  private normalizeAppUrl(url: string | null): string | null {
-    if (!url?.startsWith('/')) {
-      return null;
-    }
-
-    const basePath = '/ati.loyaltyui';
-    let normalizedUrl = url;
-
-    if (normalizedUrl.toLowerCase().startsWith(basePath)) {
-      normalizedUrl = normalizedUrl.substring(basePath.length) || '/';
-    }
-
-    return normalizedUrl.startsWith('/') ? normalizedUrl : `/${normalizedUrl}`;
   }
 
   async initialWork() {
