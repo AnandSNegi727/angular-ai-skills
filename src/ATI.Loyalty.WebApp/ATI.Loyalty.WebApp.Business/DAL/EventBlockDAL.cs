@@ -419,8 +419,7 @@ namespace BUSINESS.DAL
                     db.AddInParameter(dbCommand, "@EventScheduleBlockID", DbType.Int64, eventScheduleBlockID);
                     db.AddInParameter(dbCommand, "@AllocationStatusID", DbType.Int64, allocationStatusID);
                     db.AddInParameter(dbCommand, "@AllocationCount", DbType.Int16, allocationCount);
-                    db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, createdBy);
-                    db.AddInParameter(dbCommand, "@PropertyID", DbType.Int64, defaultPropertyID);
+                    db.AddInParameter(dbCommand, "@CreatedBy", DbType.String, createdBy);                  
                     object result = db.ExecuteScalar(dbCommand);
                     if (result != null)
                         id = Convert.ToInt64(result);
@@ -544,6 +543,7 @@ namespace BUSINESS.DAL
                         EventBlockCount data = new EventBlockCount();
                         data.BlockAllocated = reader.GetInt32(reader.GetOrdinal("BlockAllocated"));
                         data.EventBlockLimit = reader.GetInt32(reader.GetOrdinal("EventBlockLimit"));
+                        data.PickedUp = reader.GetInt32(reader.GetOrdinal("PickedUp"));
                         objList = data;
                     }
                     #endregion

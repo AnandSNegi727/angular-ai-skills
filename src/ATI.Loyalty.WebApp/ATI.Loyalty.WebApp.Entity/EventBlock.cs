@@ -99,6 +99,7 @@ namespace Entity
     {
         public int EventBlockLimit { get; set; }
         public int BlockAllocated { get; set; }        
+        public int PickedUp { get; set; }        
     }
 
     [Serializable]

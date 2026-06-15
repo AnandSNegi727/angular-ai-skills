@@ -408,7 +408,9 @@ namespace ATI.Loyalty.WebApp
                         }
                         else
                         {
-                            if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                            if (objList.EventBlockLimit <= objList.PickedUp ||
+                                (item.AllocationStatusID != Convert.ToInt64(AllocationStatus.Waitlist) &&
+                                 objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated)))
                             {
                                 lblerror.Text = Localize("lblSeatNotAvailErrMsg");
                                 rsvpValidation = false;
@@ -820,7 +822,9 @@ namespace ATI.Loyalty.WebApp
                                 }
                                 else
                                 {
-                                    if (objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated))
+                                    if (objList.EventBlockLimit <= objList.PickedUp ||
+                                        (item.AllocationStatusID != Convert.ToInt64(AllocationStatus.Waitlist) &&
+                                         objList.EventBlockLimit < (item.AllocationCount + objList.BlockAllocated)))
                                     {
                                         lblerror.Text = Localize("lblSeatNotAvailErrMsg");
                                         rsvpValidation = false;
