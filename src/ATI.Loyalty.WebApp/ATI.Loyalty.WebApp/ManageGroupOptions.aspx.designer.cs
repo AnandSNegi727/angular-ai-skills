@@ -231,42 +231,6 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.TextBox txtGroupMultiplier;
 
         /// <summary>
-        /// divOffers control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divOffers;
-
-        /// <summary>
-        /// lblOffersHeader control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblOffersHeader;
-
-        /// <summary>
-        /// uc_CustomDataListOffer control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomDataList uc_CustomDataListOffer;
-
-        /// <summary>
-        /// btnAddOffer control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnAddOffer;
-
-        /// <summary>
         /// divPeriodicMultiplier control.
         /// </summary>
         /// <remarks>
@@ -303,13 +267,13 @@ namespace ATI.Loyalty.WebApp
         protected global::System.Web.UI.WebControls.LinkButton lkbConfigMultiplier;
 
         /// <summary>
-        /// Label2 control.
+        /// lblConfigureMultiplier control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label2;
+        protected global::System.Web.UI.WebControls.Label lblConfigureMultiplier;
 
         /// <summary>
         /// rptPeriodicMultiplier control.
@@ -319,6 +283,42 @@ namespace ATI.Loyalty.WebApp
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater rptPeriodicMultiplier;
+
+        /// <summary>
+        /// divOffers control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divOffers;
+
+        /// <summary>
+        /// lblOffersHeader control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblOffersHeader;
+
+        /// <summary>
+        /// uc_CustomDataListOffer control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::ATI.Loyalty.WebApp.UserControls.uc_CustomDataList uc_CustomDataListOffer;
+
+        /// <summary>
+        /// btnAddOffer control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddOffer;
 
         /// <summary>
         /// divPrizeEvent control.

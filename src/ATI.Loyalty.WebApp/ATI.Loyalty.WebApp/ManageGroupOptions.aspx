@@ -22,6 +22,21 @@
     <link href="Themes/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
     <link href="Themes/custom.css" rel="stylesheet" />
     <link href="CSS/bootstrap-datepicker.css" rel="stylesheet" />
+    <style>
+        #tblPeriodicMultiplier {
+            border: 0.15px solid rgba(144, 164, 174, 0.6);
+        }
+
+            #tblPeriodicMultiplier th,
+            #tblPeriodicMultiplier td {
+                border-color: rgba(144, 164, 174, 0.6) !important;
+                border-width: 0.15px !important;
+            }
+
+            #tblPeriodicMultiplier thead th {
+                box-shadow: inset 0 0.15px rgba(144, 164, 174, 0.6), inset 0 -0.15px rgba(144, 164, 174, 0.6) !important;
+            }
+    </style>
 
     <div class="row">
         <div class="col-12 col-md-12 col-sm-12">
@@ -144,6 +159,86 @@
                                                                                 </div>
                                                                             </div>
 
+                                                                            <div class="row pt-3 align-items-center" id="divPeriodicMultiplier" runat="server" visible="false">
+                                                                                <div class="col-1"></div>
+                                                                                <div class="col-2">
+                                                                                    <asp:Label ID="lblPeriodicMultiplierHeader" runat="server" Text='<%$Resources:PERIODICMULTIPLIER%>'></asp:Label>
+                                                                                </div>
+                                                                                <div class="col-2" style="display: none;">
+                                                                                    <asp:ListBox ID="ddlPeriodicMultiplier" runat="server" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
+                                                                                </div>
+                                                                                <div class="col-3" style="display: none;">
+                                                                                </div>
+
+                                                                                <div id="htmltable" class="col-9">
+                                                                                    <div>
+                                                                                        <asp:LinkButton
+                                                                                            ID="lkbConfigMultiplier"
+                                                                                            runat="server"
+                                                                                            OnClick="lkbConfigMultiplier_Click"
+                                                                                            OnClientClick="return ConfigMultiplierClientClick(this);"
+                                                                                            CssClass="btn btn-sm btn-info"
+                                                                                            Style="color: rgba(255, 255, 255, 1); font-size: 14px; line-height: 14px; display: inline-flex; align-items: center; gap: 4px;">
+                                                                                            Configure in Rewards Management
+                                                                                            <asp:Image runat="server" style="width:14px; height:14px; padding-bottom:0; vertical-align:middle;" 
+                                                                                            ImageUrl="~/Images/btnConfigLink.png" />                                                                                                                                                                                       
+                                                                                        </asp:LinkButton>
+                                                                                    </div>
+                                                                                    <div>
+                                                                                        <asp:Label runat="server" ID="lblConfigureMultiplier" Style="font-size: 12px; height: 18px; width: 313px; color: rgba(74, 85, 101, 1);"
+                                                                                            Text="Multipliers are now configured in Rewards Management" />
+                                                                                    </div>
+
+                                                                                    <div style="max-height: 250px; overflow-y: auto; overflow-x: hidden;">
+                                                                                        <table class="table table-bordered table-sm text-nowrap" id="tblPeriodicMultiplier" style="width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0;">
+                                                                                            <colgroup>
+                                                                                                <col style="width: 33%;" />
+                                                                                                <col style="width: 43%;" />
+                                                                                                <col style="width: 12%; min-width: 95px;" />
+                                                                                                <col style="width: 12%; min-width: 95px;" />
+                                                                                            </colgroup>
+                                                                                            <thead>
+                                                                                                <tr>
+                                                                                                    <th style="width: 33%; position: sticky; top: 0; z-index: 2; background-color: #fff;">Multiplier</th>
+                                                                                                    <th style="width: 43%; position: sticky; top: 0; z-index: 2; background-color: #fff;">Rule Name</th>
+                                                                                                    <th class="text-center" style="width: 12%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff; white-space: normal;">Status</th>
+                                                                                                    <th class="text-center" style="width: 12%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff;">Action</th>
+                                                                                                </tr>
+                                                                                            </thead>
+                                                                                            <tbody id="tblPeriodicMultiplierBody">
+                                                                                                <asp:Repeater ID="rptPeriodicMultiplier" runat="server" OnItemCommand="rptPeriodicMultiplier_ItemCommand">
+                                                                                                    <ItemTemplate>
+                                                                                                        <tr>
+                                                                                                            <td style="width: 33%; white-space: normal; word-wrap: break-word; overflow-wrap: break-word;">
+                                                                                                                <%# Eval("MultiplierText") %>
+                                                                                                            </td>
+                                                                                                            <td style="width: 43%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere;">
+                                                                                                                <a href="#" style="display: inline-block; max-width: 100%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere;"><%# Eval("Name") %></a>
+                                                                                                            </td>
+                                                                                                            <td class="text-center" style="width: 12%; min-width: 95px; white-space: normal; overflow-wrap: break-word; line-height: 16px; vertical-align: middle; text-align: center;">
+                                                                                                                <span style="color: rgba(12, 169, 75, 1); display: inline-block; max-width: 100%; width: 100%; text-align: center;"><%# Eval("RewardRuleStatusName") %></span>
+                                                                                                            </td>
+                                                                                                            <td class="text-center" style="width: 12%; min-width: 95px; white-space: nowrap; vertical-align: middle; text-align: center;">
+                                                                                                                <span style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%;">
+                                                                                                                    <asp:ImageButton ID="imgEdit" runat="server" ImageUrl='<%# (!Convert.ToBoolean(BuildRulesPermission) || string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase)) ? "~/Images/btnEditDisable.png" : "~/Images/btnEdit.png" %>' AlternateText="Edit" ToolTip="Edit" CommandName="Edit" CommandArgument='<%# Eval("RuleID") %>' Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase) %>' />
+                                                                                                                    <asp:ImageButton ID="imgDelete" runat="server"
+                                                                                                                        ImageUrl='<%# (!Convert.ToBoolean(BuildRulesPermission) || string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase)) ? "~/Images/btnDeleteDisble.png" : "~/Images/btnDelete.png" %>'
+                                                                                                                        AlternateText="Delete" ToolTip="Delete" CommandName="Delete" CommandArgument='<%# Eval("ID") + "," + Eval("RuleID") + "," + Eval("RewardRuleStatusName") %>'
+                                                                                                                        Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase) %>'
+                                                                                                                        OnClientClick="return ConfirmDeleteMultiplierModal(this);" />
+                                                                                                                </span>
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                    </ItemTemplate>
+                                                                                                </asp:Repeater>
+                                                                                            </tbody>
+                                                                                        </table>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </div>
+
+
                                                                             <div class="row pt-3 align-items-center" id="divOffers" runat="server" visible="false">
                                                                                 <div class="col-1"></div>
                                                                                 <div class="col-2">
@@ -160,76 +255,8 @@
                                                                                 </div>
                                                                             </div>
 
-                                                                            <div class="row pt-3 align-items-center" id="divPeriodicMultiplier" runat="server" visible="false">
-                                                                                <div class="col-1"></div>
-                                                                                <div class="col-2">
-                                                                                    <asp:Label ID="lblPeriodicMultiplierHeader" runat="server" Text='<%$Resources:PERIODICMULTIPLIER%>'></asp:Label>
-                                                                                </div>
-                                                                                <div class="col-2" style="display: none;">
-                                                                                    <asp:ListBox ID="ddlPeriodicMultiplier" runat="server" SelectionMode="Multiple" Height="100%" CssClass="border-0 multiselected-list" Width="100%"></asp:ListBox>
-                                                                                </div>
-                                                                                <div class="col-3" style="display: none;">
-                                                                                </div>
 
-                                                                                <div id="htmltable" class="col-9">
-                                                                                    <div>                                                                                   
 
-                                                                                        <asp:LinkButton 
-                                                                                            ID="lkbConfigMultiplier"
-                                                                                            runat="server"
-                                                                                           OnClick="lkbConfigMultiplier_Click"
-                                                                                           OnClientClick="return ConfigMultiplierClientClick(this);"
-                                                                                            CssClass="btn btn-sm btn-info" 
-                                                                                            style="color:rgba(255, 255, 255, 1); font-size:14px; line-height:14px; display:inline-flex; align-items:center; gap:4px;">
-                                                                                            Configure in Rewards Management
-                                                                                              <asp:Image runat="server" style="width:14px; height:14px; padding-bottom:0; vertical-align:middle;" 
-                                                                                                ImageUrl="~/Images/btnConfigLink.png" />                                                                                                                                                                                       
-                                                                                            </asp:LinkButton>                                                                                    
-                                                                                    </div>
-                                                                                    <div>
-                                                                                        <asp:Label runat="server" ID="Label2" Style="font-size: 12px; height: 18px; width: 313px; 
-                                                                                            color: rgba(74, 85, 101, 1);"
-                                                                                            Text="Multipliers are now configured in Rewards Management" />
-                                                                                    </div>
-
-                                                                                    <div style="max-height: 250px; overflow-y: auto; overflow-x: hidden;">
-                                                                                        <table class="table table-bordered table-sm text-nowrap" id="tblPeriodicMultiplier" style="width: 100%; table-layout: fixed;">
-                                                                                            <thead>
-                                                                                                <tr>
-                                                                                                    <th style="width: 33%; position: sticky; top: 0; z-index: 1; background-color: #fff;">Multiplier</th>
-                                                                                                    <th style="width: 43%; position: sticky; top: 0; z-index: 1; background-color: #fff;">Rule Name</th>
-                                                                                                    <th class="text-center" style="width: 10%; position: sticky; top: 0; z-index: 1; background-color: #fff;">Status</th>
-                                                                                                    <th class="text-center" style="width: 14%; position: sticky; top: 0; z-index: 1; background-color: #fff;">Action</th>
-                                                                                                </tr>
-                                                                                            </thead>
-                                                                                            <tbody id="tblPeriodicMultiplierBody">
-                                                                                                <asp:Repeater ID="rptPeriodicMultiplier" runat="server" OnItemCommand="rptPeriodicMultiplier_ItemCommand">
-                                                                                                    <ItemTemplate>
-                                                                                                        <tr>
-                                                                                                            <td style="width: 33%; white-space: normal; word-wrap: break-word; overflow-wrap: break-word;">
-                                                                                                                <%# Eval("MultiplierText") %>
-                                                                                                            </td>
-                                                                                                            <td style="width: 43%;"><a href="#"><%# Eval("Name") %></a></td>
-                                                                                                            <td class="text-center" style="width: 10%;">
-                                                                                                                <span style="color: rgba(12, 169, 75, 1);"><%# Eval("RewardRuleStatusName") %></span>
-                                                                                                            </td>
-                                                                                                            <td class="text-center" style="width: 14%; white-space: nowrap;">
-                                                                                                                <asp:ImageButton ID="imgEdit" runat="server" ImageUrl='<%# (!Convert.ToBoolean(BuildRulesPermission) || string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase)) ? "~/Images/btnEditDisable.png" : "~/Images/btnEdit.png" %>' AlternateText="Edit" ToolTip="Edit" CommandName="Edit" CommandArgument='<%# Eval("RuleID") %>' Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase) %>' />
-                                                                                                                <asp:ImageButton ID="imgDelete" runat="server"
-                                                                                                                    ImageUrl='<%# (!Convert.ToBoolean(BuildRulesPermission) || string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase)) ? "~/Images/btnDeleteDisble.png" : "~/Images/btnDelete.png" %>'
-                                                                                                                    AlternateText="Delete" ToolTip="Delete" CommandName="Delete" CommandArgument='<%# Eval("ID") + "," + Eval("RuleID") %>'
-                                                                                                                    Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase) %>'
-                                                                                                                    OnClientClick="return ConfirmDeleteMultiplierModal(this);" />
-                                                                                                            </td>
-                                                                                                        </tr>
-                                                                                                    </ItemTemplate>
-                                                                                                </asp:Repeater>
-                                                                                            </tbody>
-                                                                                        </table>
-                                                                                    </div>
-                                                                                </div>
-
-                                                                            </div>
                                                                             <div class="row pt-3 align-items-center" id="divPrizeEvent" runat="server" visible="false">
                                                                                 <div class="col-1"></div>
                                                                                 <div class="col-2">
@@ -373,14 +400,14 @@
                                         <div class="row p-1">
                                             <div class="col-md-6 col-sm-6 text-right">
                                             </div>
-                                            <div class="col-md-6 col-sm-6 text-right">   
+                                            <div class="col-md-6 col-sm-6 text-right">
                                                 <asp:Button ID="btnCancelSave" runat="server" OnClick="btnCancelSave_Click" Text='<%$Resources:CANCEL%>' CssClass="btn btn-sm btn-secondary" />
                                                 <asp:Button ID="btnAddUpdate" runat="server" OnClick="btnAddUpdate_Click" Text='<%$Resources:ADDUPDATE%>' CssClass="btn btn-sm btn-info m-1"></asp:Button>
                                                 <asp:UpdatePanel runat="server" ID="upAttachmentCatering" RenderMode="Inline" UpdateMode="Conditional">
-                                                    <ContentTemplate>                                                        
+                                                    <ContentTemplate>
                                                         <asp:Button ID="btnAttachment" runat="server" OnClick="btnAttachmentCatering_Click" Text="<%$Resources:ATTACHMENT%>" CssClass="btn btn-sm btn-success" />
                                                     </ContentTemplate>
-                                                </asp:UpdatePanel>  
+                                                </asp:UpdatePanel>
                                             </div>
                                         </div>
                                     </asp:Panel>
@@ -975,8 +1002,8 @@
                     <ContentTemplate>
                         <div class="modal-body">
                             <div class="row">
-                                <div class="form-group col-12 col-md-12 text-center">
-                                    <asp:Label ID="lblValidationMessage" runat="server"></asp:Label>
+                                <div class="form-group col-12 col-md-12 text-center" style="max-width: 100%; overflow-wrap: anywhere; word-break: break-word;">
+                                    <asp:Label ID="lblValidationMessage" runat="server" Style="display: block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word;"></asp:Label>
                                 </div>
                             </div>
                         </div>
