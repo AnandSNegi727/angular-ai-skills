@@ -169,19 +169,6 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 LoggingManager.WriteInfo("Master load start");
-                if (IsPostBack)
-                {
-                    LoggingManager.WriteInfo(
-                        string.Format(
-                            "[LogoutSync][WebApp][Master][Page_Load.PostBack] RawUrl={0}; EventTarget={1}; EventArgument={2}; hidnTimeOutPeriod={3}; hidnWaitPeriod={4}; hdnReset={5}; Referrer={6}",
-                            Request.RawUrl,
-                            Request.Form["__EVENTTARGET"],
-                            Request.Form["__EVENTARGUMENT"],
-                            Request.Form[hidnTimeOutPeriod.UniqueID],
-                            Request.Form[hidnWaitPeriod.UniqueID],
-                            Request.Form[hdnReset.UniqueID],
-                            Request.UrlReferrer));
-                }
 
                 if (EnsureAuthenticatedSession())
                 {
@@ -480,13 +467,6 @@ namespace ATI.Loyalty.WebApp
             }
 
             bool hasCookieTicket = authResult != null && authResult.Identity != null && authResult.Identity.IsAuthenticated;
-            LoggingManager.WriteInfo(
-                string.Format(
-                    "[LogoutSync][WebApp][Master][EnsureAuthenticatedSession] HasUserSession={0}; RequestAuthenticated={1}; HasCookieTicket={2}; RawUrl={3}",
-                    hasUserSession,
-                    requestAuthenticated,
-                    hasCookieTicket,
-                    Request.RawUrl));
 
             if (hasUserSession && requestAuthenticated && hasCookieTicket)
             {
@@ -495,7 +475,8 @@ namespace ATI.Loyalty.WebApp
 
             if (!hasUserSession && hasCookieTicket)
             {
-                LoggingManager.WriteInfo("[LogoutSync][WebApp][Master][EnsureAuthenticatedSession] OWIN cookie exists but UserSessionData is missing. Redirecting to Login.aspx so the web app can rebuild session state from IDS claims.");
+                // A valid IDS cookie can outlive the local ASP.NET session. In that case the
+                // Login page rebuilds the WebApp session from claims instead of forcing logout.
                 Response.Redirect(LOGIN_PAGE, true);
                 return true;
             }
@@ -511,7 +492,6 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteWarning("Master EnsureAuthenticatedSession SignOut failed: " + ex);
             }
 
-            LoggingManager.WriteInfo("[LogoutSync][WebApp][Master][EnsureAuthenticatedSession] Redirecting to unified logout because local session/auth is incomplete.");
             WebAppPageHelper.RedirectToUnifiedLogout(Context, "EnsureAuthenticatedSession.IncompleteLocalAuth");
             return true;
         }
@@ -816,21 +796,8 @@ namespace ATI.Loyalty.WebApp
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected void btnNo_Click(object sender, EventArgs e)
         {
-            LoggingManager.WriteInfo(
-                string.Format(
-                    "[LogoutSync][WebApp][Master][TimeoutPrompt.NoClicked] RawUrl={0}; EventTarget={1}; EventArgument={2}; hidnTimeOutPeriod.Before={3}; hidnWaitPeriod.Before={4}; hdnReset={5}; Referrer={6}",
-                    Request.RawUrl,
-                    Request.Form["__EVENTTARGET"],
-                    Request.Form["__EVENTARGUMENT"],
-                    hidnTimeOutPeriod.Value,
-                    hidnWaitPeriod.Value,
-                    hdnReset.Value,
-                    Request.UrlReferrer));
-
             hidnTimeOutPeriod.Value = "";
             hidnWaitPeriod.Value = "";
-
-            LoggingManager.WriteInfo("[LogoutSync][WebApp][Master][TimeoutPrompt.NoClicked] Redirecting to unified logout.");
             WebAppPageHelper.RedirectToUnifiedLogout(Context, "TimeoutPrompt.NoClicked");
         }
         #endregion

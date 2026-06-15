@@ -11,68 +11,38 @@
     var logoutSignalKey = 'logout-initiated-from';
     var logoutSignalValue = 'OasisLoyaltyWebApp';
     var loyaltyUiLoggedOutUrl = '<%= LoyaltyUiLoggedOutUrl %>';
-    var logoutLogPrefix = '[LogoutSync][WebApp][SessionOutJs]';
-
-    function logSessionOut(stage, payload) {
-        try {
-            if (payload !== undefined) {
-                console.log(logoutLogPrefix + '[' + stage + ']', payload);
-            } else {
-                console.log(logoutLogPrefix + '[' + stage + ']');
-            }
-        } catch (e) {
-        }
-    }
 
     function initializeReturnUrl() {
         try {
             var params = new URLSearchParams(window.location.search);
             returnUrl = params.get('returnUrl') || '';
-            logSessionOut('InitializeReturnUrl', returnUrl);
         } catch (e) {
-            logSessionOut('InitializeReturnUrl.Error', e);
         }
     }
 
     function notifyLoyaltyUiLogout() {
         try {
-            if (!window.localStorage) {
-                logSessionOut('NotifyLoyaltyUiLogout.NoLocalStorage');
-            } else {
-                logSessionOut('NotifyLoyaltyUiLogout.Start', {
-                    href: window.location.href,
-                    search: window.location.search,
-                    shouldRedirectToLogin: shouldRedirectToLogin
-                });
-
+            if (window.localStorage) {
                 for (var i = window.localStorage.length - 1; i >= 0; i--) {
                     var key = window.localStorage.key(i);
                     if (key && key.indexOf('oidc.user:') === 0) {
-                        logSessionOut('NotifyLoyaltyUiLogout.RemoveOidcUser', key);
                         window.localStorage.removeItem(key);
                     }
                 }
 
                 window.localStorage.setItem(logoutSignalKey, logoutSignalValue);
-                logSessionOut('NotifyLoyaltyUiLogout.SignalWritten', {
-                    key: logoutSignalKey,
-                    value: logoutSignalValue
-                });
             }
         } catch (e) {
-            logSessionOut('NotifyLoyaltyUiLogout.Error', e);
         }
     }
 
     function notifyLoyaltyUiByIframe(callback) {
         if (!loyaltyUiLoggedOutUrl) {
-            logSessionOut('NotifyLoyaltyUiByIframe.Skipped', 'No LoyaltyUiLoggedOutUrl configured.');
             callback();
             return;
         }
 
         if (!document.body) {
-            logSessionOut('NotifyLoyaltyUiByIframe.NoBodyYet');
             window.setTimeout(function () {
                 notifyLoyaltyUiByIframe(callback);
             }, 0);
@@ -103,7 +73,6 @@
                     iframe.parentNode.removeChild(iframe);
                 }
 
-                logSessionOut(stage, payload);
                 callback();
             };
 
@@ -123,22 +92,13 @@
             };
 
             document.body.appendChild(iframe);
-            logSessionOut('NotifyLoyaltyUiByIframe.Appended', syncUrl);
         } catch (e) {
-            logSessionOut('NotifyLoyaltyUiByIframe.Exception', e);
             callback();
         }
     }
 
     initializeReturnUrl();
     notifyLoyaltyUiLogout();
-
-    logSessionOut('BeforeRedirectDecision', {
-        href: window.location.href,
-        referrer: document.referrer,
-        shouldRedirectToLogin: shouldRedirectToLogin,
-        loyaltyUiLoggedOutUrl: loyaltyUiLoggedOutUrl
-    });
 
     window.history.forward(1);
 
@@ -152,7 +112,6 @@
             'returnTo=' + encodeURIComponent('<%= ContinueIdsLogoutUrl %>') +
             '&ts=' + new Date().getTime();
 
-        logSessionOut('RedirectTopLevelToLoyaltyUiSyncBeforeIdsLogout', syncBeforeIdsUrl);
         window.location.href = syncBeforeIdsUrl;
     } else if (query.indexOf('idslogout=1') >= 0) {
         var syncAfterIdsUrl = loyaltyUiLoggedOutUrl +
@@ -160,19 +119,14 @@
             'returnTo=' + encodeURIComponent('<%= WebAppLoginUrl %>') +
             '&ts=' + new Date().getTime();
 
-        logSessionOut('RedirectTopLevelToLoyaltyUiSyncAfterIdsLogout', syncAfterIdsUrl);
         window.location.href = syncAfterIdsUrl;
     } else if (query.indexOf('spalogout=1') >= 0 && returnUrl) {
         notifyLoyaltyUiByIframe(function () {
-            logSessionOut('RedirectToReturnUrl', returnUrl);
             window.location.href = returnUrl;
         });
     } else {
         notifyLoyaltyUiByIframe(function () {
-            logSessionOut('FrontChannelComplete', 'Angular logout notification attempted without top-level redirect.');
-
             if (shouldRedirectToLogin) {
-                logSessionOut('RedirectToLogin', '<%= WebAppLoginUrl %>');
                 window.location.href = '<%= WebAppLoginUrl %>';
             }
         });

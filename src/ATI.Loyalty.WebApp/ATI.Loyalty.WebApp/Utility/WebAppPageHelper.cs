@@ -658,12 +658,6 @@ namespace ATI.Loyalty.WebApp.Utils
 
             string logoutUrl = GetUnifiedLogoutUrl(context.Request);
 
-            ATI.Loyalty.Common.Shared.LoggingManager.WriteInfo(string.Format(
-                "[LogoutSync][WebApp][RedirectToUnifiedLogout][{0}] Redirecting to {1}; RawUrl={2}",
-                stage,
-                logoutUrl,
-                context.Request == null ? string.Empty : context.Request.RawUrl));
-
             context.Response.Redirect(logoutUrl, false);
             context.ApplicationInstance.CompleteRequest();
         }

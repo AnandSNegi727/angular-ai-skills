@@ -725,18 +725,6 @@ function clearSessionTimeoutTimers() {
     clearTimeout(resetTimer);
 }
 
-function writeWebAppLogoutTrace(stage, payload) {
-    if (typeof appendWebAppLogoutTrace === 'function') {
-        appendWebAppLogoutTrace(stage, payload);
-        return;
-    }
-
-    try {
-        console.log('[LogoutSync][WebApp][Browser][' + stage + ']', payload || {});
-    } catch (e) {
-    }
-}
-
 function getTimeoutModalElement() {
     return document.getElementById('Timermodaldialog');
 }
@@ -751,12 +739,6 @@ function hideTimeoutModal() {
 function triggerTimeoutLogout(reason) {
     clearSessionTimeoutTimers();
     hideTimeoutModal();
-
-    writeWebAppLogoutTrace('TriggerTimeoutLogout', {
-        reason: reason || 'unspecified',
-        logoutUrl: window.WebAppUnifiedLogoutUrl || 'SessionOut.aspx',
-        href: window.location.href
-    });
 
     // Passive timeout should not post back through the current WebForms page.
     // That path can initialize unrelated controls before logout and fail before
@@ -812,12 +794,6 @@ function redirectToUnifiedLogout(reason) {
     clearSessionTimeoutTimers();
     hideTimeoutModal();
 
-    writeWebAppLogoutTrace('RedirectToUnifiedLogout', {
-        reason: reason || 'unspecified',
-        logoutUrl: logoutUrl,
-        href: window.location.href
-    });
-
     window.location.href = logoutUrl;
 }
 
@@ -853,39 +829,13 @@ function doTimer(TimeOutVal, source) {
 
     remainderTimer = setTimeout(ShowRemider, miliExpTime - milliwaitPeriod);
 
-    if (source) {
-        writeWebAppLogoutTrace('TimerReset', {
-            source: source,
-            timeoutFieldId: TimeOutVal,
-            timeoutMinutes: minExpTime,
-            waitPeriodSeconds: waitPeriod,
-            reminderDueInMs: miliExpTime - milliwaitPeriod
-        });
-    }
-
     $.ajax({
         type: "POST",
         url: "AjaxUtility.aspx/RestoreServerSession",
         contentType: "application/json; charset=utf-8",
         dataType: "json",
-        success: function (msg) {
-            if (source) {
-                writeWebAppLogoutTrace('RestoreServerSession.Success', {
-                    source: source,
-                    response: msg && msg.d ? msg.d : msg
-                });
-            }
-        },
-        error: function (xhr, status, error) {
-            if (source) {
-                writeWebAppLogoutTrace('RestoreServerSession.Error', {
-                    source: source,
-                    status: status,
-                    error: error,
-                    httpStatus: xhr && xhr.status
-                });
-            }
-        }
+        success: function () { },
+        error: function () { }
     });
 }
 
@@ -897,10 +847,6 @@ function doTimer(TimeOutVal, source) {
     if (window.LoyaltyUiAllowedOrigin) {
         allowedLoyaltyUiOrigins.push(window.LoyaltyUiAllowedOrigin);
     }
-
-    console.log('[HeartbeatSync][WebApp][Browser][Listener.Start]', {
-        allowedLoyaltyUiOrigins: allowedLoyaltyUiOrigins
-    });
 
     function isAllowedLoyaltyUiOrigin(origin) {
         return allowedLoyaltyUiOrigins.indexOf(origin) !== -1;
@@ -917,35 +863,18 @@ function doTimer(TimeOutVal, source) {
                 }, event.origin);
             }
         } catch (e) {
-            console.log('[HeartbeatSync][WebApp][Browser][Ack.Error]', e);
         }
     }
 
     function resetWebAppIdleTimerFromLoyaltyUiHeartbeat(event) {
-        console.log('[HeartbeatSync][WebApp][Browser][HeartbeatReceived]', {
-            origin: event.origin,
-            data: event.data,
-            timestampUtc: new Date().toISOString()
-        });
-
         if (typeof doTimer === 'function') {
             // The heartbeat originates in cross-domain LoyaltyUI, but WebApp must
             // reset its own timer so same-origin RestoreServerSession keeps working.
-            console.log('[HeartbeatSync][WebApp][Browser][TimerReset.Start]', {
-                source: 'LoyaltyUIHeartbeat',
-                timeoutFieldId: 'ctl00_hidnTimeOutPeriod',
-                timestampUtc: new Date().toISOString()
-            });
             doTimer('ctl00_hidnTimeOutPeriod', 'LoyaltyUIHeartbeat');
-            console.log('[HeartbeatSync][WebApp][Browser][TimerReset.Invoked]', {
-                source: 'LoyaltyUIHeartbeat',
-                timestampUtc: new Date().toISOString()
-            });
             acknowledgeLoyaltyUiHeartbeat(event, 'browser-timer-reset-started');
             return;
         }
 
-        console.log('[HeartbeatSync][WebApp][Browser][TimerReset.SkippedNoDoTimer]');
         acknowledgeLoyaltyUiHeartbeat(event, 'browser-timer-reset-skipped-no-dotimer');
     }
 
@@ -954,24 +883,9 @@ function doTimer(TimeOutVal, source) {
             return;
         }
 
-        console.log('[HeartbeatSync][WebApp][Browser][PostMessage.Received]', {
-            origin: event.origin,
-            data: event.data,
-            timestampUtc: new Date().toISOString()
-        });
-
         if (!isAllowedLoyaltyUiOrigin(event.origin)) {
-            console.log('[HeartbeatSync][WebApp][Browser][PostMessage.RejectedOrigin]', {
-                origin: event.origin,
-                allowedLoyaltyUiOrigins: allowedLoyaltyUiOrigins
-            });
             return;
         }
-
-        console.log('[HeartbeatSync][WebApp][Browser][PostMessage.Accepted]', {
-            origin: event.origin,
-            timestampUtc: new Date().toISOString()
-        });
         resetWebAppIdleTimerFromLoyaltyUiHeartbeat(event);
     });
 })();
@@ -989,11 +903,6 @@ function CallTimerForMerge(TimeOutVal) {
 
 function ShowRemider() {
     var timeoutModal = getTimeoutModalElement();
-
-    writeWebAppLogoutTrace('ShowReminder', {
-        waitPeriodSeconds: document.getElementById("ctl00_hidnWaitPeriod").value,
-        href: window.location.href
-    });
 
     document.getElementById("ctl00_hidAssignWaitPeriod").value = document.getElementById("ctl00_hidnWaitPeriod").value;
     document.getElementById('messageareaTimeOut').innerHTML = '<br /> Your Session will expire in ' + document.getElementById("ctl00_hidnWaitPeriod").value + ' seconds! Do you wish to continue?'
@@ -1017,10 +926,6 @@ function downWaitPeriod() {
     document.getElementById("ctl00_hidnWaitPeriod").value = assignWaitPeriod;
     document.getElementById('messageareaTimeOut').innerHTML = '<br />Your Session will expire in ' + document.getElementById("ctl00_hidnWaitPeriod").value + ' seconds! Do you wish to </br> continue?'
     if (assignWaitPeriod == 0) {
-        writeWebAppLogoutTrace('ReminderExpired', {
-            originalWaitPeriodSeconds: document.getElementById("ctl00_hidAssignWaitPeriod").value,
-            href: window.location.href
-        });
         clearInterval(countInterval);
         document.getElementById("ctl00_hidnWaitPeriod").value = document.getElementById("ctl00_hidAssignWaitPeriod").value;
         triggerTimeoutLogout('downWaitPeriod-expired');
@@ -1529,11 +1434,7 @@ $(document).ready(function () {
             return;
         }
 
-        console.log('[LoyaltyUILaunch][WebApp] Opening LoyaltyUI:', url);
-
         var loyaltyUiWindow = window.open(url, 'LoyaltyUIWindow');
-
-        console.log('[LoyaltyUILaunch][WebApp] Window opened:', !!loyaltyUiWindow);
 
         if (loyaltyUiWindow) {
             event.preventDefault();

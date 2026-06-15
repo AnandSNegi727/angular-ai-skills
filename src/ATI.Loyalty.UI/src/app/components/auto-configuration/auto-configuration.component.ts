@@ -20,7 +20,6 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { PermissionDialogComponent } from 'src/app/shared-components/permission-dialog/permission-dialog.component';
 import { CompslipComponent } from '../compslip/compslip.component';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
-import { writeLogoutTrace } from 'src/app/utils/logout-trace';
 
 @Component({
   selector: 'app-auto-configuration',
@@ -29,7 +28,6 @@ import { writeLogoutTrace } from 'src/app/utils/logout-trace';
   encapsulation: ViewEncapsulation.None
 })
 export class AutoConfigurationComponent {
-  private readonly logoutLogPrefix = '[LogoutSync][LoyaltyUI][AutoConfiguration]';
   private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
 closecompslippreview() {
   this.child.closecompslippreview()
@@ -331,16 +329,9 @@ previewcompslip() {
   }
   logOutIDS()
   {
-    writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.Start', {
-      userName: this.authService.user?.profile?.name,
-      href: window.location.href
-    });
     sessionStorage.setItem(this.logoutCallbackExpectedKey, 'true');
-    writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.LogoutCallbackMarked');
-    
+
     this.authService.signout();
     this.authService.notifyOtherTabs();
-    writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.NotifyOtherTabs');
-    writeLogoutTrace(this.logoutLogPrefix, 'LogOutIDS.SignoutRedirectTriggered');
   }
 }

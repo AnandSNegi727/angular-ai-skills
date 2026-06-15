@@ -63,18 +63,6 @@ namespace ATI.Loyalty.WebApp.Handlers
                     context.Session["LastActivitySource"] = "LoyaltyUiHttpFallback:" + source;
                 }
 
-                _logger.Information(
-                    "[HeartbeatSync][WebApp][Server][AlivenessHandler] HeartbeatReceived=True; Source={Source}; SessionId={SessionId}; HasUserSessionData={HasUserSessionData}; HasLoginUserName={HasLoginUserName}; HasDefaultProp={HasDefaultProp}; IsNewSession={IsNewSession}; LastActivityUtc={LastActivityUtc:o}; SessionSlid=True; Origin={Origin}; AllowedOrigin={AllowedOrigin}",
-                    source,
-                    sessionId,
-                    hasUserSessionData,
-                    hasLoginUserName,
-                    hasDefaultProperty,
-                    isNewSession,
-                    activityUtc,
-                    context.Request.Headers["Origin"],
-                    GetLoyaltyUiAllowedOrigin());
-
                 context.Response.StatusCode = (int)HttpStatusCode.OK;
                 context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(
                     new ApiResponseModel<string>(

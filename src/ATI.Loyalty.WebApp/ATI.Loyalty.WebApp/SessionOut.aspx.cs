@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Specialized;
 using System.Configuration;
 using System.Web;
 using System.Web.Caching;
@@ -57,34 +56,8 @@ namespace ATI.Loyalty.WebApp
             bool isSpaLogout = string.Equals(Request.QueryString[SPA_LOGOUT_FLAG], SPA_LOGOUT_VALUE, StringComparison.Ordinal);
             bool continueIdsLogout = string.Equals(Request.QueryString[CONTINUE_IDS_LOGOUT_FLAG], CONTINUE_IDS_LOGOUT_VALUE, StringComparison.Ordinal);
 
-            LogLogout(
-                "Page_Load.Start",
-                string.Format(
-                    "RawUrl={0}; Url={1}; Query={2}; Referrer={3}; HttpMethod={4}; EventTarget={5}; EventArgument={6}; IsPostLogoutCallback={7}; IsFrontChannelLogout={8}; IsSpaLogout={9}; ContinueIdsLogout={10}; IDS={11}",
-                    Request.RawUrl,
-                    Request.Url,
-                    FormatCollection(Request.QueryString),
-                    Request.UrlReferrer,
-                    Request.HttpMethod,
-                    Request.Form["__EVENTTARGET"],
-                    Request.Form["__EVENTARGUMENT"],
-                    isPostLogoutCallback,
-                    isFrontChannelLogout,
-                    isSpaLogout,
-                    continueIdsLogout,
-                    WebAppPageHelper.IsIDSLoginEnabled()));
-
             CaptureLogoutIdTokenHandoff(isPostLogoutCallback, isFrontChannelLogout, isSpaLogout, continueIdsLogout);
-
             Logout(isPostLogoutCallback, isFrontChannelLogout, isSpaLogout, continueIdsLogout);
-
-            LogLogout(
-                "Page_Load.AfterLogout",
-                string.Format(
-                    "SessionKeysBeforeClear={0}; UserName={1}; DefaultProp={2}",
-                    Session == null || Session.Keys == null ? 0 : Session.Keys.Count,
-                    Session == null ? null : Session["LoginUserName"],
-                    Session == null ? null : Session["DefaultProp"]));
 
             Session.Clear();
             Session.Abandon();
@@ -93,8 +66,6 @@ namespace ATI.Loyalty.WebApp
             Response.Cache.SetExpires(DateTime.Now.AddSeconds(-1));
             Response.Cache.SetNoStore();
             Session["ADGroupList"] = null;
-
-            LogLogout("Page_Load.End", "Session cleared, abandoned, and response cache disabled.");
         }
 
         private void Logout(bool isPostLogoutCallback, bool isFrontChannelLogout, bool isSpaLogout, bool continueIdsLogout)
@@ -120,32 +91,10 @@ namespace ATI.Loyalty.WebApp
                 LoggingManager.WriteWarning(string.Format("Exception occured so inserting Log with default values. Exception -->  {0}", ex));
             }
 
-            LogLogout(
-                "Logout.Start",
-                string.Format(
-                    "User={0}; PropertyId={1}; IpAddress={2}; IDS={3}; IsPostLogoutCallback={4}; IsFrontChannelLogout={5}; IsSpaLogout={6}; ContinueIdsLogout={7}",
-                    user,
-                    propertyID,
-                    ipAddress,
-                    WebAppPageHelper.IsIDSLoginEnabled(),
-                    isPostLogoutCallback,
-                    isFrontChannelLogout,
-                    isSpaLogout,
-                    continueIdsLogout));
-
             if (WebAppPageHelper.IsIDSLoginEnabled())
             {
                 if (isPostLogoutCallback || isFrontChannelLogout || isSpaLogout)
                 {
-                    LogLogout(
-                        "Logout.LocalSignOut",
-                        string.Format(
-                            "Signing out local cookie only. AuthType={0}; Query={1}; IsFrontChannelLogout={2}; IsSpaLogout={3}",
-                            CookieAuthenticationType,
-                            FormatCollection(Request.QueryString),
-                            isFrontChannelLogout,
-                            isSpaLogout));
-
                     ExpireLocalAuthCookie();
                     ExpireCookie(OIDC_ID_TOKEN_COOKIE_NAME);
                     ExpireCookie(OIDC_LOGOUT_ID_TOKEN_COOKIE_NAME);
@@ -156,9 +105,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     if (!continueIdsLogout)
                     {
-                        LogLogout(
-                            "Logout.WaitingForAngularSync",
-                            "Initial logout request reached. SessionOut.aspx JavaScript should redirect top-level to Angular logout-sync first, then return with continueIdsLogout=1.");
+                        // WebApp starts logout, Loyalty UI clears its own state, and then control
+                        // returns to this page with continueIdsLogout=1 to finish the shared IDS sign-out.
                         return;
                     }
 
@@ -171,22 +119,12 @@ namespace ATI.Loyalty.WebApp
                             : WebAppPostLogoutRedirectUri;
                     }
 
-                    LogLogout(
-                        "Logout.RedirectToIds",
-                        string.Format(
-                            "Signing out via OIDC. OidcAuthType={0}; CookieAuthType={1}; RedirectUri={2}; ConfiguredPostLogoutRedirectUri={3}",
-                            OIDC_AUTHENTICATION_TYPE,
-                            CookieAuthenticationType,
-                            postLogoutRedirectUri,
-                            WebAppPostLogoutRedirectUri));
-
                     Context.GetOwinContext().Authentication.SignOut(
                         new AuthenticationProperties { RedirectUri = postLogoutRedirectUri },
                         OIDC_AUTHENTICATION_TYPE,
                         CookieAuthenticationType);
 
                     Context.ApplicationInstance.CompleteRequest();
-                    LogLogout("Logout.RedirectToIds", "CompleteRequest invoked after federated sign-out.");
                     return;
                 }
             }
@@ -196,11 +134,6 @@ namespace ATI.Loyalty.WebApp
                 LoginManager objLoginManager = new LoginManager();
                 objLoginManager.USP_UC_L_OverrideLog_LoginResult(user, OASIS_LOYALTY, "Successful", propertyID, ipAddress, true);
                 Session["LoginUserName"] = null;
-                LogLogout("Logout.Audit", string.Format("Logout audit written and LoginUserName cleared for user={0}", user));
-            }
-            else
-            {
-                LogLogout("Logout.Audit", "No LoginUserName found in session, so no logout audit row was written.");
             }
         }
 
@@ -216,16 +149,9 @@ namespace ATI.Loyalty.WebApp
                 };
 
                 Response.Cookies.Set(expiredCookie);
-
-                LogLogout("Logout.CookieExpired", string.Format("Expired cookie '{0}' with Path=/", cookieName));
             }
-            catch (Exception ex)
+            catch
             {
-                LoggingManager.WriteWarning(
-                    string.Format(
-                        "[LogoutSync][WebApp][SessionOut][Logout.CookieExpired] Failed for cookie '{0}': {1}",
-                        cookieName,
-                        ex));
             }
         }
 
@@ -239,11 +165,6 @@ namespace ATI.Loyalty.WebApp
             string idToken = TryResolveIdTokenForLogout();
             if (string.IsNullOrWhiteSpace(idToken))
             {
-                LogLogout(
-                    "Logout.HandoffIdToken",
-                    string.Format(
-                        "No id_token available to preserve before federated logout. ContinueIdsLogout={0}",
-                        continueIdsLogout));
                 return;
             }
 
@@ -251,6 +172,8 @@ namespace ATI.Loyalty.WebApp
             {
                 string logoutFlowId = GetOrCreateLogoutFlowId();
 
+                // Persist the id_token long enough for the return trip from Loyalty UI so
+                // OWIN can still send id_token_hint on the final IDS logout redirect.
                 var handoffCookie = new HttpCookie(OIDC_LOGOUT_ID_TOKEN_COOKIE_NAME, idToken)
                 {
                     HttpOnly = true,
@@ -280,22 +203,9 @@ namespace ATI.Loyalty.WebApp
                     null,
                     DateTime.UtcNow.AddMinutes(10),
                     Cache.NoSlidingExpiration);
-
-                LogLogout(
-                    "Logout.HandoffIdToken",
-                    string.Format(
-                        "Preserved id_token in logout handoff cookie. IdTokenLength={0}; ContinueIdsLogout={1}; SessionRehydrated={2}; LogoutFlowId={3}",
-                        idToken.Length,
-                        continueIdsLogout,
-                        continueIdsLogout && Session != null,
-                        logoutFlowId));
             }
-            catch (Exception ex)
+            catch
             {
-                LoggingManager.WriteWarning(
-                    string.Format(
-                        "[LogoutSync][WebApp][SessionOut][Logout.HandoffIdToken] Failed: {0}",
-                        ex));
             }
         }
 
@@ -319,12 +229,8 @@ namespace ATI.Loyalty.WebApp
                     return idTokenFromAuth;
                 }
             }
-            catch (Exception ex)
+            catch
             {
-                LoggingManager.WriteWarning(
-                    string.Format(
-                        "[LogoutSync][WebApp][SessionOut][TryResolveIdTokenForLogout.AuthenticateAsync] Failed: {0}",
-                        ex));
             }
 
             if (Session != null)
@@ -424,25 +330,6 @@ namespace ATI.Loyalty.WebApp
             return CombineUrl(webAppBaseUrl, string.IsNullOrWhiteSpace(configuredPath) ? fallbackPath : configuredPath);
         }
 
-        private string BuildLoyaltyUiUrl(string pathKey, string fallbackPath, string legacyAbsoluteUrlKey)
-        {
-            string loyaltyUiBaseUrl = ConfigurationManager.AppSettings["LoyaltyUi:BaseUrl"];
-            string configuredPath = ConfigurationManager.AppSettings[pathKey];
-
-            if (!string.IsNullOrWhiteSpace(loyaltyUiBaseUrl))
-            {
-                return CombineUrl(loyaltyUiBaseUrl, string.IsNullOrWhiteSpace(configuredPath) ? fallbackPath : configuredPath);
-            }
-
-            string legacyAbsoluteUrl = ConfigurationManager.AppSettings[legacyAbsoluteUrlKey];
-            if (!string.IsNullOrWhiteSpace(legacyAbsoluteUrl))
-            {
-                return legacyAbsoluteUrl;
-            }
-
-            return string.Empty;
-        }
-
         private string CombineUrl(string baseUrl, string pathOrUrl)
         {
             if (string.IsNullOrWhiteSpace(pathOrUrl))
@@ -469,28 +356,6 @@ namespace ATI.Loyalty.WebApp
             return HttpUtility.JavaScriptStringEncode(value ?? string.Empty);
         }
 
-        private static void LogLogout(string stage, string message)
-        {
-            LoggingManager.WriteInfo(string.Format("[LogoutSync][WebApp][SessionOut][{0}] {1}", stage, message));
-        }
-
-        private static string FormatCollection(NameValueCollection collection)
-        {
-            if (collection == null || collection.Count == 0)
-            {
-                return "(empty)";
-            }
-
-            var pairs = new string[collection.Count];
-            for (int i = 0; i < collection.Count; i++)
-            {
-                string key = collection.GetKey(i) ?? "(null)";
-                pairs[i] = string.Format("{0}={1}", key, collection[i]);
-            }
-
-            return string.Join("; ", pairs);
-        }
-
         private void ExpireLocalAuthCookie()
         {
             try
@@ -503,11 +368,9 @@ namespace ATI.Loyalty.WebApp
                 };
 
                 Response.Cookies.Set(expiredCookie);
-                LogLogout("Logout.LocalCookieExpired", string.Format("Expired cookie '{0}' with Path=/", CookieAuthenticationName));
             }
-            catch (Exception ex)
+            catch
             {
-                LoggingManager.WriteWarning(string.Format("[LogoutSync][WebApp][SessionOut][Logout.LocalCookieExpired] Failed: {0}", ex));
             }
         }
     }

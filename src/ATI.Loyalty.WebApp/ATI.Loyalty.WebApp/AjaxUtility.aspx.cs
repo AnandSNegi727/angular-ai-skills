@@ -775,17 +775,6 @@ namespace ATI.Loyalty.WebApp
                 context.Session["LastActivitySource"] = "WebAppDoTimer";
             }
 
-            string trace = string.Format(
-                "[HeartbeatSync][WebApp][Server][RestoreServerSession] SessionId={0}; HasUserSessionData={1}; HasLoginUserName={2}; HasDefaultProp={3}; IsNewSession={4}; LastActivityUtc={5:o}; SessionSlid=True",
-                sessionId,
-                hasUserSessionData,
-                hasLoginUserName,
-                hasDefaultProperty,
-                isNewSession,
-                activityUtc);
-
-            LoggingManager.WriteInfo(trace);
-
             return string.Format(
                 "{0}; SessionId={1}; HasUserSessionData={2}; HasLoginUserName={3}; HasDefaultProp={4}; IsNewSession={5}; LastActivityUtc={6:o}; SessionSlid=True",
                 SESSION_RESET,

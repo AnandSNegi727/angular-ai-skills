@@ -95,61 +95,6 @@
     <script type="text/javascript">
         window.LoyaltyUiAllowedOrigin = '<%= LoyaltyUiAllowedOriginForScript %>';
         window.WebAppUnifiedLogoutUrl = '<%= UnifiedLogoutUrlForScript %>';
-        window.WebAppLogoutTraceBufferKey = 'webapp.logout.trace.buffer';
-
-        function appendWebAppLogoutTrace(stage, payload) {
-            var entry = {
-                stage: stage,
-                payload: payload || {},
-                timestampUtc: new Date().toISOString()
-            };
-
-            try {
-                var existing = [];
-                var raw = window.localStorage ? window.localStorage.getItem(window.WebAppLogoutTraceBufferKey) : null;
-
-                if (raw) {
-                    existing = JSON.parse(raw) || [];
-                }
-
-                existing.push(entry);
-
-                if (existing.length > 250) {
-                    existing = existing.slice(existing.length - 250);
-                }
-
-                if (window.localStorage) {
-                    window.localStorage.setItem(window.WebAppLogoutTraceBufferKey, JSON.stringify(existing));
-                }
-            } catch (storageError) {
-            }
-
-            try {
-                console.log('[LogoutSync][WebApp][Browser][' + stage + ']', entry);
-            } catch (consoleError) {
-            }
-        }
-
-        function replayWebAppLogoutTrace() {
-            try {
-                if (!window.localStorage) {
-                    return;
-                }
-
-                var raw = window.localStorage.getItem(window.WebAppLogoutTraceBufferKey);
-                if (!raw) {
-                    return;
-                }
-
-                var entries = JSON.parse(raw) || [];
-                if (!entries.length) {
-                    return;
-                }
-
-                console.log('[LogoutSync][WebApp][Browser][TraceBuffer.Replayed]', entries);
-            } catch (replayError) {
-            }
-        }
 
         function navigateToUnifiedLogout(event, source) {
             if (event) {
@@ -162,17 +107,9 @@
                 }
             }
 
-            appendWebAppLogoutTrace('NavigateToUnifiedLogout', {
-                source: source || 'unknown',
-                logoutUrl: window.WebAppUnifiedLogoutUrl,
-                href: window.location.href
-            });
-
             window.location.href = window.WebAppUnifiedLogoutUrl || 'SessionOut.aspx';
             return false;
         }
-
-        replayWebAppLogoutTrace();
     </script>
 </head>
 <body onkeydown="checkkey(event);" onload="ValidateSearch1('PATRON MATCH');doTimer('ctl00_hidnTimeOutPeriod');"

@@ -10,7 +10,6 @@ import { UserManager } from 'oidc-client';
 })
 export class LoggedOutComponent implements OnInit {
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
-  private readonly logoutSyncDebugKey = 'loyaltyui.logoutSyncDebug';
 
   constructor(private authService: AuthService) {}
 
@@ -43,20 +42,16 @@ export class LoggedOutComponent implements OnInit {
   }
 
   private redirectToIdsLogin(): void {
-  if (window.self !== window.top) {
-    return;
+    if (window.self !== window.top) {
+      return;
+    }
+
+    const userManager = new UserManager(environment.OIDC_CLIENT_SETTINGS);
+    void userManager.signinRedirect({
+      prompt: 'login'
+    }).catch(() => undefined);
   }
 
-  window.sessionStorage.setItem('loyaltyui.redirectingToIdsLogin', 'true');
-
-  const userManager = new UserManager(environment.OIDC_CLIENT_SETTINGS);
-
-  userManager.signinRedirect({
-    prompt: 'login'
-  }).catch(error => {
-    console.error('Failed to redirect Loyalty UI to IDS login.', error);
-  });
-}
   private getReturnToUrl(): string | null {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -74,17 +69,11 @@ export class LoggedOutComponent implements OnInit {
       const isAllowedPath = allowedPaths.some((path) => parsedReturnTo.pathname.toLowerCase().endsWith(path));
 
       if (!isAllowedOrigin || !isAllowedPath) {
-        console.warn('[LogoutSync][LoyaltyUI][LoggedOutComponent][ReturnToRejected]', {
-          returnTo,
-          allowedOrigins,
-          allowedPaths
-        });
         return null;
       }
 
       return parsedReturnTo.toString();
-    } catch (error) {
-      console.error('[LogoutSync][LoyaltyUI][LoggedOutComponent][ReturnToParseError]', error);
+    } catch {
       return null;
     }
   }
@@ -126,12 +115,10 @@ export class LoggedOutComponent implements OnInit {
 
   private writeLogoutSignal(payload: Record<string, string>): void {
     try {
+      // WebApp and any additional Loyalty UI tabs use this transient signal to
+      // converge on the same logged-out state.
       window.localStorage.setItem(this.forcedLogoutSignalKey, JSON.stringify(payload));
-      window.localStorage.setItem(this.logoutSyncDebugKey, JSON.stringify(payload));
-
-      console.log('[LogoutSync][LoyaltyUI][LoggedOutComponent][LogoutSignalWritten]', payload);
-    } catch (error) {
-      console.error('[LogoutSync][LoyaltyUI][LoggedOutComponent][LogoutSignalWriteError]', error);
+    } catch {
     }
   }
 
@@ -139,9 +126,7 @@ export class LoggedOutComponent implements OnInit {
     window.setTimeout(() => {
       try {
         window.localStorage.removeItem(this.forcedLogoutSignalKey);
-        console.log('[LogoutSync][LoyaltyUI][LoggedOutComponent][LogoutSignalCleared]');
-      } catch (error) {
-        console.error('[LogoutSync][LoyaltyUI][LoggedOutComponent][LogoutSignalClearError]', error);
+      } catch {
       }
     }, 2000);
   }
@@ -149,19 +134,14 @@ export class LoggedOutComponent implements OnInit {
   private notifyAngularTabs(payload: Record<string, string>): void {
     try {
       this.authService.notifyOtherTabs();
-      console.log('[LogoutSync][LoyaltyUI][LoggedOutComponent][NotifyOtherTabs.Success]');
-    } catch (error) {
-      console.error('[LogoutSync][LoyaltyUI][LoggedOutComponent][NotifyOtherTabs.Error]', error);
+    } catch {
     }
 
     try {
       const channel = new BroadcastChannel('loyaltyui.logout');
       channel.postMessage(payload);
       channel.close();
-
-      console.log('[LogoutSync][LoyaltyUI][LoggedOutComponent][BroadcastChannel.Success]', payload);
-    } catch (error) {
-      console.warn('[LogoutSync][LoyaltyUI][LoggedOutComponent][BroadcastChannel.Error]', error);
+    } catch {
     }
   }
 
@@ -191,9 +171,7 @@ export class LoggedOutComponent implements OnInit {
         }
       }
 
-      console.log('[LogoutSync][LoyaltyUI][LoggedOutComponent][RemoveOidcStorageEntries]', removedKeys);
-    } catch (error) {
-      console.error('[LogoutSync][LoyaltyUI][LoggedOutComponent][RemoveOidcStorageEntries.Error]', error);
+    } catch {
     }
   }
 }
