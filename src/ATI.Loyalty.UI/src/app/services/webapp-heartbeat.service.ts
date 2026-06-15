@@ -14,6 +14,7 @@ export class WebappHeartbeatService {
   private readonly activityEvents = ['click', 'keydown', 'mousedown', 'mouseup', 'mousemove', 'touchstart', 'scroll'];
   private readonly heartbeatMessageType = 'LOYALTY_UI_HEARTBEAT';
   private readonly heartbeatAckMessageType = 'WEBAPP_HEARTBEAT_RECEIVED';
+  private readonly logPrefix = '[HeartbeatSync][LoyaltyUI][Exception]';
 
   private activityDetected = false;
   private heartbeatSubscription?: Subscription;
@@ -70,7 +71,10 @@ export class WebappHeartbeatService {
           }
 
           return this.rawHttp.post(heartbeatUrl, {}, { withCredentials: true }).pipe(
-            catchError(() => EMPTY)
+            catchError((error) => {
+              this.logException('HeartbeatHttpFailed', error);
+              return EMPTY;
+            })
           );
         })
       ).subscribe();
@@ -127,8 +131,8 @@ export class WebappHeartbeatService {
       try {
         window.parent.postMessage(message, webAppOrigin);
         messageSent = true;
-      } catch {
-        // Ignore. HTTP heartbeat still acts as fallback.
+      } catch (error) {
+        this.logException('ParentPostMessageFailed', error);
       }
     }
 
@@ -136,8 +140,8 @@ export class WebappHeartbeatService {
       try {
         window.opener.postMessage(message, webAppOrigin);
         messageSent = true;
-      } catch {
-        // Ignore. HTTP heartbeat still acts as fallback.
+      } catch (error) {
+        this.logException('OpenerPostMessageFailed', error);
       }
     }
 
@@ -162,5 +166,9 @@ export class WebappHeartbeatService {
         return;
       }
     });
+  }
+
+  private logException(context: string, error: unknown): void {
+    console.error(`${this.logPrefix}[${context}]`, error);
   }
 }

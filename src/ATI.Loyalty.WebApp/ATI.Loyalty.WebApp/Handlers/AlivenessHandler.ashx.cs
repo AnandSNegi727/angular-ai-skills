@@ -2,7 +2,6 @@
 using ATI.Loyalty.Common.Shared;
 using Serilog;
 using System;
-using System.Configuration;
 using System.Net;
 using System.Web;
 using System.Web.SessionState;
@@ -16,10 +15,6 @@ namespace ATI.Loyalty.WebApp.Handlers
     public class AlivenessHandler : IHttpHandler, IRequiresSessionState
     {
         private readonly ILogger _logger;
-
-        private const string LOYALTY_UI_ORIGIN_APP_SETTING = "LoyaltyUi:Origin";
-        private const string LOYALTY_UI_BASE_URL_APP_SETTING = "LoyaltyUi:BaseUrl";
-        private const string LOYALTY_UI_LOGGED_OUT_URL_APP_SETTING = "LoyaltyUi:LoggedOutUrl";
 
         public bool IsReusable => false;
 
@@ -114,50 +109,7 @@ namespace ATI.Loyalty.WebApp.Handlers
 
         private static string GetLoyaltyUiAllowedOrigin()
         {
-            string configuredOrigin = ConfigurationManager.AppSettings[LOYALTY_UI_ORIGIN_APP_SETTING];
-
-            if (!string.IsNullOrWhiteSpace(configuredOrigin))
-            {
-                return configuredOrigin.Trim().TrimEnd('/');
-            }
-
-            string configuredBaseUrl = ConfigurationManager.AppSettings[LOYALTY_UI_BASE_URL_APP_SETTING];
-
-            if (!string.IsNullOrWhiteSpace(configuredBaseUrl))
-            {
-                string originFromBaseUrl = GetOriginFromUrl(configuredBaseUrl);
-
-                if (!string.IsNullOrWhiteSpace(originFromBaseUrl))
-                {
-                    return originFromBaseUrl;
-                }
-            }
-
-            string configuredLoggedOutUrl = ConfigurationManager.AppSettings[LOYALTY_UI_LOGGED_OUT_URL_APP_SETTING];
-
-            if (!string.IsNullOrWhiteSpace(configuredLoggedOutUrl))
-            {
-                string originFromLoggedOutUrl = GetOriginFromUrl(configuredLoggedOutUrl);
-
-                if (!string.IsNullOrWhiteSpace(originFromLoggedOutUrl))
-                {
-                    return originFromLoggedOutUrl;
-                }
-            }
-
-            return string.Empty;
-        }
-
-        private static string GetOriginFromUrl(string url)
-        {
-            Uri uri;
-
-            if (Uri.TryCreate(url.Trim(), UriKind.Absolute, out uri))
-            {
-                return uri.GetLeftPart(UriPartial.Authority).TrimEnd('/');
-            }
-
-            return string.Empty;
+            return Utils.WebAppPageHelper.GetLoyaltyUiAllowedOrigin();
         }
     }
 }

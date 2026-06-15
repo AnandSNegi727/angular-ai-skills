@@ -3,12 +3,15 @@ using Ati.Buckets.Models.BO;
 using Ati.Buckets.Models.BO.TripConfiguration;
 using Ati.Buckets.Models.BO.TripConfiguration.TripViews;
 using ATI.Loyalty.Common.Business.Utilities;
+using ATI.Loyalty.Common.Data2.DAL.Repositories;
+using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.Common.Shared.Utilities;
 using ATI.Loyalty.Models.Enums.Bucket;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.BUSINESS;
 using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
+using BUSINESS.DAL;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -26,6 +29,8 @@ namespace ATI.Loyalty.WebApp.Utils
     /// </summary>
     public static class WebAppPageHelper
     {
+        private const string LoyaltyUiBaseUrlSystemSettingKey = "AutoConfig.Address";
+
         /// <summary>
         /// Modifies GameParPercentage and CalcTheoPct values on basis of permission when data fields are returned column wise
         /// </summary>
@@ -561,7 +566,7 @@ namespace ATI.Loyalty.WebApp.Utils
             {
                 if (item.Value != "-1")
                 {
-                    List<Property> PropertyGroupsProperties = propertyGroups?.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
+                    List<Ati.Buckets.Models.BO.TripConfiguration.Property> PropertyGroupsProperties = propertyGroups?.FirstOrDefault(p => p.ID.Equals(Convert.ToInt64(item.Value)))?.PropertyGroupsProperties;
                     if (PropertyGroupsProperties != null && PropertyGroupsProperties.Count > 0)
                     {
                         var str = String.Join(", ", PropertyGroupsProperties.Select(p => p.PropertyName));
@@ -628,6 +633,66 @@ namespace ATI.Loyalty.WebApp.Utils
             return ConfigurationManager.AppSettings["IsIDSLoginEnabled"] == "Y" ? true : false;
         }
 
+        public static string GetLoyaltyUiBaseUrl()
+        {
+            try
+            {
+                var systemSettingsDal = new SystemSettingsDal(GlobalConstants.PennDB);
+                var loyaltyUiBaseUrl = systemSettingsDal
+                    .GetSettingByName(LoyaltyUiBaseUrlSystemSettingKey);
+
+                return "http://localhost:4200/ati.loyalty";//NormalizeAbsoluteUrl(string.IsNullOrWhiteSpace(loyaltyUiBaseUrl) ? string.Empty : loyaltyUiBaseUrl);
+            }
+            catch (Exception ex)
+            {
+                LoggingManagerSerilog.Log.Error(ex, "Failed to resolve Loyalty UI base URL from system setting {SettingKey}", LoyaltyUiBaseUrlSystemSettingKey);
+                return string.Empty;
+            }
+        }
+
+        public static string GetLoyaltyUiAllowedOrigin()
+        {
+            try
+            {
+                string loyaltyUiBaseUrl = GetLoyaltyUiBaseUrl();
+                if (string.IsNullOrWhiteSpace(loyaltyUiBaseUrl))
+                {
+                    return string.Empty;
+                }
+
+                Uri loyaltyUiUri;
+                if (Uri.TryCreate(loyaltyUiBaseUrl, UriKind.Absolute, out loyaltyUiUri))
+                {
+                    return loyaltyUiUri.GetLeftPart(UriPartial.Authority).TrimEnd('/');
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggingManagerSerilog.Log.Error(ex, "Failed to resolve Loyalty UI origin from base URL");
+            }
+
+            return string.Empty;
+        }
+
+        public static string BuildLoyaltyUiUrl(string relativePath)
+        {
+            try
+            {
+                string loyaltyUiBaseUrl = GetLoyaltyUiBaseUrl();
+                if (string.IsNullOrWhiteSpace(loyaltyUiBaseUrl))
+                {
+                    return string.Empty;
+                }
+
+                return string.Format("{0}/{1}", loyaltyUiBaseUrl.TrimEnd('/'), (relativePath ?? string.Empty).TrimStart('/'));
+            }
+            catch (Exception ex)
+            {
+                LoggingManagerSerilog.Log.Error(ex, "Failed to build Loyalty UI URL for path {RelativePath}", relativePath);
+                return string.Empty;
+            }
+        }
+
         public static string GetUnifiedLogoutUrl(HttpRequest request)
         {
             string configuredLogoutPath = ConfigurationManager.AppSettings["WebApp:LogoutPath"];
@@ -660,6 +725,22 @@ namespace ATI.Loyalty.WebApp.Utils
 
             context.Response.Redirect(logoutUrl, false);
             context.ApplicationInstance.CompleteRequest();
+        }
+
+        private static string NormalizeAbsoluteUrl(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return string.Empty;
+            }
+
+            Uri absoluteUri;
+            if (!Uri.TryCreate(value.Trim(), UriKind.Absolute, out absoluteUri))
+            {
+                return string.Empty;
+            }
+
+            return absoluteUri.ToString().TrimEnd('/');
         }
 
         public static int GetFunctionIdByName(string functionName, string adGroupList)

@@ -10,6 +10,7 @@ import { UserManager } from 'oidc-client';
 })
 export class LoggedOutComponent implements OnInit {
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
+  private readonly logPrefix = '[LogoutSync][LoyaltyUI][Exception]';
 
   constructor(private authService: AuthService) {}
 
@@ -49,7 +50,10 @@ export class LoggedOutComponent implements OnInit {
     const userManager = new UserManager(environment.OIDC_CLIENT_SETTINGS);
     void userManager.signinRedirect({
       prompt: 'login'
-    }).catch(() => undefined);
+    }).catch((error) => {
+      this.logException('SigninRedirectFailed', error);
+      return undefined;
+    });
   }
 
   private getReturnToUrl(): string | null {
@@ -73,7 +77,8 @@ export class LoggedOutComponent implements OnInit {
       }
 
       return parsedReturnTo.toString();
-    } catch {
+    } catch (error) {
+      this.logException('ResolveReturnToFailed', error);
       return null;
     }
   }
@@ -108,7 +113,8 @@ export class LoggedOutComponent implements OnInit {
       }
 
       return new URL(webAppBaseUrl).origin;
-    } catch {
+    } catch (error) {
+      this.logException('ResolveOriginFailed', error);
       return null;
     }
   }
@@ -118,7 +124,8 @@ export class LoggedOutComponent implements OnInit {
       // WebApp and any additional Loyalty UI tabs use this transient signal to
       // converge on the same logged-out state.
       window.localStorage.setItem(this.forcedLogoutSignalKey, JSON.stringify(payload));
-    } catch {
+    } catch (error) {
+      this.logException('WriteLogoutSignalFailed', error);
     }
   }
 
@@ -126,7 +133,8 @@ export class LoggedOutComponent implements OnInit {
     window.setTimeout(() => {
       try {
         window.localStorage.removeItem(this.forcedLogoutSignalKey);
-      } catch {
+      } catch (error) {
+        this.logException('CleanupLogoutSignalFailed', error);
       }
     }, 2000);
   }
@@ -134,14 +142,16 @@ export class LoggedOutComponent implements OnInit {
   private notifyAngularTabs(payload: Record<string, string>): void {
     try {
       this.authService.notifyOtherTabs();
-    } catch {
+    } catch (error) {
+      this.logException('NotifyOtherTabsFailed', error);
     }
 
     try {
       const channel = new BroadcastChannel('loyaltyui.logout');
       channel.postMessage(payload);
       channel.close();
-    } catch {
+    } catch (error) {
+      this.logException('BroadcastLogoutSignalFailed', error);
     }
   }
 
@@ -171,7 +181,12 @@ export class LoggedOutComponent implements OnInit {
         }
       }
 
-    } catch {
+    } catch (error) {
+      this.logException('RemoveOidcStorageEntriesFailed', error);
     }
+  }
+
+  private logException(context: string, error: unknown): void {
+    console.error(`${this.logPrefix}[${context}]`, error);
   }
 }

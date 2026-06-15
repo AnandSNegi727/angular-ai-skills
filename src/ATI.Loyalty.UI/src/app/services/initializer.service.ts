@@ -19,6 +19,7 @@ export class InitializerService {
   private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
   private readonly authServiceSignoutPatchedKey = '__loyaltyUiSignoutPatched';
+  private readonly logPrefix = '[LogoutSync][LoyaltyUI][Exception]';
 
   constructor(
     private router: Router,
@@ -45,6 +46,7 @@ export class InitializerService {
         eapiurl = 'https://'+ appConfig.EAPI_DNS;
 
       } catch (error) {
+        this.logException('LoadClusterAppConfigFailed', error);
         appConfig = await lastValueFrom(this.http.get('./assets/temptokenfile.json').pipe(data => data));
         idsurl = appConfig.singlednsname + '/identityserver';
         eapiurl = appConfig.singlednsname;
@@ -115,13 +117,15 @@ export class InitializerService {
       if (!this.storage.ls.getItem('isLoggedIn', true)) {
         try {
           this.storage.ls.setItem('isLoggedIn', 'true', true);
-        } catch {
+        } catch (error) {
+          this.logException('PersistIsLoggedInFailed', error);
         }
       }
 
       this.clearForcedLogoutSignalAfterBootstrap();
       return;
     } catch (error) {
+      this.logException('AuthenticateFailed', error);
       return Promise.reject(error);
     }
   }
@@ -181,7 +185,8 @@ export class InitializerService {
   private async handleLogoutCallback() {
     try {
       await this.authService.manager?.signoutRedirectCallback();
-    } catch {
+    } catch (error) {
+      this.logException('SignoutRedirectCallbackFailed', error);
     }
 
     await this.clearLoggedOutState();
@@ -224,11 +229,13 @@ export class InitializerService {
   private async clearLoggedOutState() {
     try {
       this.authService.notifyOtherTabs();
-    } catch {
+    } catch (error) {
+      this.logException('NotifyOtherTabsFailed', error);
     }
     try {
       await this.authService.manager?.removeUser();
-    } catch {
+    } catch (error) {
+      this.logException('RemoveUserFailed', error);
     }
 
     this.removeOidcStorageEntries();
@@ -272,7 +279,8 @@ export class InitializerService {
           idToken ? { id_token_hint: idToken } : undefined
         );
         return;
-      } catch {
+      } catch (error) {
+        this.logException('PatchedSignoutRedirectFailed', error);
       }
     }
 
@@ -298,7 +306,8 @@ export class InitializerService {
         }
       }
 
-    } catch {
+    } catch (error) {
+      this.logException('RemoveOidcStorageEntriesFailed', error);
     }
   }
 
@@ -322,8 +331,13 @@ export class InitializerService {
       }
 
       window.localStorage.removeItem(this.forcedLogoutSignalKey);
-    } catch {
+    } catch (error) {
+      this.logException('ClearForcedLogoutSignalFailed', error);
       window.localStorage.removeItem(this.forcedLogoutSignalKey);
     }
+  }
+
+  private logException(context: string, error: unknown): void {
+    console.error(`${this.logPrefix}[${context}]`, error);
   }
 }

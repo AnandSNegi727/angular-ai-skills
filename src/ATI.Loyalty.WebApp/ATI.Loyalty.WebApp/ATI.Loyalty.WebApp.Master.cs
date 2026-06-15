@@ -114,33 +114,7 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                string configuredOrigin = ConfigurationManager.AppSettings["LoyaltyUi:Origin"];
-                if (!string.IsNullOrWhiteSpace(configuredOrigin))
-                {
-                    return configuredOrigin.Trim().TrimEnd('/');
-                }
-
-                string loyaltyUiBaseUrl = ConfigurationManager.AppSettings["LoyaltyUi:BaseUrl"];
-                if (!string.IsNullOrWhiteSpace(loyaltyUiBaseUrl))
-                {
-                    Uri loyaltyUiUri;
-                    if (Uri.TryCreate(loyaltyUiBaseUrl.Trim(), UriKind.Absolute, out loyaltyUiUri))
-                    {
-                        return loyaltyUiUri.GetLeftPart(UriPartial.Authority).TrimEnd('/');
-                    }
-                }
-
-                string loyaltyUiLoggedOutUrl = ConfigurationManager.AppSettings["LoyaltyUi:LoggedOutUrl"];
-                if (!string.IsNullOrWhiteSpace(loyaltyUiLoggedOutUrl))
-                {
-                    Uri loyaltyUiLoggedOutUri;
-                    if (Uri.TryCreate(loyaltyUiLoggedOutUrl.Trim(), UriKind.Absolute, out loyaltyUiLoggedOutUri))
-                    {
-                        return loyaltyUiLoggedOutUri.GetLeftPart(UriPartial.Authority).TrimEnd('/');
-                    }
-                }
-
-                return string.Empty;
+                return WebAppPageHelper.GetLoyaltyUiAllowedOrigin();
             }
         }
 

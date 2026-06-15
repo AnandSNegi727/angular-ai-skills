@@ -29,6 +29,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
+  private readonly logPrefix = '[LogoutSync][LoyaltyUI][Exception]';
 
   private logoutInProgress = false;
   private logoutBroadcastChannel?: BroadcastChannel;
@@ -218,7 +219,8 @@ export class AppComponent implements OnInit, OnDestroy {
 
     try {
       await this.authService.manager?.removeUser();
-    } catch {
+    } catch (error) {
+      this.logException('RemoveUserFailed', error);
     }
 
     this.removeOidcStorageEntries();
@@ -258,7 +260,8 @@ export class AppComponent implements OnInit, OnDestroy {
         }
       }
 
-    } catch {
+    } catch (error) {
+      this.logException('RemoveOidcStorageEntriesFailed', error);
     }
   }
 
@@ -323,5 +326,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private isLoggedOutRoute(): boolean {
     return window.location.pathname.toLowerCase().endsWith('/loggedout');
+  }
+
+  private logException(context: string, error: unknown): void {
+    console.error(`${this.logPrefix}[${context}]`, error);
   }
 }

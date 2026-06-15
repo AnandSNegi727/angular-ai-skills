@@ -18,9 +18,6 @@ namespace ATI.Loyalty.WebApp
 {
     public class Global : System.Web.HttpApplication, IReadOnlySessionState
     {
-        private const string LOYALTY_UI_ORIGIN_APP_SETTING = "LoyaltyUi:Origin";
-        private const string LOYALTY_UI_LOGGED_OUT_URL_APP_SETTING = "LoyaltyUi:LoggedOutUrl";
-
         #region CACHE REFRESH
 
         private static DateTime dtLastCacheRefresh = DateTime.Now;
@@ -130,8 +127,9 @@ namespace ATI.Loyalty.WebApp
                     dtLastCacheRefresh = DateTime.Now;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LoggingManagerSerilog.Log.Error(ex, "Unhandled exception in Application_BeginRequest");
             }
         }
 
@@ -166,27 +164,7 @@ namespace ATI.Loyalty.WebApp
 
         private static string GetLoyaltyUiAllowedOrigin()
         {
-            string configuredOrigin = ConfigurationManager.AppSettings[LOYALTY_UI_ORIGIN_APP_SETTING];
-
-            if (!string.IsNullOrWhiteSpace(configuredOrigin))
-            {
-                return configuredOrigin.Trim().TrimEnd('/');
-            }
-
-            string configuredUrl = ConfigurationManager.AppSettings[LOYALTY_UI_LOGGED_OUT_URL_APP_SETTING];
-
-            if (string.IsNullOrWhiteSpace(configuredUrl))
-            {
-                return string.Empty;
-            }
-
-            Uri loyaltyUiUri;
-            if (Uri.TryCreate(configuredUrl, UriKind.Absolute, out loyaltyUiUri))
-            {
-                return loyaltyUiUri.GetLeftPart(UriPartial.Authority);
-            }
-
-            return string.Empty;
+            return Utils.WebAppPageHelper.GetLoyaltyUiAllowedOrigin();
         }
 
         protected void Session_End(object sender, EventArgs e)

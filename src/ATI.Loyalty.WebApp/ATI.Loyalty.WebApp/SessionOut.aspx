@@ -17,6 +17,7 @@
             var params = new URLSearchParams(window.location.search);
             returnUrl = params.get('returnUrl') || '';
         } catch (e) {
+            console.error('[LogoutSync][WebApp][Exception][InitializeReturnUrlFailed]', e);
         }
     }
 
@@ -33,6 +34,7 @@
                 window.localStorage.setItem(logoutSignalKey, logoutSignalValue);
             }
         } catch (e) {
+            console.error('[LogoutSync][WebApp][Exception][NotifyLoyaltyUiLogoutFailed]', e);
         }
     }
 
@@ -93,6 +95,7 @@
 
             document.body.appendChild(iframe);
         } catch (e) {
+            console.error('[LogoutSync][WebApp][Exception][NotifyLoyaltyUiByIframeFailed]', e);
             callback();
         }
     }

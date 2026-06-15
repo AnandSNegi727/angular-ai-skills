@@ -234,42 +234,9 @@ namespace ATI.Loyalty.WebApp.UserControls
             }
         }
 
-        private string BuildLoyaltyUiUrl(string pathKey, string fallbackPath)
+        private string BuildLoyaltyUiUrl(string fallbackPath)
         {
-            string loyaltyUiBaseUrl = ConfigurationManager.AppSettings["LoyaltyUi:BaseUrl"];
-            string configuredPath = ConfigurationManager.AppSettings[pathKey];
-
-            if (string.IsNullOrWhiteSpace(loyaltyUiBaseUrl))
-            {
-                loyaltyUiBaseUrl = ConfigurationManager.AppSettings["LoyaltyUi:LoggedOutUrl"];
-                if (!string.IsNullOrWhiteSpace(loyaltyUiBaseUrl) && loyaltyUiBaseUrl.EndsWith("/loggedout", StringComparison.InvariantCultureIgnoreCase))
-                {
-                    loyaltyUiBaseUrl = loyaltyUiBaseUrl.Substring(0, loyaltyUiBaseUrl.Length - "/loggedout".Length);
-                }
-            }
-
-            return CombineUrl(loyaltyUiBaseUrl, string.IsNullOrWhiteSpace(configuredPath) ? fallbackPath : configuredPath);
-        }
-
-        private static string CombineUrl(string baseUrl, string pathOrUrl)
-        {
-            if (string.IsNullOrWhiteSpace(pathOrUrl))
-            {
-                return baseUrl ?? string.Empty;
-            }
-
-            Uri absoluteUri;
-            if (Uri.TryCreate(pathOrUrl, UriKind.Absolute, out absoluteUri))
-            {
-                return absoluteUri.ToString();
-            }
-
-            if (string.IsNullOrWhiteSpace(baseUrl))
-            {
-                return pathOrUrl;
-            }
-
-            return string.Format("{0}/{1}", baseUrl.TrimEnd('/'), pathOrUrl.TrimStart('/'));
+            return WebAppPageHelper.BuildLoyaltyUiUrl(fallbackPath);
         }
 
         private static string BuildLoyaltyUiChildTabLink(string url, string toolTip, string text)
@@ -898,12 +865,12 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else if (menuDetails.MenuName.Equals("AutoConfigurations", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        string autoConfigUrl = BuildLoyaltyUiUrl("LoyaltyUi:UpdateConfigurationPath", "/updateconfiguration");
+                        string autoConfigUrl = BuildLoyaltyUiUrl("/updateconfiguration");
                         menuBuilder.Append(BuildLoyaltyUiChildTabLink(autoConfigUrl, childMenuToolTip, childMenuName));
                     }
                     else if (menuDetails.MenuName.Equals("ManageRewardsRuleList", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        string manageRewardRuleUrl = BuildLoyaltyUiUrl("LoyaltyUi:RewardRuleListPath", "/rewardrulelist");
+                        string manageRewardRuleUrl = BuildLoyaltyUiUrl("/rewardrulelist");
                         menuBuilder.Append(BuildLoyaltyUiChildTabLink(manageRewardRuleUrl, childMenuToolTip, childMenuName));
                     }
                     else if (menuDetails.MenuName.Equals("ManageAssetGroups", StringComparison.InvariantCultureIgnoreCase))

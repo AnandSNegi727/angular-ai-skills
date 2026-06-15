@@ -13,6 +13,7 @@ using Microsoft.Owin.Security.OpenIdConnect;
 using Owin;
 using System;
 using System.Configuration;
+using System.IdentityModel.Tokens.Jwt;
 using System.Threading.Tasks;
 
 namespace ATI.Loyalty.WebApp

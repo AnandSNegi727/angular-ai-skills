@@ -23,7 +23,6 @@ namespace ATI.Loyalty.WebApp
         private const string LOGOUT_FLOW_ID_FLAG = "logoutFlowId";
         private const string LOGOUT_FLOW_ID_CONTEXT_KEY = "LogoutSync.WebApp.LogoutFlowId";
         private const string OIDC_AUTHENTICATION_TYPE = "oidc";
-        private const string LOYALTY_UI_LOGGED_OUT_URL_APP_SETTING = "LoyaltyUi:LoggedOutUrl";
         private const string OIDC_ID_TOKEN_COOKIE_NAME = "ATI.Loyalty.WebApp.IdToken";
         private const string OIDC_LOGOUT_ID_TOKEN_COOKIE_NAME = "ATI.Loyalty.WebApp.LogoutIdToken";
 
@@ -35,7 +34,7 @@ namespace ATI.Loyalty.WebApp
         {
             get
             {
-                return HttpUtility.JavaScriptStringEncode(ConfigurationManager.AppSettings[LOYALTY_UI_LOGGED_OUT_URL_APP_SETTING] ?? string.Empty);
+                return HttpUtility.JavaScriptStringEncode(WebAppPageHelper.BuildLoyaltyUiUrl("/loggedout"));
             }
         }
 
@@ -152,6 +151,7 @@ namespace ATI.Loyalty.WebApp
             }
             catch
             {
+                LoggingManagerSerilog.Log.Error("Failed to expire cookie {CookieName} during logout", cookieName);
             }
         }
 
@@ -204,8 +204,9 @@ namespace ATI.Loyalty.WebApp
                     DateTime.UtcNow.AddMinutes(10),
                     Cache.NoSlidingExpiration);
             }
-            catch
+            catch (Exception ex)
             {
+                LoggingManagerSerilog.Log.Error(ex, "Failed to capture logout id_token handoff");
             }
         }
 
@@ -229,8 +230,9 @@ namespace ATI.Loyalty.WebApp
                     return idTokenFromAuth;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                LoggingManagerSerilog.Log.Error(ex, "Failed to resolve logout id_token from OWIN authentication ticket");
             }
 
             if (Session != null)
