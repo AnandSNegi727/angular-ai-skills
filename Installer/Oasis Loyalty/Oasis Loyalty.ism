@@ -6516,7 +6516,7 @@ UwBJAE4ARwBMAEUAXwBFAFgARQBfAEkATQBBAEcARQABAFAAUgBPAEoARQBDAFQAXwBBAFMAUwBJAFMA
 		<row><td>IS_ELASTICSEARCH</td><td/><td/></row>
 		<row><td>IS_HOSTNAME_VALID</td><td>"True"</td><td/></row>
 		<row><td>IS_HTTP_PORT_DISABLED</td><td>True</td><td/></row>
-		<row><td>IS_IDS_ENABLE</td><td/><td/></row>
+		<row><td>IS_IDS_ENABLE</td><td>1</td><td/></row>
 		<row><td>IS_LOGTYPE_EXIST</td><td>True</td><td/></row>
 		<row><td>IS_PORT_VALID</td><td>"False"</td><td/></row>
 		<row><td>IS_PREVENT_DOWNGRADE_EXIT</td><td>##IDS_PREVENT_DOWNGRADE_EXIT##</td><td/></row>
