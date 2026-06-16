@@ -70,6 +70,8 @@ namespace ATI.Loyalty.WebApp.App_Constants
         internal const string ISCREDIT_OR_LIMITED = "IsCreditOrLimited";
         internal const string MatchPhonePattern = @"^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$";
         public const string IDToken_key = "idToken";
+        public const string AutoConfigAddress = "AutoConfig.Address";
+        public const string MarketingInfoApiAddress = "MarketingInfo.Api.Address";
         #endregion
 
         #region Player Enrollment

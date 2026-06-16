@@ -1,4 +1,5 @@
 ﻿using Api.ResponseModel;
+using Ati.Buckets.Gateway.Client;
 using Ati.Buckets.Models.BO.BucketStore;
 using Ati.Buckets.Models.BO.BucketView;
 using Ati.Buckets.Models.Enums;
@@ -16,6 +17,7 @@ using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Models.Constants;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Rewards.DAL;
+using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -27,6 +29,7 @@ using BUSINESS.Manager;
 using Entity;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Globalization;
 using System.IO;
@@ -121,6 +124,30 @@ namespace ATI.Loyalty.WebApp
         {
             get => (string)ViewState["CommandArgumentsId"];
             set => ViewState["CommandArgumentsId"] = value;
+        }
+
+        private bool isDeleteCommand
+        {
+            get => ViewState["IsDeleteCommand"] != null && (bool)ViewState["IsDeleteCommand"];
+            set => ViewState["IsDeleteCommand"] = value;
+        }
+
+        private long DeletedRewardRuleId
+        {
+            get => ViewState["DeletedRewardRuleId"] != null ? (long)ViewState["DeletedRewardRuleId"] : 0;
+            set => ViewState["DeletedRewardRuleId"] = value;
+        }
+
+        private string DeletedRewardRuleStatus
+        {
+            get => Convert.ToString(ViewState["DeletedRewardRuleStatus"]);
+            set => ViewState["DeletedRewardRuleStatus"] = value;
+        }
+
+        private bool HasActivePeriodicMultiplier
+        {
+            get => ViewState["HasActivePeriodicMultiplier"] != null && (bool)ViewState["HasActivePeriodicMultiplier"];
+            set => ViewState["HasActivePeriodicMultiplier"] = value;
         }
 
         private int GridRowIndex
@@ -342,7 +369,7 @@ namespace ATI.Loyalty.WebApp
             EndDate = 3,
             Confirm = 4,
             Agreement = 5,
-            Schedule= 6,
+            Schedule = 6,
             Manifest = 7,
             Status = 8,
             Active = 9
@@ -388,7 +415,7 @@ namespace ATI.Loyalty.WebApp
         }
 
         public bool AddBenefitPermission = true;
-        public bool BuildRulesPermission = true;
+        public bool BuildRulesPermission = false;
         #endregion Properties
 
         protected void Page_Load(object sender, EventArgs e)
@@ -419,9 +446,9 @@ namespace ATI.Loyalty.WebApp
                         btnCancel.Enabled = false;
                         AddBenefitPermission = false;
                     }
-                    if (!_objGroupPermission.BUILDRULES)
+                    if (_objGroupPermission.BUILDRULES && _objGroupPermission.VIEWREWARDSRULES)
                     {
-                        BuildRulesPermission = false;
+                        BuildRulesPermission = true;
                     }
 
                     DisableNonConfigurableControls();
@@ -437,7 +464,7 @@ namespace ATI.Loyalty.WebApp
 
                         IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
                         populateBenefits(selectedBenfits);
-                        if (selectedBenfits.Any(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(),StringComparison.OrdinalIgnoreCase)).BenefitID ))
+                        if (selectedBenfits.Any(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID))
                             rewardMatrixStatus(selectedBenfits);
                         DisableNonConfigurableControls();
                     }
@@ -472,12 +499,12 @@ namespace ATI.Loyalty.WebApp
                 IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits();
 
                 int? doormanBenefitID = benefits?.FirstOrDefault(x => x.BenefitName.Equals("Doorman", StringComparison.InvariantCultureIgnoreCase))?.BenefitID;
-                if(doormanBenefitID.HasValue && doormanBenefitID.Value > 0)
+                if (doormanBenefitID.HasValue && doormanBenefitID.Value > 0)
                 {
                     selectedBenefits = selectedBenefits.Where(x => x.BenefitID != doormanBenefitID).ToList();
                 }
                 benefits = benefits?.ToList().FindAll(x => x.Active);
-               
+
                 foreach (var selectedBenefit in selectedBenefits)
                 {
                     var benefit = benefits.FirstOrDefault(B => B.BenefitID == selectedBenefit.BenefitID);
@@ -522,7 +549,7 @@ namespace ATI.Loyalty.WebApp
                                               where benefit.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName())
                                               select new { benefitTypeId.OtherBenefitTypeID }).Select(x => x.OtherBenefitTypeID).ToList();
 
-                if (selectedBenefits != null && selectedBenefits.GroupBy(x => x.BenefitID).Select(g => g.FirstOrDefault()).Count() != GetSelectedOptions().Count()                     
+                if (selectedBenefits != null && selectedBenefits.GroupBy(x => x.BenefitID).Select(g => g.FirstOrDefault()).Count() != GetSelectedOptions().Count()
                         || (selectedBenefits != null && !selectedBenefits.Select(x => x.BenefitID).All(GetSelectedOptions().Select(x => x).Contains)
                         || selectedBenefits != null && !GetSelectedOptions().Select(x => x).All(selectedBenefits.Select(y => y.BenefitID).Contains))
                         || IsDiscountsChanged(selectedDiscounts)
@@ -739,7 +766,7 @@ namespace ATI.Loyalty.WebApp
                             {
                                 benefitAwards.Add(new SearchAward() { AwardId = Convert.ToInt64(selectedBenefit.OtherBenefitTypeID), AwardName = selectedBenefit.OtherBenefitTypeName });
                             }
-                            else if (benefit.BenefitName.IsIn(FixedBenefits.Multiplier.GetDisplayName()))
+                            else if (benefit.BenefitName.IsIn(FixedBenefits.Multiplier.GetDisplayName()) && selectedBenefit.OtherBenefitTypeID != null)
                             {
                                 for (int i = 0; i < ddlPeriodicMultiplier.Items.Count; i++)
                                 {
@@ -750,7 +777,7 @@ namespace ATI.Loyalty.WebApp
                                 pointmultiplierIds.Add(selectedBenefit.OtherBenefitTypeID.Value);
                             }
                             else if (benefit.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName()))
-                            {                              
+                            {
                                 for (int i = 0; i < lbPrizeEvent.Items.Count; i++)
                                 {
                                     if (Convert.ToInt64(lbPrizeEvent.Items[i].Value) == selectedBenefit.OtherBenefitTypeID)
@@ -758,7 +785,7 @@ namespace ATI.Loyalty.WebApp
                                         lbPrizeEvent.Items[i].Selected = true;
                                         SelectedPrizesInDB.Add(Convert.ToInt64(lbPrizeEvent.Items[i].Value));
                                     }
-                                       
+
                                 }
                             }
                             else if (benefit.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()))
@@ -814,6 +841,7 @@ namespace ATI.Loyalty.WebApp
             var selectedMultiplierIds = periodicMultiplierIds?.ToList() ?? new List<long>();
             if (!selectedMultiplierIds.Any())
             {
+                HasActivePeriodicMultiplier = false;
                 rptPeriodicMultiplier.DataSource = new List<BucketEarningMultiplierExt>();
                 rptPeriodicMultiplier.DataBind();
                 return;
@@ -824,6 +852,17 @@ namespace ATI.Loyalty.WebApp
             var filteredList = lstPeriodicMultipliers != null
                 ? lstPeriodicMultipliers.OrderBy(x => x.Name).Where(x => selectedMultiplierIds.Contains(x.ID)).ToList()
                 : new List<BucketEarningMultiplierExt>();
+            HasActivePeriodicMultiplier = filteredList.Any(x => string.Equals(x.RewardRuleStatusName, "Active", StringComparison.OrdinalIgnoreCase));
+
+            filteredList.ForEach(x =>
+            {
+                x.RewardRuleStatusName = GetDisplayRewardRuleStatus(x.RewardRuleStatusName);
+            });
+
+            filteredList = filteredList
+                .OrderBy(x => x.RewardRuleStatusName, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+                .ToList();
 
             var tiers = objBucketEarningMultiplierDAL.GetActiveTier();
 
@@ -836,7 +875,7 @@ namespace ATI.Loyalty.WebApp
                     x.bucketEarningMultiplierTiers.ForEach(q =>
                     {
                         string name = tiers.Where(y => y.TierID == q.TierID).FirstOrDefault().TierName;
-                        TierData = TierData + $"<strong>{name}</strong> $<strong>{q.MaxTierEarning}</strong> ";
+                        TierData = TierData + $"{name} $<strong>{q.MaxTierEarning}</strong> ";
                     });
                 }
                 if (x.MaxBaseEarning > 0)
@@ -845,13 +884,13 @@ namespace ATI.Loyalty.WebApp
                                     $"<strong>{GetTargetBucketViewDisplayName(x.TargetBucketViewID)}</strong> based on earning in " +
                                     $"<strong>{GetTargetBucketViewDisplayName(x.BaseBucketViewID)}</strong>," +
                                     $"with Max Base Earning of " +
-                                    $"$<strong>{x.MaxBaseEarning}</strong><br/>{TierData.Trim()}";
+                                    $"$<strong>{x.MaxBaseEarning}</strong>.<br/>{TierData.Trim()}";
                 }
                 else
                 {
                     prevText = $"Player gets <strong>{x.Multiplier}x</strong> multiplier on their " +
                                 $"<strong>{GetTargetBucketViewDisplayName(x.TargetBucketViewID)}</strong> based on earning in " +
-                                $"<strong>{GetTargetBucketViewDisplayName(x.BaseBucketViewID)}</strong><br/>{TierData.Trim()}";
+                                $"<strong>{GetTargetBucketViewDisplayName(x.BaseBucketViewID)}</strong>.<br/>{TierData.Trim()}";
                 }
 
                 x.MultiplierText = prevText;
@@ -859,6 +898,16 @@ namespace ATI.Loyalty.WebApp
 
             rptPeriodicMultiplier.DataSource = filteredList;
             rptPeriodicMultiplier.DataBind();
+        }
+
+        private string GetDisplayRewardRuleStatus(string rewardRuleStatus)
+        {
+            return string.Equals(rewardRuleStatus, "Draft", StringComparison.OrdinalIgnoreCase) ? "In Draft" : rewardRuleStatus;
+        }
+
+        private string GetApiRewardRuleStatus(string rewardRuleStatus)
+        {
+            return string.Equals(rewardRuleStatus, "In Draft", StringComparison.OrdinalIgnoreCase) ? "Draft" : rewardRuleStatus;
         }
 
         private string GetTargetBucketViewDisplayName(int targetBucketViewID)
@@ -883,7 +932,7 @@ namespace ATI.Loyalty.WebApp
             else if (AddBenefitPermission)
                 btnRewardsMatrix.Enabled = true;
 
-            var data = groupBenefits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ).Select(x => new { x.GroupBenefitID, x.IsConfigured }).FirstOrDefault();
+            var data = groupBenefits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID).Select(x => new { x.GroupBenefitID, x.IsConfigured }).FirstOrDefault();
             this.RewardMatrixGroupBenefitID = data.GroupBenefitID;
             LblRewardMatrixStatus.CssClass = data.IsConfigured == false ? LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-green ml-3", "btn-circle btn-sm bg-danger ml-3")
                 : LblRewardMatrixStatus.CssClass.Replace("btn-circle btn-sm bg-danger ml-3", "btn-circle btn-sm bg-green ml-3");
@@ -931,7 +980,8 @@ namespace ATI.Loyalty.WebApp
                 {
                     foreach (ListItem listBoxItem in lstBenefits.Items)
                     {
-                        if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(listBoxItem.Value)).IsConfigurable)
+                        if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(listBoxItem.Value)).IsConfigurable
+                            && !listBoxItem.Text.Equals(FixedBenefits.Multiplier.GetDisplayName(), StringComparison.OrdinalIgnoreCase))
                         {
                             listBoxItem.Attributes.Add("class", "disabled");
                         }
@@ -1251,6 +1301,7 @@ namespace ATI.Loyalty.WebApp
                         return false;
                     }
                     else if (item.BenefitName.IsIn(FixedBenefits.Multiplier.GetDisplayName())
+                        && !isDeleteCommand
                         && (rptPeriodicMultiplier == null
                             || rptPeriodicMultiplier.Items == null
                             || rptPeriodicMultiplier.Items.Count == 0))
@@ -1312,17 +1363,21 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                isDeleteCommand = e.CommandName == "Delete";
+
                 if (e.CommandName == "Edit")
                 {
                     long ruleId = Convert.ToInt64(e.CommandArgument);
-                    string baseUrl = WebAppPageHelper.GetLoyaltyUIBaseUrl();
+                    string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
                     string angularAppUrl = "" + baseUrl + "/rewardrulelist?ruleid=" + ruleId + "&rulestatus=inactive";
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
                 }
-                else if (e.CommandName == "Delete")
+                else if (isDeleteCommand)
                 {
                     var args = e.CommandArgument.ToString().Split(',');
                     long id = Convert.ToInt64(args[0]);
+                    DeletedRewardRuleId = Convert.ToInt64(args[1]);
+                    DeletedRewardRuleStatus = args.Length > 2 ? GetApiRewardRuleStatus(args[2]) : string.Empty;
                     var itemToRemove = ddlPeriodicMultiplier.Items.FindByValue(id.ToString());
                     if (itemToRemove != null)
                     {
@@ -1334,7 +1389,13 @@ namespace ATI.Loyalty.WebApp
                         .Select(x => Convert.ToInt64(x.Value))
                         .ToList();
 
+                    if (!remainingIds.Any() && IsOnlyMultiplierSelectedBenefit())
+                    {
+                        RemoveMultiplierFromSelectedBenefits();
+                    }
+
                     BindPeriodicMultiplierPreview(remainingIds);
+                    btnSave_Click(btnSave, EventArgs.Empty);
                 }
             }
             catch (Exception ex)
@@ -1343,11 +1404,41 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        private bool IsOnlyMultiplierSelectedBenefit()
+        {
+            string multiplierBenefitName = FixedBenefits.Multiplier.GetDisplayName();
+
+            return SelectedBenefits != null
+                && SelectedBenefits.Count == 1
+                && SelectedBenefits.Any(x => x.BenefitName.Equals(multiplierBenefitName, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private void RemoveMultiplierFromSelectedBenefits()
+        {
+            string multiplierBenefitName = FixedBenefits.Multiplier.GetDisplayName();
+
+            if (SelectedBenefits != null)
+            {
+                SelectedBenefits = SelectedBenefits
+                    .Where(x => !x.BenefitName.Equals(multiplierBenefitName, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            foreach (ListItem benefit in lstBenefits.Items)
+            {
+                if (benefit.Text.Equals(multiplierBenefitName, StringComparison.OrdinalIgnoreCase))
+                {
+                    benefit.Selected = false;
+                    break;
+                }
+            }
+        }
+
         protected void btnAdd_Click(object sender, EventArgs e)
         {
             try
             {
-                bool giveWarningMessageForRewards = false;
+                bool giveWarningMessage = false;
                 var dtConfigureBenefits = new DataTable();
                 dtConfigureBenefits.Columns.Add(BENEFITID);
                 dtConfigureBenefits.Columns.Add(BENEFITNAME);
@@ -1414,10 +1505,11 @@ namespace ATI.Loyalty.WebApp
 
                             if (!selectedBenfits.Any(x => x.BenefitID == Convert.ToInt32(item.Value)))
                             {
+                                HasActivePeriodicMultiplier = false;
                                 rptPeriodicMultiplier.DataSource = null;
                                 rptPeriodicMultiplier.DataBind();
                             }
-                           
+
                         }
                         else if (item.Text.IsIn(FixedBenefits.PrizeEvent.GetDisplayName()) && lbPrizeEvent.SelectedItem == null)
                         {
@@ -1455,8 +1547,26 @@ namespace ATI.Loyalty.WebApp
                         }
                         else if (item.Text.IsIn(FixedBenefits.Multiplier.GetDisplayName()))
                         {
-                            ddlPeriodicMultiplier.ClearSelection();
-                            divPeriodicMultiplier.Visible = false;
+                            if (HasActivePeriodicMultiplier)
+                            {
+                                item.Selected = true;
+                                divPeriodicMultiplier.Visible = true;
+                                SelectedBenefits.Add(new GroupMasterBenefits() { BenefitID = Convert.ToByte(item.Value), BenefitName = item.Text });
+                                giveWarningMessage = true;
+                                lblErrorMessage.Text = "Multiplier benefit cannot be removed as active periodic multiplier(s) are associated.";
+                                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                            }
+                            else if (rptPeriodicMultiplier?.Items?.Count > 0)
+                            {
+                                giveWarningMessage = true;
+                                ShowValidationMessage("Do you want to Remove Multiplier benefit(s) from this group?");
+                            }
+                            else
+                            {
+                                ddlPeriodicMultiplier.ClearSelection();
+                                HasActivePeriodicMultiplier = false;
+                                divPeriodicMultiplier.Visible = false;
+                            }
                         }
                         else if (item.Text.IsIn(FixedBenefits.PrizeEvent.GetDisplayName()))
                         {
@@ -1471,12 +1581,12 @@ namespace ATI.Loyalty.WebApp
                                 GroupMasterID = group.GroupMasterID,
                                 UniversalPlayerID = String.Empty
                             });
-                            if(groupBalances?.Any() == true)
+                            if (groupBalances?.Any() == true)
                             {
                                 item.Selected = true;
                                 divRewards.Visible = true;
                                 SelectedBenefits.Add(new GroupMasterBenefits() { BenefitID = Convert.ToByte(item.Value), BenefitName = item.Text });
-                                giveWarningMessageForRewards = true;
+                                giveWarningMessage = true;
                                 lblErrorMessage.Text = "Rewards benefit cannot be removed as there are transaction(s) associated.";
                                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                             }
@@ -1494,7 +1604,7 @@ namespace ATI.Loyalty.WebApp
                     }
                     else
                     {
-                        if(!giveWarningMessageForRewards)
+                        if (!giveWarningMessage)
                         {
                             lblErrorMessage.Text = string.Empty;
                         }
@@ -1509,6 +1619,13 @@ namespace ATI.Loyalty.WebApp
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        private void ShowValidationMessage(string message)
+        {
+            lblValidationMessage.Text = message;
+            upValidationModal.Update();
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "ShowValidationModal", "ShowValidationModal();", true);
         }
 
         private void ToggleStatusForEventBlock()
@@ -1537,12 +1654,12 @@ namespace ATI.Loyalty.WebApp
                 lblTransportationStatus.AddCssClass("btn-circle btn-sm bg-danger ml-3");
             }
         }
-        
+
 
         protected void btnDelete_Click(object sender, EventArgs e)
         {
-            HideValidationModal();            
-            btnSave_Click(sender, e);            
+            HideValidationModal();
+            btnSave_Click(sender, e);
         }
 
         private void HideValidationModal()
@@ -1552,266 +1669,397 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            DataTable dtAddBenefits = new DataTable();
-            dtAddBenefits.Columns.Add("BenefitID", typeof(int));
-            dtAddBenefits.Columns.Add("OtherBenefitTypeID", typeof(long));
-            dtAddBenefits.Columns.Add("GroupMultiplier", typeof(decimal));
-            DataTable dtRemoveBenefits = new DataTable();
-            dtRemoveBenefits.Columns.Add("BenefitID", typeof(int));
-            dtRemoveBenefits.Columns.Add("OtherBenefitTypeID", typeof(long));
-            dtRemoveBenefits.Columns.Add("GroupMultiplier", typeof(decimal));
-            List<long> toBeSavedPrizeEvents = new List<long>();
-            List<int> previousBenfits = this.GroupSelectedBenefit;
-            DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
-            if (ValidateControls())
-            {                
-                GroupOptionBenefitRequest groupOptionBenefitRequestRemove = new GroupOptionBenefitRequest();
-                IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
-                if (SelectedBenefits.Count > 0)
+            try
+            {
+                DataTable dtAddBenefits = new DataTable();
+                dtAddBenefits.Columns.Add("BenefitID", typeof(int));
+                dtAddBenefits.Columns.Add("OtherBenefitTypeID", typeof(long));
+                dtAddBenefits.Columns.Add("GroupMultiplier", typeof(decimal));
+                DataTable dtRemoveBenefits = new DataTable();
+                dtRemoveBenefits.Columns.Add("BenefitID", typeof(int));
+                dtRemoveBenefits.Columns.Add("OtherBenefitTypeID", typeof(long));
+                dtRemoveBenefits.Columns.Add("GroupMultiplier", typeof(decimal));
+                List<long> toBeSavedPrizeEvents = new List<long>();
+                List<int> previousBenfits = this.GroupSelectedBenefit;
+                DateTime currentDefaultPropertyDateTime = GetCurrentDefaultPropertyDateTime();
+                bool isRemovedMultiplierRulesUpdated = false;
+                if (ValidateControls())
                 {
-                    GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
-
-                    groupOptionBenefitRequest.BenefitDateTime = DateTime.Now;
-                    groupOptionBenefitRequest.GroupBenefits = new List<GroupBenefit>();
-                    if (uc_AdvanceOfferSearch.SelectedOffers != null && uc_AdvanceOfferSearch.SelectedOffers.Count > 0)
+                    GroupOptionBenefitRequest groupOptionBenefitRequestRemove = new GroupOptionBenefitRequest();
+                    GroupOptionBenefitRequest groupOptionBenefitRequestRemoveMultiplier = new GroupOptionBenefitRequest
                     {
-                        SelectedBenefitOffers = uc_AdvanceOfferSearch.SelectedOffers;
-                    }
-                    if (uc_AdvanceAwardSearch.SelectedAwards != null && uc_AdvanceAwardSearch.SelectedAwards.Count > 0)
+                        GroupBenefits = new List<GroupBenefit>()
+                    };
+                    IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
+                    IEnumerable<GroupBenefit> allSelectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                    if (SelectedBenefits.Count > 0)
                     {
-                        SelectedBenefitAwards = uc_AdvanceAwardSearch.SelectedAwards;
-                    }
-                    foreach (GroupMasterBenefits item in SelectedBenefits)
-                    {
-                        //Add awards to request object
-                        if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && SelectedBenefitAwards.Count > 0)
+                        GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
+
+                        groupOptionBenefitRequest.BenefitDateTime = DateTime.Now;
+                        groupOptionBenefitRequest.GroupBenefits = new List<GroupBenefit>();
+                        if (uc_AdvanceOfferSearch.SelectedOffers != null && uc_AdvanceOfferSearch.SelectedOffers.Count > 0)
                         {
-                            foreach (SearchAward award in SelectedBenefitAwards)
-                            {
-                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(award.AwardId) });
-                            }
-                            if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
-                            {
-                                var removedAwards = SelectedAwardsInDB?.Where(p => !SelectedBenefitAwards.Any(c => c.AwardId == p.AwardId)).ToList();
-                                if (removedAwards?.Count > 0)
-                                {
-
-                                    dtRemoveBenefits = BuildDataTableForRemovalAndAssignment(dtRemoveBenefits,removedAwards.Select(x => x.AwardId).ToList(), item.BenefitID);
-                                }
-                                var addedAwards = SelectedBenefitAwards?.Where(p => !SelectedAwardsInDB.Any(c => c.AwardId == p.AwardId)).ToList();
-                                if (addedAwards?.Count > 0)
-                                {
-                                    dtAddBenefits = BuildDataTableForRemovalAndAssignment(dtAddBenefits,addedAwards.Select(x => x.AwardId).ToList(), item.BenefitID);
-                                }
-                            }
+                            SelectedBenefitOffers = uc_AdvanceOfferSearch.SelectedOffers;
                         }
-                        //Add Discount
-                        else if (item.BenefitName.IsIn(FixedBenefits.Discounts.GetDisplayName()) && lstDiscounts.SelectedItem != null)
+                        if (uc_AdvanceAwardSearch.SelectedAwards != null && uc_AdvanceAwardSearch.SelectedAwards.Count > 0)
                         {
-                            foreach (ListItem discount in lstDiscounts.Items)
-                            {
-                                if (discount.Selected)
-                                {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(discount.Value) });
-                                }
-                            }
-
+                            SelectedBenefitAwards = uc_AdvanceAwardSearch.SelectedAwards;
                         }
-                        //Add Offers
-                        else if (item.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName()) && SelectedBenefitOffers.Count > 0)
+                        foreach (GroupMasterBenefits item in SelectedBenefits)
                         {
-                            foreach (SearchOffer offer in SelectedBenefitOffers)
+                            //Add awards to request object
+                            if (item.BenefitName.IsIn(FixedBenefits.Awards.GetDisplayName()) && SelectedBenefitAwards.Count > 0)
                             {
-                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(offer.OfferMasterId) });
+                                foreach (SearchAward award in SelectedBenefitAwards)
+                                {
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(award.AwardId) });
+                                }
+                                if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                                {
+                                    var removedAwards = SelectedAwardsInDB?.Where(p => !SelectedBenefitAwards.Any(c => c.AwardId == p.AwardId)).ToList();
+                                    if (removedAwards?.Count > 0)
+                                    {
+
+                                        dtRemoveBenefits = BuildDataTableForRemovalAndAssignment(dtRemoveBenefits, removedAwards.Select(x => x.AwardId).ToList(), item.BenefitID);
+                                    }
+                                    var addedAwards = SelectedBenefitAwards?.Where(p => !SelectedAwardsInDB.Any(c => c.AwardId == p.AwardId)).ToList();
+                                    if (addedAwards?.Count > 0)
+                                    {
+                                        dtAddBenefits = BuildDataTableForRemovalAndAssignment(dtAddBenefits, addedAwards.Select(x => x.AwardId).ToList(), item.BenefitID);
+                                    }
+                                }
                             }
-                            if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                            //Add Discount
+                            else if (item.BenefitName.IsIn(FixedBenefits.Discounts.GetDisplayName()) && lstDiscounts.SelectedItem != null)
                             {
-                                var removedOffers = SelectedOffersInDB?.Where(p => !SelectedBenefitOffers.Any(c => c.OfferMasterId == p.OfferMasterId)).ToList();
-                                if (removedOffers?.Count > 0)
+                                foreach (ListItem discount in lstDiscounts.Items)
                                 {
-                                    dtRemoveBenefits = BuildDataTableForRemovalAndAssignment(dtRemoveBenefits,removedOffers.Select(x => x.OfferMasterId).ToList(), item.BenefitID);
+                                    if (discount.Selected)
+                                    {
+                                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(discount.Value) });
+                                    }
                                 }
-                                var addedOffers = SelectedBenefitOffers?.Where(p => !SelectedOffersInDB.Any(c => c.OfferMasterId == p.OfferMasterId)).ToList();
-                                if (addedOffers?.Count > 0)
+
+                            }
+                            //Add Offers
+                            else if (item.BenefitName.IsIn(FixedBenefits.Offers.GetDisplayName()) && SelectedBenefitOffers.Count > 0)
+                            {
+                                foreach (SearchOffer offer in SelectedBenefitOffers)
                                 {
-                                    dtAddBenefits = BuildDataTableForRemovalAndAssignment(dtAddBenefits,addedOffers.Select(x => x.OfferMasterId).ToList(), item.BenefitID);
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(offer.OfferMasterId) });
+                                }
+                                if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                                {
+                                    var removedOffers = SelectedOffersInDB?.Where(p => !SelectedBenefitOffers.Any(c => c.OfferMasterId == p.OfferMasterId)).ToList();
+                                    if (removedOffers?.Count > 0)
+                                    {
+                                        dtRemoveBenefits = BuildDataTableForRemovalAndAssignment(dtRemoveBenefits, removedOffers.Select(x => x.OfferMasterId).ToList(), item.BenefitID);
+                                    }
+                                    var addedOffers = SelectedBenefitOffers?.Where(p => !SelectedOffersInDB.Any(c => c.OfferMasterId == p.OfferMasterId)).ToList();
+                                    if (addedOffers?.Count > 0)
+                                    {
+                                        dtAddBenefits = BuildDataTableForRemovalAndAssignment(dtAddBenefits, addedOffers.Select(x => x.OfferMasterId).ToList(), item.BenefitID);
+                                    }
                                 }
                             }
-                        }
-                        //Add Evnt block
-                        else if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
+                            //Add Evnt block
+                            else if (item.BenefitName.IsIn(FixedBenefits.EventBlock.GetDisplayName()))
+                            {
+
+                                if (EventBlockDetails == null || EventBlockDetails?.Count() == 0)
+                                {
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
+                                }
+                                else
+                                {
+                                    foreach (var eventBlockDetail in EventBlockDetails)
+                                    {
+                                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = eventBlockDetail.EventScheduleBlockID });
+                                    }
+                                }
+                            }
+                            //Add
+                            else if (item.BenefitName.IsIn(FixedBenefits.TransportationManagement.GetDisplayName()))
+                            {
+                                if (TourIdsToAdd == null || TourIdsToAdd?.Count() == 0)
+                                {
+                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
+                                }
+                                else
+                                {
+                                    foreach (var tourId in TourIdsToAdd)
+                                    {
+                                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = tourId });
+                                    }
+                                }
+                            }
+                            //Add Multiplier
+                            else if (item.BenefitName.IsIn(FixedBenefits.Multiplier.GetDisplayName()) && ddlPeriodicMultiplier.SelectedValue != GlobalConstants.NEGONE)
+                            {
+
+                                foreach (ListItem periodicMultiplier in ddlPeriodicMultiplier.Items)
+                                {
+                                    if (periodicMultiplier.Selected)
+                                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(periodicMultiplier.Value) });
+                                }
+
+                            }
+                            //Add Prize Event
+                            else if (item.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName()) && lbPrizeEvent.SelectedItem != null)
+                            {
+                                foreach (ListItem prizeEvent in lbPrizeEvent.Items)
+                                {
+                                    if (prizeEvent.Selected)
+                                    {
+                                        groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(prizeEvent.Value) });
+                                        toBeSavedPrizeEvents.Add(Convert.ToInt64(prizeEvent.Value));
+                                    }
+                                }
+                                if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                                {
+                                    var removedPrizes = SelectedPrizesInDB?.Where(p => !toBeSavedPrizeEvents.Any(c => c == p)).ToList();
+                                    if (removedPrizes?.Count > 0)
+                                    {
+                                        dtRemoveBenefits = BuildDataTableForRemovalAndAssignment(dtRemoveBenefits, removedPrizes.Select(x => x).ToList(), item.BenefitID);
+                                    }
+                                    var addedPrizes = toBeSavedPrizeEvents?.Where(p => !SelectedPrizesInDB.Any(c => c == p)).ToList();
+                                    if (addedPrizes?.Count > 0)
+                                    {
+                                        dtAddBenefits = BuildDataTableForRemovalAndAssignment(dtAddBenefits, addedPrizes.Select(x => x).ToList(), item.BenefitID);
+                                    }
+                                }
+                            }
+                            //Add Rewards
+                            else if (item.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()) && ddlRewards.SelectedValue != GlobalConstants.NEGONE)
+                            {
+                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlRewards.SelectedValue) });
+
+                            }
+
+                            else if (benefits.Any(b => b.BenefitID == item.BenefitID) && benefits.FirstOrDefault(b => b.BenefitID == item.BenefitID).IsConfigurable)
+                            {
+                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID });
+
+                            }
+                        }                        
+
+                        groupOptionBenefitRequest.GroupMasterIDs = new List<int>() { group.GroupMasterID };
+                        groupOptionBenefitRequest.IsMultiGroupAllowed = false;
+                        var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
+
+                        if (dtAddBenefits != null && dtAddBenefits.Rows.Count > 0)
                         {
-
-                            if (EventBlockDetails == null || EventBlockDetails?.Count() == 0)
-                            {
-                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
-                            }
-                            else
-                            {
-                                foreach (var eventBlockDetail in EventBlockDetails)
-                                {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = eventBlockDetail.EventScheduleBlockID });
-                                }
-                            }
+                            GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dtAddBenefits);
                         }
-                        //Add
-                        else if (item.BenefitName.IsIn(FixedBenefits.TransportationManagement.GetDisplayName()))
+                        if (dtRemoveBenefits != null && dtRemoveBenefits.Rows.Count > 0)
                         {
-                            if (TourIdsToAdd == null || TourIdsToAdd?.Count() == 0)
-                            {
-                                groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = null });
-                            }
-                            else
-                            {
-                                foreach (var tourId in TourIdsToAdd)
-                                {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = tourId });
-                                }
-                            }
+                            GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dtRemoveBenefits, true);
                         }
-                        //Add Multiplier
-                        else if (item.BenefitName.IsIn(FixedBenefits.Multiplier.GetDisplayName()) && ddlPeriodicMultiplier.SelectedValue != GlobalConstants.NEGONE)
+                        SelectedAwardsInDB = SelectedBenefitAwards;
+                        SelectedOffersInDB = SelectedBenefitOffers;
+                        SelectedPrizesInDB = toBeSavedPrizeEvents;
+                        lblErrorMessage.Text = Localize("SAVE_MESSAGE");
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                        //This will be used to Show/Hide GroupBalanceRundown tab 
+                        bool enableBalanceRunDownTab = (ddlRewards.SelectedValue != GlobalConstants.NEGONE && ddlRewards.Items.Count > 0) ? true : false;
+                        LinkButton balanceRunDownButton = uc_ManageGroupTabs.FindControl("btnGroupBalanceRundown") as LinkButton;
+                        if (enableBalanceRunDownTab)
                         {
-
-                            foreach (ListItem periodicMultiplier in ddlPeriodicMultiplier.Items)
-                            {
-                                if (periodicMultiplier.Selected)
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(periodicMultiplier.Value) });
-                            }
-
-                        }
-                        //Add Prize Event
-                        else if (item.BenefitName.IsIn(FixedBenefits.PrizeEvent.GetDisplayName()) && lbPrizeEvent.SelectedItem != null)
-                        {                  
-                            foreach (ListItem prizeEvent in lbPrizeEvent.Items)
-                            {
-                                if (prizeEvent.Selected)
-                                {
-                                    groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(prizeEvent.Value) });
-                                    toBeSavedPrizeEvents.Add(Convert.ToInt64(prizeEvent.Value));
-                                }
-                            }
-                            if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
-                            {
-                                var removedPrizes = SelectedPrizesInDB?.Where(p => !toBeSavedPrizeEvents.Any(c => c == p)).ToList();
-                                if (removedPrizes?.Count > 0)
-                                {
-                                    dtRemoveBenefits = BuildDataTableForRemovalAndAssignment(dtRemoveBenefits, removedPrizes.Select(x => x).ToList(), item.BenefitID);
-                                }
-                                var addedPrizes = toBeSavedPrizeEvents?.Where(p => !SelectedPrizesInDB.Any(c => c == p)).ToList();
-                                if (addedPrizes?.Count > 0)
-                                {
-                                    dtAddBenefits = BuildDataTableForRemovalAndAssignment(dtAddBenefits, addedPrizes.Select(x => x).ToList(), item.BenefitID);
-                                }
-                            }
-                        }
-                        //Add Rewards
-                        else if (item.BenefitName.IsIn(FixedBenefits.Rewards.GetDisplayName()) && ddlRewards.SelectedValue != GlobalConstants.NEGONE)
-                        {
-                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID, OtherBenefitTypeID = Convert.ToInt64(ddlRewards.SelectedValue) });
-
-                        }
-
-                        else if (benefits.Any(b => b.BenefitID == item.BenefitID) && benefits.FirstOrDefault(b => b.BenefitID == item.BenefitID).IsConfigurable)
-                        {
-                            groupOptionBenefitRequest.GroupBenefits.Add(new GroupBenefit { BenefitID = item.BenefitID });
-
-                        }
-                    }
-
-                    groupOptionBenefitRequest.GroupMasterIDs = new List<int>() { group.GroupMasterID };
-                    groupOptionBenefitRequest.IsMultiGroupAllowed = false;
-                    var res = ApiHelper.RestApiAccess.AddGroupOptionBenefits(groupOptionBenefitRequest);
-              
-                    if (dtAddBenefits != null && dtAddBenefits.Rows.Count > 0)
-                    {
-                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dtAddBenefits);
-                    }
-                    if (dtRemoveBenefits != null && dtRemoveBenefits.Rows.Count > 0)
-                    {
-                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dtRemoveBenefits, true);
-                    }
-                    SelectedAwardsInDB = SelectedBenefitAwards;
-                    SelectedOffersInDB = SelectedBenefitOffers;
-                    SelectedPrizesInDB = toBeSavedPrizeEvents;
-                    lblErrorMessage.Text = Localize("SAVE_MESSAGE");
-                    lblErrorMessage.ForeColor = System.Drawing.Color.Green;
-                    //This will be used to Show/Hide GroupBalanceRundown tab 
-                    bool enableBalanceRunDownTab = (ddlRewards.SelectedValue != GlobalConstants.NEGONE && ddlRewards.Items.Count > 0) ? true : false;
-                    LinkButton balanceRunDownButton = uc_ManageGroupTabs.FindControl("btnGroupBalanceRundown") as LinkButton;
-                    if (enableBalanceRunDownTab)
-                    {
-                        Session["GroupRewardBenefitId"] = Convert.ToInt64(ddlRewards.SelectedValue);
-                        balanceRunDownButton.Visible = true;
-                    }
-                    else
-                    {
-                        Session["GroupRewardBenefitId"] = null;
-                        balanceRunDownButton.Visible = false;
-                    }
-
-                }
-                if (GroupSelectedBenefit != null && GroupSelectedBenefit.Count > 0)
-                {
-                    if (previousBenfits != null && previousBenfits.Count > 0)
-                    {
-                        groupOptionBenefitRequestRemove.GroupBenefits = new List<GroupBenefit>();
-
-                        IEnumerable<GroupBenefit> allSelectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-
-                        foreach (var item in previousBenfits)
-                        {
-                            var previousSelected = SelectedBenefits.Where(x => x.BenefitID == item).FirstOrDefault();
-                            if (previousSelected == null)
-                            {
-                                GroupBenefit groupBenefit = new GroupBenefit();
-                                groupBenefit = allSelectedBenfits.Where(x => x.BenefitID == item).FirstOrDefault();
-                                groupOptionBenefitRequestRemove.GroupBenefits.Add(groupBenefit);
-                            }
-                        }
-                    }
-
-                    if (groupOptionBenefitRequestRemove != null && groupOptionBenefitRequestRemove.GroupBenefits != null && groupOptionBenefitRequestRemove.GroupBenefits.Count > 0)
-                    {
-
-                        bool isRemoved = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
-                        if (isRemoved)
-                        {
-                            if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
-                            {
-                                DataTable dt = new DataTable();
-                                dt.Columns.Add("BenefitID", typeof(int));
-                                dt.Columns.Add("OtherBenefitTypeID", typeof(long));
-                                dt.Columns.Add("GroupMultiplier", typeof(decimal));
-                                foreach(var benefitId in groupOptionBenefitRequestRemove?.GroupBenefits?.Select(x => x.BenefitID).ToList())
-                                {
-                                    dt.Rows.Add(benefitId, null, null);
-                                }
-                                if(dt.Rows.Count > 0)
-                                {
-                                    GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dt, true);
-                                }
-                            }
-                            lblErrorMessage.Text = Localize("SAVE_MESSAGE");
-                            lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                            Session["GroupRewardBenefitId"] = Convert.ToInt64(ddlRewards.SelectedValue);
+                            balanceRunDownButton.Visible = true;
                         }
                         else
                         {
-                            lblErrorMessage.Text = Localize("VALIDATION_BENEFIT_SELECTION");
-                            lblErrorMessage.ForeColor = System.Drawing.Color.Red;
-                            ErrorLoggerDAL.ErrorLog("Remove Group Option", "Remove Group", errorMessage);
+                            Session["GroupRewardBenefitId"] = null;
+                            balanceRunDownButton.Visible = false;
                         }
 
-
                     }
+                    if (GroupSelectedBenefit != null && GroupSelectedBenefit.Count > 0)
+                    {
+                        if (previousBenfits != null && previousBenfits.Count > 0)
+                        {
+                            groupOptionBenefitRequestRemove.GroupBenefits = new List<GroupBenefit>();
+                            groupOptionBenefitRequestRemoveMultiplier.GroupBenefits = new List<GroupBenefit>();
 
+                            foreach (var item in previousBenfits.Distinct())
+                            {
+                                var previousSelected = SelectedBenefits.Where(x => x.BenefitID == item).FirstOrDefault();
+                                if (previousSelected == null)
+                                {
+                                    var groupBenefits = allSelectedBenfits.Where(x => x.BenefitID == item).ToList();
+                                    var isMultiplierBenefit = Benefits?.Any(x => x.BenefitID == item
+                                        && x.BenefitName.Equals(FixedBenefits.Multiplier.GetDisplayName(), StringComparison.OrdinalIgnoreCase)) == true;
+                                    if (isMultiplierBenefit && !isDeleteCommand)
+                                    {
+                                        foreach (var item1 in groupBenefits)
+                                        {
+                                            if (item1.OtherBenefitTypeID.HasValue)
+                                            {
+                                                groupOptionBenefitRequestRemoveMultiplier.GroupBenefits.Add(item1);
+                                            }
+                                        }
+
+                                        groupOptionBenefitRequestRemoveMultiplier.GroupMasterIDs = new List<int>() { group.GroupMasterID };
+
+                                        groupOptionBenefitRequestRemove.GroupBenefits.Add(groupBenefits.FirstOrDefault());
+                                    }
+                                    else
+                                    {
+                                        GroupBenefit groupBenefit = groupBenefits.FirstOrDefault();
+                                        if (groupBenefit != null)
+                                        {
+                                            groupOptionBenefitRequestRemove.GroupBenefits.Add(groupBenefit);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        if (groupOptionBenefitRequestRemove != null && groupOptionBenefitRequestRemove.GroupBenefits != null && groupOptionBenefitRequestRemove.GroupBenefits.Count > 0)
+                        {
+
+                            bool isRemoved = ApiHelper.RestApiAccess.RemoveGroupOptionBenefits(group.GroupMasterID, String.Join(",", groupOptionBenefitRequestRemove.GroupBenefits.Select(x => x.BenefitID).ToList()), out string errorMessage);
+                            if (isRemoved)
+                            {
+                                if (GroupStartDate != null && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentDefaultPropertyDateTime.Date)
+                                {
+                                    DataTable dt = new DataTable();
+                                    dt.Columns.Add("BenefitID", typeof(int));
+                                    dt.Columns.Add("OtherBenefitTypeID", typeof(long));
+                                    dt.Columns.Add("GroupMultiplier", typeof(decimal));
+                                    foreach (var benefitId in groupOptionBenefitRequestRemove?.GroupBenefits?.Select(x => x.BenefitID).ToList())
+                                    {
+                                        dt.Rows.Add(benefitId, null, null);
+                                    }
+                                    if (dt.Rows.Count > 0)
+                                    {
+                                        GroupBenefitsAssignRemove(currentDefaultPropertyDateTime, group.GroupMasterID, dt, true);
+                                    }
+                                }
+
+                                if (groupOptionBenefitRequestRemoveMultiplier != null
+                                    && groupOptionBenefitRequestRemoveMultiplier.GroupBenefits.Any()
+                                    && !isRemovedMultiplierRulesUpdated)
+                                {
+                                    UpdateRewardRulesForRemovedMultipliers(
+                                        groupOptionBenefitRequestRemoveMultiplier.GroupBenefits,
+                                        group.GroupMasterID);
+                                    isRemovedMultiplierRulesUpdated = true;
+
+
+                                    rptPeriodicMultiplier.DataSource = null;
+                                    rptPeriodicMultiplier.DataBind();
+                                    btnAdd_Click(btnAdd, EventArgs.Empty);
+                                }
+
+
+                                lblErrorMessage.Text = Localize("SAVE_MESSAGE");
+                                lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                            }
+                            else
+                            {
+                                lblErrorMessage.Text = Localize("VALIDATION_BENEFIT_SELECTION");
+                                lblErrorMessage.ForeColor = System.Drawing.Color.Red;
+                                ErrorLoggerDAL.ErrorLog("Remove Group Option", "Remove Group", errorMessage);
+                            }
+                        }
+                    }
+                    if (isDeleteCommand && !isRemovedMultiplierRulesUpdated)
+                    {
+                        try
+                        {
+                            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                            var logger = LoggingManagerSerilog.Log;
+                            var clientConfiguration = new ApiClientConfiguration(logger, connectionString).GetClientConfiguration();
+                            var baseApi = new BaseApiClient(clientConfiguration, logger);
+                            string token = baseApi.GetOAuthToken();
+                            var objSessionInfo = (SessionInfo)Session[GlobalConstants.USER_SESSION_DATA];
+
+                            WebAppPageHelper.UpdateRewardRuleOnDeleteCommand(
+                                DeletedRewardRuleId,
+                                group.GroupMasterID,
+                                token,
+                                objSessionInfo?.LoginName,
+                                objSessionInfo?.ADGroupName,
+                                DeletedRewardRuleStatus);
+                            btnAdd_Click(btnAdd, EventArgs.Empty);
+                        }
+                        finally
+                        {
+                            isDeleteCommand = false;
+                            DeletedRewardRuleId = 0;
+                            DeletedRewardRuleStatus = string.Empty;
+                        }
+
+                        lblErrorMessage.Text = Localize("SAVE_MESSAGE");
+                        lblErrorMessage.ForeColor = System.Drawing.Color.Green;
+                    }
+                    IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                    GroupSelectedBenefit = selectedBenfits?.Select(x => x.BenefitID).ToList();
+                    TourIdsToAdd = null;
+                    EventBlockDetails = null;
                 }
-                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-                GroupSelectedBenefit = selectedBenfits?.Select(x => x.BenefitID).ToList();
-                TourIdsToAdd = null;
-                EventBlockDetails = null;
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
         }
+
+        private void UpdateRewardRulesForRemovedMultipliers(IEnumerable<GroupBenefit> removedMultiplierBenefits, int groupMasterId)
+        {
+            var removedMultiplierIds = removedMultiplierBenefits
+                .Where(x => x.OtherBenefitTypeID.HasValue)
+                .Select(x => x.OtherBenefitTypeID.Value)
+                .Distinct()
+                .ToList();
+
+            if (!removedMultiplierIds.Any())
+            {
+                return;
+            }
+
+            var objBucketEarningMultiplierDAL = new BucketEarningMultiplierDAL();
+            var lstPeriodicMultipliers = objBucketEarningMultiplierDAL.GetAllMultipliers()?.FindAll(x => x.StatusID != 4).ToList()
+                ?? new List<BucketEarningMultiplierExt>();
+
+            var multiplierRulesToUpdate = lstPeriodicMultipliers
+                .Where(x => removedMultiplierIds.Contains(x.ID) && x.RuleID > 0)
+                .Select(x => new
+                {
+                    GroupID = groupMasterId,
+                    x.RuleID,
+                    RuleUpdateStatus = GetApiRewardRuleStatus(x.RewardRuleStatusName)
+                })
+                .Distinct()
+                .ToList();
+
+            if (!multiplierRulesToUpdate.Any())
+            {
+                return;
+            }
+
+            var connectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+            var logger = LoggingManagerSerilog.Log;
+            var clientConfiguration = new ApiClientConfiguration(logger, connectionString).GetClientConfiguration();
+            var baseApi = new BaseApiClient(clientConfiguration, logger);
+            string token = baseApi.GetOAuthToken();
+            var objSessionInfo = (SessionInfo)Session[GlobalConstants.USER_SESSION_DATA];
+
+            foreach (var multiplierRule in multiplierRulesToUpdate)
+            {
+                WebAppPageHelper.UpdateRewardRuleOnDeleteCommand(
+                    multiplierRule.RuleID,
+                    multiplierRule.GroupID,
+                    token,
+                    objSessionInfo?.LoginName,
+                    objSessionInfo?.ADGroupName,
+                    multiplierRule.RuleUpdateStatus);
+            }
+        }
+
         private void GroupBenefitsAssignRemove(DateTime currentDate, int groupMasterId, DataTable dt, bool isRemove = false)
         {
             LoggingManager.WriteInfo($"Starting process for for sending request for assign/remove");
@@ -1828,8 +2076,8 @@ namespace ATI.Loyalty.WebApp
         }
 
         private DataTable BuildDataTableForRemovalAndAssignment(DataTable dt, List<long> entityIds, int benefitId)
-        {          
-            foreach(var entityId in entityIds)
+        {
+            foreach (var entityId in entityIds)
             {
                 dt.Rows.Add(benefitId, entityId, null);
             }
@@ -1848,7 +2096,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnRewardsMatrix_Click(object sender, EventArgs e)
         {
             IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-            var data = selectedBenfits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ).Select(x => new { x.GroupBenefitID }).FirstOrDefault();
+            var data = selectedBenfits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID).Select(x => new { x.GroupBenefitID }).FirstOrDefault();
 
             if (this.RewardMatrixConfiguration.IsNullOrEmpty())
             {
@@ -1964,7 +2212,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].ToolTip = e.Row.Cells[(int)TransportationRowIndex.TransportationTypeName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.VendorName].Text = e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.VendorName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.VendorName].Text;
                 e.Row.Cells[(int)TransportationRowIndex.Notes].ToolTip = e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
-                e.Row.Cells[(int)TransportationRowIndex.Notes].Text = e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.Notes].Text;             
+                e.Row.Cells[(int)TransportationRowIndex.Notes].Text = e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Length > 20 ? e.Row.Cells[(int)TransportationRowIndex.Notes].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)TransportationRowIndex.Notes].Text;
                 TotalCost += Convert.ToDecimal(e.Row.Cells[(int)TransportationRowIndex.TotalCost].Text);
             }
 
@@ -2462,10 +2710,10 @@ namespace ATI.Loyalty.WebApp
             {
                 if (isValidated)
                 {
-                    if(GroupBenefitID == 0)
+                    if (GroupBenefitID == 0)
                     {
                         var cateringBenefits = ApiHelper.RestApiAccess.GetGroupCateringBenefits(masterGroupId);
-                        if(cateringBenefits != null && cateringBenefits.Any() == true)
+                        if (cateringBenefits != null && cateringBenefits.Any() == true)
                         {
                             GroupBenefitID = cateringBenefits.FirstOrDefault().GroupBenefitID;
                         }
@@ -3061,7 +3309,7 @@ namespace ATI.Loyalty.WebApp
                 e.Row.Cells[(int)OtherBenefitsRowIndex.Active].Visible = false;
                 e.Row.Cells[(int)OtherBenefitsRowIndex.GroupOtherConfigurableBenefitID].Visible = false;
                 e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].ToolTip = e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text;
-                e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text.Length > 20 ? e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text;                
+                e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text.Length > 20 ? e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)OtherBenefitsRowIndex.EventActivityName].Text;
                 e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text = e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text.Length > 20 ? e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text.Substring(0, 20) + "..." : e.Row.Cells[(int)OtherBenefitsRowIndex.LocationName].Text;
                 e.Row.Cells[(int)OtherBenefitsRowIndex.VenueName].ToolTip = e.Row.Cells[(int)OtherBenefitsRowIndex.VenueName].Text;
                 e.Row.Cells[(int)OtherBenefitsRowIndex.Notes].ToolTip = e.Row.Cells[(int)RowIndex.Notes].Text;
@@ -3174,7 +3422,7 @@ namespace ATI.Loyalty.WebApp
 
             GroupRewardMatrixMerge groupRewardMatrixMerge = new GroupRewardMatrixMerge();
             groupRewardMatrixMerge.GroupMasterID = group.GroupMasterID;
-            groupRewardMatrixMerge.BenefitID = Benefits.FirstOrDefault(x=>x.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ;
+            groupRewardMatrixMerge.BenefitID = Benefits.FirstOrDefault(x => x.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID;
             groupRewardMatrixMerge.GroupBenefitID = RewardMatrixGroupBenefitID == 0 ? (int?)null : RewardMatrixGroupBenefitID;
             groupRewardMatrixMerge.BenefitDateTime = DateTimeOffset.Now;
 
@@ -3629,7 +3877,7 @@ namespace ATI.Loyalty.WebApp
             finally
             {
                 SetAttachmentButtonText();
-                GetPopUpAfterpostBack(CommandArgumentsId);                
+                GetPopUpAfterpostBack(CommandArgumentsId);
                 ShowAttachmentPopup(ADD_ATTACHMENT);
             }
         }
@@ -3843,7 +4091,7 @@ namespace ATI.Loyalty.WebApp
                     upAttachmentCatering.Update();
                     break;
                 case TRANSPORTATION_BENEFIT_ID:
-                     btnAttachmentTransportation.Text = ButtonText;
+                    btnAttachmentTransportation.Text = ButtonText;
                     upAttachmentTransportation.UpdateMode = UpdatePanelUpdateMode.Conditional;
                     upAttachmentTransportation.Update();
                     break;
@@ -3996,7 +4244,7 @@ namespace ATI.Loyalty.WebApp
                 BindEvents();
                 lblEventBlockError.Text = String.Empty;
                 IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
-                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.EventBlock.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID ).ToList();
+                selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.EventBlock.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID).ToList();
                 List<EventBlockDetailsEntity> detailsEntity = new List<EventBlockDetailsEntity>();
                 if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
                 {
@@ -4060,7 +4308,7 @@ namespace ATI.Loyalty.WebApp
                 }
                 var sortedTours = new List<TourDetailsEntity>();
 
-                if(TourIdsToAdd?.Any() == true)
+                if (TourIdsToAdd?.Any() == true)
                 {
                     foreach (var plan in TourIdsToAdd)
                     {
@@ -4130,7 +4378,7 @@ namespace ATI.Loyalty.WebApp
             }
             else if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Cells[(int)TransportationManagementRowIndex.ID].Visible = false;               
+                e.Row.Cells[(int)TransportationManagementRowIndex.ID].Visible = false;
                 e.Row.Cells[(int)TransportationManagementRowIndex.Active].Visible = false;
                 CheckBox chkActive = (CheckBox)e.Row.FindControl("chkActive");
                 chkActive.Checked = TourIdsToAdd != null && TourIdsToAdd.Contains(Convert.ToInt32(e.Row.Cells[(int)TransportationManagementRowIndex.ID].Text));
@@ -4201,11 +4449,11 @@ namespace ATI.Loyalty.WebApp
             }
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "TransportationManagement", "HideModal('TRANSPORTATIONMANAGEMENT');", true);
             ToggleStatusForTransportationManagement();
-        }                
+        }
 
         protected void lkbConfigMultiplier_Click(object sender, EventArgs e)
         {
-            string baseUrl = WebAppPageHelper.GetLoyaltyUIBaseUrl();
+            string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
             string angularAppUrl = "" + baseUrl + "/rewardrulelist?GroupAndReward=MultiplierRules";
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
         }

@@ -340,7 +340,7 @@
     <value>Please select Periodic Award</value>
   </data>
   <data name="VALIDATION_PERIODIC_MULTIPLIER_SELECTION" xml:space="preserve">
-    <value>Please add Multiplier</value>
+    <value>A multiplier benefit has been selected, but no multiplier has been configured. Please configure a multiplier before saving.</value>
   </data>
   <data name="VALIDATION_REWARDS_SELECTION" xml:space="preserve">
     <value>Please select Reward</value>
