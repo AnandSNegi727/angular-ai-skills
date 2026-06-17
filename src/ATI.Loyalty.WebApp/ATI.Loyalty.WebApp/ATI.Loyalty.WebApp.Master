@@ -392,13 +392,6 @@
                             </li>
                         </ul>
                     </li>
-                    <li class="nav-item">
-                        <a href="<%= UnifiedLogoutUrl %>" class="nav-link header-logout-link" id="lnkHeaderLogout" onclick="return navigateToUnifiedLogout(event, 'header-direct-link');">
-                            <i class="fas fa-sign-out-alt"></i>
-                            <span>Logout</span>
-                        </a>
-                    </li>
-                    <%-- Logged in user end --%>
                 </ul>
             </nav>
             <!-- /.navbar -->
