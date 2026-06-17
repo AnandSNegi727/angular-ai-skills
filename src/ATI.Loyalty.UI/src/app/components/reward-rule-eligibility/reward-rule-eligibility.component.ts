@@ -344,7 +344,8 @@ export class RewardRuleEligibilityComponent {
     }
     else if (displayName == RewardRuleConstant.GROUPDISPLAYNAME) {
       if (selectedValue?.type == "BLUR") {
-        this.validateGroups(selectedValue?.data, controlName);
+        if (this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.MULTIPLIER)
+          this.validateGroups(selectedValue?.data, controlName);
       }
     }
   }
