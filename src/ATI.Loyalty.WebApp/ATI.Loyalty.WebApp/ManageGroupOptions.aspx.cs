@@ -1367,9 +1367,12 @@ namespace ATI.Loyalty.WebApp
 
                 if (e.CommandName == "Edit")
                 {
-                    long ruleId = Convert.ToInt64(e.CommandArgument);
+                    var args = e.CommandArgument.ToString().Split(',');
+                    long ruleId = Convert.ToInt64(args[0]);                    
+                    string ruleStatus = args.Length > 1 ? GetApiRewardRuleStatus(args[1]) : string.Empty;                    
+
                     string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
-                    string angularAppUrl = "" + baseUrl + "/rewardrulelist?ruleid=" + ruleId + "&rulestatus=inactive";
+                    string angularAppUrl = "" + baseUrl + "/rewardrulelist?ruleid=" + ruleId + "&rulestatus=" + ruleStatus;
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
                 }
                 else if (isDeleteCommand)
