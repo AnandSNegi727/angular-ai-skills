@@ -86,7 +86,8 @@ export const RewardRuleConstant = {
   GROUPANDREWARDS: 'GroupAndReward',
   MULTIPLIERRULES: 'MultiplierRules',
   RULEID: 'ruleid',
-  RULESTATUS: 'rulestatus'
+  RULESTATUS: 'rulestatus',
+  GROUPDISPLAYNAME: 'Group Name',
 }
 
 export enum EnumRewardType{

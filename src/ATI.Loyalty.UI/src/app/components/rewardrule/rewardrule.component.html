@@ -8,10 +8,10 @@
                        (stepClicked)="onStepClicked($event)"></at-progress-stepper>
 </div>
 
-<app-rewardruleform #overviewComp [hidden]="componentToShow !== 'rewardruleoverview'"  
+<app-rewardruleform #overviewComp [hidden]="componentToShow !== 'rewardruleoverview'" [properties]="properties"  
   (proceedWithDontsave)="backFromCurrent('rewardruleoverview', $event)" (saveOverview)="onSaveChildComponent('rewardruleoverview',$event)"
   (savedAfterPopup)="onChildSavedAfterPopup('rewardruleoverview', $event)"></app-rewardruleform>
-<app-reward-rule-eligibility #eligibilityComp [hidden]="componentToShow !== 'eligibility'" [rewardRuleData]="rewardRuleData"
+<app-reward-rule-eligibility #eligibilityComp [hidden]="componentToShow !== 'eligibility'" [properties]="masterPropertyData" [rewardRuleData]="rewardRuleData"
                           (backEligibility)="backFromCurrent('eligibility',$event)"
                              (saveEligibility)="onSaveChildComponent('eligibility',$event)"
                              (confirmNavigation)="onStepConfirmNavigation($event)"

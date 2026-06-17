@@ -284,6 +284,11 @@ export interface CategoryDetail {
 export interface DataValue {
   UniqueID: string
   Value: string
+  StartDate?: string
+  EndDate?: string
+  Active?: string
+  PropertyIDs?: string
+  CorpProps?: string
 }
 export interface EnrollmentOtherConfigurationResponse {
   CorrelationId: string
