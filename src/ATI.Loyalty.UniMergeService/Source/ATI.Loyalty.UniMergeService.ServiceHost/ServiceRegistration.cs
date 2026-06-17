@@ -29,6 +29,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using ILogger = Serilog.ILogger;
+using Middleware = ATI.Loyalty.API.Common.Middleware;
 
 namespace ATI.Loyalty.UniMergeService.ServiceHost
 {
@@ -42,7 +43,7 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost
             ILogger logger)
         {            
             logger.Information("Service Registration started..");
-            services.AddSingleton<XForwardedPrefixMiddleware>();
+            services.AddSingleton<Middleware.XForwardedPrefixMiddleware>();
 
             string conString = configuration.GetConnectionStringWithAppName("ExtendedBucketDB");
             services

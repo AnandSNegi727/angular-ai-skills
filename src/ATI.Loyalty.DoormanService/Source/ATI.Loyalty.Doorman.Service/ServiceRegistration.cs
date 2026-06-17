@@ -26,6 +26,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using ILogger = Serilog.ILogger;
+using Middleware = ATI.Loyalty.API.Common.Middleware;
 
 namespace ATI.Loyalty.Doorman.Service
 {
@@ -40,7 +41,7 @@ namespace ATI.Loyalty.Doorman.Service
         {
             logger.Information("Service Registration started..");
             string conString = configuration.GetConnectionStringWithAppName("ExtendedBucketDB");
-            services.AddSingleton<XForwardedPrefixMiddleware>();
+            services.AddSingleton<Middleware.XForwardedPrefixMiddleware>();
             services
            .AddHttpContextAccessor()
            .AddHttpClient();

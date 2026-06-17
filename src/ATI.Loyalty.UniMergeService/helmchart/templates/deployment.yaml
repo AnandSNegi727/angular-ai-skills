@@ -43,7 +43,7 @@ spec:
             - name: root-certificate-mount
               mountPath: /usr/local/share/ca-certificates
             - name: log-file-mount
-              mountPath: {{ .Values.logfileconfiguration.path }}
+              mountPath: {{ .Values.logFileConfiguration.path }}
       serviceAccountName: {{ include "loyaltyunimergeservice.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
@@ -84,7 +84,7 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
           env:
             - name: TZ
-              value: {{.Values.time.zoneinfo | quote}}
+              value: {{.Values.time.zoneInfo | quote}}
             - name: LOYALTYENV_HTTPS_PORT
               value: "443"
             - name: ASPNETCORE_URLS
@@ -98,7 +98,7 @@ spec:
             - name: NETCORE_ENVIRONMENT
               value: {{ .Release.Name | quote}}
             - name: TERMINATION_GRACE_PERIOD_SECONDS
-              value: {{ .Values.terminationGracePeriodSeconds | quote}}  
+              value: {{ .Values.podSpec.terminationGracePeriodSeconds | quote}}  
             - name: LOYALTYENV_Auth__IdentityServer__Authority
               value: https://{{.Values.auth.identityServer.authority}}/identityserver
             - name: LOYALTYENV_Auth__IdentityServer__ClientSecret
@@ -113,7 +113,7 @@ spec:
             - name: certificate-mount
               mountPath: /usr/local/share/ca-certificates
             - name: log-file-mount
-              mountPath: {{ .Values.logfileconfiguration.path }}
+              mountPath: {{ .Values.logFileConfiguration.path }}
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
@@ -129,7 +129,7 @@ spec:
           emptyDir: {}
         - name: log-file-mount
           persistentVolumeClaim:
-            claimName: {{ .Values.logfileconfiguration.volumeclaimname | quote }}
+            claimName: {{ .Values.logFileConfiguration.volumeClaimName | quote }}
       
       {{- with .Values.nodeSelector }}
       nodeSelector:

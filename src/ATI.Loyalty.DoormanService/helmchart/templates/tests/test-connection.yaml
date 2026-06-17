@@ -11,5 +11,5 @@ spec:
     - name: wget
       image: busybox
       command: ['wget']
-      args: ['{{ include "loyaltydoormanservice.fullname" . }}:{{ .Values.service.port }}']
+      args: ['{{ include "loyaltydoormanservice.fullname" . }}:{{ .Values.service.httpsPort }}']
   restartPolicy: Never

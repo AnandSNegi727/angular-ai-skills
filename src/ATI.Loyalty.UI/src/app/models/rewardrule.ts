@@ -15,7 +15,8 @@ export interface RewardRuleListSearchFilter {
   RewardRuleStatusNames: string[];
   startDate: string;
   endDate: string;
-  isTopPaginationConfigRequired:boolean
+  isTopPaginationConfigRequired: boolean;
+  rewardType: RewardType | null;
 }
 export interface RewardRuleListResult {
   modelType: string;
@@ -405,4 +406,10 @@ export interface MultiplierTierEarningModel {
 export interface CriteriaModel {
   criteriaName: string;
   criteriaValue: string;
+}
+export enum RewardType {
+  Unknown = 'Unknown',
+  BucketEarning = 'BucketEarning',
+  PeriodicAward = 'PeriodicAward',
+  Multiplier = 'Multiplier'
 }

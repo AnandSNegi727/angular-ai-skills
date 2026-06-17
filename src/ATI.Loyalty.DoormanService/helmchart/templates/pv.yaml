@@ -1,15 +1,15 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: pv-{{ .Values.logfileconfiguration.volumeclaimname }}
+  name: pv-{{ .Values.logFileConfiguration.volumeClaimName }}
 spec:
   capacity:
-    storage: {{ .Values.logfileconfiguration.storage }}
+    storage: {{ .Values.logFileConfiguration.storage }}
   volumeMode: Filesystem
   accessModes:
-    - {{ .Values.logfileconfiguration.accessmode }}
+    - {{ .Values.logFileConfiguration.accessMode }}
   persistentVolumeReclaimPolicy: Delete
   storageClassName: local-path
   hostPath:
-    path: {{ .Values.logfileconfiguration.hostpath }}
+    path: {{ .Values.logFileConfiguration.hostPath }}
     type: DirectoryOrCreate

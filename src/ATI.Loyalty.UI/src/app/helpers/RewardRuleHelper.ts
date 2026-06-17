@@ -36,9 +36,26 @@ export class RewardRuleHelper {
                 ];
             default:
                 return [selectedStatus];
-        }
+      }
     }
-    getRuleStateByStatus(ruleStatus: string): string {
+
+  getFilterForGroupAndRewards(selectedStatus: string = "") {
+    if (selectedStatus === '') {
+      selectedStatus = RewardRuleConstant.AllSTATUS.toLowerCase()
+    }
+    switch (selectedStatus) {
+      case RewardRuleConstant.AllSTATUS.toLowerCase():
+        return [
+          RewardRuleConstant.DRAFT.toLowerCase(),
+          RewardRuleConstant.INACTIVE.toLowerCase(),
+          RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase()
+        ];
+      default:
+        return [selectedStatus];
+    }
+  }
+
+  getRuleStateByStatus(ruleStatus: string): string {
         let rleStatus: string = '';
 
         switch (ruleStatus) {

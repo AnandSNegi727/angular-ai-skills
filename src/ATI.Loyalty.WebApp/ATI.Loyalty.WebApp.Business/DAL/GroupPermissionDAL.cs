@@ -1343,7 +1343,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPDATEOFFERSTATUS") { ObjGroupPermissionInfo.UPDATEOFFERSTATUS = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "CONFIGURETIEREXPIRATION") { ObjGroupPermissionInfo.CONFIGURETIEREXPIRATION = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWCCONFIGURATIONPROPERTY") { ObjGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = true; }
-                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "EDITBASEREINVESTMENT") { ObjGroupPermissionInfo.EDITBASEREINVESTMENT = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MANAGEDOORMAN") { ObjGroupPermissionInfo.MANAGEDOORMAN = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "RAINMAKERPROPERTYCONFIGURATIONMENU") { ObjGroupPermissionInfo.RAINMAKERPROPERTYCONFIGURATIONMENU = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "BALANCEEXPIRATIONBULKFLAG") { ObjGroupPermissionInfo.BALANCEEXPIRATIONBULKFLAG = true; }
@@ -1800,7 +1799,6 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWPROPCONFIG = false;
             objGroupPermissionInfo.VIEWCCONFIGURATIONPROPERTY = false;
             objGroupPermissionInfo.MANAGEDOORMAN = false;
-            objGroupPermissionInfo.EDITBASEREINVESTMENT = false;
             objGroupPermissionInfo.EVENTBLOCKMANAGEMENT = false;
             objGroupPermissionInfo.MANAGEDISCRETIONARYCOMP = false;
             objGroupPermissionInfo.MANAGECOUNTDOWN = false;

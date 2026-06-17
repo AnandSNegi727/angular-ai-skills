@@ -13,14 +13,20 @@ using ATI.Loyalty.WebApp.CommonHelper;
 using ATI.Loyalty.WebApp.Entity;
 using BUSINESS.DAL;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
 using System.Web;
 using System.Web.UI.WebControls;
+using G1 = System.Text.RegularExpressions;
 using Data2 = ATI.Loyalty.Common.Data2.DAL.Abstractions;
+using Data3 = ATI.Loyalty.Common.Data;
 
 namespace ATI.Loyalty.WebApp.Utils
 {
@@ -806,6 +812,193 @@ namespace ATI.Loyalty.WebApp.Utils
             }
 
             return result;
+        }
+
+        #region Temporary reward rule playereligibility update flow
+
+        // TODO: This temporary reward rule update flow should be replaced once the finalized integration approach is confirmed.
+        public static void UpdateRewardRuleOnDeleteCommand(long ruleId, int groupMasterId, string token, string userName, string domain, string ruleUpdateStatus)
+        {
+            if (ruleId <= 0)
+            {
+                return;
+            }
+
+            string marketingServiceBaseUrl = GetSystemSettingValue(AppConstants.MarketingInfoApiAddress);
+            string rewardRuleApiUrl = string.Format(
+                System.Globalization.CultureInfo.InvariantCulture,
+                "{0}/api/v1/rewardrule/{1}",
+                marketingServiceBaseUrl.TrimEnd('/'),
+                ruleId);
+
+            using (var httpClient = new HttpClient())
+            {
+                httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+                var getResponse = httpClient.GetAsync(rewardRuleApiUrl).GetAwaiter().GetResult();
+                getResponse.EnsureSuccessStatusCode();
+                string requestBody = getResponse.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+                requestBody = GetModifiedRewardRuleForUpdate(requestBody, groupMasterId, userName, domain, ruleUpdateStatus);
+
+                using (var content = new StringContent(requestBody, Encoding.UTF8, "application/json"))
+                {
+                    var response = httpClient.PutAsync(rewardRuleApiUrl, content).GetAwaiter().GetResult();
+                    response.EnsureSuccessStatusCode();
+                }
+            }
+        }
+
+        private static string GetModifiedRewardRuleForUpdate(string responseBody, int groupMasterId, string userName, string domain, string ruleUpdateStatus)
+        {
+            JObject rewardRule = JObject.Parse(responseBody);
+            JToken singleRewardRule = rewardRule["result"]?["single"];
+            if (singleRewardRule == null)
+            {
+                return responseBody;
+            }
+
+            JArray playerEligibilityCriterias = singleRewardRule["playerEligibility"]?["playerEligibilityCriterias"] as JArray;
+            if (playerEligibilityCriterias != null)
+            {
+                foreach (var criteria in playerEligibilityCriterias)
+                {
+                    RemovePlayerGroupEligibilityCriteriaFromToken(criteria, groupMasterId);
+                }
+            }
+
+            NormalizeRewardRuleProperties(singleRewardRule);
+            UpdateRewardRuleExtensions(singleRewardRule, userName, domain, ruleUpdateStatus);
+            return singleRewardRule.ToString(Formatting.None);
+        }
+
+        private static void NormalizeRewardRuleProperties(JToken singleRewardRule)
+        {
+            JArray properties = singleRewardRule["properties"] as JArray;
+            if (properties == null)
+            {
+                return;
+            }
+
+            var normalizedProperties = properties
+                .Where(property => property.Type == JTokenType.String)
+                .SelectMany(property => Convert.ToString(property).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                .Select(property => property.Trim())
+                .Where(property => !string.IsNullOrEmpty(property))
+                .ToList();
+
+            if (normalizedProperties.Count > 0)
+            {
+                singleRewardRule["properties"] = new JArray(normalizedProperties);
+            }
+        }
+
+        private static void UpdateRewardRuleExtensions(JToken singleRewardRule, string userName, string domain, string ruleUpdateStatus)
+        {
+            singleRewardRule["extensions"] = new JArray
+            {
+                new JObject
+                {
+                    ["name"] = "UserName",
+                    ["type"] = "stringType",
+                    ["value"] = userName
+                },
+                new JObject
+                {
+                    ["name"] = "Domain",
+                    ["type"] = "stringType",
+                    ["value"] = domain
+                },
+                new JObject
+                {
+                    ["name"] = "RuleUpdateStatus",
+                    ["type"] = "stringType",
+                    ["value"] = ruleUpdateStatus
+                },
+                new JObject
+                {
+                    ["name"] = "isSourceWebApp",
+                    ["type"] = "stringType",
+                    ["value"] = "Y"
+                }
+            };
+        }
+
+        private static void RemovePlayerGroupEligibilityCriteriaFromToken(JToken criteria, int groupMasterId)
+        {
+            if (criteria.Type == JTokenType.String)
+            {
+                ((JValue)criteria).Value = RemovePlayerGroupEligibilityCriteriaFromExpression(Convert.ToString(criteria), groupMasterId);
+                return;
+            }
+
+            foreach (JProperty property in criteria.Children<JProperty>())
+            {
+                if (property.Value.Type == JTokenType.String)
+                {
+                    property.Value = RemovePlayerGroupEligibilityCriteriaFromExpression(Convert.ToString(property.Value), groupMasterId);
+                }
+                else
+                {
+                    RemovePlayerGroupEligibilityCriteriaFromToken(property.Value, groupMasterId);
+                }
+            }
+        }
+
+        private static string RemovePlayerGroupEligibilityCriteriaFromExpression(string criteriaExpression, int groupMasterId)
+        {
+            if (string.IsNullOrEmpty(criteriaExpression))
+            {
+                return criteriaExpression;
+            }
+
+            string groupCriteriaPattern = string.Format(
+                System.Globalization.CultureInfo.InvariantCulture,
+                @"@fn_IsPlayerInGroup\s*=\s*\{{?\s*{0}\s*\}}?",
+                G1.Regex.Escape(groupMasterId.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+
+            string updatedExpression = G1.Regex.Replace(
+                criteriaExpression,
+                groupCriteriaPattern + @"\s+\bOR\b\s+",
+                string.Empty,
+                G1.RegexOptions.IgnoreCase);
+
+            updatedExpression = G1.Regex.Replace(
+                updatedExpression,
+                @"\s+\bOR\b\s+" + groupCriteriaPattern,
+                string.Empty,
+                G1.RegexOptions.IgnoreCase);
+
+            updatedExpression = G1.Regex.Replace(
+                updatedExpression,
+                groupCriteriaPattern,
+                string.Empty,
+                G1.RegexOptions.IgnoreCase);
+
+            updatedExpression = G1.Regex.Replace(updatedExpression, @"\(\s*\)", string.Empty);
+            updatedExpression = G1.Regex.Replace(updatedExpression, @"\s+\bOR\b\s*(?=\))", string.Empty, G1.RegexOptions.IgnoreCase);
+            updatedExpression = G1.Regex.Replace(updatedExpression, @"(?<=\()\s*\bOR\b\s+", string.Empty, G1.RegexOptions.IgnoreCase);
+            updatedExpression = G1.Regex.Replace(updatedExpression, @"\s+\bOR\b\s*$", string.Empty, G1.RegexOptions.IgnoreCase);
+            updatedExpression = G1.Regex.Replace(updatedExpression, @"^\s*\bOR\b\s+", string.Empty, G1.RegexOptions.IgnoreCase);
+            updatedExpression = G1.Regex.Replace(updatedExpression, @"\(\s*(@fn_IsPlayerInGroup\s*=\s*\{?\s*\d+\s*\}?)\s*\)", "$1", G1.RegexOptions.IgnoreCase);
+            updatedExpression = G1.Regex.Replace(updatedExpression, @"\s{2,}", " ");
+
+            return updatedExpression.Trim();
+        }
+
+        #endregion
+
+        public static string GetSystemSettingValue(string settingName)
+        {
+            string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[ATI.Loyalty.Common.Shared.GlobalConstants.LOYALTYCONNSTRING]?.ConnectionString;
+
+            if (string.IsNullOrEmpty(loyaltyDBConnectionString))
+                return string.Empty;
+
+            Data3.SystemSettingsDal systemSettingDal = new Data3.SystemSettingsDal(loyaltyDBConnectionString);
+
+            string settingValue = systemSettingDal.GetSettingByName(settingName);
+
+            return settingValue ?? string.Empty;
         }
     }
 }

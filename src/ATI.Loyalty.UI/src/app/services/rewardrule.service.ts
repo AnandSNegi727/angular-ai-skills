@@ -73,30 +73,29 @@ export class RewardruleService {
     return data;
   }
 
-  setRewardRuleEditDataInLocalStorage(key: string, value: any) {
-    localStorage.setItem(key, btoa(value.toString()))
+  setRewardRuleEditDataInSessionStorage(key: string, value: any) {
+    sessionStorage.setItem(key, btoa(value.toString()))
   }
-  getRewardRuleEditDataFromLocalStorage(keys: string[]): any {
+  getRewardRuleEditDataFromSessionStorage(keys: string[]): any {
     let ruleDetail: any;
     for (const key of keys) {
-      ruleDetail = localStorage.getItem(key);
-
+      ruleDetail = sessionStorage.getItem(key);
       if (ruleDetail != undefined && ruleDetail != null && ruleDetail != '') {
         break;
       }
     }
     return (ruleDetail != undefined && ruleDetail != null && ruleDetail != '') ? atob(ruleDetail) : ''
   }
-  removeKeyFromLocalStorage(key: string) {
-    localStorage.removeItem(key);
+  removeKeyFromSessionStorage(key: string) {
+    sessionStorage.removeItem(key);
   }
   isEditOrCopyModeEnable(): boolean {
     let enable: boolean = false;
-    let ruleDetail: any = localStorage.getItem(RewardRuleConstant.EDITMODE)
+    let ruleDetail: any = sessionStorage.getItem(RewardRuleConstant.EDITMODE)
     enable = (ruleDetail != undefined && ruleDetail != null && ruleDetail != '') ? true : false;
 
     if (!enable) {
-      ruleDetail = localStorage.getItem(RewardRuleConstant.COPY)
+      ruleDetail = sessionStorage.getItem(RewardRuleConstant.COPY)
       enable = (ruleDetail != undefined && ruleDetail != null && ruleDetail != '') ? true : false;
     }
     return enable;
