@@ -637,11 +637,12 @@ namespace ATI.Loyalty.WebApp.Utils
         {
             try
             {
-                var systemSettingsDal = new SystemSettingsDal(GlobalConstants.PennDB);
+                string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
+                var systemSettingsDal = new SystemSettingsDal(loyaltyDBConnectionString);
                 var loyaltyUiBaseUrl = systemSettingsDal
                     .GetSettingByName(LoyaltyUiBaseUrlSystemSettingKey);
 
-                return "http://localhost:4200/ati.loyalty";//NormalizeAbsoluteUrl(string.IsNullOrWhiteSpace(loyaltyUiBaseUrl) ? string.Empty : loyaltyUiBaseUrl);
+                return NormalizeAbsoluteUrl(string.IsNullOrWhiteSpace(loyaltyUiBaseUrl) ? string.Empty : loyaltyUiBaseUrl);
             }
             catch (Exception ex)
             {
