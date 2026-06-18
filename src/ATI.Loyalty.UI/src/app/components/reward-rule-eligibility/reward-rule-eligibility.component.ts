@@ -1158,24 +1158,22 @@ export class RewardRuleEligibilityComponent {
 
           if (control && isVisible) {
             control.markAsTouched();
-            control.updateValueAndValidity();
           }
         });
       });
-
-      this.eligibilityForm.updateValueAndValidity();
     }
   }
 
 
   backFromEligibility() {
-    this.isBackRoute=true;
-    this.isStepperClick=undefined;
-    if (this.eligibilityForm.dirty && this.eligibilityForm.touched) {      
+    this.isBackRoute = true;
+    this.isStepperClick = undefined;
+    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
+    if (hasUnsavedChanges || this.eligibilityForm.touched) {
       (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
     } else {
-      this.backEligibility.emit({backCall: this.isBackRoute});
-       this.isBackRoute = false;
+      this.backEligibility.emit({ backCall: this.isBackRoute });
+      this.isBackRoute = false;
     }
   }
 
@@ -1238,6 +1236,7 @@ export class RewardRuleEligibilityComponent {
 
     return group.controls.some((c: any) => c.controlName === controlName);
   }
+
   public checkDirtyAndConfirmNavigation() {
     const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
     if (hasUnsavedChanges || this.eligibilityForm.touched) {
