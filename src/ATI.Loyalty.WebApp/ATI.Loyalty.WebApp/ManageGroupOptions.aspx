@@ -178,7 +178,7 @@
                                                                                             OnClick="lkbConfigMultiplier_Click"
                                                                                             OnClientClick="return ConfigMultiplierClientClick(this);"
                                                                                             CssClass="btn btn-sm btn-info"
-                                                                                            Style="color: rgba(255, 255, 255, 1); font-size: 14px; line-height: 14px; display: inline-flex; align-items: center; gap: 4px;">
+                                                                                            Style="color: rgba(255, 255, 255, 1); font-size: 14px;  display: inline-flex; align-items: center; gap: 4px;">
                                                                                             Configure in Rewards Management
                                                                                             <asp:Image runat="server" style="width:14px; height:14px; padding-bottom:0; vertical-align:middle;" 
                                                                                             ImageUrl="~/Images/btnConfigLink.png" />                                                                                                                                                                                       
@@ -192,28 +192,28 @@
                                                                                     <div style="max-height: 250px; overflow-y: auto; overflow-x: hidden;">
                                                                                         <table class="table table-bordered table-sm text-nowrap" id="tblPeriodicMultiplier" style="width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0;">
                                                                                             <colgroup>
-                                                                                                <col style="width: 35%;" />
-                                                                                                <col style="width: 35%;" />
-                                                                                                <col style="width: 15%; min-width: 95px;" />
-                                                                                                <col style="width: 15%; min-width: 95px;" />
+                                                                                                <col style="width: 45%;" />
+                                                                                                <col style="width: 45%;" />
+                                                                                                <col style="width: 5%; min-width: 95px;" />
+                                                                                                <col style="width: 5%; min-width: 95px;" />
                                                                                             </colgroup>
                                                                                             <thead>
                                                                                                 <tr>
-                                                                                                    <th style="width: 35%; position: sticky; top: 0; z-index: 2; background-color: #fff;">Multiplier</th>
-                                                                                                    <th style="width: 35%; position: sticky; top: 0; z-index: 2; background-color: #fff;">Rule Name</th>
-                                                                                                    <th class="text-center" style="width: 15%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff; white-space: normal;">Status</th>
-                                                                                                    <th class="text-center" style="width: 15%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff;">Action</th>
+                                                                                                    <th style="width: 45%; position: sticky; top: 0; z-index: 2; background-color: #fff; color: rgba(10, 10, 10, 1);">Multiplier</th>
+                                                                                                    <th style="width: 45%; position: sticky; top: 0; z-index: 2; background-color: #fff; color: rgba(10, 10, 10, 1);">Rule Name</th>
+                                                                                                    <th class="text-center" style="width: 5%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff; white-space: normal; color: rgba(10, 10, 10, 1);">Status</th>
+                                                                                                    <th class="text-center" style="width: 5%; min-width: 95px; position: sticky; top: 0; z-index: 2; background-color: #fff; color: rgba(10, 10, 10, 1);">Action</th>
                                                                                                 </tr>
                                                                                             </thead>
                                                                                             <tbody id="tblPeriodicMultiplierBody">
                                                                                                 <asp:Repeater ID="rptPeriodicMultiplier" runat="server" OnItemCommand="rptPeriodicMultiplier_ItemCommand">
                                                                                                     <ItemTemplate>
                                                                                                         <tr>
-                                                                                                            <td style="width: 33%; white-space: normal; word-wrap: break-word; overflow-wrap: break-word;">
+                                                                                                            <td style="width: 33%; white-space: normal; word-wrap: break-word; overflow-wrap: break-word; color: rgba(74, 85, 101, 1);">
                                                                                                                 <%# Eval("MultiplierText") %>
                                                                                                             </td>
-                                                                                                            <td style="width: 43%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere;">
-                                                                                                                <a href="#" style="display: inline-block; max-width: 100%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere;"><%# Eval("Name") %></a>
+                                                                                                            <td style="width: 43%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere; vertical-align: middle; text-align: left;">
+                                                                                                                <a href="#" style="display: inline-block; max-width: 100%; width: 100%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere; text-align: left; color: rgba(71, 106, 245, 1);"><%# Eval("Name") %></a>
                                                                                                             </td>
                                                                                                             <td class="text-center" style="width: 12%; min-width: 95px; white-space: normal; overflow-wrap: break-word; line-height: 16px; vertical-align: middle; text-align: center;">
                                                                                                                 <span style="color: rgba(12, 169, 75, 1); display: inline-block; max-width: 100%; width: 100%; text-align: center;"><%# Eval("RewardRuleStatusName") %></span>
