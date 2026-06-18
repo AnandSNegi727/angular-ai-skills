@@ -804,7 +804,7 @@ namespace ATI.Loyalty.WebApp
 
                 try
                 {
-                    if (oldGroup != null)
+                    if (oldGroup != null && !hasGroupStarted)
                     {
                         bool startDateChanged = oldGroup.StartDate.HasValue && groupForCreation.StartDate.HasValue
                                                 && oldGroup.StartDate.Value.Date != groupForCreation.StartDate.Value.Date;

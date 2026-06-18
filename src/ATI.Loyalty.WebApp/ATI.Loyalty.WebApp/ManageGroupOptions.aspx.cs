@@ -875,7 +875,7 @@ namespace ATI.Loyalty.WebApp
                     x.bucketEarningMultiplierTiers.ForEach(q =>
                     {
                         string name = tiers.Where(y => y.TierID == q.TierID).FirstOrDefault().TierName;
-                        TierData = TierData + $"{name} $<strong>{q.MaxTierEarning}</strong> ";
+                        TierData = TierData + $"{name} <strong>${q.MaxTierEarning}</strong>&nbsp;&nbsp;";
                     });
                 }
                 if (x.MaxBaseEarning > 0)

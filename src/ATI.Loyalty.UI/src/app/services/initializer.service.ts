@@ -56,7 +56,7 @@ export class InitializerService {
       const hashPath = window.location.hash;   // 🔥 MAIN FIX
       const currentPath = hashPath ? hashPath.replace('#', '') : window.location.pathname;
 
-      if (!this.authService.isAuthenticated()) {
+      if (this.authService.user && !this.authService.user.expired) {
         if (!sessionStorage.getItem('returnUrl')) {
           if (currentPath && currentPath !== '/ati.loyaltyui') {
             sessionStorage.setItem('returnUrl', currentPath);
