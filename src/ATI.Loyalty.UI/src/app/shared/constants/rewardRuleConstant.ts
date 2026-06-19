@@ -88,6 +88,8 @@ export const RewardRuleConstant = {
   RULEID: 'ruleid',
   RULESTATUS: 'rulestatus',
   GROUPDISPLAYNAME: 'Group Name',
+  ISUNIVERSEPROPERTY: 'IsUniverseProperty',
+  ONBLUR: 'BLUR'
 }
 
 export enum EnumRewardType{

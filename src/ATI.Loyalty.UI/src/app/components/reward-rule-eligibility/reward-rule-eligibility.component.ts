@@ -343,7 +343,7 @@ export class RewardRuleEligibilityComponent {
       this.eligibilityForm.updateValueAndValidity();
     }
     else if (displayName == RewardRuleConstant.GROUPDISPLAYNAME) {
-      if (selectedValue?.type == "BLUR") {
+      if (selectedValue?.type == RewardRuleConstant.ONBLUR) {
         if (this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.MULTIPLIER)
           this.validateGroups(selectedValue?.data, controlName);
       }
@@ -435,7 +435,7 @@ export class RewardRuleEligibilityComponent {
     // PARENT PROPERTY VALIDATION
     // ----------------------------------
     const parentPropertyNames = (this.rewardRuleData?.properties || [])
-      .flatMap(x => x.split(','))   // 👈 IMPORTANT FIX
+      .flatMap(x => x.split(','))
       .map(x => x.trim())
       .filter(Boolean);
     const parentCorpProps = parentPropertyNames

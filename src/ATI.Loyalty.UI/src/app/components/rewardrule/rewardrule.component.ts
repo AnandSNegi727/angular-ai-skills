@@ -24,7 +24,7 @@ export class RewardruleComponent {
   propertyProfiles: Observable<PropertySingle[]>;
   properties: any[] = [];
   masterPropertyData: any[] = [];
-  isUniverseValue: string = 'IsUniverseProperty';
+  isUniverseValue: string = RewardRuleConstant.ISUNIVERSEPROPERTY;
   buildRulePermission: boolean;
   steps = [
     { title: 'OVERVIEW & SCHEDULE', componentKey: 'rewardruleoverview' },
