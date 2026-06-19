@@ -150,17 +150,21 @@ configurationSource:
   # server: configuration.example.com
   server: ""
 
-logFileConfiguration:
-  # PersistentVolumeClaim name used for application log storage.
-  volumeClaimName: "loyaltydoormanservice-logfile-claim"
-  # Container mount path where application logs are written.
-  path: "/var/log"
-  # Access mode for the log PersistentVolume and claim.
-  accessMode: "ReadWriteOnce"
-  # Storage requested for the log PersistentVolume and claim.
-  storage: "100Mi"
-  # Node host path backing the log PersistentVolume.
-  hostPath: "/var/logs/aristocratlogs"
+logging:
+  fileConfiguration:
+    # PersistentVolumeClaim name used for application log storage.
+    volumeClaimName: "loyaltydoormanservice-logfile-claim"
+    # Container mount path where application logs are written.
+    path: "/var/log"
+    # Access mode for the log PersistentVolume and claim.
+    accessMode: "ReadWriteOnce"
+    # Storage requested for the log PersistentVolume and claim.
+    storage: "100Mi"
+    # Node host path backing the log PersistentVolume.
+    hostPath: "/var/logs/aristocratlogs"
+  # loggingSink decides whether the logs are going to be sent to the console or File.
+  # Acceptable values are "Console" and "File" any other value will be defaulted to Console. This is case insensitive.
+  loggingSink: "Console"
 
 autoscaling:
   # Creates an HPA when true; deployment replicas use minReplicas when false.

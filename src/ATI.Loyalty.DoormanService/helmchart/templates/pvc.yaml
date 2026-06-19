@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Values.logFileConfiguration.volumeClaimName | quote }}
+  name: {{ .Values.logging.fileConfiguration.volumeClaimName | quote }}
   labels: {{- include "loyaltydoormanservice.labels"  . | nindent 8 }}
 spec:
   storageClassName: local-path
   accessModes:
-   - {{ .Values.logFileConfiguration.accessMode }}
+   - {{ .Values.logging.fileConfiguration.accessMode }}
   resources:
     requests:
-      storage: {{ .Values.logFileConfiguration.storage }}
+      storage: {{ .Values.logging.fileConfiguration.storage }}
