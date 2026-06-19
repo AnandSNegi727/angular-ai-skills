@@ -20,8 +20,13 @@ namespace ATI.Loyalty.UniMergeService.ServiceHost.Helper
             var serilogminimumloglevel = API.Common.Constants.Serilog.MinimumLevel;
             var MinimumLevel = Enum.TryParse(configuration[serilogminimumloglevel], true, out LogEventLevel configLogLevel);
             _loggingLevelSwitch.MinimumLevel = MinimumLevel ? configLogLevel : LogEventLevel.Information;
-            Log.Logger = CustomLogger.GetLogger(configuration, _loggingLevelSwitch);
-            return Log.Logger;
+            var sink = configuration.GetSection("LOGGING_SINK").Value;
+            var sectionName = string.Equals(sink, "File", StringComparison.OrdinalIgnoreCase) ? "SerilogFile" : "SerilogConsole";
+
+            var loggerConfiguration = new LoggerConfiguration()
+                .ReadFrom.Configuration(configuration.GetSection(sectionName));
+
+            Log.Logger = CustomLogger.GetLogger(loggerConfiguration, _loggingLevelSwitch); return Log.Logger;
         }
 
     }
