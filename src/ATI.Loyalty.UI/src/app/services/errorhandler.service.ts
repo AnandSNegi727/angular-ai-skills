@@ -1,13 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { AuthService } from '@aristocrat/components/auth';
-import { ATStorageService } from '@aristocrat/components/services/storage';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ErrorhandlerService {
-  constructor(private authService: AuthService,private storage: ATStorageService) { }
+  constructor(private authService: AuthService) { }
   public handleError(error: HttpErrorResponse): void {
     let errorMsg = '';
     if (error.error instanceof ErrorEvent) {
@@ -21,7 +20,6 @@ export class ErrorhandlerService {
       this.handleServerError(error);
     }
   }
-  //Below method comes into role when logging impalemented
   private handleServerError(error: HttpErrorResponse): void {
     switch (error.status) {
       case 401:
@@ -45,7 +43,6 @@ export class ErrorhandlerService {
 
   private async handleUnauthorized(): Promise<void> {
     try {
-      this.storage.ls.deleteItem('logout-initiated-from', false);
       document.body.classList.remove('no-action');
       this.authService.signout();
 

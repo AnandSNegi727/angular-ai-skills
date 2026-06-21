@@ -5,11 +5,10 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="HeadSessionOut" runat="server">
 <script language="javascript" type="text/javascript">
+    var isIdsLoginEnabled = <%= IsIdsLoginEnabledForScript %>;
     var query = window.location.search.toLowerCase();
     var shouldRedirectToLogin = query.indexOf('frontchannel=1') === -1 && query.indexOf('spalogout=1') === -1 && query.indexOf('continueidslogout=1') === -1;
     var returnUrl = '';
-    var logoutSignalKey = 'logout-initiated-from';
-    var logoutSignalValue = 'OasisLoyaltyWebApp';
     var loyaltyUiLoggedOutUrl = '<%= LoyaltyUiLoggedOutUrl %>';
 
     function initializeReturnUrl() {
@@ -31,7 +30,6 @@
                     }
                 }
 
-                window.localStorage.setItem(logoutSignalKey, logoutSignalValue);
             }
         } catch (e) {
             console.error('[LogoutSync][WebApp][Exception][NotifyLoyaltyUiLogoutFailed]', e);
@@ -101,14 +99,21 @@
     }
 
     initializeReturnUrl();
-    notifyLoyaltyUiLogout();
 
     window.history.forward(1);
 
-    if (query.indexOf('continueidslogout=1') === -1 &&
+    if (!isIdsLoginEnabled) {
+        // IDS-off tenants keep the legacy WebApp logout behavior and do not
+        // route through the Loyalty UI logout coordination flow.
+        if (shouldRedirectToLogin) {
+            window.location.href = '<%= WebAppLoginUrl %>';
+        }
+    } else if (query.indexOf('continueidslogout=1') === -1 &&
         query.indexOf('frontchannel=1') === -1 &&
         query.indexOf('idslogout=1') === -1 &&
         query.indexOf('spalogout=1') === -1) {
+
+        notifyLoyaltyUiLogout();
 
         var syncBeforeIdsUrl = loyaltyUiLoggedOutUrl +
             (loyaltyUiLoggedOutUrl.indexOf('?') >= 0 ? '&' : '?') +
@@ -124,10 +129,12 @@
 
         window.location.href = syncAfterIdsUrl;
     } else if (query.indexOf('spalogout=1') >= 0 && returnUrl) {
+        notifyLoyaltyUiLogout();
         notifyLoyaltyUiByIframe(function () {
             window.location.href = returnUrl;
         });
     } else {
+        notifyLoyaltyUiLogout();
         notifyLoyaltyUiByIframe(function () {
             if (shouldRedirectToLogin) {
                 window.location.href = '<%= WebAppLoginUrl %>';

@@ -37,6 +37,11 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
+        protected string IsIdsLoginEnabledForScript
+        {
+            get { return WebAppPageHelper.IsIDSLoginEnabled() ? "true" : "false"; }
+        }
+
         protected string ContinueIdsLogoutUrl
         {
             get { return JavaScriptEncode(AppendLogoutFlowId(WebAppPageHelper.GetContinueIdsLogoutUrl(Request))); }
