@@ -26,7 +26,6 @@ namespace ATI.Loyalty.WebApp
         private const string OIDC_ID_TOKEN_COOKIE_NAME = "ATI.Loyalty.WebApp.IdToken";
         private const string OIDC_LOGOUT_ID_TOKEN_COOKIE_NAME = "ATI.Loyalty.WebApp.LogoutIdToken";
 
-        private static readonly string WebAppPostLogoutRedirectUri = ConfigurationManager.AppSettings["Oidc:PostLogoutRedirectUri"] ?? string.Empty;
         private static readonly string CookieAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"] ?? "cookies";
         private static readonly string CookieAuthenticationName = ConfigurationManager.AppSettings["Oidc:CookieName"] ?? "ATI.Loyalty.WebApp.Auth";
 
@@ -40,12 +39,12 @@ namespace ATI.Loyalty.WebApp
 
         protected string ContinueIdsLogoutUrl
         {
-            get { return JavaScriptEncode(AppendLogoutFlowId(BuildWebAppUrl("WebApp:ContinueIdsLogoutPath", "/SessionOut.aspx?continueIdsLogout=1"))); }
+            get { return JavaScriptEncode(AppendLogoutFlowId(WebAppPageHelper.GetContinueIdsLogoutUrl(Request))); }
         }
 
         protected string WebAppLoginUrl
         {
-            get { return JavaScriptEncode(BuildWebAppUrl("WebApp:LoginPath", "/Login.aspx")); }
+            get { return JavaScriptEncode(WebAppPageHelper.GetWebAppLoginUrl(Request)); }
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -109,14 +108,7 @@ namespace ATI.Loyalty.WebApp
                         return;
                     }
 
-                    string postLogoutRedirectUri = BuildWebAppUrl("WebApp:PostIdsLogoutCallbackPath", "/SessionOut.aspx?idslogout=1");
-
-                    if (string.IsNullOrWhiteSpace(postLogoutRedirectUri))
-                    {
-                        postLogoutRedirectUri = string.IsNullOrWhiteSpace(WebAppPostLogoutRedirectUri)
-                            ? BuildAbsoluteUrl("SessionOut.aspx?idslogout=1")
-                            : WebAppPostLogoutRedirectUri;
-                    }
+                    string postLogoutRedirectUri = WebAppPageHelper.GetPostIdsLogoutCallbackUrl(Request);
 
                     Context.GetOwinContext().Authentication.SignOut(
                         new AuthenticationProperties { RedirectUri = postLogoutRedirectUri },
@@ -313,44 +305,6 @@ namespace ATI.Loyalty.WebApp
         private static string GetLogoutFlowCacheKey(string logoutFlowId)
         {
             return "LogoutSync.WebApp.LogoutFlow." + logoutFlowId;
-        }
-
-        private string BuildAbsoluteUrl(string relativeUrl)
-        {
-            return new Uri(Request.Url, ResolveUrl(relativeUrl)).ToString();
-        }
-
-        private string BuildWebAppUrl(string pathKey, string fallbackPath)
-        {
-            string webAppBaseUrl = ConfigurationManager.AppSettings["WebApp:BaseUrl"];
-            if (string.IsNullOrWhiteSpace(webAppBaseUrl))
-            {
-                webAppBaseUrl = WebAppPostLogoutRedirectUri;
-            }
-
-            string configuredPath = ConfigurationManager.AppSettings[pathKey];
-            return CombineUrl(webAppBaseUrl, string.IsNullOrWhiteSpace(configuredPath) ? fallbackPath : configuredPath);
-        }
-
-        private string CombineUrl(string baseUrl, string pathOrUrl)
-        {
-            if (string.IsNullOrWhiteSpace(pathOrUrl))
-            {
-                return string.Empty;
-            }
-
-            Uri absoluteUri;
-            if (Uri.TryCreate(pathOrUrl, UriKind.Absolute, out absoluteUri))
-            {
-                return absoluteUri.ToString();
-            }
-
-            if (string.IsNullOrWhiteSpace(baseUrl))
-            {
-                return BuildAbsoluteUrl(pathOrUrl.TrimStart('/'));
-            }
-
-            return string.Format("{0}/{1}", baseUrl.TrimEnd('/'), pathOrUrl.TrimStart('/'));
         }
 
         private static string JavaScriptEncode(string value)

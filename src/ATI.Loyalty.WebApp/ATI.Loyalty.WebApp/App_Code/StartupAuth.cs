@@ -4,6 +4,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Owin.Security;
@@ -107,6 +108,18 @@ namespace ATI.Loyalty.WebApp
         private async Task SetIdTokenHintOnLogout(
             RedirectToIdentityProviderNotification<OpenIdConnectMessage, OpenIdConnectAuthenticationOptions> notification)
         {
+            if (notification.ProtocolMessage.RequestType == OpenIdConnectRequestType.Logout)
+            {
+                string postLogoutRedirectUri = WebAppPageHelper.GetPostIdsLogoutCallbackUrl(
+                    notification.OwinContext.Request.Uri,
+                    notification.OwinContext.Request.PathBase.Value);
+
+                if (!string.IsNullOrWhiteSpace(postLogoutRedirectUri))
+                {
+                    notification.ProtocolMessage.PostLogoutRedirectUri = postLogoutRedirectUri;
+                }
+            }
+
             if (notification.ProtocolMessage.PostLogoutRedirectUri != null)
             {
                 var auth = await notification.OwinContext.Authentication.AuthenticateAsync(_signInAsAuthenticationType);

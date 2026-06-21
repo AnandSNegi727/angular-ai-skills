@@ -36,6 +36,10 @@ namespace ATI.Loyalty.WebApp.Utils
     public static class WebAppPageHelper
     {
         private const string LoyaltyUiBaseUrlSystemSettingKey = "AutoConfig.Address";
+        private const string LoginPageVirtualPath = "~/Login.aspx";
+        private const string SessionOutPageVirtualPath = "~/SessionOut.aspx";
+        private const string ContinueIdsLogoutQuery = "continueIdsLogout=1";
+        private const string PostIdsLogoutCallbackQuery = "idslogout=1";
 
         /// <summary>
         /// Modifies GameParPercentage and CalcTheoPct values on basis of permission when data fields are returned column wise
@@ -648,7 +652,7 @@ namespace ATI.Loyalty.WebApp.Utils
                 var loyaltyUiBaseUrl = systemSettingsDal
                     .GetSettingByName(LoyaltyUiBaseUrlSystemSettingKey);
 
-                return NormalizeAbsoluteUrl(string.IsNullOrWhiteSpace(loyaltyUiBaseUrl) ? string.Empty : loyaltyUiBaseUrl);
+                return "http://localhost:4200/ati.loyaltyui/";// NormalizeAbsoluteUrl(string.IsNullOrWhiteSpace(loyaltyUiBaseUrl) ? string.Empty : loyaltyUiBaseUrl);
             }
             catch (Exception ex)
             {
@@ -700,25 +704,87 @@ namespace ATI.Loyalty.WebApp.Utils
             }
         }
 
-        public static string GetUnifiedLogoutUrl(HttpRequest request)
+        public static string GetWebAppBaseUrl(HttpRequest request)
         {
-            string configuredLogoutPath = ConfigurationManager.AppSettings["WebApp:LogoutPath"];
-            Uri absoluteUri;
-
-            if (!string.IsNullOrWhiteSpace(configuredLogoutPath))
+            if (request == null)
             {
-                if (Uri.TryCreate(configuredLogoutPath, UriKind.Absolute, out absoluteUri))
-                {
-                    return absoluteUri.ToString();
-                }
-
-                return VirtualPathUtility.ToAbsolute(
-                    configuredLogoutPath.StartsWith("~/", StringComparison.Ordinal)
-                        ? configuredLogoutPath
-                        : "~/" + configuredLogoutPath.TrimStart('/'));
+                return string.Empty;
             }
 
-            return VirtualPathUtility.ToAbsolute("~/SessionOut.aspx");
+            return GetWebAppBaseUrl(request.Url, request.ApplicationPath);
+        }
+
+        public static string GetWebAppBaseUrl(Uri requestUrl, string applicationPath)
+        {
+            if (requestUrl == null)
+            {
+                return string.Empty;
+            }
+
+            string authority = requestUrl.GetLeftPart(UriPartial.Authority).TrimEnd('/');
+            string normalizedApplicationPath = NormalizeApplicationPath(applicationPath);
+
+            return authority + normalizedApplicationPath;
+        }
+
+        public static string BuildWebAppUrl(HttpRequest request, string appRelativePath)
+        {
+            if (request == null)
+            {
+                return string.Empty;
+            }
+
+            return BuildWebAppUrl(request.Url, request.ApplicationPath, appRelativePath);
+        }
+
+        public static string BuildWebAppUrl(Uri requestUrl, string applicationPath, string appRelativePath)
+        {
+            if (string.IsNullOrWhiteSpace(appRelativePath))
+            {
+                return GetWebAppBaseUrl(requestUrl, applicationPath);
+            }
+
+            Uri absoluteUri;
+            if (Uri.TryCreate(appRelativePath, UriKind.Absolute, out absoluteUri))
+            {
+                return absoluteUri.ToString();
+            }
+
+            string webAppBaseUrl = GetWebAppBaseUrl(requestUrl, applicationPath);
+            if (string.IsNullOrWhiteSpace(webAppBaseUrl))
+            {
+                return string.Empty;
+            }
+
+            return string.Format(
+                "{0}/{1}",
+                webAppBaseUrl.TrimEnd('/'),
+                NormalizeAppRelativePath(appRelativePath));
+        }
+
+        public static string GetWebAppLoginUrl(HttpRequest request)
+        {
+            return BuildWebAppUrl(request, LoginPageVirtualPath);
+        }
+
+        public static string GetContinueIdsLogoutUrl(HttpRequest request)
+        {
+            return BuildWebAppUrl(request, SessionOutPageVirtualPath + "?" + ContinueIdsLogoutQuery);
+        }
+
+        public static string GetPostIdsLogoutCallbackUrl(HttpRequest request)
+        {
+            return BuildWebAppUrl(request, SessionOutPageVirtualPath + "?" + PostIdsLogoutCallbackQuery);
+        }
+
+        public static string GetPostIdsLogoutCallbackUrl(Uri requestUrl, string applicationPath)
+        {
+            return BuildWebAppUrl(requestUrl, applicationPath, SessionOutPageVirtualPath + "?" + PostIdsLogoutCallbackQuery);
+        }
+
+        public static string GetUnifiedLogoutUrl(HttpRequest request)
+        {
+            return BuildWebAppUrl(request, SessionOutPageVirtualPath);
         }
 
         public static void RedirectToUnifiedLogout(HttpContext context, string stage)
@@ -748,6 +814,29 @@ namespace ATI.Loyalty.WebApp.Utils
             }
 
             return absoluteUri.ToString().TrimEnd('/');
+        }
+
+        private static string NormalizeApplicationPath(string applicationPath)
+        {
+            if (string.IsNullOrWhiteSpace(applicationPath) || string.Equals(applicationPath, "/", StringComparison.Ordinal))
+            {
+                return "/";
+            }
+
+            return "/" + applicationPath.Trim('/') + "/";
+        }
+
+        private static string NormalizeAppRelativePath(string appRelativePath)
+        {
+            if (string.IsNullOrWhiteSpace(appRelativePath))
+            {
+                return string.Empty;
+            }
+
+            return appRelativePath
+                .Trim()
+                .TrimStart('~')
+                .TrimStart('/');
         }
 
         public static int GetFunctionIdByName(string functionName, string adGroupList)
