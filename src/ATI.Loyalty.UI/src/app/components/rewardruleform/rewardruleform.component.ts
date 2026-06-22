@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
@@ -33,14 +33,12 @@ export class RewardruleformComponent implements OnInit {
   endTimeDefaultValue: string = "11:59 PM";
   startTimeDefaultValue: string = "12:00 AM";
   ruleId: number = 0;
-  propertyProfiles: Observable<PropertySingle[]>;
   weekdaysBetween: string[];
   isAllSelected: boolean = false;
   disableSelectAllCheckbox: boolean = true;
   checkboxLabel: string = "Select All";
   scheduleLabel: string = "Add Daily Schedule";
   restrictLabel: string = "Add Restriction Period";
-  isUniverseValue:string='IsUniverseProperty';
   errorSnackbarConfig: any = {};
   editResponseData:RewardRule;
   cancelButtonPopUpLabel:string|undefined=undefined;
@@ -123,9 +121,9 @@ export class RewardruleformComponent implements OnInit {
   isEditDataBindingInProgress: boolean = false;
   isEditMode = false;
   restrictionRows: RestrictionRows[] = [];
-  properties: any[] = [];
   ruleNameErrorMessages: { [key: string]: any } = {};
   propertyErrorMessages: { [key: string]: any } = {};
+  @Input() properties: any[] = [];
   constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, 
     private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper,public authService: AuthService) {
   }
@@ -180,7 +178,6 @@ export class RewardruleformComponent implements OnInit {
     this.isBuildRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     if (this.isBuildRewardRulePermission) {      
       this.isload=true;
-      this.getProperties();
       this.rewardRuleOverviewForm = this.fb.group({
         isAddDayWiseSchedule: [false],
         isAddRestriction:[false],
@@ -218,14 +215,10 @@ export class RewardruleformComponent implements OnInit {
       };
       this.isEditMode = this.rewardRuleService.isEditOrCopyModeEnable();
       if (this.rewardRuleService.isEditOrCopyModeEnable()) {
-        this.propertyProfiles.subscribe((x: any[]) => {
-          if (x != undefined && x.length > 0) {
-            this.isload = false;
-            this.editModeProcessInOverviewForm().then(() => {
-             this.initializeCustomValidators();
-            });
-          }
-        })
+        this.isload = false;
+        this.editModeProcessInOverviewForm().then(() => {
+          this.initializeCustomValidators();
+        });
       }
 
     }
@@ -963,30 +956,6 @@ export class RewardruleformComponent implements OnInit {
       }
     })
     return activeDays;
-  }
-
-  getProperties() {
-    let urlname: string = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo`;
-    this.propertyProfiles = this.rewardRuleService.GetAllProperty(urlname).pipe(
-      map((res: Properties) => {
-        const first = res;
-        return first?.result?.single ?? [];
-      }),
-      catchError(err => {
-        return of([]);
-      })
-    );
-    this.propertyProfiles.forEach(x => {
-      x.forEach(y => {
-        const isUniverseValues = y.extensions?.filter(item => item.name === this.isUniverseValue)?.map(item => item.value);
-        const isUniverse: boolean = Boolean(isUniverseValues?.[0]);
-        if (!isUniverse)
-          this.properties?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
-      })
-      this.properties = this.properties.sort((a, b) =>
-        a.label.toLowerCase().localeCompare(b.label.toLowerCase())
-      );
-    })
   }
 
   setRewardRuleStartDate(value: any) {

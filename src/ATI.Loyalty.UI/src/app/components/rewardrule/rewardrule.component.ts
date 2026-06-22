@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
-import { Reward, RewardRule } from '../../models/rewardrule';
+import { Properties, PropertySingle, RewardRule } from '../../models/rewardrule';
 import { MultiplierscreenComponent } from '../multiplierscreen/multiplierscreen.component';
 import { RewardruleformComponent } from '../rewardruleform/rewardruleform.component';
 import { RewardRuleEligibilityComponent } from '../reward-rule-eligibility/reward-rule-eligibility.component';
@@ -12,6 +12,7 @@ import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { environment } from '../../../environments/environment';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { AuthService } from '@aristocrat/components/auth';
+import { Observable, catchError, map, of } from 'rxjs';
 @Component({
   selector: 'app-rewardrule',
   templateUrl: './rewardrule.component.html',
@@ -20,6 +21,10 @@ import { AuthService } from '@aristocrat/components/auth';
 })
 export class RewardruleComponent {
 
+  propertyProfiles: Observable<PropertySingle[]>;
+  properties: any[] = [];
+  masterPropertyData: any[] = [];
+  isUniverseValue: string = RewardRuleConstant.ISUNIVERSEPROPERTY;
   buildRulePermission: boolean;
   steps = [
     { title: 'OVERVIEW & SCHEDULE', componentKey: 'rewardruleoverview' },
@@ -52,34 +57,65 @@ export class RewardruleComponent {
 
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
-    if (this.isEditModeEnable()) {
-      let ruleDetails: any;
-      ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
-
-      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
-      this.rewardRuleService.getRewardRuleById(urlname).subscribe({
-        next: (response: any) => {
-          let responseData = response.result.single;
-          var ruleData: RewardRule = responseData;
-          ruleData = responseData;
-          this.rewardruleHelper.completedSteps = [0];
-          if (ruleData?.playerEligibility != null) {
-            this.rewardruleHelper.completedSteps = [0, 1];
-          }
-          if (ruleData?.criteria != null) {
-            this.rewardruleHelper.completedSteps = [0, 1, 2];
-          }
-          if (ruleData?.reward?.rewardType != null) {
-            this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
-          }
-        },
-        error: (err: any) => {
-          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
-          }
+    this.getProperties();
+    this.propertyProfiles.subscribe((x: any[]) => {
+      if (x != undefined && x.length > 0) {
+        if (this.isEditModeEnable()) {
+          let ruleDetails: any;
+          ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
+          let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
+          this.rewardRuleService.getRewardRuleById(urlname).subscribe({
+            next: (response: any) => {
+              let responseData = response.result.single;
+              var ruleData: RewardRule = responseData;
+              this.rewardRuleData = ruleData;
+              this.rewardruleHelper.completedSteps = [0];
+              if (ruleData?.playerEligibility != null) {
+                this.rewardruleHelper.completedSteps = [0, 1];
+              }
+              if (ruleData?.criteria != null) {
+                this.rewardruleHelper.completedSteps = [0, 1, 2];
+              }
+              if (ruleData?.reward?.rewardType != null) {
+                this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+              }
+            },
+            error: (err: any) => {
+              if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+                this.authService.signout();
+              }
+            }
+          });
         }
-      });
-    }
+      }
+    })
+  }
+
+  getProperties() {
+    let urlname: string = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo`;
+    this.propertyProfiles = this.rewardRuleService.GetAllProperty(urlname).pipe(
+      map((res: Properties) => {
+        const first = res;
+        return first?.result?.single ?? [];
+      }),
+      catchError(err => {
+        return of([]);
+      })
+    );
+    this.propertyProfiles.forEach(x => {
+      x.forEach(y => {
+        const isUniverseValues = y.extensions?.filter(item => item.name === this.isUniverseValue)?.map(item => item.value);
+        const isUniverse: boolean = Boolean(isUniverseValues?.[0]);
+        if (!isUniverse) {
+          this.properties?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
+          this.masterPropertyData?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.corpProp });
+
+        }
+      })
+      this.properties = this.properties.sort((a, b) =>
+        a.label.toLowerCase().localeCompare(b.label.toLowerCase())
+      );
+    })
   }
 
   isEditModeEnable(): boolean {
