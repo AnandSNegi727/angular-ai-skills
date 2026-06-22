@@ -87,11 +87,17 @@ export class InitializerService {
       const hashPath = window.location.hash;
       const currentPath = hashPath ? hashPath.replace('#', '') : window.location.pathname;
 
-      if (this.authService.user && this.authService.user.expired) {
-        if (!sessionStorage.getItem('returnUrl')) {
-          if (currentPath && currentPath !== '/ati.loyaltyui' && !currentPath.endsWith('/loggedout')) {
-            sessionStorage.setItem('returnUrl', currentPath);
-          }
+      // Capture the originally requested Loyalty UI route before IDS redirects to
+      // its login page. Without this, a first-time visit to a deep link such as
+      // /updateconfiguration comes back to the app root and Angular applies the
+      // default rewardrulelist redirect instead of restoring the requested page.
+      if (!sessionStorage.getItem('returnUrl')) {
+        const normalizedCurrentPath = (currentPath || '').replace(/\/+$/, '');
+        if (!this.authService.isAuthenticated() &&
+          normalizedCurrentPath &&
+          normalizedCurrentPath !== '/ati.loyaltyui' &&
+          !normalizedCurrentPath.endsWith('/loggedout')) {
+          sessionStorage.setItem('returnUrl', currentPath);
         }
       }
       await this.appInitializer.verifyAuthentication();
@@ -105,7 +111,9 @@ export class InitializerService {
           if (returnUrl.startsWith('/ati.loyaltyui')) {
             returnUrl = returnUrl.replace('/ati.loyaltyui', '');
           }
-          if (!returnUrl || returnUrl === '/' || currentPath.includes('rewardrulelist')) {
+          // Only fall back to the default landing page when the stored route is
+          // empty. Valid deep links such as /updateconfiguration must win here.
+          if (!returnUrl || returnUrl === '/') {
             returnUrl = '/rewardrulelist';
           }
           this.router.navigateByUrl(returnUrl).then(() => {
