@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild, effect } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
 import { Properties, PropertySingle, RewardRule } from '../../models/rewardrule';
@@ -36,10 +36,11 @@ export class RewardruleComponent {
   currentStep = 0;
   clickableSteps = true;
   showSelectedStepContent = true;
-  componentToShow: string = "rewardruleoverview";
+  componentToShow: string = "";
   clickedSteps: number[] = [0];
   lastDirtyStep: number = 0;
   completedSteps: number[] = [];
+  isFromGroupMultiplier: boolean = false;
 
   @ViewChild('overviewComp') overviewComponent: RewardruleformComponent;
   @ViewChild('eligibilityComp') eligibilityComponent: RewardRuleEligibilityComponent;
@@ -53,6 +54,15 @@ export class RewardruleComponent {
 
   rewardRuleData: RewardRule = {} as RewardRule;
   constructor(public rewardruleHelper: RewardRuleHelper, public authService: AuthService, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService) {
+    effect(() => {
+      this.isFromGroupMultiplier = this.rewardRuleService.isGroupAndRewardsMultiplier();
+      if (this.isFromGroupMultiplier) {
+        this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+        this.componentToShow = "previewrewardrule";
+      } else {
+        this.componentToShow = "rewardruleoverview";
+      }
+    });
   }
 
   ngOnInit() {
@@ -69,15 +79,17 @@ export class RewardruleComponent {
               let responseData = response.result.single;
               var ruleData: RewardRule = responseData;
               this.rewardRuleData = ruleData;
-              this.rewardruleHelper.completedSteps = [0];
-              if (ruleData?.playerEligibility != null) {
-                this.rewardruleHelper.completedSteps = [0, 1];
-              }
-              if (ruleData?.criteria != null) {
-                this.rewardruleHelper.completedSteps = [0, 1, 2];
-              }
-              if (ruleData?.reward?.rewardType != null) {
-                this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+              if (!this.isFromGroupMultiplier) {
+                this.rewardruleHelper.completedSteps = [0];
+                if (ruleData?.playerEligibility != null) {
+                  this.rewardruleHelper.completedSteps = [0, 1];
+                }
+                if (ruleData?.criteria != null) {
+                  this.rewardruleHelper.completedSteps = [0, 1, 2];
+                }
+                if (ruleData?.reward?.rewardType != null) {
+                  this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+                }
               }
             },
             error: (err: any) => {

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DynamicControlsResponse, EnrollmentOtherConfigurationResponse, Properties, RewardRule, RewardRuleListResponse, RewardRuleResponse, RewardRuleStatus } from '../models/rewardrule';
@@ -9,6 +9,8 @@ import { RewardRuleConstant } from '../shared/constants/rewardRuleConstant';
 })
 export class RewardruleService {
   private _navTempData: any;
+  isGroupAndRewardsMultiplier = signal(false);
+
   constructor(private httpClient: HttpClient) {
   }
 
@@ -101,5 +103,8 @@ export class RewardruleService {
     return enable;
   }
 
+  setGroupMultiplierFlag(value: boolean) {
+    this.isGroupAndRewardsMultiplier.set(value);
+  }
 }
 

@@ -85,6 +85,7 @@ export const RewardRuleConstant = {
   RULENAMEMAXLENGTHERRORMESSAGE: 'Rule Name exceeds the maximum allowed length of 150 characters.',
   GROUPANDREWARDS: 'GroupAndReward',
   MULTIPLIERRULES: 'MultiplierRules',
+  MULTIPLIERRULE: 'MultiplierRule',
   RULEID: 'ruleid',
   RULESTATUS: 'rulestatus',
   GROUPDISPLAYNAME: 'Group Name',
