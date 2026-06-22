@@ -49,11 +49,6 @@ export const environment = {
   web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
   web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
   urls: APP_URLS,
-  web_app_url: APP_URLS.webAppBaseUrl,
-  web_app_heartbeat_path: APP_URLS.webAppHeartbeatPath,
-  web_app_logout_url: APP_URLS.webAppContinueIdsLogoutPath,
-  web_app_spa_logout_url: APP_URLS.webAppSpaLogoutPath,
-  web_app_login_url: APP_URLS.webAppLoginPath,
   heartbeat_interval_seconds:30,
   propertyCode:'MC',
   userid:1,//Default

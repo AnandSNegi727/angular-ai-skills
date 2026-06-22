@@ -30,6 +30,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
   private readonly logPrefix = '[LogoutSync][LoyaltyUI][Exception]';
+  private readonly tracePrefix = '[LogoutSync][LoyaltyUI][AppComponent]';
 
   private logoutInProgress = false;
   private logoutBroadcastChannel?: BroadcastChannel;
@@ -43,6 +44,12 @@ export class AppComponent implements OnInit, OnDestroy {
       return;
     }
 
+    this.trace('ForcedLogoutStorageEventReceived', {
+      key: event.key,
+      newValue: event.newValue,
+      url: event.url,
+      ...this.getCurrentNavigationTrace()
+    });
     this.triggerForcedLogout('storage-event');
   };
   
@@ -84,6 +91,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.registerAuthStateHandlers();
     this.startForcedLogoutMonitor();
     this.startWebappHeartbeat();
+    this.trace('InitializedLogoutListeners', this.getCurrentNavigationTrace());
   }
 
   ngOnDestroy(): void {
@@ -146,9 +154,12 @@ export class AppComponent implements OnInit, OnDestroy {
   handleLogout() {
     // Loyalty UI logout is always routed back through the WebApp endpoint so both
     // applications converge on the same IDS logout and post-logout return flow.
+    this.trace('HeaderLogoutClicked', this.getCurrentNavigationTrace());
     sessionStorage.setItem(this.logoutCallbackExpectedKey, 'true');
     this.authService.notifyOtherTabs();
+    this.trace('HeaderLogoutNotifiedOtherTabs');
     this.webappHeartbeatService.stop();
+    this.trace('HeaderLogoutCallingSignout');
     this.authService.signout();
   }
 
@@ -191,11 +202,19 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   handleLogoutviaids(otherTab = false) {
+    this.trace('HandleLogoutViaIdsStart', {
+      otherTab,
+      logoutInProgress: this.logoutInProgress,
+      ...this.getCurrentNavigationTrace()
+    });
+
     if (this.logoutInProgress) {
+      this.trace('HandleLogoutViaIdsSkippedAlreadyInProgress');
       return;
     }
 
     if (!otherTab) {
+      this.trace('HandleLogoutViaIdsDelegatingToHeaderLogout');
       this.handleLogout();
       return;
     }
@@ -203,10 +222,20 @@ export class AppComponent implements OnInit, OnDestroy {
     this.logoutInProgress = true;
 
     this.clearAuthState().finally(() => {
+      const queryParams = {
+        source: 'webapp-forced',
+        redirectToIdsLogin: '1',
+        closeLoyaltyUiTab: '1'
+      };
+      this.trace('NavigateForcedLogoutTabToLoggedOut', {
+        route: '/loggedout',
+        queryParams,
+        ...this.getCurrentNavigationTrace()
+      });
+
       this.router.navigate(['/loggedout'], {
         queryParams: {
-          source: 'webapp-forced',
-          redirectToIdsLogin: '1'
+          ...queryParams
         }
       });
 
@@ -215,10 +244,12 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   private async clearAuthState() {
+    this.trace('ClearAuthStateStart', this.getCurrentNavigationTrace());
     this.webappHeartbeatService.stop();
 
     try {
       await this.authService.manager?.removeUser();
+      this.trace('RemoveUserCompleted');
     } catch (error) {
       this.logException('RemoveUserFailed', error);
     }
@@ -234,6 +265,7 @@ export class AppComponent implements OnInit, OnDestroy {
     sessionStorage.removeItem(this.logoutCallbackExpectedKey);
 
     window.localStorage.removeItem(this.forcedLogoutSignalKey);
+    this.trace('ClearAuthStateCompleted', this.getCurrentNavigationTrace());
   }
 
   private removeOidcStorageEntries() {
@@ -267,22 +299,37 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private registerLogoutBroadcastChannel() {
     if (!('BroadcastChannel' in window)) {
+      this.trace('BroadcastChannelUnavailable');
       return;
     }
 
     this.logoutBroadcastChannel = new BroadcastChannel('loyaltyui.logout');
+    this.trace('BroadcastChannelRegistered', { channel: 'loyaltyui.logout' });
 
     this.logoutBroadcastChannel.onmessage = (event: MessageEvent) => {
+      this.trace('ForcedLogoutBroadcastReceived', {
+        data: event.data,
+        origin: event.origin,
+        ...this.getCurrentNavigationTrace()
+      });
       this.triggerForcedLogout('BroadcastChannel');
     };
   }
 
   private triggerForcedLogout(reason: string) {
+    this.trace('TriggerForcedLogout', {
+      reason,
+      logoutInProgress: this.logoutInProgress,
+      isLoggedOutRoute: this.isLoggedOutRoute(),
+      ...this.getCurrentNavigationTrace()
+    });
+
     if (this.logoutInProgress) {
       return;
     }
 
     if (this.isLoggedOutRoute()) {
+      this.trace('ForcedLogoutSignalClearedOnLoggedOutRoute', { reason });
       window.localStorage.removeItem(this.forcedLogoutSignalKey);
       return;
     }
@@ -303,7 +350,13 @@ export class AppComponent implements OnInit, OnDestroy {
         return;
       }
 
+      this.trace('ForcedLogoutMonitorSignalDetected', {
+        signal,
+        ...this.getCurrentNavigationTrace()
+      });
+
       if (this.isLoggedOutRoute()) {
+        this.trace('ForcedLogoutMonitorClearedSignalOnLoggedOutRoute');
         window.localStorage.removeItem(this.forcedLogoutSignalKey);
         return;
       }
@@ -330,5 +383,21 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private logException(context: string, error: unknown): void {
     console.error(`${this.logPrefix}[${context}]`, error);
+  }
+
+  private getCurrentNavigationTrace(): Record<string, unknown> {
+    return {
+      href: window.location.href,
+      pathname: window.location.pathname,
+      search: window.location.search,
+      hash: window.location.hash,
+      referrer: document.referrer,
+      returnUrl: sessionStorage.getItem('returnUrl'),
+      logoutCallbackExpected: sessionStorage.getItem(this.logoutCallbackExpectedKey)
+    };
+  }
+
+  private trace(context: string, data?: unknown): void {
+    console.log(`${this.tracePrefix}[${context}]`, data || {});
   }
 }

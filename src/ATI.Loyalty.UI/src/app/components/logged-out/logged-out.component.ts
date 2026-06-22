@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@aristocrat/components/auth';
 import { environment } from 'src/environments/environment';
+import { closeCurrentTab } from 'src/app/utils/logout-tab.util';
+import { getWebAppOrigin } from 'src/app/utils/webapp-url.util';
 
 @Component({
   selector: 'app-logged-out',
@@ -24,19 +26,35 @@ export class LoggedOutComponent implements OnInit {
       source: 'logged-out-component',
       href: window.location.href
     };
+    const closeTabAfterCleanup = this.shouldCloseTabAfterCleanup();
 
     this.trace('Init', {
       href: window.location.href,
       pathname: window.location.pathname,
       search: window.location.search,
       returnTo,
+      closeTabAfterCleanup,
       isTopWindow: window.self === window.top,
+      referrer: document.referrer,
       loyaltyUiHomeUrl: this.getLoyaltyUiHomeUrl()
     });
     
-    this.writeLogoutSignal(payload);
+    if (!closeTabAfterCleanup) {
+      this.writeLogoutSignal(payload);
+    } else {
+      this.trace('LogoutSignalWriteSkippedForCloseOnlyTab', payload);
+    }
+
     this.removeOidcStorageEntries();
     this.removeStaleLoginRedirectState();
+
+    if (closeTabAfterCleanup) {
+      this.trace('CloseTabAfterCleanup', { href: window.location.href });
+      this.showloader = false;
+      closeCurrentTab(250);
+      return;
+    }
+
     this.notifyAngularTabs(payload);
     this.scheduleLogoutSignalCleanup();
 
@@ -65,6 +83,10 @@ export class LoggedOutComponent implements OnInit {
     try {
       const params = new URLSearchParams(window.location.search);
       const returnTo = params.get('returnTo');
+      this.trace('EvaluateReturnTo', {
+        rawReturnTo: returnTo,
+        href: window.location.href
+      });
 
       if (!returnTo) {
         return null;
@@ -76,6 +98,15 @@ export class LoggedOutComponent implements OnInit {
 
       const isAllowedOrigin = allowedOrigins.includes(parsedReturnTo.origin.toLowerCase());
       const isAllowedPath = allowedPaths.some((path) => parsedReturnTo.pathname.toLowerCase().endsWith(path));
+      this.trace('ReturnToValidation', {
+        returnTo: parsedReturnTo.toString(),
+        origin: parsedReturnTo.origin,
+        pathname: parsedReturnTo.pathname,
+        allowedOrigins,
+        allowedPaths,
+        isAllowedOrigin,
+        isAllowedPath
+      });
 
       if (!isAllowedOrigin || !isAllowedPath) {
         this.trace('ReturnToRejected', {
@@ -94,39 +125,16 @@ export class LoggedOutComponent implements OnInit {
   }
 
   private getAllowedWebAppOrigins(): string[] {
-    const configuredUrls = [
-      environment.urls?.webAppBaseUrl,
-      environment.web_app_url,
-      environment.web_app_logout_url,
-      environment.web_app_spa_logout_url,
-      environment.web_app_login_url
-    ];
-
-    const origins = configuredUrls
-      .filter((url): url is string => !!url)
-      .map((url) => this.toOrigin(url))
-      .filter((origin): origin is string => !!origin)
-      .map((origin) => origin.toLowerCase());
+    const webAppOrigin = getWebAppOrigin();
+    const origins = webAppOrigin ? [webAppOrigin.toLowerCase()] : [];
+    this.trace('AllowedWebAppOriginsResolved', { webAppOrigin, origins });
 
     return Array.from(new Set(origins));
   }
 
-  private toOrigin(url: string): string | null {
-    try {
-      if (/^https?:\/\//i.test(url)) {
-        return new URL(url).origin;
-      }
-
-      const webAppBaseUrl = environment.urls?.webAppBaseUrl || environment.web_app_url;
-      if (!webAppBaseUrl) {
-        return null;
-      }
-
-      return new URL(webAppBaseUrl).origin;
-    } catch (error) {
-      this.logException('ResolveOriginFailed', error);
-      return null;
-    }
+  private shouldCloseTabAfterCleanup(): boolean {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('closeLoyaltyUiTab') === '1';
   }
 
   private writeLogoutSignal(payload: Record<string, string>): void {

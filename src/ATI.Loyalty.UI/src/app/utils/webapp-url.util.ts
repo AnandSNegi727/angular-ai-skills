@@ -5,10 +5,7 @@ export function normalizeUrl(value: string | undefined | null): string {
 }
 
 export function getWebAppBaseUrl(): string {
-  return normalizeUrl(
-    environment.urls?.webAppBaseUrl ||
-    environment.web_app_url
-  );
+  return normalizeUrl(environment.urls?.webAppBaseUrl);
 }
 
 export function getWebAppOrigin(): string {
@@ -43,4 +40,20 @@ export function buildWebAppUrl(pathOrUrl: string | undefined | null): string {
   }
 
   return `${webAppUrl}/${value.replace(/^\/+/, '')}`;
+}
+
+export function getWebAppContinueIdsLogoutUrl(): string {
+  return buildWebAppUrl(environment.urls?.webAppContinueIdsLogoutPath);
+}
+
+export function getWebAppSpaLogoutUrl(): string {
+  return buildWebAppUrl(environment.urls?.webAppSpaLogoutPath);
+}
+
+export function getWebAppLoginUrl(): string {
+  return buildWebAppUrl(environment.urls?.webAppLoginPath);
+}
+
+export function getWebAppHeartbeatUrl(): string {
+  return buildWebAppUrl(environment.urls?.webAppHeartbeatPath);
 }
