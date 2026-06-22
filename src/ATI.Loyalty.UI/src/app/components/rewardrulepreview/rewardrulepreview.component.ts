@@ -437,7 +437,7 @@ export class RewardrulepreviewComponent implements OnInit {
             this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
           });
         }
-        if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEPropertyAndLocationBasedTargeting) {
+        if (element.criteriaComponentName == RewardRuleConstant.REWARDRULELocationBasedTargeting) {
           element.criteria.forEach((element1: any) => {
             this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 5 });
 

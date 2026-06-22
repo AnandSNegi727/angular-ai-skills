@@ -50,7 +50,7 @@ export const RewardRuleConstant = {
   REWARDRULEGamingActivity: 'Gaming Activity',
   REWARDRULEFinancialSpendBehavior: 'Financial Spend Behavior',
   REWARDRULERetailAndTransportationActivity: 'Retail And Transportation Activity',
-  REWARDRULEPropertyAndLocationBasedTargeting: 'Property And Location Based Targeting',
+  REWARDRULELocationBasedTargeting: 'Location Based Targeting',
   REWARDRULECREATEDMESSAGE: 'Rule have been created successfully.',
   MINDATE: new Date('1753-01-01'),
   MAXDATE: new Date('9999-12-31'),
