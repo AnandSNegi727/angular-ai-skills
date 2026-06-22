@@ -72,8 +72,9 @@ export class RewardRuleEligibilityComponent {
   isBackRoute:boolean=false;
   isStepperClick: boolean | undefined = undefined;
   footerConfig: IFooter;
+  @Input() properties: any[] = [];
   constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, 
-    private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService,private externalService: ExternalService) {
+    private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService, private externalService: ExternalService) {
   }
   ngOnInit() {
     this.footerConfig = this.rewardruleHelper.createFooterConfig("eligibilityForm", "eligibility", true);
@@ -240,7 +241,7 @@ export class RewardRuleEligibilityComponent {
     this.eligibilityForm.updateValueAndValidity();
   }
 
-  onOperatorChange(displayName: string, selectedValue: any): void {
+  onOperatorChange(displayName: string, selectedValue: any, controlName: string = ""): void {
     if (this.operatorValues.find(x => x.UniqueID == selectedValue?.data?.value)?.UniqueID) {
       const selectedOperator = selectedValue?.data?.value;
       this.operatorSelectionMap.set(displayName, selectedOperator);      
@@ -341,7 +342,120 @@ export class RewardRuleEligibilityComponent {
       }
       this.eligibilityForm.updateValueAndValidity();
     }
+    else if (displayName == RewardRuleConstant.GROUPDISPLAYNAME) {
+      if (selectedValue?.type == RewardRuleConstant.ONBLUR) {
+        if (this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.MULTIPLIER)
+          this.validateGroups(selectedValue?.data, controlName);
+      }
+    }
   }
+
+  validateGroups(selectedGroupIds: number[], controlName: string) {
+    const selectedGroups = this.dropdownOriginalLists[controlName]?.filter(x =>
+      selectedGroupIds.includes(x.UniqueID)
+    );
+    const control = this.eligibilityForm.get(controlName);
+    this.eligibilityForm.setErrors(null);
+    control?.setErrors(null);
+
+    if (!selectedGroups?.length) {
+      return;
+    }
+
+    // ----------------------------------
+    // Helper: normalize YYYY-MM-DD to timestamp
+    // ----------------------------------
+    const toDate = (dateStr: string) =>
+      new Date(dateStr).getTime();
+
+    const firstGroupStart = toDate(selectedGroups[0].StartDate);
+    const firstGroupEnd = toDate(selectedGroups[0].EndDate);
+
+    const firstGroupProps = (selectedGroups[0].CorpProps || '')
+      .split(',')
+      .map((x: any) => x.trim())
+      .filter(Boolean)
+      .sort();
+
+    // ----------------------------------
+    // GROUP VALIDATION (only if multiple groups selected)
+    // ----------------------------------
+    if (selectedGroups.length > 1) {
+
+      // Date mismatch check
+      const hasGroupDateMismatch = selectedGroups.some(group =>
+        toDate(group.StartDate) !== firstGroupStart ||
+        toDate(group.EndDate) !== firstGroupEnd
+      );
+
+      if (hasGroupDateMismatch) {
+        this.eligibilityForm.setErrors({ groupDateMismatch: true });
+        control?.setErrors({ groupDateMismatch: true });
+        return;
+      }
+
+      // Property mismatch check
+      const hasGroupPropertyMismatch = selectedGroups.some(group => {
+        const props = (group.CorpProps || '')
+          .split(',')
+          .map((x: any) => x.trim())
+          .filter(Boolean)
+          .sort();
+
+        return JSON.stringify(props) !== JSON.stringify(firstGroupProps);
+      });
+
+      if (hasGroupPropertyMismatch) {
+        this.eligibilityForm.setErrors({ groupPropertyMismatch: true });
+        control?.setErrors({ groupPropertyMismatch: true });
+        return;
+      }
+    }
+
+    // ----------------------------------
+    // PARENT DATE VALIDATION
+    // ----------------------------------
+    const parentStartRaw = this.rewardRuleData?.rewardRuleStartDateTime;
+    const parentEndRaw = this.rewardRuleData?.rewardRuleEndDateTime;
+
+    const parentStart = toDate(parentStartRaw?.split('T')[0]);
+    const parentEnd = toDate(parentEndRaw?.split('T')[0]);
+
+    const parentOutsideGroupRange =
+      parentStart < firstGroupStart ||
+      parentEnd > firstGroupEnd;
+
+    if (parentOutsideGroupRange) {
+      this.eligibilityForm.setErrors({ parentDateRangeMismatch: true });
+      control?.setErrors({ parentDateRangeMismatch: true });
+      return;
+    }
+
+    // ----------------------------------
+    // PARENT PROPERTY VALIDATION
+    // ----------------------------------
+    const parentPropertyNames = (this.rewardRuleData?.properties || [])
+      .flatMap(x => x.split(','))
+      .map(x => x.trim())
+      .filter(Boolean);
+    const parentCorpProps = parentPropertyNames
+      .map(name =>
+        this.properties?.find(
+          p => p.label?.trim() === name
+        )?.value
+      )
+      .filter(Boolean)
+      .map(x => x.toString().trim());
+    const isParentPropertySubset = parentCorpProps.every(prop =>
+      firstGroupProps.includes(prop)
+    );
+
+    if (!isParentPropertySubset) {
+      this.eligibilityForm.setErrors({ parentPropertyMismatch: true });
+      control?.setErrors({ parentPropertyMismatch: true });
+      return;
+    }
+  }  
 
   getEligibilityControls() {
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/eligibility`;
@@ -1044,24 +1158,22 @@ export class RewardRuleEligibilityComponent {
 
           if (control && isVisible) {
             control.markAsTouched();
-            control.updateValueAndValidity();
           }
         });
       });
-
-      this.eligibilityForm.updateValueAndValidity();
     }
   }
 
 
   backFromEligibility() {
-    this.isBackRoute=true;
-    this.isStepperClick=undefined;
-    if (this.eligibilityForm.dirty && this.eligibilityForm.touched) {      
+    this.isBackRoute = true;
+    this.isStepperClick = undefined;
+    const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
+    if (hasUnsavedChanges || this.eligibilityForm.touched) {
       (document.querySelector('#eligibility-back-button-modal button') as HTMLElement).click();
     } else {
-      this.backEligibility.emit({backCall: this.isBackRoute});
-       this.isBackRoute = false;
+      this.backEligibility.emit({ backCall: this.isBackRoute });
+      this.isBackRoute = false;
     }
   }
 
@@ -1124,6 +1236,7 @@ export class RewardRuleEligibilityComponent {
 
     return group.controls.some((c: any) => c.controlName === controlName);
   }
+
   public checkDirtyAndConfirmNavigation() {
     const hasUnsavedChanges = this.hasVisibleDirtyOrInvalidControls();
     if (hasUnsavedChanges || this.eligibilityForm.touched) {
