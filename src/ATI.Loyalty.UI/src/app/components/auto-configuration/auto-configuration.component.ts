@@ -28,7 +28,6 @@ import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant'
   encapsulation: ViewEncapsulation.None
 })
 export class AutoConfigurationComponent {
-  private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
 closecompslippreview() {
   this.child.closecompslippreview()
 }
@@ -326,12 +325,5 @@ previewcompslip() {
       this.ReadFile();
     } else
       this.UploadedFileData = [];
-  }
-  logOutIDS()
-  {
-    sessionStorage.setItem(this.logoutCallbackExpectedKey, 'true');
-
-    this.authService.signout();
-    this.authService.notifyOtherTabs();
   }
 }

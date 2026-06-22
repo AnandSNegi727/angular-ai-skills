@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { AuthService } from '@aristocrat/components/auth';
+import { Component } from '@angular/core';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-permissiondenied',
@@ -36,9 +36,16 @@ export class PermissiondeniedComponent {
       },
     ],
   };
-  constructor(public authService: AuthService) { }
-  handleButtonClick(footerEventConfig: IFooterEvent) {  
-    this.authService.signout()
+  constructor(private router: Router) { }
+  handleButtonClick(footerEventConfig: IFooterEvent) {
+    switch (footerEventConfig?.button?.actionType) {
+      case 'cancel':
+        window.close();
+        break;
+      case 'submit':
+        void this.router.navigateByUrl('/rewardrulelist');
+        break;
+    }
   }
 
 }

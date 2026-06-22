@@ -96,11 +96,4 @@ describe('AutoConfigurationComponent', () => {
     
   }); 
 
-  it('logOutIDS should notify other tabs and sign out', () => {
-    component.logOutIDS();
-
-    expect(authServiceMock.notifyOtherTabs).toHaveBeenCalled();
-    expect(authServiceMock.signout).toHaveBeenCalled();
-  });
-
 });

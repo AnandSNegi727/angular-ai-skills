@@ -36,22 +36,6 @@ html, body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.logout-button {
-  margin-left: 8px;
-  padding: 6px 12px;
-  border: 1px solid #0b5cad;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #0b5cad;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.logout-button:hover {
-  background: #eaf4ff;
-}
-
 .page-body {
   flex: 1;
   display: flex;
