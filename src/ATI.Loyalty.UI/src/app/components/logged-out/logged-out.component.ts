@@ -69,10 +69,11 @@ export class LoggedOutComponent implements OnInit {
       return;
     }
 
-    const homeUrl = this.getLoyaltyUiHomeUrl();
-    this.trace('RedirectToLoyaltyUiHome', { homeUrl });
+    this.trace('TopWindowCleanupCompletedWithoutRedirect', {
+      href: window.location.href,
+      reason: 'No valid returnTo was supplied. Staying on /loggedout to avoid re-entering IDS login.'
+    });
     this.showloader = false;
-    window.location.replace(homeUrl);
   }
 
   private getLoyaltyUiHomeUrl(): string {
