@@ -36,6 +36,39 @@
             #tblPeriodicMultiplier thead th {
                 box-shadow: inset 0 0.15px rgba(144, 164, 174, 0.6), inset 0 -0.15px rgba(144, 164, 174, 0.6) !important;
             }
+
+.config-multiplier-disabled,
+.config-multiplier-disabled:hover,
+        .config-multiplier-disabled:focus {
+            background-color: #6fc9d8 !important;
+            border-color: #6fc9d8 !important;
+            color: #fff !important;
+            cursor: not-allowed !important;
+            opacity: 1 !important;
+            text-decoration: none !important;
+        }
+
+        .rule-name-link.aspNetDisabled,
+        .rule-name-link[disabled] {
+            color: #6c757d !important;
+            cursor: not-allowed !important;
+            opacity: 0.65;
+            text-decoration: none !important;
+        }
+
+        .rule-name-link.aspNetDisabled:hover,
+        .rule-name-link.aspNetDisabled:focus,
+        .rule-name-link[disabled]:hover,
+        .rule-name-link[disabled]:focus {
+            color: #6c757d !important;
+            cursor: not-allowed !important;
+            text-decoration: none !important;
+        }
+
+        .rule-action-button.aspNetDisabled,
+        .rule-action-button[disabled] {
+            cursor: not-allowed !important;
+        }
     </style>
 
     <div class="row">
@@ -178,10 +211,8 @@
                                                                                             OnClick="lkbConfigMultiplier_Click"
                                                                                             OnClientClick="return ConfigMultiplierClientClick(this);"
                                                                                             CssClass="btn btn-sm btn-info"
-                                                                                            Style="color: rgba(255, 255, 255, 1); font-size: 14px;  display: inline-flex; align-items: center; gap: 4px;">
-                                                                                            Configure in Rewards Management
-                                                                                            <asp:Image runat="server" style="width:14px; height:14px; padding-bottom:0; vertical-align:middle;" 
-                                                                                            ImageUrl="~/Images/btnConfigLink.png" />                                                                                                                                                                                       
+                                                                                            Style="color: rgba(255, 255, 255, 1); font-size: 14px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;"
+                                                                                            Text="Configure in Rewards Management &lt;img src='Images/btnConfigLink.png' style='border-width:0px;width:14px; height:14px; padding-bottom:0; vertical-align:middle;' /&gt;">
                                                                                         </asp:LinkButton>
                                                                                     </div>
                                                                                     <div>
@@ -213,18 +244,22 @@
                                                                                                                 <%# Eval("MultiplierText") %>
                                                                                                             </td>
                                                                                                             <td style="width: 43%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere; vertical-align: middle; text-align: left;">
-                                                                                                                <a href="#" style="display: inline-block; max-width: 100%; width: 100%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere; text-align: left; color: rgba(71, 106, 245, 1);"><%# Eval("Name") %></a>
+                                                                                                                <asp:LinkButton ID="lkbRuleName" runat="server" OnClick="lkbRuleName_Click" CausesValidation="false"
+                                                                                                                    CssClass="rule-name-link"
+                                                                                                                    Style="display: inline-block; max-width: 100%; width: 100%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere; text-align: left; color: rgba(71, 106, 245, 1);"
+                                                                                                                    Text='<%# Eval("Name") %>' CommandArgument='<%# Eval("RuleID") %>'
+                                                                                                                    Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !Convert.ToBoolean(IsGroupExpired) %>' />
                                                                                                             </td>
                                                                                                             <td class="text-center" style="width: 12%; min-width: 95px; white-space: normal; overflow-wrap: break-word; line-height: 16px; vertical-align: middle; text-align: center;">
                                                                                                                 <span style="color: rgba(12, 169, 75, 1); display: inline-block; max-width: 100%; width: 100%; text-align: center;"><%# Eval("RewardRuleStatusName") %></span>
                                                                                                             </td>
                                                                                                             <td class="text-center" style="width: 12%; min-width: 95px; white-space: nowrap; vertical-align: middle; text-align: center;">
                                                                                                                 <span style="display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 100%;">
-                                                                                                                    <asp:ImageButton ID="imgEdit" runat="server" ImageUrl='<%# (!Convert.ToBoolean(BuildRulesPermission) || string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase)) ? "~/Images/btnEditDisable.png" : "~/Images/btnEdit.png" %>' AlternateText="Edit" ToolTip="Edit" CommandName="Edit" CommandArgument='<%# Eval("RuleID") + "," + Eval("RewardRuleStatusName") %>' Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase) %>' />
+                                                                                                                    <asp:ImageButton ID="imgEdit" runat="server" CssClass="rule-action-button" ImageUrl='<%# (!Convert.ToBoolean(BuildRulesPermission) || Convert.ToBoolean(IsGroupExpired) || string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase)) ? "~/Images/btnEditDisable.png" : "~/Images/btnEdit.png" %>' AlternateText="Edit" ToolTip="Edit" CommandName="Edit" CommandArgument='<%# Eval("RuleID") + "," + Eval("RewardRuleStatusName") %>' Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !Convert.ToBoolean(IsGroupExpired) && !string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase) %>' />
                                                                                                                     <asp:ImageButton ID="imgDelete" runat="server"
-                                                                                                                        ImageUrl='<%# (!Convert.ToBoolean(BuildRulesPermission) || string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase)) ? "~/Images/btnDeleteDisble.png" : "~/Images/btnDelete.png" %>'
-                                                                                                                        AlternateText="Delete" ToolTip="Delete" CommandName="Delete" CommandArgument='<%# Eval("ID") + "," + Eval("RuleID") + "," + Eval("RewardRuleStatusName") %>'
-                                                                                                                        Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase) %>'
+                                                                                                                        ImageUrl='<%# (!Convert.ToBoolean(BuildRulesPermission) || Convert.ToBoolean(IsGroupExpired) || string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase)) ? "~/Images/btnDeleteDisble.png" : "~/Images/btnDelete.png" %>'
+                                                                                                                        CssClass="rule-action-button" AlternateText="Delete" ToolTip="Delete" CommandName="Delete" CommandArgument='<%# Eval("ID") + "," + Eval("RuleID") + "," + Eval("RewardRuleStatusName") %>'
+                                                                                                                        Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !Convert.ToBoolean(IsGroupExpired) && !string.Equals(Convert.ToString(Eval("RewardRuleStatusName")), "Active", StringComparison.OrdinalIgnoreCase) %>'
                                                                                                                         OnClientClick="return ConfirmDeleteMultiplierModal(this);" />
                                                                                                                 </span>
                                                                                                             </td>
