@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@aristocrat/components/auth';
-import { environment } from 'src/environments/environment';
 import { closeCurrentTab } from 'src/app/utils/logout-tab.util';
 import { getWebAppOrigin } from 'src/app/utils/webapp-url.util';
 
@@ -12,7 +11,6 @@ import { getWebAppOrigin } from 'src/app/utils/webapp-url.util';
 export class LoggedOutComponent implements OnInit {
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
   private readonly logPrefix = '[LogoutSync][LoyaltyUI][Exception]';
-  private readonly tracePrefix = '[LogoutSync][LoyaltyUI][LoggedOut]';
   showloader: boolean;
 
   constructor(private authService: AuthService) {}
@@ -27,67 +25,44 @@ export class LoggedOutComponent implements OnInit {
       href: window.location.href
     };
     const closeTabAfterCleanup = this.shouldCloseTabAfterCleanup();
-
-    this.trace('Init', {
-      href: window.location.href,
-      pathname: window.location.pathname,
-      search: window.location.search,
-      returnTo,
-      closeTabAfterCleanup,
-      isTopWindow: window.self === window.top,
-      referrer: document.referrer,
-      loyaltyUiHomeUrl: this.getLoyaltyUiHomeUrl()
-    });
+    // A returnTo URL is a WebApp handoff; avoid rebroadcasting while WebApp is
+    // already completing the shared logout flow.
+    const shouldBroadcastLogout = !closeTabAfterCleanup && !returnTo;
     
-    if (!closeTabAfterCleanup) {
+    if (shouldBroadcastLogout) {
       this.writeLogoutSignal(payload);
-    } else {
-      this.trace('LogoutSignalWriteSkippedForCloseOnlyTab', payload);
     }
 
     this.removeOidcStorageEntries();
     this.removeStaleLoginRedirectState();
 
     if (closeTabAfterCleanup) {
-      this.trace('CloseTabAfterCleanup', { href: window.location.href });
       this.showloader = false;
       closeCurrentTab(250);
       return;
     }
 
-    this.notifyAngularTabs(payload);
-    this.scheduleLogoutSignalCleanup();
+    if (shouldBroadcastLogout) {
+      this.notifyAngularTabs(payload);
+      this.scheduleLogoutSignalCleanup();
+    }
 
     if (returnTo) {
-      this.trace('RedirectToReturnTo', { returnTo });
       window.location.replace(returnTo);
       return;
     }
 
     if (window.self !== window.top) {
-      this.trace('IframeCleanupCompletedWithoutRedirect', { href: window.location.href });
       return;
     }
 
-    this.trace('TopWindowCleanupCompletedWithoutRedirect', {
-      href: window.location.href,
-      reason: 'No valid returnTo was supplied. Staying on /loggedout to avoid re-entering IDS login.'
-    });
     this.showloader = false;
-  }
-
-  private getLoyaltyUiHomeUrl(): string {
-    return environment.urls?.loyaltyUiBaseUrl || `${window.location.origin}/ati.loyaltyui`;
   }
 
   private getReturnToUrl(): string | null {
     try {
       const params = new URLSearchParams(window.location.search);
       const returnTo = params.get('returnTo');
-      this.trace('EvaluateReturnTo', {
-        rawReturnTo: returnTo,
-        href: window.location.href
-      });
 
       if (!returnTo) {
         return null;
@@ -99,22 +74,8 @@ export class LoggedOutComponent implements OnInit {
 
       const isAllowedOrigin = allowedOrigins.includes(parsedReturnTo.origin.toLowerCase());
       const isAllowedPath = allowedPaths.some((path) => parsedReturnTo.pathname.toLowerCase().endsWith(path));
-      this.trace('ReturnToValidation', {
-        returnTo: parsedReturnTo.toString(),
-        origin: parsedReturnTo.origin,
-        pathname: parsedReturnTo.pathname,
-        allowedOrigins,
-        allowedPaths,
-        isAllowedOrigin,
-        isAllowedPath
-      });
 
       if (!isAllowedOrigin || !isAllowedPath) {
-        this.trace('ReturnToRejected', {
-          returnTo: parsedReturnTo.toString(),
-          allowedOrigins,
-          allowedPaths
-        });
         return null;
       }
 
@@ -128,7 +89,6 @@ export class LoggedOutComponent implements OnInit {
   private getAllowedWebAppOrigins(): string[] {
     const webAppOrigin = getWebAppOrigin();
     const origins = webAppOrigin ? [webAppOrigin.toLowerCase()] : [];
-    this.trace('AllowedWebAppOriginsResolved', { webAppOrigin, origins });
 
     return Array.from(new Set(origins));
   }
@@ -143,7 +103,6 @@ export class LoggedOutComponent implements OnInit {
       // WebApp and any additional Loyalty UI tabs use this transient signal to
       // converge on the same logged-out state.
       window.localStorage.setItem(this.forcedLogoutSignalKey, JSON.stringify(payload));
-      this.trace('LogoutSignalWritten', { key: this.forcedLogoutSignalKey, payload });
     } catch (error) {
       this.logException('WriteLogoutSignalFailed', error);
     }
@@ -153,7 +112,6 @@ export class LoggedOutComponent implements OnInit {
     window.setTimeout(() => {
       try {
         window.localStorage.removeItem(this.forcedLogoutSignalKey);
-        this.trace('LogoutSignalCleanedUp', { key: this.forcedLogoutSignalKey });
       } catch (error) {
         this.logException('CleanupLogoutSignalFailed', error);
       }
@@ -163,7 +121,6 @@ export class LoggedOutComponent implements OnInit {
   private notifyAngularTabs(payload: Record<string, string>): void {
     try {
       this.authService.notifyOtherTabs();
-      this.trace('NotifyOtherTabsSent', payload);
     } catch (error) {
       this.logException('NotifyOtherTabsFailed', error);
     }
@@ -172,7 +129,6 @@ export class LoggedOutComponent implements OnInit {
       const channel = new BroadcastChannel('loyaltyui.logout');
       channel.postMessage(payload);
       channel.close();
-      this.trace('BroadcastLogoutSignalSent', payload);
     } catch (error) {
       this.logException('BroadcastLogoutSignalFailed', error);
     }
@@ -180,13 +136,11 @@ export class LoggedOutComponent implements OnInit {
 
   private removeOidcStorageEntries(): void {
     try {
-      const removedKeys: string[] = [];
       const exactKeys = ['isLoggedIn'];
       const prefixes = ['oidc.user:', 'oidc.', 'signin.', 'signout.', '_at_loyalty_ui'];
 
       exactKeys.forEach((key) => {
         if (window.localStorage.getItem(key) !== null) {
-          removedKeys.push(key);
           window.localStorage.removeItem(key);
         }
       });
@@ -199,12 +153,10 @@ export class LoggedOutComponent implements OnInit {
         }
 
         if (prefixes.some((prefix) => key.indexOf(prefix) === 0)) {
-          removedKeys.push(key);
           window.localStorage.removeItem(key);
         }
       }
 
-      this.trace('LocalStorageCleared', { removedKeys });
     } catch (error) {
       this.logException('RemoveOidcStorageEntriesFailed', error);
     }
@@ -213,23 +165,16 @@ export class LoggedOutComponent implements OnInit {
   private removeStaleLoginRedirectState(): void {
     try {
       const keys = ['returnUrl', 'returnTo', 'redirectUrl'];
-      const removedKeys: string[] = [];
 
       keys.forEach((key) => {
         if (window.sessionStorage.getItem(key) !== null) {
-          removedKeys.push(key);
           window.sessionStorage.removeItem(key);
         }
       });
 
-      this.trace('SessionRedirectStateCleared', { removedKeys });
     } catch (error) {
       this.logException('RemoveStaleLoginRedirectStateFailed', error);
     }
-  }
-
-  private trace(context: string, data?: unknown): void {
-    console.log(`${this.tracePrefix}[${context}]`, data || {});
   }
 
   private logException(context: string, error: unknown): void {
