@@ -3380,6 +3380,7 @@
     <Content Include="UserControls\uc_CustomGridview.ascx" />
     <Content Include="UserControls\uc_AdvanceOfferSearch.ascx" />
     <Content Include="UserControls\uc_GroupSearchView.ascx" />
+    <Content Include="UserControls\uc_MainHeaderControl.ascx" />
     <Content Include="UserControls\uc_MainSidebar.ascx" />
     <Content Include="UserControls\uc_ManageGroupRewardsTabs.ascx" />
     <Content Include="UserControls\uc_MasterOptions.ascx" />
@@ -5866,6 +5867,13 @@
     </Compile>
     <Compile Include="UserControls\uc_GroupSearchView.ascx.designer.cs">
       <DependentUpon>uc_GroupSearchView.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\uc_MainHeaderControl.ascx.cs">
+      <DependentUpon>uc_MainHeaderControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\uc_MainHeaderControl.ascx.designer.cs">
+      <DependentUpon>uc_MainHeaderControl.ascx</DependentUpon>
     </Compile>
     <Compile Include="UserControls\uc_MainSidebar.ascx.cs">
       <DependentUpon>uc_MainSidebar.ascx</DependentUpon>

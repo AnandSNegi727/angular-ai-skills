@@ -9,6 +9,7 @@
 <%@ Register Assembly="AjaxControlToolkit, Version=19.1.0.0, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 
 <%@ Register Src="UserControls/uc_MainSidebar.ascx" TagName="ucSidebar" TagPrefix="ucs" %>
+<%@ Register Src="UserControls/uc_MainHeaderControl.ascx" TagName="ucHeader" TagPrefix="uch" %>
 <%@ Register Src="UserControls/uc_PlayerDashBoardTopMenu.ascx" TagName="UcTopMenuHeader" TagPrefix="uc" %>
 
 <!DOCTYPE html>
