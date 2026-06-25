@@ -103,8 +103,15 @@ namespace ATI.Loyalty.WebApp.Handlers
 
         private static void SetResponseHeader(HttpContext context, string name, string value)
         {
-            context.Response.Headers.Remove(name);
-            context.Response.Headers.Add(name, value);
+            try
+            {
+                context.Response.AddHeader(name, value);
+            }
+            catch (ArgumentException)
+            {
+                context.Response.Headers.Remove(name);
+                context.Response.AddHeader(name, value);
+            }
         }
 
         private static string GetLoyaltyUiAllowedOrigin()
