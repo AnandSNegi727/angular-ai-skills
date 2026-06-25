@@ -65,6 +65,7 @@ namespace ATI.Loyalty.WebApp
         private const string TRANSPORTATION_BENEFIT_ID = "2";
         private const string GRID_SELECTED_ROW_INDEX = "GridSelectedRowIndex";
         private const string WHITESPACE = " ";
+        private const string REWARD_RULE_LIST_URL_PATH = "/rewardrulelist?GroupAndReward=MultiplierRules";
         #endregion
 
         #region Variable Declaration
@@ -416,6 +417,7 @@ namespace ATI.Loyalty.WebApp
 
         public bool AddBenefitPermission = true;
         public bool BuildRulesPermission = false;
+        public bool IsGroupExpired = false;
         #endregion Properties
 
         protected void Page_Load(object sender, EventArgs e)
@@ -978,10 +980,10 @@ namespace ATI.Loyalty.WebApp
             {
                 if (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true))
                 {
+                    IsGroupExpired = true;
                     foreach (ListItem listBoxItem in lstBenefits.Items)
                     {
-                        if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(listBoxItem.Value)).IsConfigurable
-                            && !listBoxItem.Text.Equals(FixedBenefits.Multiplier.GetDisplayName(), StringComparison.OrdinalIgnoreCase))
+                        if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(listBoxItem.Value)).IsConfigurable)
                         {
                             listBoxItem.Attributes.Add("class", "disabled");
                         }
@@ -1004,6 +1006,10 @@ namespace ATI.Loyalty.WebApp
                     TransportationManagementGrid.CheckBoxEnabled = btnTransportationSave.Enabled = btnAddEventBlock.Enabled = EventBlockGrid.ActionVisible =
                     EventBlockGrid.ActionEnabled = uc_CustomDataListOffer.DeleteVisible = ddlRewards.Enabled = btnRewardsMatrix.Enabled = false;
                     divNonConfiguredControls.Disabled = true;
+
+                    lkbConfigMultiplier.Enabled = false;
+                    lkbConfigMultiplier.OnClientClick = "return false;";
+                    lkbConfigMultiplier.CssClass = "btn btn-sm btn-info config-multiplier-disabled";
                 }
 
             }
@@ -1369,10 +1375,16 @@ namespace ATI.Loyalty.WebApp
                 {
                     var args = e.CommandArgument.ToString().Split(',');
                     long ruleId = Convert.ToInt64(args[0]);                    
-                    string ruleStatus = args.Length > 1 ? GetApiRewardRuleStatus(args[1]) : string.Empty;                    
+                    string ruleStatus = args.Length > 1 ? GetApiRewardRuleStatus(args[1]) : string.Empty;
+                    int groupId = 0;
+                    var groupInfo = (Group)Session["GroupInfo"];
+                    if (groupInfo != null)
+                    {
+                        groupId = groupInfo.GroupMasterID;
+                    }
 
                     string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
-                    string angularAppUrl = "" + baseUrl + "/rewardrulelist?ruleid=" + ruleId + "&rulestatus=" + ruleStatus;
+                    string angularAppUrl = baseUrl + REWARD_RULE_LIST_URL_PATH + "&groupid=" + groupId + "&ruleid=" + ruleId + "&rulestatus=" + ruleStatus;
                     ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
                 }
                 else if (isDeleteCommand)
@@ -4457,8 +4469,42 @@ namespace ATI.Loyalty.WebApp
         protected void lkbConfigMultiplier_Click(object sender, EventArgs e)
         {
             string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
-            string angularAppUrl = "" + baseUrl + "/rewardrulelist?GroupAndReward=MultiplierRules";
+            int groupId = 0;
+            var groupInfo = (Group)Session["GroupInfo"];
+            if (groupInfo != null)
+            {
+                groupId = groupInfo.GroupMasterID;
+            }
+            string angularAppUrl = baseUrl + REWARD_RULE_LIST_URL_PATH + "&groupid=" + groupId;
             ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
+        }
+
+        protected void lkbRuleName_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                int groupId = 0;
+                var groupInfo = (Group)Session["GroupInfo"];
+                if (groupInfo != null)
+                {
+                    groupId = groupInfo.GroupMasterID;
+                }
+
+                long ruleId = 0;
+                var lkbRule = sender as LinkButton;
+                if (lkbRule != null && !string.IsNullOrEmpty(lkbRule.CommandArgument))
+                {
+                    long.TryParse(lkbRule.CommandArgument, out ruleId);
+                }
+
+                string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
+                string angularAppUrl = baseUrl + REWARD_RULE_LIST_URL_PATH + "&groupid=" + groupId + "&ruleid=" + ruleId;
+                ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
         }
 
         protected void rptRewardMatrix_ItemDataBound(object sender, RepeaterItemEventArgs e)
