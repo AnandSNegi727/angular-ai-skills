@@ -3,9 +3,9 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "set WATCHPACK_POLLING=true&& ng serve --poll 2000",
+    "start": "ng serve",
     "build": "ng build",
-    "watch": "set WATCHPACK_POLLING=true&& ng build --watch --poll 2000 --configuration development",
+    "watch": "ng build --watch --configuration development",
     "link:all": "npm link @aristocrat/theme @aristocrat/components",
     "test": "ng test",
     "test:coverage": "ng test --code-coverage"
