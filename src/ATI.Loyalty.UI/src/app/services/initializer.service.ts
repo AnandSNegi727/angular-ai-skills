@@ -294,7 +294,7 @@ export class InitializerService {
 
     await this.clearLoggedOutState();
 
-    const fallbackUrl = getWebAppContinueIdsLogoutUrl() || getWebAppLoginUrl() || `${window.location.origin}/ati.loyaltyui`;
+    const fallbackUrl = getWebAppLoginUrl() || `${window.location.origin}/ati.loyaltyui`;
     window.location.replace(fallbackUrl);
   }
 

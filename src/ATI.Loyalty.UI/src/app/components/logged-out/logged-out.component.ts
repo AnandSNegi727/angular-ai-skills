@@ -1,7 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@aristocrat/components/auth';
-import { closeCurrentTab } from 'src/app/utils/logout-tab.util';
-import { getWebAppOrigin } from 'src/app/utils/webapp-url.util';
+import { closeCurrentTab, redirectOwningBrowserContext } from 'src/app/utils/logout-tab.util';
+import {
+  getWebAppContinueIdsLogoutUrl,
+  getWebAppLoginUrl,
+  getWebAppOrigin,
+  getWebAppSpaLogoutUrl
+} from 'src/app/utils/webapp-url.util';
 
 @Component({
   selector: 'app-logged-out',
@@ -49,6 +54,11 @@ export class LoggedOutComponent implements OnInit {
 
     if (returnTo) {
       window.location.replace(returnTo);
+      return;
+    }
+
+    if (shouldBroadcastLogout) {
+      this.redirectToWebAppLogout();
       return;
     }
 
@@ -116,6 +126,26 @@ export class LoggedOutComponent implements OnInit {
         this.logException('CleanupLogoutSignalFailed', error);
       }
     }, 2000);
+  }
+
+  private redirectToWebAppLogout(): void {
+    const logoutUrl = getWebAppSpaLogoutUrl() || getWebAppContinueIdsLogoutUrl();
+
+    if (!logoutUrl) {
+      this.showloader = false;
+      return;
+    }
+
+    const returnUrl = getWebAppLoginUrl() || `${window.location.origin}/ati.loyaltyui/loggedout`;
+    const separator = logoutUrl.includes('?') ? '&' : '?';
+    const finalUrl = `${logoutUrl}${separator}returnUrl=${encodeURIComponent(returnUrl)}&ts=${Date.now()}`;
+
+    if (redirectOwningBrowserContext(finalUrl)) {
+      closeCurrentTab(250);
+      return;
+    }
+
+    window.location.replace(finalUrl);
   }
 
   private notifyAngularTabs(payload: Record<string, string>): void {
