@@ -652,7 +652,7 @@ namespace ATI.Loyalty.WebApp.Utils
                 var loyaltyUiBaseUrl = systemSettingsDal
                     .GetSettingByName(LoyaltyUiBaseUrlSystemSettingKey);
 
-                return "http://localhost:4200/ati.loyaltyui/";// NormalizeAbsoluteUrl(string.IsNullOrWhiteSpace(loyaltyUiBaseUrl) ? string.Empty : loyaltyUiBaseUrl);
+                return NormalizeAbsoluteUrl(string.IsNullOrWhiteSpace(loyaltyUiBaseUrl) ? string.Empty : loyaltyUiBaseUrl);
             }
             catch (Exception ex)
             {
