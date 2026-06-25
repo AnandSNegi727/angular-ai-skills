@@ -3,15 +3,16 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DynamicControlsResponse, EnrollmentOtherConfigurationResponse, Properties, RewardRule, RewardRuleListResponse, RewardRuleResponse, RewardRuleStatus } from '../models/rewardrule';
 import { RewardRuleConstant } from '../shared/constants/rewardRuleConstant';
+import { GroupResponse } from '../models/group';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RewardruleService {
   private _navTempData: any;
-  isGroupAndRewardsMultiplier = signal(false);
 
-  constructor(private httpClient: HttpClient) {
+  constructor(private httpClient: HttpClient, private router: Router) {
   }
 
   GetAllProperty(apiurl: string): Observable<Properties> {
@@ -55,6 +56,9 @@ export class RewardruleService {
   }
   GetEnrollmentOtherConfiguration(apiurl: string): Observable<EnrollmentOtherConfigurationResponse> {
     return this.httpClient.get<EnrollmentOtherConfigurationResponse>(apiurl);
+  }
+  GetGroupDataById(apiurl: string): Observable<GroupResponse> {
+    return this.httpClient.get<GroupResponse>(apiurl);
   }
   putRewardRule(apiurl: string, rewardRuleObj: RewardRule): Observable<RewardRuleResponse> {
     return this.httpClient.put<RewardRuleResponse>(`${apiurl}`, rewardRuleObj);
@@ -103,8 +107,29 @@ export class RewardruleService {
     return enable;
   }
 
-  setGroupMultiplierFlag(value: boolean) {
-    this.isGroupAndRewardsMultiplier.set(value);
+  redirectToListPage() {
+    const contextRaw = sessionStorage.getItem(RewardRuleConstant.REDIRECTCONTEXT);
+    const context = contextRaw
+      ? JSON.parse(atob(contextRaw))
+      : null;
+    if (context) {
+      context.ruleId = null;
+      context.ruleStatus = null;
+
+      sessionStorage.setItem(RewardRuleConstant.REDIRECTCONTEXT, btoa(JSON.stringify(context)));
+    }
+
+    if (context?.groupId) {
+      this.router.navigate(['/rewardrulelist'], {
+        queryParams: {
+          GroupAndReward: RewardRuleConstant.MULTIPLIERRULES
+        },
+        replaceUrl: true
+      });
+
+    } else {
+      this.router.navigate(['/rewardrulelist']);
+    }
   }
 }
 

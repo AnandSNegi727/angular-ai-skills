@@ -3,6 +3,11 @@
   <div class="criteria-header">
     <h2>Select Criteria</h2>
   </div>
+
+  <!-- Loader -->
+  <div class="loading-previewindicator" *ngIf="showLoader">
+    <mat-spinner id="spinnerEditImport"></mat-spinner>
+  </div>
   <div class="criteria-content">
     <div class="card">
       <at-search-bar id="custom-search-bar" [searchBarConfig]="criteriaSearchBarConfig" (handleSearchEvent)="onSearch($event)">

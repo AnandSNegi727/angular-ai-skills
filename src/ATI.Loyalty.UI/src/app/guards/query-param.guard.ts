@@ -1,45 +1,30 @@
-import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
-import { RewardRuleConstant } from '../shared/constants/rewardRuleConstant';
+import { inject } from "@angular/core";
+import { CanActivateFn, Router } from "@angular/router";
+import { RewardRuleConstant } from "../shared/constants/rewardRuleConstant";
 
 export const queryParamGuard: CanActivateFn = (route) => {
+
   const router = inject(Router);
 
   const queryParams = route.queryParams;
+  const keys = Object.keys(queryParams);
 
-  const groupAndReward = queryParams[RewardRuleConstant.GROUPANDREWARDS];
-  const ruleId = queryParams[RewardRuleConstant.RULEID];
-  const ruleStatus = queryParams[RewardRuleConstant.RULESTATUS];
-
-  const validStatuses = [
-    RewardRuleConstant.DRAFT,
-    RewardRuleConstant.INACTIVE,
-    RewardRuleConstant.AWAITINGAPPROVAL
-  ];
-
-  // ✅ BASE CASE (VERY IMPORTANT)
-  if (!groupAndReward && !ruleId && !ruleStatus) {
+  // Normal URL (no query params)
+  if (keys.length === 0) {
     return true;
   }
 
-  const isListPage =
-    groupAndReward === RewardRuleConstant.MULTIPLIERRULES &&
-    !ruleId &&
-    !ruleStatus;
+  const groupAndReward =
+    queryParams[RewardRuleConstant.GROUPANDREWARDS];
 
-  const isRulePage =
-    groupAndReward === RewardRuleConstant.MULTIPLIERRULE &&
-    !!ruleId &&
-    !ruleStatus;
-
-  const isRulePageWithStatus =
-    groupAndReward === RewardRuleConstant.MULTIPLIERRULE &&
-    !!ruleId &&
-    validStatuses.includes(ruleStatus);
-
-  if (isListPage || isRulePage || isRulePageWithStatus) {
+  // Valid flow
+  if (
+    keys.includes(RewardRuleConstant.GROUPANDREWARDS) &&
+    groupAndReward === RewardRuleConstant.MULTIPLIERRULES
+  ) {
     return true;
   }
 
+  // Anything else = invalid
   return router.parseUrl('/PageNotFound');
 };

@@ -123,6 +123,7 @@ export class RewardRuleCriteriaComponent {
 
   footerConfig: IFooter;
   accordionVisible = true;
+  showLoader: boolean = false;
   constructor(public rewardruleHelper: RewardRuleHelper, private datePipe: DatePipe, private router: Router, private rewardRuleService: RewardruleService, 
     public authService: AuthService,private externalService: ExternalService) {
   }
@@ -1038,6 +1039,7 @@ export class RewardRuleCriteriaComponent {
   }
 
   private saveCriteriaFinal(rewardRuleObj: RewardRule, isFromCancelButton: boolean, isFromBackButton: boolean) {
+    this.showLoader = true;
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
@@ -1048,8 +1050,9 @@ export class RewardRuleCriteriaComponent {
         this.categoryForm.markAsPristine();
         this.categoryForm.markAsUntouched();
         this.categoryForm.updateValueAndValidity();
+        this.showLoader = false;
         if (isFromCancelButton)
-          this.router.navigate(['/rewardrulelist']);
+          this.rewardRuleService.redirectToListPage();
         else if (isFromBackButton) {
           let backRouteDetails: any = { backCall: isFromBackButton, rewardData: res?.result?.single[0]?.right, stepperClick: this.isStepperClick ? this.isStepperClick : undefined };
           this.backCriteria.emit(backRouteDetails);
@@ -1064,6 +1067,7 @@ export class RewardRuleCriteriaComponent {
         }
       },
       error: (err: any) => {
+        this.showLoader = false;
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
           this.authService.signout();
         }
@@ -1162,7 +1166,7 @@ export class RewardRuleCriteriaComponent {
   cancelCriteriaConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.submitCriteriaForm(true, false);

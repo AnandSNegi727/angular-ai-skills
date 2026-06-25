@@ -19,6 +19,8 @@ import { Sheetfactory } from 'src/app/models/sheetfactory';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { FormControl } from '@angular/forms';
+import { Group, GroupResponse } from '../../models/group';
+import { InitializerService } from '../../services/initializer.service';
 
 @Component({
   selector: 'app-rewardRuleList',
@@ -28,6 +30,8 @@ import { FormControl } from '@angular/forms';
   encapsulation: ViewEncapsulation.None
 })
 export class RewardRuleListComponent implements OnInit {
+  groupData: Group;
+  groupId: number = 0;
   selectedItem: any = null;
   isGroupAndReward: boolean = false;
   rewardRuleDetail: RewardRule;
@@ -106,14 +110,16 @@ export class RewardRuleListComponent implements OnInit {
   disableEditButtonByStatus: boolean=false;
   disableCopyEditButtonByGroup: boolean=false;
   copyPopupModelConfig: IPopUpDialogData;
+  editPopupModelConfig: IPopUpDialogData;
   statusList: any[] = [];
   statusSelected: FormControl = new FormControl();
   groupAndRewardToolTipMessage: string = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
   showLandingPage: boolean = false;
   @ViewChild('popup') popupRef!: ElementRef;
+  properties: any[] = [];
 
   constructor(private route: ActivatedRoute, private datePipe: DatePipe, private rewardRuleService: RewardruleService, private router: Router,
-    public rewardruleHelper: RewardRuleHelper, public authService: AuthService, public excelService: ExcelService) {
+    public rewardruleHelper: RewardRuleHelper, public authService: AuthService, public excelService: ExcelService, private initializerService: InitializerService) {
     this.rewardRuleData = '';
     this.rewardRuleData = this.rewardRuleService.getTempData();
     this.copyPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
@@ -123,12 +129,20 @@ export class RewardRuleListComponent implements OnInit {
       this.copyPopupModelConfig.buttons[0].label = 'No'
       this.copyPopupModelConfig.buttons[1].label = 'Yes'
     }
+    this.editPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
+    this.editPopupModelConfig.title = 'Are you sure you want to edit this rule?'
+    this.editPopupModelConfig.body = 'This can be associated with other groups also'
+    if (this.editPopupModelConfig.buttons != undefined) {
+      this.editPopupModelConfig.buttons[0].label = 'No'
+      this.editPopupModelConfig.buttons[1].label = 'Yes'
+    }
   }
   ngOnInit() { 
     if (this.authService.user?.expired) {
       this.unAuthorizedPopUpClose();
     }
     else {
+      this.properties = this.initializerService.masterPropertyData;
       this.rewardRuleService.removeKeyFromSessionStorage(RewardRuleConstant.EDITMODE);
       this.rewardRuleService.removeKeyFromSessionStorage(RewardRuleConstant.COPY);
       this.isViewRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
@@ -147,36 +161,65 @@ export class RewardRuleListComponent implements OnInit {
         this.editAction.actionDisabled=!this.isBuildRulePermission;
         this.copyAction.actionDisabled = !this.isBuildRulePermission;
 
-        //rule list for group and reward : multiplier
-        this.route.queryParams.subscribe((params: any) => {
-          const hasGroupAndReward = this.route.snapshot.queryParamMap.has(RewardRuleConstant.GROUPANDREWARDS);
-          const hasRuleId = this.route.snapshot.queryParamMap.has(RewardRuleConstant.RULEID);
-          const hasRuleStatus = this.route.snapshot.queryParamMap.has(RewardRuleConstant.RULESTATUS);
-          if (hasGroupAndReward) {
-            this.isGroupAndReward = true;
-            var groupAndReward: string = params[RewardRuleConstant.GROUPANDREWARDS];
-            if (groupAndReward == RewardRuleConstant.MULTIPLIERRULES && !hasRuleId && !hasRuleStatus) {
-              this.showLandingPage = true;
-            } else if (groupAndReward == RewardRuleConstant.MULTIPLIERRULE && hasRuleId && !hasRuleStatus) {
-              var ruleId: number = params[RewardRuleConstant.RULEID];
-              if (ruleId > 0) {
-                this.getRewardRuleData(ruleId);
-              }
-            } else {
-              this.showLandingPage = false;
-            }
-          } else {
-            this.isGroupAndReward = false;
-          }
-        });
+        const params = this.route.snapshot.queryParams;
+        const isGroupAndRewardFlow =
+          params[RewardRuleConstant.GROUPANDREWARDS] === RewardRuleConstant.MULTIPLIERRULES;
 
-        if (this.showLandingPage) {
-          this.statusList = this.rewardruleHelper.getDefaultStatusList().filter(item => item.value !== 'active');
+        if (isGroupAndRewardFlow) {
+          const incomingContext = {
+            groupId: params[RewardRuleConstant.GROUPID] ?? null,
+            ruleId: params[RewardRuleConstant.RULEID] ?? null,
+            ruleStatus: params[RewardRuleConstant.RULESTATUS] ?? null
+          };
+
+          const hasRealData =
+            !!incomingContext.groupId ||
+            !!incomingContext.ruleId ||
+            !!incomingContext.ruleStatus;
+
+          if (hasRealData) {
+            sessionStorage.setItem(RewardRuleConstant.REDIRECTCONTEXT, btoa(JSON.stringify(incomingContext)));
+
+
+            // URL CLEAN
+            this.router.navigate([], {
+              queryParams: {
+                [RewardRuleConstant.GROUPANDREWARDS]:
+                  RewardRuleConstant.MULTIPLIERRULES
+              },
+              replaceUrl: true
+            });
+          }
+
+          const contextRaw = sessionStorage.getItem(RewardRuleConstant.REDIRECTCONTEXT);
+
+          const context = contextRaw ? JSON.parse(atob(contextRaw)) : null;
+
+          if (context?.groupId && !context?.ruleId) {
+            this.groupId = Number(context.groupId);
+            this.showLandingPage = true;
+          }
+
+          if (context?.groupId && context?.ruleId && !context?.ruleStatus) {
+            this.groupId = Number(context.groupId);
+            this.showLandingPage = true;
+            this.getRewardRuleData(Number(context.ruleId));
+          }
+
+          this.statusList = this.rewardruleHelper.getDefaultStatusList().filter(item => item.value !== RewardRuleConstant.ACTIVESTATUS.toLowerCase() && item.value !== RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase());
           this.statusSelected.setValue('all');
+
+          if (this.isBuildRulePermission && context?.groupId && context?.ruleId && context?.ruleStatus) {
+            this.showLandingPage = true;
+            this.redirectToRewardRuleForm(context.ruleId, context.ruleStatus, RewardRuleConstant.EDITMODE);
+          }
+          this.getGroupDataById();
         }
         else {
+          this.showLandingPage = false;
           this.statusList = this.rewardruleHelper.getDefaultStatusList();
           this.statusSelected.setValue('active');
+          this.getRewardRules();
         }
 
         this.searchBarConfig.control?.valueChanges.subscribe(value => {
@@ -186,32 +229,6 @@ export class RewardRuleListComponent implements OnInit {
             });
           }
         });
-
-
-        //edit rule for group and reward : multiplier
-        if (this.isBuildRulePermission) {
-          this.route.queryParams.subscribe((params: any) => {
-            const hasGroupAndReward = this.route.snapshot.queryParamMap.has(RewardRuleConstant.GROUPANDREWARDS);
-            const hasRuleId = this.route.snapshot.queryParamMap.has(RewardRuleConstant.RULEID);
-            const hasRuleStatus = this.route.snapshot.queryParamMap.has(RewardRuleConstant.RULESTATUS);
-            if (hasGroupAndReward) {
-              this.isGroupAndReward = true;
-              var groupAndReward: string = params[RewardRuleConstant.GROUPANDREWARDS];
-              if (groupAndReward == RewardRuleConstant.MULTIPLIERRULE && hasRuleId && hasRuleStatus) {
-                var ruleId: number = params[RewardRuleConstant.RULEID];
-                var ruleStatus: string = params[RewardRuleConstant.RULESTATUS];
-                if (ruleId > 0 && ruleStatus != "") {
-                  this.redirectToRewardRuleForm(ruleId, ruleStatus, RewardRuleConstant.EDITMODE, true);
-                }
-              }
-            } else {
-              this.isGroupAndReward = false;
-            }
-          });
-        }
-
-        this.getRewardRules();
-
       }
     }
   }
@@ -304,6 +321,37 @@ export class RewardRuleListComponent implements OnInit {
               this.checkRewardRuleStatusSame(this.tableData);
               this.paginationConfig.totalResults = this.tableData.length;
               this.paginationConfig.pageNumber = 1;
+              if (this.showLandingPage) {
+                const groupPropertiesMapping = new Map<number, string>();
+                const rulePropertiesMapping = new Map<string, string>();
+
+                this.properties.forEach(x => {
+                  groupPropertiesMapping.set(Number(x.id), x.corpProp);
+                  rulePropertiesMapping.set(x.name?.trim(), x.corpProp);
+                });
+
+                const groupCorprop = (this.groupData.GroupProperties || [])
+                  .map(id => groupPropertiesMapping.get(Number(id)))
+                  .filter(Boolean);
+
+              this.tableData = this.tableData.filter(rule => {
+
+                  const ruleCorpProps = (rule.properties || [])
+                    .map(name => rulePropertiesMapping.get(name?.trim()))
+                    .filter(Boolean);
+
+                  // ✅ 1. Property match
+                  const isPropertyMatch = ruleCorpProps.every(cp =>
+                    groupCorprop.includes(cp)
+                  );
+                  // ✅ 2. Date match (inside parent range)
+                  const isDateMatch =
+                    rule.startDateTime.split('T')[0] >= this.groupData.StartDate?.split('T')[0] &&
+                    rule.endDateTime.split('T')[0] <= this.groupData.EndDate?.split('T')[0];
+
+                  return isPropertyMatch && isDateMatch;
+              });
+              }
               this.tableData.forEach(item => {
                 item.startDateTime = this.datePipe.transform(item.startDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
                 item.endDateTime = this.datePipe.transform(item.endDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
@@ -472,7 +520,11 @@ export class RewardRuleListComponent implements OnInit {
                 this.confirmForCopy();
               }
               else {
-                this.redirectToRewardRuleForm(ruleDetail.currentrowvalue.ruleId, ruleDetail.currentrowvalue.ruleStatus, actioName);
+                this.selectedItem = ruleDetail?.currentrowvalue;
+                if (this.showLandingPage)
+                  this.confirmForEdit();
+                else
+                  this.redirectToRewardRuleForm(ruleDetail.currentrowvalue.ruleId, ruleDetail.currentrowvalue.ruleStatus, actioName);
               }
             }
             else {
@@ -863,6 +915,16 @@ export class RewardRuleListComponent implements OnInit {
       });
     }
   }
+
+  confirmForEdit() {
+    if (this.showLandingPage) {
+      (document.querySelector('#list-edit-button-modal button') as HTMLElement).click();
+    }
+    else {
+      this.editRule();
+    }
+  }
+
   editRule() {
     if (this.selectedItem.isGroupAndRewardEarningRule) {
       this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
@@ -873,11 +935,19 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
 
-  redirectToRewardRuleForm(ruleId: number, ruleStatus: string, actionName: string, isGroupMultiplier: boolean = false) {
-    this.rewardRuleService.setGroupMultiplierFlag(isGroupMultiplier);
+  redirectToRewardRuleForm(ruleId: number, ruleStatus: string, actionName: string) {
     let value = JSON.stringify({ ruleId: ruleId, ruleStatus: ruleStatus })
     this.rewardRuleService.setRewardRuleEditDataInSessionStorage(actionName, value);
-    this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
+    if (this.showLandingPage) {
+      this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`], {
+        queryParams: {
+          GroupAndReward: RewardRuleConstant.MULTIPLIERRULES
+        },
+        replaceUrl: true
+      });
+    } else {
+      this.router.navigate([`/${RewardRuleConstant.REWARDRULE.toLowerCase()}`]);
+    }
   }
 
   confirmForCopy() {
@@ -899,5 +969,30 @@ export class RewardRuleListComponent implements OnInit {
       case 'No':
         break;
     }
+  }
+
+  editConfirmation(value: any) {
+    switch (value?.Action) {
+      case "Yes":
+        this.editRule();
+        break;
+      case 'No':
+        break;
+    }
+  }
+
+  getGroupDataById() {
+    let urlname: string = `${environment.web_api_url}${environment.web_backendeapi_url}Group/${this.groupId}`;
+    this.rewardRuleService.GetGroupDataById(urlname).subscribe({
+      next: (response: GroupResponse) => {
+        this.groupData = response?.Result;
+        this.getRewardRules();
+      },
+      error: (err: any) => {
+        if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+          this.authService.signout();
+        }
+      }
+    });
   }
 }

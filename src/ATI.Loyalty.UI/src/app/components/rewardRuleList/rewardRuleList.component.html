@@ -2,7 +2,7 @@
 
 
   <div class="loading-indicator" *ngIf="showLoader">
-     <mat-spinner id="spinnerimport"></mat-spinner>
+    <mat-spinner id="spinnerimport"></mat-spinner>
   </div>
 
   <div style="display:flex;">
@@ -39,8 +39,8 @@
     </div>
     <div class="custom-col flex-end" style="padding-right:0px;">
       <at-button disabledInteractive [atTooltip]="bulkActionTooltip"
-atTooltipPosition="below"
-[atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'" id="cutom-small-button"
+                 atTooltipPosition="below"
+                 [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'" id="cutom-small-button"
                  type="secondary"
                  [isDisabled]="isBulkActionDisable"
                  size="small" [isMatMenuRequired]="true"
@@ -113,7 +113,7 @@ atTooltipPosition="below"
                ariaLabel="Default Button"
                color="undefined"
                size="medium"
-              (handleClick)="editRule()"
+               (handleClick)="confirmForEdit()"
                [isDisabled]="disableEditButtonByStatus || !isBuildRulePermission"
                [isDanger]="false">
       <mat-icon svgIcon="at-edit"></mat-icon>
@@ -122,7 +122,12 @@ atTooltipPosition="below"
   </div>
 </div>
 
+<div id="list-edit-button-modal">
+  <at-modal-dialog [popUpConfig]="editPopupModelConfig" style="visibility: hidden;"
+                   (handlePopUpEvent)="editConfirmation($event)"></at-modal-dialog>
+</div>
+
 <div id="list-cancel-button-modal">
   <at-modal-dialog [popUpConfig]="copyPopupModelConfig" style="visibility: hidden;"
-    (handlePopUpEvent)="copyConfirmation($event)"></at-modal-dialog>
+                   (handlePopUpEvent)="copyConfirmation($event)"></at-modal-dialog>
 </div>

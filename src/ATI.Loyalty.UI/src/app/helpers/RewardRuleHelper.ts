@@ -47,8 +47,7 @@ export class RewardRuleHelper {
       case RewardRuleConstant.AllSTATUS.toLowerCase():
         return [
           RewardRuleConstant.DRAFT.toLowerCase(),
-          RewardRuleConstant.INACTIVE.toLowerCase(),
-          RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase()
+          RewardRuleConstant.INACTIVE.toLowerCase()
         ];
       default:
         return [selectedStatus];

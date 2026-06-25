@@ -624,7 +624,7 @@ export class RewardrulepreviewComponent implements OnInit {
                                   ruleId: rewardRuleObj.ruleId};         
 
           this.rewardRuleService.setTempData(rewardRuleResultFornavigation);
-          this.router.navigate(['/rewardrulelist']);
+          this.rewardRuleService.redirectToListPage();
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -648,7 +648,7 @@ export class RewardrulepreviewComponent implements OnInit {
   cancelConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.isEditMode() ? this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus) : 'Save as Draft':
         this.updatePlayerStatusInPreview(this.isEditMode() ? this.editResponseData.ruleStatus : 'Save as Draft');

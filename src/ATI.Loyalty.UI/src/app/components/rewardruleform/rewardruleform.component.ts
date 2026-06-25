@@ -17,6 +17,7 @@ import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewar
 import { AuthService } from '@aristocrat/components/auth';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IDateTimePickerConfig } from '@aristocrat/components/atoms/date-time-picker';
+import { InitializerService } from '../../services/initializer.service';
 
 @Component({
   selector: 'app-rewardruleform',
@@ -123,9 +124,9 @@ export class RewardruleformComponent implements OnInit {
   restrictionRows: RestrictionRows[] = [];
   ruleNameErrorMessages: { [key: string]: any } = {};
   propertyErrorMessages: { [key: string]: any } = {};
-  @Input() properties: any[] = [];
-  constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, 
-    private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper,public authService: AuthService) {
+  properties: any[] = [];
+  constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService,
+    private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper, public authService: AuthService, private initializerService: InitializerService) {
   }
 
   getRuleNameFormControl(): FormControl {
@@ -171,6 +172,7 @@ export class RewardruleformComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.properties = this.initializerService.properties;
     this.footerConfig = this.rewardruleHelper.createFooterConfig("rewardRuleOverviewForm", "overview", false);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.overviewCancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
@@ -972,6 +974,7 @@ export class RewardruleformComponent implements OnInit {
   }
 
   saveRewardRule(isFromCancelButton: boolean = false) {
+    this.showLoader = true;
     var rewardRuleObj: RewardRule = {} as RewardRule;
 
     var activationSchedule: ActivationSchedule[] = [] as ActivationSchedule[];
@@ -1031,13 +1034,15 @@ export class RewardruleformComponent implements OnInit {
           if (res?.result?.single[0]?.right.rewardRuleRestrictions != undefined && res?.result?.single[0]?.right.rewardRuleRestrictions != null && res?.result?.single[0]?.right.rewardRuleRestrictions.length > 0) {
             this.setRestrictionData(res?.result?.single[0]?.right.rewardRuleRestrictions);
           }
+          this.showLoader = false;
        /*  ----------------------------------------------------------*/
           if (isFromCancelButton)
-            this.router.navigate(['/rewardrulelist']);
+            this.rewardRuleService.redirectToListPage();
           else
             this.saveOverview.emit(res?.result?.single[0]?.right);
         },
         error: (err: any) => {
+          this.showLoader = false;
           if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
               this.errorSnackbarConfig.message = err.error.errors[0].detail;
@@ -1096,12 +1101,14 @@ export class RewardruleformComponent implements OnInit {
             this.rewardRuleOverviewForm.markAsPristine();
             this.rewardRuleOverviewForm.markAsUntouched();
             this.rewardRuleOverviewForm.updateValueAndValidity();
+            this.showLoader = false;
             if (isFromCancelButton)
-              this.router.navigate(['/rewardrulelist']);
+              this.rewardRuleService.redirectToListPage();
             else
               this.saveOverview.emit(res?.result?.single[0]?.right);
           },
           error: (err: any) => {
+            this.showLoader = false;
             if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
               this.authService.signout();
             }
@@ -1140,7 +1147,7 @@ export class RewardruleformComponent implements OnInit {
   overviewCancelConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.onSubmit(true);
