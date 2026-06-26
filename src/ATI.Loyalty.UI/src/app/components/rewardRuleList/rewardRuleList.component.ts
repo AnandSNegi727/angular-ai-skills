@@ -35,6 +35,7 @@ export class RewardRuleListComponent implements OnInit {
   selectedItem: any = null;
   isGroupAndReward: boolean = false;
   rewardRuleDetail: RewardRule;
+  ruleStatusForSummaryGroupAndReward: string = "";
   errorMessageToast: string = '#error-snackbar-wrapper button';
   warningMessageToast: string = '#warning-snackbar-wrapper button';
   isPanelOpen = false;
@@ -130,7 +131,7 @@ export class RewardRuleListComponent implements OnInit {
       this.copyPopupModelConfig.buttons[1].label = 'Yes'
     }
     this.editPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
-    this.editPopupModelConfig.title = 'Do you want to continue editing??'
+    this.editPopupModelConfig.title = 'Do you want to continue editing?'
     this.editPopupModelConfig.body = 'This rule may be attached to some other promotion & editing this rule may cause unintended outcomes.'
     if (this.editPopupModelConfig.buttons != undefined) {
       this.editPopupModelConfig.buttons[0].label = 'No'
@@ -169,13 +170,15 @@ export class RewardRuleListComponent implements OnInit {
           const incomingContext = {
             groupId: params[RewardRuleConstant.GROUPID] ?? null,
             ruleId: params[RewardRuleConstant.RULEID] ?? null,
-            ruleStatus: params[RewardRuleConstant.RULESTATUS] ?? null
+            ruleStatus: params[RewardRuleConstant.RULESTATUS] ?? null,
+            openSummaary: params[RewardRuleConstant.OPENSUMMARY] ?? null
           };
 
           const hasRealData =
             !!incomingContext.groupId ||
             !!incomingContext.ruleId ||
-            !!incomingContext.ruleStatus;
+            !!incomingContext.ruleStatus ||
+            !!incomingContext.openSummaary;
 
           if (hasRealData) {
             sessionStorage.setItem(RewardRuleConstant.REDIRECTCONTEXT, btoa(JSON.stringify(incomingContext)));
@@ -200,16 +203,17 @@ export class RewardRuleListComponent implements OnInit {
             this.showLandingPage = true;
           }
 
-          if (context?.groupId && context?.ruleId && !context?.ruleStatus) {
+          if (context?.groupId && context?.ruleId && context?.openSummaary && context?.ruleStatus) {
             this.groupId = Number(context.groupId);
             this.showLandingPage = true;
+            this.ruleStatusForSummaryGroupAndReward = context?.ruleStatus;
             this.getRewardRuleData(Number(context.ruleId));
           }
 
           this.statusList = this.rewardruleHelper.getDefaultStatusList().filter(item => item.value !== RewardRuleConstant.ACTIVESTATUS.toLowerCase() && item.value !== RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase());
           this.statusSelected.setValue('all');
 
-          if (this.isBuildRulePermission && context?.groupId && context?.ruleId && context?.ruleStatus) {
+          if (this.isBuildRulePermission && context?.groupId && context?.ruleId && context?.ruleStatus && !context?.openSummaary) {
             this.showLandingPage = true;
             this.redirectToRewardRuleForm(context.ruleId, context.ruleStatus, RewardRuleConstant.EDITMODE);
           }
@@ -840,7 +844,7 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
 
-  openSummary(ruleDetail: any) {    
+  openSummary(ruleDetail: any) {
     if (ruleDetail?.currentrowvalue?.ruleId > 0) {
       this.disableEditButtonByStatus = false;       
       this.selectedItem = ruleDetail?.currentrowvalue;
@@ -887,13 +891,22 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
   copyRule() {
-    if (this.selectedItem.isGroupAndRewardEarningRule) {
+    var isGroupAndRewardEarningRule: any;
+    var ruleId: any;
+    if (this.ruleStatusForSummaryGroupAndReward != "") {
+      isGroupAndRewardEarningRule = this.rewardRuleDetail?.isGroupAndRewardEarningRule;
+      ruleId = this.rewardRuleDetail?.ruleId;
+    } else {
+      isGroupAndRewardEarningRule = this.selectedItem.isGroupAndRewardEarningRule;
+      ruleId = this.selectedItem.ruleId;
+    }
+    if (isGroupAndRewardEarningRule) {
       this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
       (document.querySelector(this.warningMessageToast) as HTMLElement).click();
     }
     else {
-      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.selectedItem.ruleId}/copy`;
-      this.rewardRuleService.postCopyRewardRule(urlname, this.selectedItem.ruleId).pipe(
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleId}/copy`;
+      this.rewardRuleService.postCopyRewardRule(urlname, ruleId).pipe(
         catchError((error) => {
           return throwError(() => error);
         })
@@ -926,12 +939,22 @@ export class RewardRuleListComponent implements OnInit {
   }
 
   editRule() {
-    if (this.selectedItem.isGroupAndRewardEarningRule) {
-      this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
-      (document.querySelector(this.warningMessageToast) as HTMLElement).click();
-    }
-    else {
-      this.redirectToRewardRuleForm(this.selectedItem.ruleId, this.selectedItem.ruleStatus, RewardRuleConstant.EDITMODE);
+    if (this.ruleStatusForSummaryGroupAndReward != "") {
+      if (this.rewardRuleDetail?.isGroupAndRewardEarningRule) {
+        this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
+        (document.querySelector(this.warningMessageToast) as HTMLElement).click();
+      }
+      else {
+        this.redirectToRewardRuleForm(this.rewardRuleDetail?.ruleId, this.ruleStatusForSummaryGroupAndReward, RewardRuleConstant.EDITMODE);
+      }
+    } else {
+      if (this.selectedItem.isGroupAndRewardEarningRule) {
+        this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
+        (document.querySelector(this.warningMessageToast) as HTMLElement).click();
+      }
+      else {
+        this.redirectToRewardRuleForm(this.selectedItem.ruleId, this.selectedItem.ruleStatus, RewardRuleConstant.EDITMODE);
+      }
     }
   }
 
@@ -951,8 +974,13 @@ export class RewardRuleListComponent implements OnInit {
   }
 
   confirmForCopy() {
-    {    
-    if (this.selectedItem.isGroupAndRewardEarningRule) {
+    var isGroupAndRewardEarningRule: any;
+    if (this.ruleStatusForSummaryGroupAndReward != "") {
+      isGroupAndRewardEarningRule = this.rewardRuleDetail?.isGroupAndRewardEarningRule;
+    } else {
+      isGroupAndRewardEarningRule = this.selectedItem.isGroupAndRewardEarningRule;
+    }
+    if (isGroupAndRewardEarningRule) {
       this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
       (document.querySelector(this.warningMessageToast) as HTMLElement).click();
     }
@@ -960,7 +988,7 @@ export class RewardRuleListComponent implements OnInit {
       (document.querySelector('#list-cancel-button-modal button') as HTMLElement).click();
     }
   }
-  }
+
   copyConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":

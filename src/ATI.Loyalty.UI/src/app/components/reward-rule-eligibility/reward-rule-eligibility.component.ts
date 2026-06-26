@@ -36,6 +36,7 @@ export class RewardRuleEligibilityComponent {
   @Output() savedAfterPopup = new EventEmitter<{ saved: boolean, isvalid?: string }>();
   ControlsResult: ControlsSingle[];
   tripCountDisplayName: string = RewardRuleConstant.TRIPCOUNTDISPLAYNAME;
+  groupDisplayName: string = RewardRuleConstant.GROUPDISPLAYNAME;
   operatorValues: DataValue[] = [
     { UniqueID: "=", Value: "equals to" },
     { UniqueID: ">", Value: "greater than" },
