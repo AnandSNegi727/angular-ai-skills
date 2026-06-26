@@ -1566,7 +1566,7 @@ namespace ATI.Loyalty.WebApp
                                 divPeriodicMultiplier.Visible = true;
                                 SelectedBenefits.Add(new GroupMasterBenefits() { BenefitID = Convert.ToByte(item.Value), BenefitName = item.Text });
                                 giveWarningMessage = true;
-                                lblErrorMessage.Text = "Multiplier benefit cannot be removed as active periodic multiplier(s) are associated.";
+                                lblErrorMessage.Text = Localize("VALIDATION_ACTIVE_MULTIPLIER_ASSOCIATED");
                                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                             }
                             else if (rptPeriodicMultiplier?.Items?.Count > 0)

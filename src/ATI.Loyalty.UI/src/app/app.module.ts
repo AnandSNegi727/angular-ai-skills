@@ -77,6 +77,7 @@ import { RewardRuleEligibilityComponent } from './components/reward-rule-eligibi
 import { RewardruleComponent } from './components/rewardrule/rewardrule.component';
 import { ATRadioButtonModule } from '@aristocrat/components/atoms/radio-button';
 import { PermissiondeniedComponent } from './components/permissiondenied/permissiondenied.component';
+import { PageNotFoundComponent } from './components/pagenotfound/pagenotfound.component';
 import { MultiplierscreenComponent } from './components/multiplierscreen/multiplierscreen.component';
 import { RewardrulepreviewComponent } from './components/rewardrulepreview/rewardrulepreview.component';
 import { RewardRuleCriteriaComponent } from './components/reward-rule-criteria/reward-rule-criteria.component';
@@ -108,6 +109,7 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     RewardRuleEligibilityComponent,
     RewardruleComponent,
     PermissiondeniedComponent,
+    PageNotFoundComponent,
     MultiplierscreenComponent,
     RewardrulepreviewComponent,
     RewardRuleCriteriaComponent,

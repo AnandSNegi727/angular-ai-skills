@@ -540,7 +540,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.rewardRuleMultiplierForm.markAsUntouched();
         this.rewardRuleMultiplierForm.updateValueAndValidity();
         if (iscancel)
-          this.router.navigate(['/rewardrulelist']);
+          this.rewardRuleService.redirectToListPage();
         else if (isback) {
           let backRouteDetails: any = { backCall: isback, rewardData: res?.result?.single[0]?.right, stepperClick: this.isStepperClick ? this.isStepperClick : undefined };
           this.backMultiplier.emit(backRouteDetails);
@@ -623,7 +623,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   cancelConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.onSubmit(true, false)

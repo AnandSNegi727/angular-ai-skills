@@ -241,7 +241,7 @@ export class PeriodicAwardComponent {
           this.periodicAwardForm.markAsUntouched();
           this.periodicAwardForm.updateValueAndValidity();
           if (iscancel) {
-            this.router.navigate(['/rewardrulelist']);
+            this.rewardRuleService.redirectToListPage();
           }
           else if (isback) {
             let backRouteDetails: any = { backCall: isback, rewardData: res?.result?.single[0]?.right, stepperClick: isStepper ? isStepper : undefined };

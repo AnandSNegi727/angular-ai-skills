@@ -826,7 +826,7 @@ export class BucketearningComponent {
         this.showLoader = false;
         this.markPrestineAndUntouched();
         if (iscancel) {
-          this.router.navigate(['/rewardrulelist']);
+          this.rewardRuleService.redirectToListPage();
         }
         else if (isback) {
           this.rewardRuleChangeBucketEarningData = res?.result?.single[0]?.right;

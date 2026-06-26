@@ -17,6 +17,7 @@ import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewar
 import { AuthService } from '@aristocrat/components/auth';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IDateTimePickerConfig } from '@aristocrat/components/atoms/date-time-picker';
+import { InitializerService } from '../../services/initializer.service';
 import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
@@ -124,9 +125,9 @@ export class RewardruleformComponent implements OnInit {
   restrictionRows: RestrictionRows[] = [];
   ruleNameErrorMessages: { [key: string]: any } = {};
   propertyErrorMessages: { [key: string]: any } = {};
-  @Input() properties: any[] = [];
-  constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, 
-    private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper,public authService: AuthService) {
+  properties: any[] = [];
+  constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService,
+    private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper, public authService: AuthService, private initializerService: InitializerService) {
   }
 
   getRuleNameFormControl(): FormControl {
@@ -172,6 +173,7 @@ export class RewardruleformComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.properties = this.initializerService.properties;
     this.footerConfig = this.rewardruleHelper.createFooterConfig("rewardRuleOverviewForm", "overview", false);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.overviewCancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
@@ -1034,7 +1036,7 @@ export class RewardruleformComponent implements OnInit {
           }
        /*  ----------------------------------------------------------*/
           if (isFromCancelButton)
-            this.router.navigate(['/rewardrulelist']);
+            this.rewardRuleService.redirectToListPage();
           else
             this.saveOverview.emit(res?.result?.single[0]?.right);
         },
@@ -1098,7 +1100,7 @@ export class RewardruleformComponent implements OnInit {
             this.rewardRuleOverviewForm.markAsUntouched();
             this.rewardRuleOverviewForm.updateValueAndValidity();
             if (isFromCancelButton)
-              this.router.navigate(['/rewardrulelist']);
+              this.rewardRuleService.redirectToListPage();
             else
               this.saveOverview.emit(res?.result?.single[0]?.right);
           },
@@ -1141,7 +1143,7 @@ export class RewardruleformComponent implements OnInit {
   overviewCancelConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.onSubmit(true);
