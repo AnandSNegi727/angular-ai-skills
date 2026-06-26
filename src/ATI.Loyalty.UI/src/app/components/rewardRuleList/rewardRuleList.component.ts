@@ -19,6 +19,7 @@ import { Sheetfactory } from 'src/app/models/sheetfactory';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { FormControl } from '@angular/forms';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-rewardRuleList',
@@ -321,7 +322,7 @@ export class RewardRuleListComponent implements OnInit {
           },
           error: (err: any) => {
             if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-              this.authService.signout();
+              this.showUnauthorizedError(err);
             }
             this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
             this.showLoader = false;
@@ -485,7 +486,7 @@ export class RewardRuleListComponent implements OnInit {
                   },
                   error: (err: any) => {
                     if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                      this.authService.signout();
+                      this.showUnauthorizedError(err);
                     }
                     else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
                       if (err.error.errors?.length > 0) {
@@ -714,7 +715,7 @@ export class RewardRuleListComponent implements OnInit {
               },
               error: (err: any) => {
                 if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                  this.authService.signout();
+                  this.showUnauthorizedError(err);
                 }
                 else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
                   if (err.error.errors?.length > 0) {
@@ -796,7 +797,7 @@ export class RewardRuleListComponent implements OnInit {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else {
           this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
@@ -807,7 +808,7 @@ export class RewardRuleListComponent implements OnInit {
   }
 
   unAuthorizedPopUpClose() {
-    this.authService.signout()
+    this.showUnauthorizedError(null);
   }
   getAction(name: string, disable: boolean = false): any {
     return {
@@ -833,7 +834,7 @@ export class RewardRuleListComponent implements OnInit {
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
+            this.showUnauthorizedError(err);
           }
           else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
@@ -880,4 +881,10 @@ export class RewardRuleListComponent implements OnInit {
         break;
     }
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector(this.errorMessageToast) as HTMLElement)?.click();
+  }
 }
+

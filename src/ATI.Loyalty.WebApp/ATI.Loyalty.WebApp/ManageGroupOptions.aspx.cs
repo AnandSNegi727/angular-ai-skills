@@ -17,7 +17,6 @@ using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Models.Constants;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Rewards.DAL;
-using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -1383,9 +1382,8 @@ namespace ATI.Loyalty.WebApp
                         groupId = groupInfo.GroupMasterID;
                     }
 
-                    string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
-                    string angularAppUrl = baseUrl + REWARD_RULE_LIST_URL_PATH + "&groupid=" + groupId + "&ruleid=" + ruleId + "&rulestatus=" + ruleStatus;
-                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
+                    string angularAppUrl = BuildRewardRuleListUrl("&groupid=" + groupId + "&ruleid=" + ruleId + "&rulestatus=" + HttpUtility.UrlEncode(ruleStatus));
+                    OpenLoyaltyUiTab(angularAppUrl);
                 }
                 else if (isDeleteCommand)
                 {
@@ -4468,15 +4466,15 @@ namespace ATI.Loyalty.WebApp
 
         protected void lkbConfigMultiplier_Click(object sender, EventArgs e)
         {
-            string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
             int groupId = 0;
             var groupInfo = (Group)Session["GroupInfo"];
             if (groupInfo != null)
             {
                 groupId = groupInfo.GroupMasterID;
             }
-            string angularAppUrl = baseUrl + REWARD_RULE_LIST_URL_PATH + "&groupid=" + groupId;
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
+
+            string angularAppUrl = BuildRewardRuleListUrl("&groupid=" + groupId);
+            OpenLoyaltyUiTab(angularAppUrl);
         }
 
         protected void lkbRuleName_Click(object sender, EventArgs e)
@@ -4497,14 +4495,29 @@ namespace ATI.Loyalty.WebApp
                     long.TryParse(lkbRule.CommandArgument, out ruleId);
                 }
 
-                string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
-                string angularAppUrl = baseUrl + REWARD_RULE_LIST_URL_PATH + "&groupid=" + groupId + "&ruleid=" + ruleId;
-                ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
+                string angularAppUrl = BuildRewardRuleListUrl("&groupid=" + groupId + "&ruleid=" + ruleId);
+                OpenLoyaltyUiTab(angularAppUrl);
             }
             catch (Exception ex)
             {
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
+        }
+
+        private string BuildRewardRuleListUrl(string queryStringSuffix)
+        {
+            return WebAppPageHelper.BuildLoyaltyUiUrl(REWARD_RULE_LIST_URL_PATH + queryStringSuffix);
+        }
+
+        private void OpenLoyaltyUiTab(string loyaltyUiUrl)
+        {
+            string encodedUrl = HttpUtility.JavaScriptStringEncode(loyaltyUiUrl ?? string.Empty);
+            ScriptManager.RegisterStartupScript(
+                this.Page,
+                GetType(),
+                "OpenAngularApp",
+                $"window.open('{encodedUrl}', '_blank');",
+                true);
         }
 
         protected void rptRewardMatrix_ItemDataBound(object sender, RepeaterItemEventArgs e)

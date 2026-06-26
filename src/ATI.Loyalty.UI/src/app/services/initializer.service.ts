@@ -62,12 +62,7 @@ export class InitializerService {
       environment.web_api_url = eapiurl;
 
       environment.urls.webAppBaseUrl = appConfig.WEBAPP_URL || environment.urls.webAppBaseUrl;
-      environment.urls.webAppHeartbeatPath = appConfig.WEBAPP_HEARTBEAT_PATH || environment.urls.webAppHeartbeatPath;
       environment.heartbeat_interval_seconds = Number(appConfig.HEARTBEAT_INTERVAL_SECONDS) || 30;
-
-      environment.urls.webAppContinueIdsLogoutPath = appConfig.WEBAPP_CONTINUE_IDS_LOGOUT_PATH || environment.urls.webAppContinueIdsLogoutPath;
-      environment.urls.webAppSpaLogoutPath = appConfig.webappFrontChannelLogoutUrl || appConfig.WEBAPP_SPA_LOGOUT_PATH || environment.urls.webAppSpaLogoutPath;
-      environment.urls.webAppLoginPath = appConfig.WEBAPP_LOGIN_PATH || environment.urls.webAppLoginPath;
 
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS);
       this.patchAuthServiceSignout();

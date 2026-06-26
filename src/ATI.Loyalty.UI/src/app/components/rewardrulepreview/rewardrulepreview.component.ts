@@ -12,6 +12,7 @@ import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-rewardrulepreview',
@@ -146,7 +147,7 @@ export class RewardrulepreviewComponent implements OnInit {
           },
           error: (err: any) => {
             if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-              this.authService.signout();
+              this.showUnauthorizedError(err);
             }
           }
         });
@@ -209,7 +210,7 @@ export class RewardrulepreviewComponent implements OnInit {
               error: (err: any) => {
                 this.showLoader = false;
                 if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                  this.authService.signout();
+                  this.showUnauthorizedError(err);
                 }
               }
             });
@@ -222,7 +223,7 @@ export class RewardrulepreviewComponent implements OnInit {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else {
           this.showLoader = false;
@@ -313,7 +314,7 @@ export class RewardrulepreviewComponent implements OnInit {
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
+            this.showUnauthorizedError(err);
           }
         }
       });
@@ -483,7 +484,7 @@ export class RewardrulepreviewComponent implements OnInit {
           const ratingAttributeData = this.externalService.GetAllData(ratingAttributeUrl);
           const getallResponse: any = await lastValueFrom(ratingAttributeData).catch((error: HttpErrorResponse) => {
             error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-              this.authService.signout() : null;
+              this.showUnauthorizedError(error) : null;
           });
           if (getallResponse.result.single != undefined) {
             let ratingAttributes = getallResponse.result.single.ratingAttributes;
@@ -628,7 +629,7 @@ export class RewardrulepreviewComponent implements OnInit {
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
+            this.showUnauthorizedError(err);
           }
           else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
@@ -714,7 +715,7 @@ export class RewardrulepreviewComponent implements OnInit {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
       }
     });
@@ -741,4 +742,10 @@ export class RewardrulepreviewComponent implements OnInit {
         break;
     }
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector(this.errorMessageToast) as HTMLElement)?.click();
+  }
 }
+

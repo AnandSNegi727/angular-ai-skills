@@ -19,6 +19,7 @@ import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewar
 import { ExternalService } from 'src/app/services/external.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-reward-rule-criteria',
@@ -306,7 +307,7 @@ export class RewardRuleCriteriaComponent {
           const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
           const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
             error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-              this.authService.signout() : null;
+              this.showUnauthorizedError(error) : null;
           });
           if (getallResponse.result.single != undefined) {
             this.editResponseData = {} as RewardRule
@@ -488,7 +489,7 @@ export class RewardRuleCriteriaComponent {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
       }
     });
@@ -988,7 +989,7 @@ export class RewardRuleCriteriaComponent {
         const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
         const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
           error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-            this.authService.signout() : null;
+            this.showUnauthorizedError(error) : null;
         });
         if (getallResponse.result.single != undefined) {
           this.editResponseData = {} as RewardRule
@@ -1065,7 +1066,7 @@ export class RewardRuleCriteriaComponent {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
           if (err.error.errors?.length > 0) {
@@ -1286,7 +1287,7 @@ export class RewardRuleCriteriaComponent {
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-          this.authService.signout() : null;
+          this.showUnauthorizedError(error) : null;
       });
       if (getallResponse.result.single != undefined) {
         this.categoryForm.get('@RatingTypeID_2')?.reset();
@@ -1511,4 +1512,10 @@ export class RewardRuleCriteriaComponent {
   getFormControl(controlName: string): FormControl {
     return this.categoryForm.get(controlName) as FormControl;
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-criteria-snackbar-wrapper button') as HTMLElement)?.click();
+  }
 }
+

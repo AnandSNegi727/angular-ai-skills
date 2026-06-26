@@ -35,8 +35,6 @@ export class AppComponent implements OnInit, OnDestroy {
   private logoutBroadcastChannel?: BroadcastChannel;
   private forcedLogoutMonitorId: number | null = null;
 
-  title = 'ATI.Loyalty.UI';
-
   private readonly storageEventHandler = (event: StorageEvent) => {
     if (event.key !== this.forcedLogoutSignalKey || !event.newValue) {
       return;

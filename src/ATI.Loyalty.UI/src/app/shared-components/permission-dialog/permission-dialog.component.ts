@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-permission-dialog',
@@ -9,8 +8,7 @@ import { Router } from '@angular/router';
 })
 export class PermissionDialogComponent {
   constructor(
-    private dialogRef: MatDialogRef<PermissionDialogComponent>,
-    private router: Router
+    private dialogRef: MatDialogRef<PermissionDialogComponent>
   ) {
     const hashPath = window.location.hash;   
       const currentPath = hashPath ? hashPath.replace('#', '') : window.location.pathname;
@@ -21,9 +19,12 @@ export class PermissionDialogComponent {
           }
         }
   }
+
   close() {
     this.dialogRef.close();
-    void this.router.navigateByUrl('/rewardrulelist');
+    window.setTimeout(() => {
+      window.close();
+    }, 250);
   }
 
 }
