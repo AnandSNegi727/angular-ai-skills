@@ -78,7 +78,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The parent reissue card
         /// </summary>
-        private const string PARENT_REISSUE_CARD = "parent.reissuecard(";
+        private const string PARENT_REISSUE_CARD = "if (!isBackForwardNavigation()) parent.reissuecard(";
         /// <summary>
         /// The semicolon
         /// </summary>
@@ -392,7 +392,8 @@ namespace ATI.Loyalty.WebApp
         private void ShowConfirmationPopup(string msg)
         {
             lblConfirmMsg.Text = msg;
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "Alert Popup", "ShowConfirmPopup();", true);
+            ScriptManager.RegisterStartupScript(this.Page, GetType(), "Alert Popup",
+                "if (!isBackForwardNavigation()) { ShowConfirmPopup(); }", true);
         }
 
         private void ProcessCardPrint()

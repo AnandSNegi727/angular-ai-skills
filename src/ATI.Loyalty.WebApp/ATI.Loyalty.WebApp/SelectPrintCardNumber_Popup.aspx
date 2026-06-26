@@ -97,12 +97,38 @@
         }
 
         function ShowConfirmPopup() {
+            if (isBackForwardNavigation()) {
+                return;
+            }
+
             $("#confirmPopup").modal({ backdrop: 'static', keyboard: false });
         }
         function HideConfirmPopup() {
             $('#confirmPopup').modal('hide');
             closeModalPopup();
         }
+
+        function isBackForwardNavigation() {
+            if (!window.performance) {
+                return false;
+            }
+
+            if (typeof window.performance.getEntriesByType === "function") {
+                var navigationEntries = window.performance.getEntriesByType("navigation");
+                if (navigationEntries.length > 0) {
+                    return navigationEntries[0].type === "back_forward";
+                }
+            }
+
+            return window.performance.navigation &&
+                window.performance.navigation.type === window.performance.navigation.TYPE_BACK_FORWARD;
+        }
+
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted || isBackForwardNavigation()) {
+                $("#confirmPopup").modal("hide");
+            }
+        });
 
         function ReDirectToReIssue() {
            
