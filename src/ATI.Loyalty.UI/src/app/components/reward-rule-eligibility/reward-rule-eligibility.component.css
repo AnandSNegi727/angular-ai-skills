@@ -108,7 +108,7 @@
   font-family: var(--font-family) !important;
 }
 /* Loader Overlay */
-.overview-page .loading-previewindicator {
+.eligibility-page .loading-previewindicator {
   position: fixed;
   top: 0;
   left: 0;
@@ -121,7 +121,7 @@
   z-index: 9999;
 }
 
-  .overview-page .loading-previewindicator:before {
+  .eligibility-page .loading-previewindicator:before {
     content: '';
     display: block;
     position: fixed;
