@@ -91,7 +91,8 @@ export const RewardRuleConstant = {
   ISUNIVERSEPROPERTY: 'IsUniverseProperty',
   ONBLUR: 'BLUR',
   GROUPID: 'groupid',
-  REDIRECTCONTEXT: 'redirectContext'
+  REDIRECTCONTEXT: 'redirectContext',
+  OPENSUMMARY: 'opensummary'
 }
 
 export enum EnumRewardType{

@@ -91,13 +91,13 @@
                       </at-button>
                     </div>
                   </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="eligibilityForm.hasError('groupDateMismatch') || eligibilityForm.hasError('groupPropertyMismatch')">
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName == groupDisplayName && (eligibilityForm.hasError('groupDateMismatch') || eligibilityForm.hasError('groupPropertyMismatch'))">
                     All groups associated with the same multiplier rule must have identical properties, start dates, and end dates.
                   </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="eligibilityForm.hasError('parentPropertyMismatch')">
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName == groupDisplayName && eligibilityForm.hasError('parentPropertyMismatch')">
                     The multiplier properties must be one, some or all of the properties for which the group is associated.
                   </div>
-                  <div class="error-msg" style="margin-left:14px;" *ngIf="eligibilityForm.hasError('parentDateRangeMismatch')">
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName == groupDisplayName && eligibilityForm.hasError('parentDateRangeMismatch')">
                     The multiplier start date and end date must be equal to or within the start date and end date of the group.
                   </div>
                   <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group) && group.displayName != tripCountDisplayName">
