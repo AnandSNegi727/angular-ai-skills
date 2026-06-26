@@ -4489,10 +4489,13 @@ namespace ATI.Loyalty.WebApp
                 }
 
                 long ruleId = 0;
+                string ruleStatus = string.Empty;
                 var lkbRule = sender as LinkButton;
                 if (lkbRule != null && !string.IsNullOrEmpty(lkbRule.CommandArgument))
                 {
-                    long.TryParse(lkbRule.CommandArgument, out ruleId);
+                    var args = lkbRule.CommandArgument.Split(',');
+                    long.TryParse(args[0], out ruleId);
+                    ruleStatus = args.Length > 1 ? GetApiRewardRuleStatus(args[1]) : string.Empty;
                 }
 
                 string angularAppUrl = BuildRewardRuleListUrl("&groupid=" + groupId + "&ruleid=" + ruleId);
