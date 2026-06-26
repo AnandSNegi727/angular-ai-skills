@@ -6,16 +6,19 @@ import {
 } from '@aristocrat/components/auth';
 import { ATStorageService } from '@aristocrat/components/services/storage';
 import { environment } from '../../environments/environment';
-import { lastValueFrom } from 'rxjs';
+import { firstValueFrom, lastValueFrom } from 'rxjs';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { ExternalService } from './external.service';
 import { Router } from '@angular/router';
 import { CommonTranslateService } from '../../common/services/common-translate.service';
+import { RewardruleService } from './rewardrule.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class InitializerService {
+  properties: any[] = [];
+  masterPropertyData: any[] = [];
   constructor(
     private router: Router,
     private common: CommonTranslateService,
@@ -23,7 +26,8 @@ export class InitializerService {
     private storage: ATStorageService,
     private authService: AuthService,
     private http: HttpClient,
-    private externalservice: ExternalService
+    private externalservice: ExternalService,
+    private rewardRuleService: RewardruleService
   ) { }
 
   async authenticate() {
@@ -66,8 +70,8 @@ export class InitializerService {
       await this.appInitializer.verifyAuthentication();   
 
       await this.initialWork();
-
       if (this.authService.isAuthenticated()) {
+        await this.loadProperties();
         let returnUrl = sessionStorage.getItem('returnUrl');
         if (returnUrl) {
           sessionStorage.removeItem('returnUrl');
@@ -143,4 +147,54 @@ export class InitializerService {
     }
   }
 
+  async loadProperties(): Promise<void> {
+
+    const url =
+      `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo`;
+
+    try {
+
+      const res = await firstValueFrom(
+        this.rewardRuleService.GetAllProperty(url)
+      );
+
+      const profiles = res?.result?.single ?? [];
+
+      profiles.forEach(y => {
+
+        const isUniverse = Boolean(
+          y.extensions?.find(x => x.name === 'IsUniverseProperty')?.value
+        );
+
+        if (!isUniverse) {
+
+          const propertyId = y.extensions?.find(
+            x => x.name === 'PropertyId'
+          )?.value;
+
+          const propertyName = y.propertyProfile?.propertyName?.trim();
+
+          const corpProp = y.propertyProfile?.corpProp;
+
+          this.properties.push({
+            label: propertyName,
+            value: propertyName
+          });
+
+          this.masterPropertyData.push({
+            id: propertyId,
+            name: propertyName,
+            corpProp: corpProp
+          });
+        }
+      });
+
+      this.properties.sort((a, b) =>
+        a.label.toLowerCase().localeCompare(b.label.toLowerCase())
+      );
+
+    } catch (error) {
+      console.error('Property API failed', error);
+    }
+  }
 }

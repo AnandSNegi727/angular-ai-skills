@@ -19,6 +19,7 @@ import { IAccordionPanelData } from '@aristocrat/components/molecules/accordion'
 import { ExternalService } from 'src/app/services/external.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
+import { InitializerService } from '../../services/initializer.service';
 
 @Component({
   selector: 'app-reward-rule-eligibility',
@@ -72,11 +73,12 @@ export class RewardRuleEligibilityComponent {
   isBackRoute:boolean=false;
   isStepperClick: boolean | undefined = undefined;
   footerConfig: IFooter;
-  @Input() properties: any[] = [];
+  properties: any[] = [];
   constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, 
-    private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService, private externalService: ExternalService) {
+    private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService, private externalService: ExternalService, private initializerService: InitializerService) {
   }
   ngOnInit() {
+    this.properties = this.initializerService.masterPropertyData;
     this.footerConfig = this.rewardruleHelper.createFooterConfig("eligibilityForm", "eligibility", true);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.eligibilityCancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
@@ -1114,7 +1116,7 @@ export class RewardRuleEligibilityComponent {
         this.eligibilityForm.markAsUntouched();
         this.eligibilityForm.updateValueAndValidity();
         if (isFromCancelButton)
-          this.router.navigate(['/rewardrulelist']);
+          this.rewardRuleService.redirectToListPage();
         else if (isFromBackButton) {
           let backRouteDetails: any = { backCall: isFromBackButton, rewardData: res?.result?.single[0]?.right, stepperClick: this.isStepperClick ? this.isStepperClick : undefined };
           this.backEligibility.emit(backRouteDetails);
@@ -1184,7 +1186,7 @@ export class RewardRuleEligibilityComponent {
   cancelEligibilityConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.submitEligibilityForm(true, false);

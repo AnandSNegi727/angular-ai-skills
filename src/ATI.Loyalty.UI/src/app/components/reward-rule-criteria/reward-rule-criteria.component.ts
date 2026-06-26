@@ -1049,7 +1049,7 @@ export class RewardRuleCriteriaComponent {
         this.categoryForm.markAsUntouched();
         this.categoryForm.updateValueAndValidity();
         if (isFromCancelButton)
-          this.router.navigate(['/rewardrulelist']);
+          this.rewardRuleService.redirectToListPage();
         else if (isFromBackButton) {
           let backRouteDetails: any = { backCall: isFromBackButton, rewardData: res?.result?.single[0]?.right, stepperClick: this.isStepperClick ? this.isStepperClick : undefined };
           this.backCriteria.emit(backRouteDetails);
@@ -1162,7 +1162,7 @@ export class RewardRuleCriteriaComponent {
   cancelCriteriaConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.submitCriteriaForm(true, false);

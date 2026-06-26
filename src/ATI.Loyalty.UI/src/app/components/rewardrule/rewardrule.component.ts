@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild, effect } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
 import { Properties, PropertySingle, RewardRule } from '../../models/rewardrule';
@@ -13,6 +13,7 @@ import { environment } from '../../../environments/environment';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { AuthService } from '@aristocrat/components/auth';
 import { Observable, catchError, map, of } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-rewardrule',
   templateUrl: './rewardrule.component.html',
@@ -22,8 +23,6 @@ import { Observable, catchError, map, of } from 'rxjs';
 export class RewardruleComponent {
 
   propertyProfiles: Observable<PropertySingle[]>;
-  properties: any[] = [];
-  masterPropertyData: any[] = [];
   isUniverseValue: string = RewardRuleConstant.ISUNIVERSEPROPERTY;
   buildRulePermission: boolean;
   steps = [
@@ -36,10 +35,11 @@ export class RewardruleComponent {
   currentStep = 0;
   clickableSteps = true;
   showSelectedStepContent = true;
-  componentToShow: string = "rewardruleoverview";
+  componentToShow: string = "";
   clickedSteps: number[] = [0];
   lastDirtyStep: number = 0;
   completedSteps: number[] = [];
+  isFromGroupMultiplier: boolean = false;
 
   @ViewChild('overviewComp') overviewComponent: RewardruleformComponent;
   @ViewChild('eligibilityComp') eligibilityComponent: RewardRuleEligibilityComponent;
@@ -52,70 +52,54 @@ export class RewardruleComponent {
   pendingStepIndex: number = -1;
 
   rewardRuleData: RewardRule = {} as RewardRule;
-  constructor(public rewardruleHelper: RewardRuleHelper, public authService: AuthService, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService) {
+  constructor(public rewardruleHelper: RewardRuleHelper, public authService: AuthService, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService, private route: ActivatedRoute) {
+    //for group and reward multiplier
+    const params = this.route.snapshot.queryParams;
+    this.isFromGroupMultiplier =
+      params[RewardRuleConstant.GROUPANDREWARDS] ===
+      RewardRuleConstant.MULTIPLIERRULES;
+
+    if (this.isFromGroupMultiplier) {
+      this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+      this.currentStep = 4;
+      this.componentToShow = "previewrewardrule";
+    } else {
+      this.componentToShow = "rewardruleoverview";
+    }
   }
 
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
-    this.getProperties();
-    this.propertyProfiles.subscribe((x: any[]) => {
-      if (x != undefined && x.length > 0) {
-        if (this.isEditModeEnable()) {
-          let ruleDetails: any;
-          ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
-          let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
-          this.rewardRuleService.getRewardRuleById(urlname).subscribe({
-            next: (response: any) => {
-              let responseData = response.result.single;
-              var ruleData: RewardRule = responseData;
-              this.rewardRuleData = ruleData;
-              this.rewardruleHelper.completedSteps = [0];
-              if (ruleData?.playerEligibility != null) {
-                this.rewardruleHelper.completedSteps = [0, 1];
-              }
-              if (ruleData?.criteria != null) {
-                this.rewardruleHelper.completedSteps = [0, 1, 2];
-              }
-              if (ruleData?.reward?.rewardType != null) {
-                this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
-              }
-            },
-            error: (err: any) => {
-              if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                this.authService.signout();
-              }
+    if (this.isEditModeEnable()) {
+      let ruleDetails: any;
+      ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
+      let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
+      this.rewardRuleService.getRewardRuleById(urlname).subscribe({
+        next: (response: any) => {
+          let responseData = response.result.single;
+          var ruleData: RewardRule = responseData;
+          this.rewardRuleData = ruleData;
+          if (!this.isFromGroupMultiplier) {
+            this.rewardruleHelper.completedSteps = [0];
+            this.currentStep = 0;
+            if (ruleData?.playerEligibility != null) {
+              this.rewardruleHelper.completedSteps = [0, 1];
             }
-          });
+            if (ruleData?.criteria != null) {
+              this.rewardruleHelper.completedSteps = [0, 1, 2];
+            }
+            if (ruleData?.reward?.rewardType != null) {
+              this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+            }
+          }
+        },
+        error: (err: any) => {
+          if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
+            this.authService.signout();
+          }
         }
-      }
-    })
-  }
-
-  getProperties() {
-    let urlname: string = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo`;
-    this.propertyProfiles = this.rewardRuleService.GetAllProperty(urlname).pipe(
-      map((res: Properties) => {
-        const first = res;
-        return first?.result?.single ?? [];
-      }),
-      catchError(err => {
-        return of([]);
-      })
-    );
-    this.propertyProfiles.forEach(x => {
-      x.forEach(y => {
-        const isUniverseValues = y.extensions?.filter(item => item.name === this.isUniverseValue)?.map(item => item.value);
-        const isUniverse: boolean = Boolean(isUniverseValues?.[0]);
-        if (!isUniverse) {
-          this.properties?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
-          this.masterPropertyData?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.corpProp });
-
-        }
-      })
-      this.properties = this.properties.sort((a, b) =>
-        a.label.toLowerCase().localeCompare(b.label.toLowerCase())
-      );
-    })
+      });
+    }
   }
 
   isEditModeEnable(): boolean {
@@ -253,5 +237,9 @@ export class RewardruleComponent {
 
     this.currentStep = targetIndex;
     this.componentToShow = stepOrder[targetIndex];
+  }
+
+  navigateToLandingPage() {
+    this.rewardRuleService.redirectToListPage();
   }
 }
