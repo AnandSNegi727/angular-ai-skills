@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AuthService } from '@aristocrat/components/auth';
+import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-permission-dialog',
@@ -7,7 +7,9 @@ import { AuthService } from '@aristocrat/components/auth';
   styleUrls: ['./permission-dialog.component.css']
 })
 export class PermissionDialogComponent {
-  constructor(private authService: AuthService) {
+  constructor(
+    private dialogRef: MatDialogRef<PermissionDialogComponent>
+  ) {
     const hashPath = window.location.hash;   
       const currentPath = hashPath ? hashPath.replace('#', '') : window.location.pathname;
 
@@ -17,8 +19,12 @@ export class PermissionDialogComponent {
           }
         }
   }
-  logout() {
-    this.authService.signout()
+
+  close() {
+    this.dialogRef.close();
+    window.setTimeout(() => {
+      window.close();
+    }, 250);
   }
 
 }

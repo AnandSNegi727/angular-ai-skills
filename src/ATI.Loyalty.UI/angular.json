@@ -46,6 +46,11 @@
                 "glob": "**/*",
                 "input": "node_modules/@aristocrat/theme/src/lib/assets",
                 "output": "assets"
+              },
+              {
+                "glob": "oidc-client.min.js",
+                "input": "node_modules/oidc-client/dist",
+                "output": "/assets/"
               }
             ],
             "styles": [

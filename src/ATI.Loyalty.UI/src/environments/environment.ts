@@ -5,21 +5,31 @@
 
 // const mock = '/mock';
 // const baseUrl = '/user-access-control/api/v1/';
-import { UserManager, UserManagerSettings, WebStorageStateStore } from 'oidc-client';
+import { UserManagerSettings, WebStorageStateStore } from 'oidc-client';
+
+const APP_URLS = {
+  idsAuthority: 'https://olty-dev16-rhel.dev.local/identityserver',
+  loyaltyUiBaseUrl: window.location.origin + '/ati.loyaltyui',
+  loyaltyUiLoggedOutUrl: window.location.origin + '/ati.loyaltyui/loggedout',
+  webAppBaseUrl: 'http://localhost:52000',
+  webAppContinueIdsLogoutPath: '/SessionOut.aspx?continueIdsLogout=1',
+  webAppSpaLogoutPath: '/SessionOut.aspx?spalogout=1',
+  webAppLoginPath: '/Login.aspx',
+  webAppHeartbeatPath: '/live?source=loyaltyui'
+};
+
 const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
-    authority: 'https://olty-dev16-rhel.dev.local/identityserver',
+    authority: APP_URLS.idsAuthority,
     client_id: 'loyalty.ui.client',
-    redirect_uri: window.location.origin+'/ati.loyaltyui',
-    post_logout_redirect_uri: window.location.origin+'/ati.loyaltyui',
+    redirect_uri: APP_URLS.loyaltyUiBaseUrl,
+    post_logout_redirect_uri: APP_URLS.loyaltyUiLoggedOutUrl,
     response_type: 'code',
     scope: 'openid profile admin_ui_profile loyalty.api loyalty.backend loyalty.property loyalty.management loyalty.marketing',
     filterProtocolClaims: true,
     loadUserInfo: true,
-    automaticSilentRenew: true,
-    includeIdTokenInSilentRenew: false,
-    silent_redirect_uri: window.location.origin + '/user-access-control/assets/silent-renew.html',
     userStore: new WebStorageStateStore({ store: window.localStorage }),
     monitorSession: false,
+    
 };
 export const environment = {
   production: false,
@@ -35,6 +45,8 @@ export const environment = {
   web_backendeapi_url:'/loyalty.backendapi/api/v1/',
   web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
   web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
+  urls: APP_URLS,
+  heartbeat_interval_seconds:30,
   propertyCode:'MC',
   userid:1,//Default
   isAutoConfigAllowed:false,

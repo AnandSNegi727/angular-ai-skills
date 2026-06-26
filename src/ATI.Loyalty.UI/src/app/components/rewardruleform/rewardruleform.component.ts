@@ -18,6 +18,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IDateTimePickerConfig } from '@aristocrat/components/atoms/date-time-picker';
 import { InitializerService } from '../../services/initializer.service';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-rewardruleform',
@@ -1057,7 +1058,7 @@ export class RewardruleformComponent implements OnInit {
         const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
         const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
           error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-            this.authService.signout() : this.showLoader = false; null;
+            this.showUnauthorizedError(error) : this.showLoader = false; null;
         });
         if (getallResponse.result.single != undefined) {
           this.editResponseData = {} as RewardRule
@@ -1105,7 +1106,7 @@ export class RewardruleformComponent implements OnInit {
           },
           error: (err: any) => {
             if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-              this.authService.signout();
+              this.showUnauthorizedError(err);
             }
             else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
               if (err.error.errors?.length > 0) {
@@ -1229,7 +1230,7 @@ export class RewardruleformComponent implements OnInit {
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-        this.authService.signout() : this.showLoader = false; null;
+        this.showUnauthorizedError(error) : this.showLoader = false; null;
       });
 
       if (getallResponse.result.single != undefined) {
@@ -1491,9 +1492,15 @@ export class RewardruleformComponent implements OnInit {
     }
     return null;
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
+  }
 }
 interface RestrictionRows {
   formGroup: FormGroup;
   startConfig: IDateTimePickerConfig;
   endConfig: IDateTimePickerConfig;
 }
+

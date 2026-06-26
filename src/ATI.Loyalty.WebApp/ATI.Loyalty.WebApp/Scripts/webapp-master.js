@@ -221,7 +221,7 @@ function isDateWithValidYear(dateStr) {
     return true;  // date is valid
 }
 
-function ValidateSearch() {    
+function ValidateSearch() {
     var values;
     var ele = document.getElementById("dvpopup");
     var msg = document.getElementById("dvpopupmsg");
@@ -235,7 +235,7 @@ function ValidateSearch() {
 
         return false;
     }
-    var txtPlayerId = document.getElementById("ctl00_txtPlayerId");   
+    var txtPlayerId = document.getElementById("ctl00_txtPlayerId");
     var txtcity = document.getElementById("ctl00_txtcity");
     var txtstate = document.getElementById("ctl00_txtstate");
     var txtdob = document.getElementById("ctl00_txtdob");
@@ -251,7 +251,7 @@ function ValidateSearch() {
 
     if (txtdob.value != "" && txtdob.value != "Birthday") {
         if ((/^[a-zA-Z]+$/).test((txtdob.value))) {
-            txtdob.value = "";           
+            txtdob.value = "";
             ShowNoPlayerFoundPopUp("PATRON DOB", "Valid DOB must be entered!");
             $(".modal-footer button")[0].focus();
             return false;
@@ -259,12 +259,12 @@ function ValidateSearch() {
         else {
             values = values + txtdob.value;
             return true;
-        }       
+        }
     }
     else if (txtPlayerId.value != "" && txtPlayerId.value != "Player Id") {
         values = txtPlayerId.value;
         return true;
-    }   
+    }
     else if (txtcity.value != "" && txtcity.value != "City") {
         values = values + txtcity.value;
         return true;
@@ -294,7 +294,7 @@ function ValidateSearch() {
     }
 }
 
-function ValidateSearch1(title) {   
+function ValidateSearch1(title) {
     var dvtitle = document.getElementById("dvpopupheader");
     var ele = document.getElementById("dvpopup");
     var msg = document.getElementById("dvpopupmsg");
@@ -303,12 +303,12 @@ function ValidateSearch1(title) {
     if (srch.value == "1") {
         srch.value = "0";
         ShowNoPlayerFoundPopUp(title, "Player not found");
-    } 
+    }
 }
 
-function checkkey(evt) {   
+function checkkey(evt) {
     evt = (window.event) ? window.event : evt;
-    keycode = (evt.charCode) ? evt.charCode : evt.keyCode;   
+    keycode = (evt.charCode) ? evt.charCode : evt.keyCode;
     if (evt.ctrlKey && evt.altKey && keycode == 79) {
         var ele = document.getElementById("search-advance");
         var ico = document.getElementById("t-icon");
@@ -626,7 +626,7 @@ function LaunchBootstrapModal(key, source, headerText, universalPlayerId, height
     $(modalId).modal({ backdrop: 'static', keyboard: false });
 }
 
-function UnLoadUrl() {  
+function UnLoadUrl() {
     var iframe = document.getElementById('ctl00_MasterModal');
     if (iframe != null) {
         if (iframe.src.indexOf("mode=view") == -1) {
@@ -716,16 +716,45 @@ function PopUpCancelManageList() {
 //script for timer -logout user after inactivity or expiration,alert- confirmation from user enabled
 var remainderTimer;
 var expiretimer;
+var resetTimer;
+
+function clearSessionTimeoutTimers() {
+    clearInterval(countInterval);
+    clearTimeout(remainderTimer);
+    clearTimeout(expiretimer);
+    clearTimeout(resetTimer);
+}
+
+function getTimeoutModalElement() {
+    return document.getElementById('Timermodaldialog');
+}
+
+function hideTimeoutModal() {
+    var timeoutModal = getTimeoutModalElement();
+    if (timeoutModal) {
+        timeoutModal.style.display = 'none';
+    }
+}
+
+function triggerTimeoutLogout(reason) {
+    clearSessionTimeoutTimers();
+    hideTimeoutModal();
+
+    // Passive timeout should not post back through the current WebForms page.
+    // That path can initialize unrelated controls before logout and fail before
+    // SessionOut.aspx is reached. Go straight to the unified logout endpoint.
+    redirectToUnifiedLogout(reason || 'triggerTimeoutLogout-direct');
+}
 
 function ExtendTime(wer) {
     document.getElementById('ctl00_hdnReset').value = 3;
-    document.getElementById('Timermodaldialog').style.display = 'none';
-    var minExpTime = document.getElementById('ctl00_hidnTimeOutPeriod').value;
+    hideTimeoutModal();
     var miliExpTime = wer * 60 * 1000;
 
-    setInterval("alertIdeal3()", 1000);
-    setInterval("alertIdeal()", (miliExpTime - 10000));
-    setInterval("alertIdeal2()", (miliExpTime));
+    clearSessionTimeoutTimers();
+    resetTimer = setTimeout(alertIdeal3, 1000);
+    remainderTimer = setTimeout(alertIdeal, miliExpTime - 10000);
+    expiretimer = setTimeout(alertIdeal2, miliExpTime);
 }
 
 function alertIdeal3() {
@@ -737,35 +766,47 @@ function IdlePageExpire(Id) {
     var minExpTime = document.getElementById(Id).value;
     var miliExpTime = minExpTime * 60 * 1000;
 
-    setInterval("alertIdeal()", (miliExpTime - 10000));
-    setInterval("alertIdeal2()", (miliExpTime));
+    clearSessionTimeoutTimers();
+    remainderTimer = setTimeout(alertIdeal, miliExpTime - 10000);
+    expiretimer = setTimeout(alertIdeal2, miliExpTime);
 }
 
 function alertIdeal() {
-    alert("10 Sec Remaining: " + document.getElementById('ctl00_hdnReset').value);
+    var timeoutModal = getTimeoutModalElement();
+
     if (document.getElementById('ctl00_hdnReset').value == "1") {
         document.getElementById('ctl00_hdnReset').value = 0;
-        document.getElementById('Timermodaldialog').style.display = 'block';
+        if (timeoutModal) {
+            timeoutModal.style.display = 'block';
+        }
     }
 }
 
 function alertIdeal2() {
     if (document.getElementById('ctl00_hdnReset').value == "0") {
-        document.getElementById('ctl00_lnkLogout').click();
+        triggerTimeoutLogout('alertIdeal2');
     }
 }
 
+function redirectToUnifiedLogout(reason) {
+    var logoutUrl = window.WebAppUnifiedLogoutUrl || 'SessionOut.aspx';
+
+    clearSessionTimeoutTimers();
+    hideTimeoutModal();
+
+    window.location.href = logoutUrl;
+}
+
 function unloadPage() {
-    clearTimeout(expiretimer);
-    document.getElementById('ctl00_lnkLogout').click();
+    triggerTimeoutLogout('unloadPage');
 }
 
 function doUnload() {
     if (window.screenTop < 0) {
-        document.getElementById('ctl00_lnkLogout').click();
+        redirectToUnifiedLogout('doUnload-screenTop');
     }
     else if (window.event.clientX > 0 && window.event.clientY < 0) {
-        document.getElementById('ctl00_lnkLogout').click();
+        redirectToUnifiedLogout('doUnload-windowClose');
     }
 }
 
@@ -773,51 +814,104 @@ function Item_Click() {
     doTimer('ctl00_hidnTimeOutPeriod');
 }
 
-function doTimer(TimeOutVal) {
-    clearInterval(countInterval);
+function doTimer(TimeOutVal, source) {
+    clearSessionTimeoutTimers();
 
     if (document.getElementById("ctl00_hidAssignWaitPeriod").value != '') {
         document.getElementById("ctl00_hidnWaitPeriod").value = document.getElementById("ctl00_hidAssignWaitPeriod").value;
     }
 
-    document.getElementById('Timermodaldialog').style.display = 'none';
+    hideTimeoutModal();
     var minExpTime = document.getElementById(TimeOutVal).value;
     var miliExpTime = minExpTime * 60 * 1000;
     var waitPeriod = document.getElementById("ctl00_hidnWaitPeriod").value;
     var milliwaitPeriod = waitPeriod * 1000;
 
-    clearTimeout(remainderTimer);
-    clearTimeout(expiretimer);
-    remainderTimer = setTimeout("ShowRemider()", miliExpTime - milliwaitPeriod);
+    remainderTimer = setTimeout(ShowRemider, miliExpTime - milliwaitPeriod);
+
     $.ajax({
         type: "POST",
         url: "AjaxUtility.aspx/RestoreServerSession",
         contentType: "application/json; charset=utf-8",
         dataType: "json",
-        success: function (msg) {
-            // Do something interesting here.
-        }
+        success: function () { },
+        error: function () { }
     });
 }
 
+(function () {
+    var heartbeatMessageType = 'LOYALTY_UI_HEARTBEAT';
+    var heartbeatAckMessageType = 'WEBAPP_HEARTBEAT_RECEIVED';
+    var allowedLoyaltyUiOrigins = [];
+
+    if (window.LoyaltyUiAllowedOrigin) {
+        allowedLoyaltyUiOrigins.push(window.LoyaltyUiAllowedOrigin);
+    }
+
+    function isAllowedLoyaltyUiOrigin(origin) {
+        return allowedLoyaltyUiOrigins.indexOf(origin) !== -1;
+    }
+
+    function acknowledgeLoyaltyUiHeartbeat(event, status) {
+        try {
+            if (event.source && event.source.postMessage) {
+                event.source.postMessage({
+                    type: heartbeatAckMessageType,
+                    source: 'WebApp',
+                    status: status,
+                    timestampUtc: new Date().toISOString()
+                }, event.origin);
+            }
+        } catch (e) {
+        }
+    }
+
+    function resetWebAppIdleTimerFromLoyaltyUiHeartbeat(event) {
+        if (typeof doTimer === 'function') {
+            // The heartbeat originates in cross-domain LoyaltyUI, but WebApp must
+            // reset its own timer so same-origin RestoreServerSession keeps working.
+            doTimer('ctl00_hidnTimeOutPeriod', 'LoyaltyUIHeartbeat');
+            acknowledgeLoyaltyUiHeartbeat(event, 'browser-timer-reset-started');
+            return;
+        }
+
+        acknowledgeLoyaltyUiHeartbeat(event, 'browser-timer-reset-skipped-no-dotimer');
+    }
+
+    window.addEventListener('message', function (event) {
+        if (!event.data || event.data.type !== heartbeatMessageType) {
+            return;
+        }
+
+        if (!isAllowedLoyaltyUiOrigin(event.origin)) {
+            return;
+        }
+        resetWebAppIdleTimerFromLoyaltyUiHeartbeat(event);
+    });
+})();
+
 function CallTimerForMerge(TimeOutVal) {
-    document.getElementById('Timermodaldialog').style.display = 'none';
+    hideTimeoutModal();
     var minExpTime = TimeOutVal;
     var miliExpTime = minExpTime * 60 * 1000;
     var waitPeriod = document.getElementById("ctl00_hidnWaitPeriod").value;
 
     var milliwaitPeriod = waitPeriod * 1000;
-    clearTimeout(remainderTimer);
-    clearTimeout(expiretimer);
-    remainderTimer = setTimeout("ShowRemider()", miliExpTime - milliwaitPeriod);
+    clearSessionTimeoutTimers();
+    remainderTimer = setTimeout(ShowRemider, miliExpTime - milliwaitPeriod);
 }
 
 function ShowRemider() {
+    var timeoutModal = getTimeoutModalElement();
+
     document.getElementById("ctl00_hidAssignWaitPeriod").value = document.getElementById("ctl00_hidnWaitPeriod").value;
     document.getElementById('messageareaTimeOut').innerHTML = '<br /> Your Session will expire in ' + document.getElementById("ctl00_hidnWaitPeriod").value + ' seconds! Do you wish to continue?'
-    document.getElementById('Timermodaldialog').style.display = 'block';
+    if (timeoutModal) {
+        timeoutModal.style.display = 'block';
+    }
     clearTimeout(remainderTimer);
-    countInterval = setInterval("downWaitPeriod()", 1000);
+    clearTimeout(expiretimer);
+    countInterval = setInterval(downWaitPeriod, 1000);
     //var waitPeriod = document.getElementById("ctl00_hidnWaitPeriod").value;
     //var milliwaitPeriod = waitPeriod * 1000;
     //expiretimer = setTimeout("unloadPage()", milliwaitPeriod);
@@ -834,7 +928,7 @@ function downWaitPeriod() {
     if (assignWaitPeriod == 0) {
         clearInterval(countInterval);
         document.getElementById("ctl00_hidnWaitPeriod").value = document.getElementById("ctl00_hidAssignWaitPeriod").value;
-        unloadPage();
+        triggerTimeoutLogout('downWaitPeriod-expired');
     }
 }
 
@@ -1108,7 +1202,7 @@ function AllowNumberOnly() {
             || event.keyCode == 27 || event.keyCode == 13
             || (event.keyCode == 65 && event.ctrlKey === true)
             || (event.keyCode >= 35 && event.keyCode <= 39)
-            || (event.keyCode == 191)){
+            || (event.keyCode == 191)) {
             return;
         }
         else {
@@ -1163,17 +1257,17 @@ $(document).delegate('.dateFormatExt', 'keyup', function (e) {
     }
 });
 
-function toggleSearchPlayer() {    
+function toggleSearchPlayer() {
     if ($("#divPlayerSearch1")[0].style.display == 'none'
         && $("#divPlayerSearch1")[0].style.display == 'none') {
         $('#btnSearchIcon').removeClass('fa-chevron-circle-right');
-        $('#btnSearchIcon').addClass('fa-chevron-circle-down');      
+        $('#btnSearchIcon').addClass('fa-chevron-circle-down');
     }
     else {
         $('#btnSearchIcon').removeClass('fa-chevron-circle-down');
-        $('#btnSearchIcon').addClass('fa-chevron-circle-right');      
+        $('#btnSearchIcon').addClass('fa-chevron-circle-right');
     }
-    $("#divPlayerSearch1").slideToggle();  
+    $("#divPlayerSearch1").slideToggle();
 }
 
 function toggleFilter(controlId, btnIconControlId) {
@@ -1231,7 +1325,7 @@ function refreshPopupIframe() {
 function hideModalPopup(controlId) {
     $('#' + controlId).modal('hide');
 }
-function changeModalTitle(controlId, title) {    
+function changeModalTitle(controlId, title) {
     $('#' + controlId + ' h4').text(title);
 }
 
@@ -1306,7 +1400,7 @@ function EndRequestHandler(sender, args) {
         format: 'L',
         'autoclose': true,
         useCurrent: false
-    });   
+    });
 }
 
 $(document).ready(function () {
@@ -1319,12 +1413,34 @@ $(document).ready(function () {
     $(function () {
         $('.searchable').select2({});
     });
-   
+
     if ($('#btnExpiredIDflag').is(':visible')) {
         showModelPopup('Alert', 'IdExpiredPopup.aspx?Playerid=1', '', '', '', '400px');
     }
     //PreventEnterActionForInputControl();
 });
+
+(function () {
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a.js-loyaltyui-launch');
+
+        if (!link) {
+            return;
+        }
+
+        var url = link.href;
+
+        if (!url) {
+            return;
+        }
+
+        var loyaltyUiWindow = window.open(url, 'LoyaltyUIWindow');
+
+        if (loyaltyUiWindow) {
+            event.preventDefault();
+        }
+    });
+})();
 
 //function PreventEnterActionForInputControl() {
 //    $("input[id^=ctl00_ContentPlaceHolder1_]").keydown(function (event) {

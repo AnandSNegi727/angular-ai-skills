@@ -1,4 +1,4 @@
-import { Injectable, isDevMode } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import {
   HttpRequest,
@@ -17,12 +17,6 @@ export class HttpRequestInterceptor implements HttpInterceptor {
   constructor(private errHandlerService: ErrorhandlerService,private authService: AuthService) {}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    this.userToken=this.authService.user?.access_token;
-    const modifiedReq = request.clone({
-      headers: request.headers.set('Authorization', `Bearer ${this.userToken}`).set('x-user-id', environment.userid.toString()).set('username', environment.loggedinusername)
-    });
-
-
     if (request.url.includes('../assets')) {
       let newUrl = request.url.replace('../assets', './assets');
       if (newUrl != undefined) {
@@ -38,9 +32,24 @@ export class HttpRequestInterceptor implements HttpInterceptor {
       }
     }
 
-    return next.handle(modifiedReq).pipe(catchError((error: HttpErrorResponse) => {
-      this.errHandlerService.handleError(error);
-      return throwError(() => error);
-    }));
+    const modifiedReq = this.attachAuthHeaders(request);
+
+    return next.handle(modifiedReq).pipe(
+      catchError((error: HttpErrorResponse) => {
+        this.errHandlerService.handleError(error);
+        return throwError(() => error);
+      })
+    );
+  }
+
+  private attachAuthHeaders(request: HttpRequest<any>): HttpRequest<any> {
+    this.userToken = this.authService.user?.access_token;
+
+    return request.clone({
+      headers: request.headers
+        .set('Authorization', `Bearer ${this.userToken ?? ''}`)
+        .set('x-user-id', environment.userid.toString())
+        .set('username', environment.loggedinusername)
+    });
   }
 }

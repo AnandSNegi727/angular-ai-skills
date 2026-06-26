@@ -1,13 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { AuthService } from '@aristocrat/components/auth';
-import { ATStorageService } from '@aristocrat/components/services/storage';
+import { closeCurrentTab } from '../utils/logout-tab.util';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ErrorhandlerService {
-  constructor(private authService: AuthService,private storage: ATStorageService) { }
+  constructor() { }
   public handleError(error: HttpErrorResponse): void {
     let errorMsg = '';
     if (error.error instanceof ErrorEvent) {
@@ -21,7 +20,6 @@ export class ErrorhandlerService {
       this.handleServerError(error);
     }
   }
-  //Below method comes into role when logging impalemented
   private handleServerError(error: HttpErrorResponse): void {
     switch (error.status) {
       case 401:
@@ -43,24 +41,13 @@ export class ErrorhandlerService {
     }
   }
 
-  private async handleUnauthorized(): Promise<void> {
+  private handleUnauthorized(): void {
     try {
-      const user = await this.authService.manager.getUser();
-      const idToken = user?.id_token;
-
-      await this.authService.manager.clearStaleState();
-      await new Promise(resolve => setTimeout(resolve, 500));
-      this.storage.ls.deleteItem('logout-initiated-from', false);
       document.body.classList.remove('no-action');
-
-      await this.authService.manager.signoutRedirect({
-        id_token_hint: idToken
-      });
+      closeCurrentTab(250);
 
     } catch (error) {
-      console.error('Signout error:', error);
-      await this.authService.manager.removeUser();
-      await this.authService.manager.clearStaleState();
+      console.error('Tab close error:', error);
     }
   }
 }

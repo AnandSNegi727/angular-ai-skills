@@ -1,4 +1,4 @@
-using Ati.Buckets.Models.BO.Point;
+﻿using Ati.Buckets.Models.BO.Point;
 using Ati.Buckets.Models.Enums;
 using BUSINESS;
 using BUSINESS.Manager;
@@ -26,6 +26,8 @@ using ATI.Loyalty.Common.Shared.Entity;
 using ATI.Loyalty.Common.Business.Manager.Interface;
 using ATI.Loyalty.Common.Business.Manager.Class;
 using ATI.Loyalty.Common.Shared.Enum;
+using Microsoft.Owin.Security;
+using ATI.Loyalty.WebApp.Utils;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -108,6 +110,29 @@ namespace ATI.Loyalty.WebApp
             get { return hidnTimeOutPeriod.Value; }
         }
 
+        public string LoyaltyUiAllowedOrigin
+        {
+            get
+            {
+                return WebAppPageHelper.GetLoyaltyUiAllowedOrigin();
+            }
+        }
+
+        public string LoyaltyUiAllowedOriginForScript
+        {
+            get { return HttpUtility.JavaScriptStringEncode(LoyaltyUiAllowedOrigin); }
+        }
+
+        public string UnifiedLogoutUrl
+        {
+            get { return WebAppPageHelper.GetUnifiedLogoutUrl(Request); }
+        }
+
+        public string UnifiedLogoutUrlForScript
+        {
+            get { return HttpUtility.JavaScriptStringEncode(UnifiedLogoutUrl); }
+        }
+
         /// <summary>
         /// Handles the Load event of the Page control.
         /// </summary>
@@ -118,13 +143,22 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 LoggingManager.WriteInfo("Master load start");
+
+                if (EnsureAuthenticatedSession())
+                {
+                    return;
+                }
+
                 if (Session[GROUP_PERMISSIONS] != null)
                 {
                     _objGroupPermission = (GroupPermissionInfo)Session[GROUP_PERMISSIONS];
                 }
 
                 if (Session[USER_SESSION_DATA] == null)
-                    Response.Redirect(LOGIN_PAGE);
+                {
+                    RedirectToLoginOrUnifiedLogout("PageLoad.UserSessionMissing.Initial");
+                    return;
+                }
 
                 #region EARNING RULE PROGRESS CHECK
                 if (!IsPostBack)
@@ -207,13 +241,19 @@ namespace ATI.Loyalty.WebApp
                 lblVersion.Text = ConfigurationManager.AppSettings[APP_VERSION];
 
                 if (Session[USER_SESSION_DATA] == null)
-                    Response.Redirect(SESSION_OUT_PAGE);
+                {
+                    RedirectToLoginOrUnifiedLogout("PageLoad.UserSessionMissing.VersionBlock");
+                    return;
+                }
                 objSessionInfo = (SessionInfo)Session[USER_SESSION_DATA];
                 lblLogged.Text = LOGGED_IN_LABEL + objSessionInfo.LoginName;
                 #endregion
 
                 if (Session[USER_SESSION_DATA] == null)
-                    Response.Redirect(LOGIN_PAGE);
+                {
+                    RedirectToLoginOrUnifiedLogout("PageLoad.UserSessionMissing.PostVersionBlock");
+                    return;
+                }
 
 
 
@@ -374,6 +414,60 @@ namespace ATI.Loyalty.WebApp
                 ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
             }
             LoggingManager.WriteInfo("Master load end");
+        }
+
+        private bool EnsureAuthenticatedSession()
+        {
+            if (!WebAppPageHelper.IsIDSLoginEnabled())
+            {
+                return false;
+            }
+
+            bool hasUserSession = Session[USER_SESSION_DATA] != null;
+            bool requestAuthenticated = Request.IsAuthenticated;
+            AuthenticateResult authResult = null;
+
+            try
+            {
+                authResult = Context.GetOwinContext()
+                    .Authentication
+                    .AuthenticateAsync("cookies")
+                    .GetAwaiter()
+                    .GetResult();
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteWarning("Master EnsureAuthenticatedSession AuthenticateAsync failed: " + ex);
+            }
+
+            bool hasCookieTicket = authResult != null && authResult.Identity != null && authResult.Identity.IsAuthenticated;
+
+            if (hasUserSession && requestAuthenticated && hasCookieTicket)
+            {
+                return false;
+            }
+
+            if (!hasUserSession && hasCookieTicket)
+            {
+                // A valid IDS cookie can outlive the local ASP.NET session. In that case the
+                // Login page rebuilds the WebApp session from claims instead of forcing logout.
+                Response.Redirect(LOGIN_PAGE, true);
+                return true;
+            }
+
+            try
+            {
+                Session.Clear();
+                Session.Abandon();
+                Context.GetOwinContext().Authentication.SignOut("cookies");
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteWarning("Master EnsureAuthenticatedSession SignOut failed: " + ex);
+            }
+
+            WebAppPageHelper.RedirectToUnifiedLogout(Context, "EnsureAuthenticatedSession.IncompleteLocalAuth");
+            return true;
         }
 
         private void BindInHouseANDStates()
@@ -678,10 +772,7 @@ namespace ATI.Loyalty.WebApp
         {
             hidnTimeOutPeriod.Value = "";
             hidnWaitPeriod.Value = "";
-            Logout();
-            Session.Clear();
-            Session.Abandon();
-            Response.Redirect("Login.aspx");
+            WebAppPageHelper.RedirectToUnifiedLogout(Context, "TimeoutPrompt.NoClicked");
         }
         #endregion
 
@@ -1327,6 +1418,17 @@ namespace ATI.Loyalty.WebApp
                 objLoginManager.USP_UC_L_OverrideLog_LoginResult(user, OASIS_LOYALTY, "Successful", propertyID, ipAddress, true);
                 Session["LoginUserName"] = null;
             }
+        }
+
+        private void RedirectToLoginOrUnifiedLogout(string stage)
+        {
+            if (WebAppPageHelper.IsIDSLoginEnabled())
+            {
+                WebAppPageHelper.RedirectToUnifiedLogout(Context, stage);
+                return;
+            }
+
+            Response.Redirect(LOGIN_PAGE, true);
         }
 
         protected void lnkCloseDashboard_OnClick(object sender, EventArgs e)

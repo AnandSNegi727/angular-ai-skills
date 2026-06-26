@@ -81,11 +81,36 @@
             .close-dash:hover {
                 color : red !important;
             }
+
+        .header-logout-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
     </style>
 
 
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
+    <script type="text/javascript">
+        window.LoyaltyUiAllowedOrigin = '<%= LoyaltyUiAllowedOriginForScript %>';
+        window.WebAppUnifiedLogoutUrl = '<%= UnifiedLogoutUrlForScript %>';
+
+        function navigateToUnifiedLogout(event, source) {
+            if (event) {
+                if (event.preventDefault) {
+                    event.preventDefault();
+                }
+
+                if (event.stopPropagation) {
+                    event.stopPropagation();
+                }
+            }
+
+            window.location.href = window.WebAppUnifiedLogoutUrl || 'SessionOut.aspx';
+            return false;
+        }
+    </script>
 </head>
 <body onkeydown="checkkey(event);" onload="ValidateSearch1('PATRON MATCH');doTimer('ctl00_hidnTimeOutPeriod');"
     onkeypress="doTimer('ctl00_hidnTimeOutPeriod');" onmouseup="doTimer('ctl00_hidnTimeOutPeriod');"
@@ -360,14 +385,13 @@
                         </a>
                         <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow" style="left: 0px; right: inherit;">
                             <li>
-                                <a href="SessionOut.aspx" class="dropdown-item" id="ctl00_lnkLogout">
+                                <a href="<%= UnifiedLogoutUrl %>" class="dropdown-item" id="ctl00_lnkLogout" onclick="return navigateToUnifiedLogout(event, 'header-user-dropdown');">
                                     <i class="fas fa-sign-out-alt"></i>
                                     Logout
                                 </a>
                             </li>
                         </ul>
                     </li>
-                    <%-- Logged in user end --%>
                 </ul>
             </nav>
             <!-- /.navbar -->
@@ -754,7 +778,7 @@
                         <div class="row pt-2">
                             <div class="col-12">
                                 <input type="button" id="Button1" value="Yes" class="btn btn-sm btn-info" onclick="doTimer('ctl00_hidnTimeOutPeriod');" />
-                                <asp:Button ID="btnNo" runat="server" CssClass="btn btn-sm btn-secondary" OnClick="btnNo_Click" Text="No" />
+                                <input type="button" id="btnNo" value="No" class="btn btn-sm btn-secondary" onclick="triggerTimeoutLogout('timeout-prompt-no-click'); return false;" />
                             </div>
                         </div>
                     </div>

@@ -3,13 +3,13 @@ import { BucketEarningReward, PeriodicAward, PreviewRewardRuleResponse, PreviewR
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
-import { AuthService } from '@aristocrat/components/auth';
 import { ExternalService } from 'src/app/services/external.service';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { lastValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-summary-screen',
@@ -58,14 +58,12 @@ export class SummaryScreenComponent {
   groupAndRewardEarningName: string | undefined = undefined;
   /**
    * Constructor for the RewardrulepreviewComponent.
-   * @param router - The Angular Router for navigation.
    * @param rewardRuleService - Service to handle reward rule operations.
-   * @param authService - Service to handle authentication operations.
    * @param externalService - Service to handle external API calls.
    * @param rewardruleHelper - Helper service for reward rule related operations.
    */
   constructor(private rewardRuleService: RewardruleService,
-    public authService: AuthService, private externalService: ExternalService,private rewardruleHelper: RewardRuleHelper) {
+    private externalService: ExternalService,private rewardruleHelper: RewardRuleHelper) {
   }
   /**
    * Initializes the component and sets up any necessary data or state.
@@ -157,7 +155,7 @@ export class SummaryScreenComponent {
               error: (err: any) => {
                 this.showLoader = false;
                 if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                  this.authService.signout();
+                  this.showUnauthorizedError(err);
                 }
               }
             });
@@ -170,7 +168,7 @@ export class SummaryScreenComponent {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else {
           this.showLoader = false;
@@ -343,7 +341,7 @@ else if (this.previewerewardruledata != undefined && this.previewerewardruledata
           const ratingAttributeData = this.externalService.GetAllData(ratingAttributeUrl);
           const getallResponse: any = await lastValueFrom(ratingAttributeData).catch((error: HttpErrorResponse) => {
             error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-              this.authService.signout() : null;
+              this.showUnauthorizedError(error) : null;
           });
           if (getallResponse.result.single != undefined) {
             let ratingAttributes = getallResponse.result.single.ratingAttributes;
@@ -424,7 +422,7 @@ else if (this.previewerewardruledata != undefined && this.previewerewardruledata
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
       }
     });
@@ -435,4 +433,10 @@ else if (this.previewerewardruledata != undefined && this.previewerewardruledata
       return this.criteriaValueKeyValuePair[name][1];
     }
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector(this.errorMessageToast) as HTMLElement)?.click();
+  }
 }
+

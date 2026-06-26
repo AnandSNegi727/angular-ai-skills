@@ -20,6 +20,7 @@ import { ExternalService } from 'src/app/services/external.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
 import { InitializerService } from '../../services/initializer.service';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-reward-rule-eligibility',
@@ -100,7 +101,7 @@ export class RewardRuleEligibilityComponent {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
       }
     });
@@ -485,7 +486,7 @@ export class RewardRuleEligibilityComponent {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
       }
     });
@@ -981,7 +982,7 @@ export class RewardRuleEligibilityComponent {
         const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
         const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
           error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-            this.authService.signout() : null;
+            this.showUnauthorizedError(error) : null;
         });
         if (getallResponse.result.single != undefined) {
           this.editResponseData = {} as RewardRule
@@ -1024,7 +1025,7 @@ export class RewardRuleEligibilityComponent {
 
             let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
             const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
-            const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+            const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
             let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true)
             let allActiveTiers = [];
             if (tierResponse != undefined) {
@@ -1133,7 +1134,7 @@ export class RewardRuleEligibilityComponent {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
           if (err.error.errors?.length > 0) {
@@ -1290,7 +1291,7 @@ export class RewardRuleEligibilityComponent {
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-          this.authService.signout() : null;
+          this.showUnauthorizedError(error) : null;
       });
       if (getallResponse.result.single != undefined) {
         if (this.filteredCategories != undefined && this.filteredCategories.length > 0) {
@@ -1539,4 +1540,10 @@ export class RewardRuleEligibilityComponent {
   getFormControl(controlName: string): FormControl {
     return this.eligibilityForm.get(controlName) as FormControl;
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-eligibility-snackbar-wrapper button') as HTMLElement)?.click();
+  }
 }
+
