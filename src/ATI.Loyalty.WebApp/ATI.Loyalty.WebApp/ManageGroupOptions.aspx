@@ -247,7 +247,7 @@
                                                                                                                 <asp:LinkButton ID="lkbRuleName" runat="server" OnClick="lkbRuleName_Click" CausesValidation="false"
                                                                                                                     CssClass="rule-name-link"
                                                                                                                     Style="display: inline-block; max-width: 100%; width: 100%; white-space: normal; word-wrap: break-word; overflow-wrap: anywhere; text-align: left; color: rgba(71, 106, 245, 1);"
-                                                                                                                    Text='<%# Eval("Name") %>' CommandArgument='<%# Eval("RuleID") %>'
+                                                                                                                    Text='<%# Eval("Name") %>' CommandArgument='<%# Eval("RuleID") + "," + Eval("RewardRuleStatusName") %>'
                                                                                                                     Enabled='<%# Convert.ToBoolean(BuildRulesPermission) && !Convert.ToBoolean(IsGroupExpired) %>' />
                                                                                                             </td>
                                                                                                             <td class="text-center" style="width: 12%; min-width: 95px; white-space: normal; overflow-wrap: break-word; line-height: 16px; vertical-align: middle; text-align: center;">
