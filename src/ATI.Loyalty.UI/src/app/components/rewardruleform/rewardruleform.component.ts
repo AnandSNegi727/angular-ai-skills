@@ -974,7 +974,6 @@ export class RewardruleformComponent implements OnInit {
   }
 
   saveRewardRule(isFromCancelButton: boolean = false) {
-    this.showLoader = true;
     var rewardRuleObj: RewardRule = {} as RewardRule;
 
     var activationSchedule: ActivationSchedule[] = [] as ActivationSchedule[];
@@ -1034,7 +1033,6 @@ export class RewardruleformComponent implements OnInit {
           if (res?.result?.single[0]?.right.rewardRuleRestrictions != undefined && res?.result?.single[0]?.right.rewardRuleRestrictions != null && res?.result?.single[0]?.right.rewardRuleRestrictions.length > 0) {
             this.setRestrictionData(res?.result?.single[0]?.right.rewardRuleRestrictions);
           }
-          this.showLoader = false;
        /*  ----------------------------------------------------------*/
           if (isFromCancelButton)
             this.rewardRuleService.redirectToListPage();
@@ -1042,7 +1040,6 @@ export class RewardruleformComponent implements OnInit {
             this.saveOverview.emit(res?.result?.single[0]?.right);
         },
         error: (err: any) => {
-          this.showLoader = false;
           if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
               this.errorSnackbarConfig.message = err.error.errors[0].detail;
@@ -1101,14 +1098,12 @@ export class RewardruleformComponent implements OnInit {
             this.rewardRuleOverviewForm.markAsPristine();
             this.rewardRuleOverviewForm.markAsUntouched();
             this.rewardRuleOverviewForm.updateValueAndValidity();
-            this.showLoader = false;
             if (isFromCancelButton)
               this.rewardRuleService.redirectToListPage();
             else
               this.saveOverview.emit(res?.result?.single[0]?.right);
           },
           error: (err: any) => {
-            this.showLoader = false;
             if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
               this.authService.signout();
             }

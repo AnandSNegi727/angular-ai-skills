@@ -74,7 +74,6 @@ export class RewardRuleEligibilityComponent {
   isStepperClick: boolean | undefined = undefined;
   footerConfig: IFooter;
   properties: any[] = [];
-  showLoader: boolean = false;
   constructor(public rewardruleHelper: RewardRuleHelper, private router: Router, private datePipe: DatePipe, 
     private rewardRuleService: RewardruleService, private fb: FormBuilder, public authService: AuthService, private externalService: ExternalService, private initializerService: InitializerService) {
   }
@@ -1106,7 +1105,6 @@ export class RewardRuleEligibilityComponent {
   }
 
   private saveFinalData(rewardRuleObj: RewardRule, isFromCancelButton: boolean, isFromBackButton: boolean) {
-    this.showLoader = true;
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
@@ -1117,7 +1115,6 @@ export class RewardRuleEligibilityComponent {
         this.eligibilityForm.markAsPristine();
         this.eligibilityForm.markAsUntouched();
         this.eligibilityForm.updateValueAndValidity();
-        this.showLoader = false;
         if (isFromCancelButton)
           this.rewardRuleService.redirectToListPage();
         else if (isFromBackButton) {
@@ -1134,7 +1131,6 @@ export class RewardRuleEligibilityComponent {
         }
       },
       error: (err: any) => {
-        this.showLoader = false;
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
           this.authService.signout();
         }

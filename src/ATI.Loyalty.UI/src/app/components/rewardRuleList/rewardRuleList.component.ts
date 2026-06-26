@@ -130,8 +130,8 @@ export class RewardRuleListComponent implements OnInit {
       this.copyPopupModelConfig.buttons[1].label = 'Yes'
     }
     this.editPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
-    this.editPopupModelConfig.title = 'Are you sure you want to edit this rule?'
-    this.editPopupModelConfig.body = 'This can be associated with other groups also'
+    this.editPopupModelConfig.title = 'Do you want to continue editing??'
+    this.editPopupModelConfig.body = 'This rule may be attached to some other promotion & editing this rule may cause unintended outcomes.'
     if (this.editPopupModelConfig.buttons != undefined) {
       this.editPopupModelConfig.buttons[0].label = 'No'
       this.editPopupModelConfig.buttons[1].label = 'Yes'

@@ -8,7 +8,7 @@ import { queryParamGuard } from './guards/query-param.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'rewardrulelist', pathMatch: 'full' },
-  { path: 'updateconfiguration', component: AutoConfigurationComponent, canActivate: [queryParamGuard] },
+  { path: 'updateconfiguration', component: AutoConfigurationComponent },
   { path: 'rewardrulelist', component: RewardRuleListComponent, canActivate: [queryParamGuard] },
   { path: 'rewardrule', component: RewardruleComponent, canActivate: [queryParamGuard] },
   { path: 'PageNotFound', component: PageNotFoundComponent },

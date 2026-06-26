@@ -123,7 +123,6 @@ export class RewardRuleCriteriaComponent {
 
   footerConfig: IFooter;
   accordionVisible = true;
-  showLoader: boolean = false;
   constructor(public rewardruleHelper: RewardRuleHelper, private datePipe: DatePipe, private router: Router, private rewardRuleService: RewardruleService, 
     public authService: AuthService,private externalService: ExternalService) {
   }
@@ -1039,7 +1038,6 @@ export class RewardRuleCriteriaComponent {
   }
 
   private saveCriteriaFinal(rewardRuleObj: RewardRule, isFromCancelButton: boolean, isFromBackButton: boolean) {
-    this.showLoader = true;
     let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${this.rewardRuleData.ruleId}`;
     this.rewardRuleService.putRewardRule(urlname, rewardRuleObj).pipe(
       catchError((error) => {
@@ -1050,7 +1048,6 @@ export class RewardRuleCriteriaComponent {
         this.categoryForm.markAsPristine();
         this.categoryForm.markAsUntouched();
         this.categoryForm.updateValueAndValidity();
-        this.showLoader = false;
         if (isFromCancelButton)
           this.rewardRuleService.redirectToListPage();
         else if (isFromBackButton) {
@@ -1067,7 +1064,6 @@ export class RewardRuleCriteriaComponent {
         }
       },
       error: (err: any) => {
-        this.showLoader = false;
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
           this.authService.signout();
         }
