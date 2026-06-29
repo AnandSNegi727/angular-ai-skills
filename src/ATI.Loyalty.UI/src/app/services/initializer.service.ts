@@ -29,6 +29,11 @@ export class InitializerService {
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
   private readonly authServiceSignoutPatchedKey = '__loyaltyUiSignoutPatched';
   private readonly logPrefix = '[LogoutSync][LoyaltyUI][Exception]';
+  private readonly actualUrlStorageKey = 'actualurl';
+  private readonly returnUrlStorageKey = 'returnUrl';
+  private readonly loyaltyBasePath = '/ati.loyaltyui';
+  private readonly defaultLandingRoute = '/rewardrulelist';
+  private readonly preservedQueryParams = ['GroupAndReward'];
 
   constructor(
     private router: Router,
@@ -87,39 +92,22 @@ export class InitializerService {
       const hashPath = window.location.hash;
       const currentPath = hashPath ? hashPath.replace('#', '') : window.location.pathname;
 
+      this.captureActualUrl();
+
       // Capture the originally requested Loyalty UI route before IDS redirects to
       // its login page. Without this, a first-time visit to a deep link such as
       // /updateconfiguration comes back to the app root and Angular applies the
       // default rewardrulelist redirect instead of restoring the requested page.
-      if (!sessionStorage.getItem('returnUrl')) {
-        const normalizedCurrentPath = (currentPath || '').replace(/\/+$/, '');
-        if (!this.authService.isAuthenticated() &&
-          normalizedCurrentPath &&
-          normalizedCurrentPath !== '/ati.loyaltyui' &&
-          !normalizedCurrentPath.endsWith('/loggedout')) {
-          sessionStorage.setItem('returnUrl', currentPath);
-        }
-      }
+
+      this.captureReturnUrl(currentPath);
+      
       await this.appInitializer.verifyAuthentication();
 
       await this.initialWork();
+      
       if (this.authService.isAuthenticated()) {
         await this.loadProperties();
-        let returnUrl = sessionStorage.getItem('returnUrl');
-        if (returnUrl) {
-          sessionStorage.removeItem('returnUrl');
-          if (returnUrl.startsWith('/ati.loyaltyui')) {
-            returnUrl = returnUrl.replace('/ati.loyaltyui', '');
-          }
-          // Only fall back to the default landing page when the stored route is
-          // empty. Valid deep links such as /updateconfiguration must win here.
-          if (!returnUrl || returnUrl === '/') {
-            returnUrl = '/rewardrulelist';
-          }
-          this.router.navigateByUrl(returnUrl).then(() => {
-            this.common.postLoginNavigation$.next(returnUrl ?? "");
-          });
-        }
+        await this.handlePostLoginNavigation();
       }
 
       if (!this.storage.ls.getItem('isLoggedIn', true)) {
@@ -179,6 +167,86 @@ export class InitializerService {
         }
       }
     }
+  }
+
+  private captureActualUrl(): void {
+    const params = new URLSearchParams(window.location.search);
+    const shouldPreserveUrl = this.preservedQueryParams.some((param) => params.has(param));
+
+    if (!shouldPreserveUrl) {
+      return;
+    }
+
+    sessionStorage.setItem(this.actualUrlStorageKey, this.getCurrentLoyaltyRoute());
+  }
+
+  private captureReturnUrl(currentPath: string): void {
+    if (sessionStorage.getItem(this.returnUrlStorageKey)) {
+      return;
+    }
+
+    const normalizedCurrentPath = (currentPath || '').replace(/\/+$/, '');
+    if (
+      this.authService.user?.expired === true &&
+      normalizedCurrentPath &&
+      normalizedCurrentPath !== this.loyaltyBasePath &&
+      !normalizedCurrentPath.endsWith('/loggedout')) {
+      sessionStorage.setItem(this.returnUrlStorageKey, currentPath);
+    }
+  }
+
+  private async handlePostLoginNavigation(): Promise<void> {
+    const actualUrl = sessionStorage.getItem(this.actualUrlStorageKey);
+
+    if (actualUrl) {
+      if (sessionStorage.getItem(this.returnUrlStorageKey)) {
+        sessionStorage.removeItem(this.returnUrlStorageKey);
+      }
+
+      try {
+        await this.router.navigateByUrl(actualUrl);
+        this.common.postLoginNavigation$.next(actualUrl);
+      } finally {
+        sessionStorage.removeItem(this.actualUrlStorageKey);
+      }
+
+      return;
+    }
+
+    let returnUrl = sessionStorage.getItem(this.returnUrlStorageKey);
+    if (!returnUrl) {
+      return;
+    }
+
+    sessionStorage.removeItem(this.returnUrlStorageKey);
+    returnUrl = this.normalizeReturnUrl(returnUrl);
+
+    await this.router.navigateByUrl(returnUrl);
+    this.common.postLoginNavigation$.next(returnUrl);
+  }
+
+  private getCurrentLoyaltyRoute(): string {
+    const currentPath = window.location.pathname;
+    const basePathLength = this.loyaltyBasePath.length;
+    const relativePath = currentPath.toLowerCase().startsWith(this.loyaltyBasePath)
+      ? currentPath.slice(basePathLength) || '/'
+      : currentPath;
+
+    return `${relativePath}${window.location.search}`;
+  }
+
+  private normalizeReturnUrl(returnUrl: string): string {
+    if (returnUrl.startsWith(this.loyaltyBasePath)) {
+      returnUrl = returnUrl.replace(this.loyaltyBasePath, '');
+    }
+
+    // Only fall back to the default landing page when the stored route is
+    // empty. Valid deep links such as /updateconfiguration must win here.
+    if (!returnUrl || returnUrl === '/') {
+      returnUrl = this.defaultLandingRoute;
+    }
+
+    return returnUrl;
   }
 
   private isLogoutCallback(): boolean {
@@ -242,7 +310,8 @@ export class InitializerService {
     this.authService.clearSessionTimeout();
     this.authService.setUserDetails(null);
     this.storage.ls.deleteItem('isLoggedIn', true);
-    sessionStorage.removeItem('returnUrl');
+    sessionStorage.removeItem(this.returnUrlStorageKey);
+    sessionStorage.removeItem(this.actualUrlStorageKey);
     sessionStorage.removeItem(this.logoutCallbackExpectedKey);
   }
 
