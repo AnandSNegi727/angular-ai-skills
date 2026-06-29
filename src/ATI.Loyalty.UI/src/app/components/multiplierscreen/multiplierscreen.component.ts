@@ -17,6 +17,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { BucketearningComponent } from '../bucketearning/bucketearning.component';
 import { PeriodicAwardComponent } from '../periodic-award/periodic-award.component';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-multiplierscreen',
@@ -264,7 +265,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       let urlname: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&baseBucketAccountName=${value}`;
       const responsedata = this.externalService.GetAllData(urlname);
       this.targetbucketTypeList=[];
-      const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+      const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
       if (getallResponse.result.single != undefined) {
         this.targetbucketTypeList = getallResponse.result.single.targetBucketViewList;
       }
@@ -278,13 +279,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   private async setControls(tiercoll: any='', tierids: number[]=[]) {
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=MultiplierEarningTimeframe,BucketView`;
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
-    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
     if (getallResponse.result.single != undefined) {
       this.bucketTypeList = getallResponse.result.single.baseBucketViewList;         
     }
     let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
     const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
-    const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
     let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true);
     this.allActiveTiers = [];
     if (tierResponse != undefined) {
@@ -485,7 +486,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
             const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
             const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
               error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-                this.authService.signout() : null;
+                this.showUnauthorizedError(error) : null;
             });
             if (getallResponse.result.single != undefined) {
               this.editResponseData = {} as RewardRule
@@ -549,7 +550,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
           if (err.error.errors?.length > 0) {
@@ -829,7 +830,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-          this.authService.signout() : null;
+          this.showUnauthorizedError(error) : null;
       });
       if (getallResponse.result.single != undefined) {
         this.editResponseData = getallResponse.result.single;
@@ -1007,5 +1008,11 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   getFormControl(controlName: string): FormControl {
     return this.rewardRuleMultiplierForm.get(controlName) as FormControl;
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement)?.click();
+  }
   // #endregion
 }
+

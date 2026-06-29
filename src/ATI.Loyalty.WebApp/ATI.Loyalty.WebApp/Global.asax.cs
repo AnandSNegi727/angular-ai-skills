@@ -44,7 +44,7 @@ namespace ATI.Loyalty.WebApp
         {
             var logger = ContainerUnity.Resolve<ILogger>();
             ApiClientConfiguration apiClientConfiguration = new ApiClientConfiguration(logger, connectionString);
-     
+
             var apiUrls = new[]
             {
                 apiClientConfiguration.GetBucketManagementApiAddress(),
@@ -64,6 +64,15 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
+                ApplyLoyaltyUiCorsHeaders();
+
+                if (string.Equals(Request.HttpMethod, "OPTIONS", StringComparison.OrdinalIgnoreCase) && IsAllowedLoyaltyUiOriginRequest())
+                {
+                    Response.StatusCode = 200;
+                    Response.End();
+                    return;
+                }
+
                 TimeSpan refreshTimeSpan = new TimeSpan(0, 0, 0);
 
                 if (StaticGlobalInfo.objConfigInfo != null)
@@ -118,9 +127,44 @@ namespace ATI.Loyalty.WebApp
                     dtLastCacheRefresh = DateTime.Now;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LoggingManagerSerilog.Log.Error(ex, "Unhandled exception in Application_BeginRequest");
             }
+        }
+
+        private void ApplyLoyaltyUiCorsHeaders()
+        {
+            if (!IsAllowedLoyaltyUiOriginRequest())
+            {
+                return;
+            }
+
+            SetResponseHeader("Access-Control-Allow-Origin", Request.Headers["Origin"]);
+            SetResponseHeader("Access-Control-Allow-Credentials", "true");
+            SetResponseHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+            SetResponseHeader("Access-Control-Allow-Headers", "Content-Type, Accept, X-Requested-With");
+            SetResponseHeader("Vary", "Origin");
+        }
+
+        private void SetResponseHeader(string name, string value)
+        {
+            Response.Headers.Remove(name);
+            Response.Headers.Add(name, value);
+        }
+
+        private bool IsAllowedLoyaltyUiOriginRequest()
+        {
+            string requestOrigin = Request.Headers["Origin"];
+            string allowedOrigin = GetLoyaltyUiAllowedOrigin();
+
+            return !string.IsNullOrWhiteSpace(requestOrigin) &&
+                string.Equals(requestOrigin, allowedOrigin, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static string GetLoyaltyUiAllowedOrigin()
+        {
+            return Utils.WebAppPageHelper.GetLoyaltyUiAllowedOrigin();
         }
 
         protected void Session_End(object sender, EventArgs e)

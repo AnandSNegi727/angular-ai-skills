@@ -4,6 +4,7 @@ using ATI.Loyalty.Common.Shared;
 using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Owin.Security;
@@ -21,7 +22,6 @@ namespace ATI.Loyalty.WebApp
     public partial class Startup
     {
         private readonly string _clientId = ConfigurationManager.AppSettings["Oidc:ClientId"];
-        private readonly string _secret = ConfigurationManager.AppSettings["Oidc:Secret"];
         private readonly string _redirectUri = ConfigurationManager.AppSettings["Oidc:RedirectUri"];
         private readonly string _scope = ConfigurationManager.AppSettings["Oidc:Scope"];
         private readonly string _authority = ConfigurationManager.AppSettings["Oidc:Authority"];
@@ -29,6 +29,7 @@ namespace ATI.Loyalty.WebApp
         private readonly string _responseType = ConfigurationManager.AppSettings["Oidc:ResponseType"];
         private readonly string _authenticationType = ConfigurationManager.AppSettings["Oidc:AuthenticationType"];
         private readonly string _signInAsAuthenticationType = ConfigurationManager.AppSettings["Oidc:SignInAsAuthenticationType"];
+        private readonly string _cookieName = ConfigurationManager.AppSettings["Oidc:CookieName"];
         private readonly string _DefaultTimeInMinToBeAdd = ConfigurationManager.AppSettings["DefaultTimeInMinToBeAdd"];
         protected void ConfigureAuth(IAppBuilder app)
         {
@@ -38,13 +39,24 @@ namespace ATI.Loyalty.WebApp
                 DefaultTimeInMinAdd = 60;//The default value, in minutes, to be appended to the default web application timeout value when IDS is activated
             }
             ConfigInfo info = ConfigDetailsDAL.Get("AppTimeOut");
+
+            int appTimeoutMinutes = info == null || info.AppTimeOut <= 0
+                ? DefaultTimeInMinAdd
+                : info.AppTimeOut;
+
+            int cookieTimeoutMinutes = appTimeoutMinutes + DefaultTimeInMinAdd;
+
             app.SetDefaultSignInAsAuthenticationType(_signInAsAuthenticationType);
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
+                // Keep the WebApp auth cookie alive longer than the interactive timeout so
+                // federated logout can still send an id_token_hint after a passive timeout.
                 AuthenticationType = _signInAsAuthenticationType,
-                ExpireTimeSpan = TimeSpan.FromMinutes((info == null ? DefaultTimeInMinAdd : info.AppTimeOut) + DefaultTimeInMinAdd),
-                SlidingExpiration = true,
-                CookieName = "idsrv.session"
+                ExpireTimeSpan = TimeSpan.FromMinutes(cookieTimeoutMinutes),
+                SlidingExpiration = false,
+                CookieName = string.IsNullOrWhiteSpace(_cookieName) ? "ATI.Loyalty.WebApp.Auth" : _cookieName,
+                CookieSameSite=Microsoft.Owin.SameSiteMode.None,
+                CookieSecure = CookieSecureOption.Always
             });
 
             JwtSecurityTokenHandler.DefaultMapInboundClaims = false;
@@ -87,7 +99,6 @@ namespace ATI.Loyalty.WebApp
 
             });
 
-
         }
 
         //Set the id_token_hint parameter during logout so that
@@ -97,23 +108,26 @@ namespace ATI.Loyalty.WebApp
         private async Task SetIdTokenHintOnLogout(
             RedirectToIdentityProviderNotification<OpenIdConnectMessage, OpenIdConnectAuthenticationOptions> notification)
         {
+            if (notification.ProtocolMessage.RequestType == OpenIdConnectRequestType.Logout)
+            {
+                string postLogoutRedirectUri = WebAppPageHelper.GetPostIdsLogoutCallbackUrl(
+                    notification.OwinContext.Request.Uri,
+                    notification.OwinContext.Request.PathBase.Value);
+
+                if (!string.IsNullOrWhiteSpace(postLogoutRedirectUri))
+                {
+                    notification.ProtocolMessage.PostLogoutRedirectUri = postLogoutRedirectUri;
+                }
+            }
+
             if (notification.ProtocolMessage.PostLogoutRedirectUri != null)
             {
-                var auth = await notification.OwinContext.Authentication.AuthenticateAsync("cookies");
+                var auth = await notification.OwinContext.Authentication.AuthenticateAsync(_signInAsAuthenticationType);
                 string idToken = string.Empty;
                 if (auth != null && auth.Properties.Dictionary.TryGetValue("id_token", out idToken))
                 {
-                    LoggingManager.WriteInfo("Auth cookie value found in SetIdTokenHintOnLogout()");
                     notification.ProtocolMessage.IdTokenHint = idToken;
                 }
-                else
-                {
-                    LoggingManager.WriteInfo("Auth cookie value not found in SetIdTokenHintOnLogout()");
-                }
-            }
-            else
-            {
-                LoggingManager.WriteInfo("PostLogoutRedirectUri is blank in SetIdTokenHintOnLogout()");
             }
         }
     }

@@ -326,8 +326,4 @@ previewcompslip() {
     } else
       this.UploadedFileData = [];
   }
-  logOutIDS()
-  {
-    this.authService.signout();
-  }
 }

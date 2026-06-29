@@ -20,6 +20,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Web;
 using System.Web.UI.WebControls;
 
 namespace ATI.Loyalty.WebApp.UserControls
@@ -231,6 +232,26 @@ namespace ATI.Loyalty.WebApp.UserControls
                 subChildMenuBuilder.Append("</li>");
                 menuBuilder.Append(subChildMenuBuilder);
             }
+        }
+
+        private string BuildLoyaltyUiUrl(string fallbackPath)
+        {
+            return WebAppPageHelper.BuildLoyaltyUiUrl(fallbackPath);
+        }
+
+        private static string BuildLoyaltyUiChildTabLink(string url, string toolTip, string text)
+        {
+            string href = HttpUtility.HtmlAttributeEncode(url ?? string.Empty);
+            string title = HttpUtility.HtmlAttributeEncode(toolTip ?? string.Empty);
+            string displayText = HttpUtility.HtmlEncode(text ?? string.Empty);
+            string jsUrl = HttpUtility.JavaScriptStringEncode(url ?? string.Empty);
+
+            return string.Format(
+                "<a href='{0}' class='nav-link' title='{1}' target='_blank' onclick=\"window.open('{2}', '_blank'); return false;\"><p>{3}</p> </a>",
+                href,
+                title,
+                jsUrl,
+                displayText);
         }
 
         private void RenderMenuItem(MenuDetailsInfo menuDetails, string childMenuToolTip, string childMenuName, StringBuilder menuBuilder, bool isSubChild = false)
@@ -844,23 +865,13 @@ namespace ATI.Loyalty.WebApp.UserControls
                     }
                     else if (menuDetails.MenuName.Equals("AutoConfigurations", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-                        SystemSettingsDal systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
-                        string autoConfigUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
-                        autoConfigUrl = $"{autoConfigUrl}/updateconfiguration";
-
-                        menuBuilder.Append($"<a href='{autoConfigUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
-                        menuBuilder.Append($"<p>{childMenuName}</p> </a>");
+                        string autoConfigUrl = BuildLoyaltyUiUrl("/updateconfiguration");
+                        menuBuilder.Append(BuildLoyaltyUiChildTabLink(autoConfigUrl, childMenuToolTip, childMenuName));
                     }
                     else if (menuDetails.MenuName.Equals("ManageRewardsRuleList", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        string loyaltyDBConnectionString = ConfigurationManager.ConnectionStrings[GlobalConstants.LOYALTYCONNSTRING].ConnectionString;
-                        SystemSettingsDal systemSettingDal = new SystemSettingsDal(loyaltyDBConnectionString);
-                        string manageRewardRuleUrl = systemSettingDal.GetSettingByName("AutoConfig.Address");
-                        manageRewardRuleUrl = $"{manageRewardRuleUrl}/rewardrulelist";
-
-                        menuBuilder.Append($"<a href='{manageRewardRuleUrl}' class='nav-link' title='{childMenuToolTip}' target='_blank'>");
-                        menuBuilder.Append($"<p>{childMenuName}</p> </a>");
+                        string manageRewardRuleUrl = BuildLoyaltyUiUrl("/rewardrulelist");
+                        menuBuilder.Append(BuildLoyaltyUiChildTabLink(manageRewardRuleUrl, childMenuToolTip, childMenuName));
                     }
                     else if (menuDetails.MenuName.Equals("ManageAssetGroups", StringComparison.InvariantCultureIgnoreCase))
                     {                        

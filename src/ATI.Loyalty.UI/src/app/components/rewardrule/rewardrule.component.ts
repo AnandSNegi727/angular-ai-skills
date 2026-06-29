@@ -11,9 +11,9 @@ import { RewardruleService } from 'src/app/services/rewardrule.service';
 import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { environment } from '../../../environments/environment';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
-import { AuthService } from '@aristocrat/components/auth';
 import { Observable, catchError, map, of } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 @Component({
   selector: 'app-rewardrule',
   templateUrl: './rewardrule.component.html',
@@ -40,6 +40,7 @@ export class RewardruleComponent {
   lastDirtyStep: number = 0;
   completedSteps: number[] = [];
   isFromGroupMultiplier: boolean = false;
+  errorSnackbarConfig: any = {};
 
   @ViewChild('overviewComp') overviewComponent: RewardruleformComponent;
   @ViewChild('eligibilityComp') eligibilityComponent: RewardRuleEligibilityComponent;
@@ -52,7 +53,9 @@ export class RewardruleComponent {
   pendingStepIndex: number = -1;
 
   rewardRuleData: RewardRule = {} as RewardRule;
-  constructor(public rewardruleHelper: RewardRuleHelper, public authService: AuthService, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService, private route: ActivatedRoute) {
+  constructor(public rewardruleHelper: RewardRuleHelper, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService, private route: ActivatedRoute) {
+    this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
+
     //for group and reward multiplier
     const params = this.route.snapshot.queryParams;
     this.isFromGroupMultiplier =
@@ -95,7 +98,7 @@ export class RewardruleComponent {
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
+            this.showUnauthorizedError(err);
           }
         }
       });
@@ -241,5 +244,10 @@ export class RewardruleComponent {
 
   navigateToLandingPage() {
     this.rewardRuleService.redirectToListPage();
+  }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-rewardrule-snackbar-wrapper button') as HTMLElement)?.click();
   }
 }
