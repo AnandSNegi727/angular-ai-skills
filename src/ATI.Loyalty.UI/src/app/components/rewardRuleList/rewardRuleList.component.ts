@@ -339,7 +339,11 @@ export class RewardRuleListComponent implements OnInit {
                   .map(id => groupPropertiesMapping.get(Number(id)))
                   .filter(Boolean);
 
-              this.tableData = this.tableData.filter(rule => {
+                this.tableData = this.tableData.filter(rule => {
+
+                  if (rule.ruleStatus !== RewardRuleConstant.DRAFT) {
+                    return true;
+                  }
 
                   const ruleCorpProps = (rule.properties || [])
                     .map(name => rulePropertiesMapping.get(name?.trim()))
@@ -355,7 +359,13 @@ export class RewardRuleListComponent implements OnInit {
                     rule.endDateTime.split('T')[0] <= this.groupData.EndDate?.split('T')[0];
 
                   return isPropertyMatch && isDateMatch;
-              });
+                });
+                if (this.tableData.length == 0) {
+                  this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
+                  this.showLoader = false;
+                  this.isExportActionDisable = true;
+                  this.isBulkActionDisable = true;
+                }
               }
               this.tableData.forEach(item => {
                 item.startDateTime = this.datePipe.transform(item.startDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
