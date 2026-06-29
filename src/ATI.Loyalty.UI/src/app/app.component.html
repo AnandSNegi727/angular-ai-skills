@@ -13,4 +13,5 @@
     </section>
   </at-shell>
   <router-outlet *ngIf="!showSideNav"></router-outlet>
+  <at-spinner class="loader-overlay" *ngIf="loaderService.loading()" [spinnerConfig]="{ size: 'large', color: '#476AF5', spinnerContent: '' }"></at-spinner>
 </section>

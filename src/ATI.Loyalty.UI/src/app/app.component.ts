@@ -12,6 +12,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { filter, Subscription } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { WebappHeartbeatService } from './services/webapp-heartbeat.service';
+import { LoaderService } from './services/loader.service';
 
 @Component({
   selector: 'app-root',
@@ -51,7 +52,8 @@ export class AppComponent implements OnInit, OnDestroy {
     private snackbar: SnackbarService,
     private router: Router,
     private authService: AuthService,
-    private webappHeartbeatService: WebappHeartbeatService
+    private webappHeartbeatService: WebappHeartbeatService,
+    public loaderService: LoaderService
   ) {
     this.subscriptions.add(
       this.router.events

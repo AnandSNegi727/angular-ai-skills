@@ -99,11 +99,11 @@ export class RewardRuleCriteriaComponent {
      {
        label: "No",
        disabled: false,
-       color: "primary",
+       color: "secondary",
        show: true,
        actionType: "save",
        id: "save",
-       type: "primary",
+       type: "secondary",
        size: "medium"
      }, {
        label: "Yes",

@@ -30,7 +30,6 @@ const applyRewardList = [
 export class BucketearningComponent {
   applyRewardList: any = applyRewardList;
   maxLengthDefault: number = 15;
-  showLoader: any;
   showcustomformula: boolean = false;
   showApplyandValue: boolean = false;
   showvaraibleother: boolean = false
@@ -267,7 +266,6 @@ export class BucketearningComponent {
  
   private async Initialize(ratingtypeid: number = 0) {
     let ratingTypeNameFromCriteria: string = ''
-    this.showLoader = true;
     this.iscustomformula = false;
     this.showcustomformula = false;
     this.disbledPending = false;
@@ -315,7 +313,6 @@ export class BucketearningComponent {
           this.variableKeyValues[element.name] = element.excludedAttributes
           this.variableKeyValuesnew[element.name] = [element.displayName, element.excludedAttributes];
         });
-        this.showLoader = false;
       }
     }    
   }
@@ -691,7 +688,6 @@ export class BucketearningComponent {
         this.showcustomformulaerror = true;
       }
       else if (valid == true) {
-        this.showLoader = true;
         var rewardRuleObj: RewardRule = {} as RewardRule;
         if (!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.reward == undefined || this.rewardRuleData.reward == null)) {
           rewardRuleObj = this.settingRewardRuleObj(rewardRuleObj, iscancel, isback);
@@ -735,7 +731,6 @@ export class BucketearningComponent {
 
       }
     } catch (error) {
-      this.showLoader = false;
       (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
     }
   }
@@ -823,7 +818,6 @@ export class BucketearningComponent {
       })
     ).subscribe({
       next: (res: RewardRuleResponse) => {
-        this.showLoader = false;
         this.markPrestineAndUntouched();
         if (iscancel) {
           this.rewardRuleService.redirectToListPage();
@@ -841,7 +835,6 @@ export class BucketearningComponent {
         }
       },
       error: (err: any) => {
-        this.showLoader = false;
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
           this.showUnauthorizedError(err);
         }

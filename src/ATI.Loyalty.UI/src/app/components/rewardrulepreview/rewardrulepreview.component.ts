@@ -35,7 +35,6 @@ export class RewardrulepreviewComponent implements OnInit {
   previewMultiplierData:any;
   previewMultiplierTierData:any[];
   disabledsubmitaction: boolean = false;
-  showLoader: boolean = false;
   saveMessageToast: string = '#save-previewrewardrule-snackbar-wrapper button';
   errorMessageToast: string = '#error-previewrewardrule-snackbar-wrapper button';
   actualProperty:string;
@@ -162,7 +161,6 @@ export class RewardrulepreviewComponent implements OnInit {
   }
 
   private loadPreviewData(ruleid: number) {
-    this.showLoader = true;
     let urlname: string = `${environment.web_marketingapi_url}rewardrule/${ruleid ?? this.rewardRuleData.ruleId}/preview`;
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: PreviewRewardRuleResponse) => {
@@ -208,7 +206,6 @@ export class RewardrulepreviewComponent implements OnInit {
 
               },
               error: (err: any) => {
-                this.showLoader = false;
                 if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
                   this.showUnauthorizedError(err);
                 }
@@ -219,14 +216,12 @@ export class RewardrulepreviewComponent implements OnInit {
           this.getRewardRuleStatus(this.previewerewardruledata?.overviewSchedule?.ruleName, ruleid);
           this.getPreviewRewardRuleData();
         }
-        this.showLoader = false;
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
           this.showUnauthorizedError(err);
         }
         else {
-          this.showLoader = false;
           this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
           (document.querySelector(this.errorMessageToast) as HTMLElement).click();
         }
@@ -522,7 +517,6 @@ export class RewardrulepreviewComponent implements OnInit {
       this.periodicAwardData = this.previewerewardruledata?.rewards?.periodicAward;
       this.getBucketViewList();
     }
-    this.showLoader = false;    
   }
   /**
    * Updates the player status in preview based on the provided data.
@@ -598,7 +592,6 @@ export class RewardrulepreviewComponent implements OnInit {
       ruleid: this.rewardRuleService.isEditOrCopyModeEnable()?this.editResponseData.ruleId: rewardRuleObj.ruleId,
       RewardRuleStatus: ruleStatus
     }];
-    this.showLoader = true;
 
     var ruleStatusObj: RewardRuleStatus = {} as RewardRuleStatus;
     ruleStatusObj.ruleStatus = RuleStatus;
@@ -610,7 +603,6 @@ export class RewardrulepreviewComponent implements OnInit {
     this.rewardRuleService.UpdateRewardRuleStatus(urlname, ruleStatusObj)
       .pipe(
         catchError((error) => {
-          this.showLoader = false;
           return throwError(() => error);
         })
       ).subscribe({
@@ -620,7 +612,6 @@ export class RewardrulepreviewComponent implements OnInit {
           }
           this.snackbarConfig.message=`${rewardRuleObj.ruleName==undefined ? this.editResponseData.ruleName: rewardRuleObj.ruleName} ${this.snackbarConfig.message}`;
           (document.querySelector(this.saveMessageToast) as HTMLElement).click();
-          this.showLoader = false;
           let rewardRuleResultFornavigation:any={ruleName: rewardRuleObj.ruleName==undefined ? this.editResponseData.ruleName: rewardRuleObj.ruleName,status: ruleStatus.toLowerCase(),
                                   ruleId: rewardRuleObj.ruleId};         
 
@@ -637,7 +628,6 @@ export class RewardrulepreviewComponent implements OnInit {
               (document.querySelector(this.errorMessageToast) as HTMLElement).click();
             }
           }
-          this.showLoader = false;
         }
       });
   }

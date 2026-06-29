@@ -31,7 +31,6 @@ export class SummaryScreenComponent {
   previewMultiplierData: any;
   previewMultiplierTierData: any[];
   disabledsubmitaction: boolean = false;
-  showLoader: boolean = false;
   saveMessageToast: string = '#save-previewrewardrule-snackbar-wrapper button';
   errorMessageToast: string = '#error-previewrewardrule-snackbar-wrapper button';
   actualProperty: string;
@@ -106,7 +105,6 @@ export class SummaryScreenComponent {
   }
 
   private loadPreviewData(ruleid: number) {
-    this.showLoader = true;
     let urlname: string = `${environment.web_marketingapi_url}rewardrule/${ruleid ?? this.rewardRuleData.ruleId}/preview`;
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: PreviewRewardRuleResponse) => {
@@ -153,7 +151,6 @@ export class SummaryScreenComponent {
 
               },
               error: (err: any) => {
-                this.showLoader = false;
                 if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
                   this.showUnauthorizedError(err);
                 }
@@ -164,14 +161,12 @@ export class SummaryScreenComponent {
          // this.getRewardRuleStatus(this.previewerewardruledata?.overviewSchedule?.ruleName, ruleid);
           this.getPreviewRewardRuleData();
         }
-        this.showLoader = false;
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
           this.showUnauthorizedError(err);
         }
         else {
-          this.showLoader = false;
           this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
           (document.querySelector(this.errorMessageToast) as HTMLElement).click();
         }
@@ -378,7 +373,6 @@ else if (this.previewerewardruledata != undefined && this.previewerewardruledata
       this.periodicAwardData = this.previewerewardruledata?.rewards?.periodicAward;
       this.getBucketViewList();
     }
-    this.showLoader = false;
   }
 
   viewAllProperties() {

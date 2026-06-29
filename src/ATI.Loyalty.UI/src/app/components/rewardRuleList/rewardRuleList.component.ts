@@ -78,7 +78,6 @@ export class RewardRuleListComponent implements OnInit {
     'Draft': [this.awaitingapprovalStatusDetail, this.inactiveStatusDetail,this.editAction,this.copyAction],
     'Inactive': [this.draftStatusDetail, this.awaitingapprovalStatusDetail,this.editAction,this.copyAction],
   };
-  showLoader: boolean = false;
   selectedStatus: string;
   ruleStatusColField: string = RewardRuleConstant.RULESTATUSCOLFIELD;
   ruleStartDateTimeColField: string = RewardRuleConstant.RULESTARTDATETIMECOLFIELD;
@@ -311,14 +310,12 @@ export class RewardRuleListComponent implements OnInit {
           rewardType: this.showLandingPage ? RewardType.Multiplier : null,
         };
         let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleConstant.REWARDRULE}`;
-        this.showLoader = true;
         this.selectDesectAllChkBox(false);
         this.rewardRuleService.GetRewardRules(urlname, filters, RewardRuleConstant.DEFAULTTOPVALUE, 0).subscribe({
           next: (response: any) => {
             this.tableData = response?.result?.single[0]?.right;
             if (this.tableData.length == 0) {
               this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
-              this.showLoader = false;
               this.isExportActionDisable = true;
               this.isBulkActionDisable = true;
             }
@@ -362,7 +359,6 @@ export class RewardRuleListComponent implements OnInit {
                 });
                 if (this.tableData.length == 0) {
                   this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
-                  this.showLoader = false;
                   this.isExportActionDisable = true;
                   this.isBulkActionDisable = true;
                 }
@@ -386,8 +382,7 @@ export class RewardRuleListComponent implements OnInit {
                 finalData = this.rewardruleHelper.take(this.tableDataorignal, RewardRuleConstant.DEFAULTPAGESIZEVALUE);
               }
               this.tableData = finalData;
-              this.isloadingData = false
-              this.showLoader = false;
+              this.isloadingData = false;
               this.isExportActionDisable = false;             
               if (this.rewardRuleData != undefined && this.rewardRuleData != null && this.rewardRuleData != '') {
                 this.statusSelected?.setValue(this.rewardRuleData.status)
@@ -406,7 +401,6 @@ export class RewardRuleListComponent implements OnInit {
               this.showUnauthorizedError(err);
             }
             this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
-            this.showLoader = false;
           }
         });
       }
@@ -544,7 +538,6 @@ export class RewardRuleListComponent implements OnInit {
             }
             else {
               let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleConstant.REWARDRULE}`;
-              this.showLoader = true;
               let newStatus = this.getSelectedStatus(ruleDetail.selectedvalue.innerText.replaceAll('\n', ''));
               let RuleStatus: any[] = [{
                 ruleid: ruleDetail.currentrowvalue.ruleId,
@@ -560,14 +553,12 @@ export class RewardRuleListComponent implements OnInit {
               this.rewardRuleService.UpdateRewardRuleStatus(urlname, ruleStatusObj)
                 .pipe(
                   catchError((error) => {
-                    this.showLoader = false;
                     return throwError(() => error);
                   })
                 ).subscribe({
                   next: (res: any) => {
                     this.getRewardRules(this.statusSelected?.value);
                     (document.querySelector('#save-snackbar-wrapper button') as HTMLElement).click();
-                    this.showLoader = false
                   },
                   error: (err: any) => {
                     if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -579,7 +570,6 @@ export class RewardRuleListComponent implements OnInit {
                         (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
                       }
                     }
-                    this.showLoader = false;
                   }
                 });
             }
@@ -750,7 +740,6 @@ export class RewardRuleListComponent implements OnInit {
         this.finalDataToSave = this.tableDataorignal;
       }
       let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}${RewardRuleConstant.REWARDRULE}`;
-      this.showLoader = true;
       let RuleStatus: any[] = [];
 
       if (this.finalDataToSave != undefined && this.finalDataToSave.length > 0) {     
@@ -763,7 +752,6 @@ export class RewardRuleListComponent implements OnInit {
         if (exists && this.finalDataToSave.length === 1 && !allowedActions.includes(actionName)) {
           this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGSTATUSERRORMESSAGE;
           (document.querySelector(this.warningMessageToast) as HTMLElement).click();
-          this.showLoader = false;
         }
         else{       
           for (let index = 0; index < this.finalDataToSave.length; index++) {
@@ -784,7 +772,6 @@ export class RewardRuleListComponent implements OnInit {
           this.rewardRuleService.UpdateRewardRuleStatus(urlname, ruleStatusObj)
             .pipe(
               catchError((error) => {
-                this.showLoader = false;
                 return throwError(() => error);
               })
             ).subscribe({
@@ -796,7 +783,6 @@ export class RewardRuleListComponent implements OnInit {
                 }
                 else
                   (document.querySelector('#save-snackbar-wrapper button') as HTMLElement).click();
-                this.showLoader = false
               },
               error: (err: any) => {
                 if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
@@ -813,7 +799,6 @@ export class RewardRuleListComponent implements OnInit {
                     (document.querySelector('#error-snackbar-wrapper button') as HTMLElement).click();
                   }
                 }
-                this.showLoader = false;
               }
             });
         }
