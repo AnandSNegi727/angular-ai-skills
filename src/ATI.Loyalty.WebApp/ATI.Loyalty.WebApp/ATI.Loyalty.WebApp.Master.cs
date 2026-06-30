@@ -118,19 +118,9 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        public string LoyaltyUiAllowedOriginForScript
-        {
-            get { return HttpUtility.JavaScriptStringEncode(LoyaltyUiAllowedOrigin); }
-        }
-
         public string UnifiedLogoutUrl
         {
             get { return WebAppPageHelper.GetUnifiedLogoutUrl(Request); }
-        }
-
-        public string UnifiedLogoutUrlForScript
-        {
-            get { return HttpUtility.JavaScriptStringEncode(UnifiedLogoutUrl); }
         }
 
         /// <summary>
@@ -143,6 +133,9 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 LoggingManager.WriteInfo("Master load start");
+                hdnLoyaltyUiAllowedOrigin.Value = LoyaltyUiAllowedOrigin ?? string.Empty;
+                hdnUnifiedLogoutUrl.Value = UnifiedLogoutUrl ?? string.Empty;
+                lnkUnifiedLogout.HRef = string.IsNullOrWhiteSpace(hdnUnifiedLogoutUrl.Value) ? SESSION_OUT_PAGE : hdnUnifiedLogoutUrl.Value;
 
                 if (EnsureAuthenticatedSession())
                 {
