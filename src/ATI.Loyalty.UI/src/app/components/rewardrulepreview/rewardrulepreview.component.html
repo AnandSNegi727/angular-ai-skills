@@ -142,7 +142,7 @@
         <div class="section-previewvaluemultiplier" [innerHTML]="previewMultiplierData">
         </div>
 
-        <div *ngIf="isMultiplierTierEarningValid(previewerewardruledata.rewards.multiplier.multiplierTierEarning)"
+        <div *ngIf="isMultiplierTierEarningValid(previewerewardruledata.rewards?.multiplier?.multiplierTierEarning)"
              class="section-previewtitlemultiplier">Max Base earning for each tier:</div>
         <div class="section-previewvaluemultiplier"
              *ngFor="let item of previewMultiplierTierData">
