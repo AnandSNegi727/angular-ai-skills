@@ -821,6 +821,8 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
             break;
         }
         break;
+      case "Dialog Opened":
+        return;
       default:
         switch (this.rewardRuleData?.reward?.rewardType) {
           case RewardRuleConstant.PERIODICAWARD:
