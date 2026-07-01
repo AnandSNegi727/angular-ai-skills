@@ -16,12 +16,10 @@ import {
 export class LoggedOutComponent implements OnInit {
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
   private readonly logPrefix = '[LogoutSync][LoyaltyUI][Exception]';
-  showloader: boolean;
 
   constructor(private authService: AuthService) {}
 
   ngOnInit(): void {
-    this.showloader = true;
     const returnTo = this.getReturnToUrl();
 
     const payload = {
@@ -42,7 +40,6 @@ export class LoggedOutComponent implements OnInit {
     this.removeStaleLoginRedirectState();
 
     if (closeTabAfterCleanup) {
-      this.showloader = false;
       closeCurrentTab(250);
       return;
     }
@@ -66,7 +63,6 @@ export class LoggedOutComponent implements OnInit {
       return;
     }
 
-    this.showloader = false;
   }
 
   private getReturnToUrl(): string | null {
@@ -132,7 +128,6 @@ export class LoggedOutComponent implements OnInit {
     const logoutUrl = getWebAppSpaLogoutUrl() || getWebAppContinueIdsLogoutUrl();
 
     if (!logoutUrl) {
-      this.showloader = false;
       return;
     }
 
