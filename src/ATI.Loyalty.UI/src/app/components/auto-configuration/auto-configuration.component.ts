@@ -192,7 +192,6 @@ previewcompslip() {
       this.excelService.openErrorSnackbar("Please choose file to import");
     }
     else {
-      this.excelService.showloader = true;
       this.excelService.BulkOperationProcess(this.UploadedFileData);
     }
   }

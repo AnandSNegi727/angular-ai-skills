@@ -87,6 +87,7 @@ import { PeriodicAwardComponent } from './components/periodic-award/periodic-awa
 import { EnvironmentConfig } from '@aristocrat/components/cookie-auth';
 import { ATTextAreaModule } from '@aristocrat/components/atoms/text-area';
 import { ATTooltipModule } from '@aristocrat/components/atoms/tooltip';
+import { ATSpinnerModule } from '@aristocrat/components/atoms/spinner';
 import { LoggedOutComponent } from './components/logged-out/logged-out.component';
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
@@ -136,6 +137,7 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     ATTitleModule,
     HttpClientModule,
     ATTooltipModule,
+    ATSpinnerModule,
     ATFileUploaderModule,
     ATButtonModule,
     ATTableModule,

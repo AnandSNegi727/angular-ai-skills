@@ -118,7 +118,6 @@ export class RewardruleformComponent implements OnInit {
   isBuildRewardRulePermission: boolean = false;
   footerConfig: IFooter;
   isload: boolean=false;
-  showLoader: boolean=false;
   isStepperClick: boolean | undefined = undefined;
   isEditDataBindingInProgress: boolean = false;
   isEditMode = false;
@@ -1058,7 +1057,7 @@ export class RewardruleformComponent implements OnInit {
         const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
         const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
           error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-            this.showUnauthorizedError(error) : this.showLoader = false; null;
+            this.showUnauthorizedError(error) : null;
         });
         if (getallResponse.result.single != undefined) {
           this.editResponseData = {} as RewardRule
@@ -1225,12 +1224,11 @@ export class RewardruleformComponent implements OnInit {
         rulestatus = ruleDetails.ruleStatus;
       } 
 
-      this.showLoader = true;      
       let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-        this.showUnauthorizedError(error) : this.showLoader = false; null;
+        this.showUnauthorizedError(error) : null;
       });
 
       if (getallResponse.result.single != undefined) {
@@ -1330,7 +1328,6 @@ export class RewardruleformComponent implements OnInit {
           this.rewardRuleOverviewForm.get('isAddRestriction')?.enable();
           this.setRestrictionData(this.editResponseData.rewardRuleRestrictions);
         }
-        this.showLoader = false;
         setTimeout(() => {
           this.rewardRuleOverviewForm.markAsPristine();
           this.rewardRuleOverviewForm.markAsUntouched();
@@ -1342,7 +1339,6 @@ export class RewardruleformComponent implements OnInit {
     }
     catch (error) {
       if (this.authService.isAuthenticated()) {
-        this.showLoader = false;
         this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
         (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
       }

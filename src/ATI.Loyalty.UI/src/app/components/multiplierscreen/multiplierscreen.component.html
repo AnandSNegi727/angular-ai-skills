@@ -10,12 +10,12 @@
         </div>
         <div class="row">
           <at-radio-button id="custom-radio-button"
-                           [selectedOption]="selectedRadioOption"
+                           [formControl]="selectedRadioOptionCtrl"
                            [options]="customOptions"
-                           (selectedValueChange)="selectedRadioOption = $event;onChangeRadioOption()">
+                           (selectedValueChange)="onChangeRadioOption($event)">
           </at-radio-button>
         </div>
-        <div *ngIf="selectedRadioOption=='3'">
+        <div *ngIf="selectedRadioOptionCtrl.value=='3'">
           <div class="row" style="margin-top:0px">
             <div class="column">
               <at-input-field (handleKey)="AllowOnlyNumeric($event,'multiplierpoint')" [config]="multiplierPointConfig"
@@ -42,7 +42,7 @@
                               [errorMessages]="maxBaseEarningErrorMessages">
               </at-input-field>
             </div>
-            <div class="column">            
+            <div class="column">
             </div>
             <div class="column">
             </div>
@@ -56,9 +56,9 @@
               <div style="margin-left: 155px;
                                             margin-top: -19px;">
                 <span class="info-icon"
-                     atTooltip="If max earning for tier left blank it will be equal to max base earning."
-                     atTooltipPosition="below"
-                     [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'">
+                      atTooltip="If max earning for tier left blank it will be equal to max base earning."
+                      atTooltipPosition="below"
+                      [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'">
                   <span class="material-icons" style="font-size: 16px;">info</span>
                 </span>
               </div>
@@ -111,12 +111,12 @@
             </div>
           </div>
         </div>
-        <div *ngIf="selectedRadioOption=='1'">
+        <div *ngIf="selectedRadioOptionCtrl.value=='1'">
           <app-bucketearning [rewardRuleData]="rewardRuleData" [errorSnackbarConfig]="errorSnackbarConfig" (savebucketearning)="saveBucketEarning($event)"
                              (backbucketearning)="backBucketEarning($event)"></app-bucketearning>
         </div>
-        <div *ngIf="selectedRadioOption == '2'">
-          <app-periodic-award [rewardRuleData]="rewardRuleData" [errorSnackbarConfig]="errorSnackbarConfig" [bucketTypeList]="bucketTypeList" 
+        <div *ngIf="selectedRadioOptionCtrl.value == '2'">
+          <app-periodic-award [rewardRuleData]="rewardRuleData" [errorSnackbarConfig]="errorSnackbarConfig" [bucketTypeList]="bucketTypeList"
                               (savePeriodicAward)="savePeriodicAward($event)"
                               (backPeriodicAward)="backPeriodicAward($event)"></app-periodic-award>
         </div>
@@ -141,4 +141,9 @@
 <div id="multiplier-back-button-modal">
   <at-modal-dialog [popUpConfig]="backPopupModelConfig" style="visibility: hidden;"
                    (handlePopUpEvent)="backConfirmation($event)"></at-modal-dialog>
+</div>
+
+<div id="reward-type-change-modal">
+  <at-modal-dialog [popUpConfig]="rewardTypeChangePopupModelConfig" style="visibility: hidden;"
+                   (handlePopUpEvent)="rewardTypeChangeConfirmation($event)"></at-modal-dialog>
 </div>
