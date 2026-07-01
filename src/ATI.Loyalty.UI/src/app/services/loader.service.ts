@@ -6,7 +6,7 @@ import { Injectable, signal } from "@angular/core";
 export class LoaderService {
 
   private count = 0;
-  loading = signal(false);
+  private loading = signal(false);
 
   show() {
     this.count++;
