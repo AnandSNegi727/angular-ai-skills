@@ -1390,8 +1390,8 @@ namespace ATI.Loyalty.WebApp
                     {
                         groupId = groupInfo.GroupMasterID;
                     }
-
-                    string angularAppUrl = BuildRewardRuleListUrl("&ruleid=" + ruleId + "&rulestatus=" + HttpUtility.UrlEncode(ruleStatus));
+                    string angularAppUrl = BuildRewardRuleListUrl("&groupid=" + groupId + "&ruleid=" + ruleId + "&rulestatus=" + HttpUtility.UrlEncode(ruleStatus));//TODO
+                    //string angularAppUrl = BuildRewardRuleListUrl("&ruleid=" + ruleId + "&rulestatus=" + HttpUtility.UrlEncode(ruleStatus));
                     OpenLoyaltyUiTab(angularAppUrl);
                 }
                 else if (isDeleteCommand)
@@ -4481,7 +4481,8 @@ namespace ATI.Loyalty.WebApp
                 groupId = groupInfo.GroupMasterID;
             }
 
-            string angularAppUrl = BuildRewardRuleListUrl(string.Empty);
+            string angularAppUrl = BuildRewardRuleListUrl("&groupid=" + groupId);
+            //string angularAppUrl = BuildRewardRuleListUrl(string.Empty);
             OpenLoyaltyUiTab(angularAppUrl);
         }
 
@@ -4505,8 +4506,8 @@ namespace ATI.Loyalty.WebApp
                     long.TryParse(args[0], out ruleId);
                     ruleStatus = args.Length > 1 ? GetApiRewardRuleStatus(args[1]) : string.Empty;
                 }
-
-                string angularAppUrl = BuildRewardRuleListUrl("&ruleid=" + ruleId + "&rulestatus=" + ruleStatus + "");
+                string angularAppUrl = BuildRewardRuleListUrl("&groupid=" + groupId + "&ruleid=" + ruleId + "&rulestatus=" + ruleStatus + "&opensummary=true");
+                //string angularAppUrl = BuildRewardRuleListUrl("&ruleid=" + ruleId + "&rulestatus=" + ruleStatus + "&opensummary=true");
                 OpenLoyaltyUiTab(angularAppUrl);
             }
             catch (Exception ex)

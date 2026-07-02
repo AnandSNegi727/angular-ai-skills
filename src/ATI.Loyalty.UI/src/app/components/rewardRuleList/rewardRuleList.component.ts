@@ -207,6 +207,7 @@ export class RewardRuleListComponent implements OnInit {
             this.groupId = Number(context.groupId);
             this.showLandingPage = true;
             this.ruleStatusForSummaryGroupAndReward = context?.ruleStatus;
+            this.disableEditButtonByStatus = context?.ruleStatus === RewardRuleConstant.ACTIVESTATUS;
             this.getRewardRuleData(Number(context.ruleId));
           }
 
