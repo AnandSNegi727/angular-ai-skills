@@ -1,3 +1,23 @@
+using Ati.Buckets.Models.BO.BucketStore;
+using Ati.Buckets.Models.BO.BucketView;
+using ATI.Loyalty.Common.Authentication;
+using ATI.Loyalty.Common.Data;
+using ATI.Loyalty.Common.Data.BucketsApiHelper;
+using ATI.Loyalty.Common.Data.Interface;
+using ATI.Loyalty.Common.Shared;
+using ATI.Loyalty.Common.Shared.BucketApiEnums;
+using ATI.Loyalty.Common.Shared.Entity;
+using ATI.Loyalty.Common.Shared.Utilities;
+using ATI.Loyalty.Doorman.Common;
+using ATI.Loyalty.WebApp.Business;
+using ATI.Loyalty.WebApp.BUSINESS;
+using ATI.Loyalty.WebApp.Common;
+using ATI.Loyalty.WebApp.CommonBase;
+using ATI.Loyalty.WebApp.CommonHelper;
+using ATI.Loyalty.WebApp.Entity;
+using ATI.Loyalty.WebApp.Utils;
+using BUSINESS.DAL;
+using Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -8,24 +28,6 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Ati.Buckets.Models.BO.BucketStore;
-using Ati.Buckets.Models.BO.BucketView;
-using BUSINESS.DAL;
-using ATI.Loyalty.Common.Authentication;
-using ATI.Loyalty.Common.Data;
-using ATI.Loyalty.Common.Data.BucketsApiHelper;
-using ATI.Loyalty.Common.Data.Interface;
-using ATI.Loyalty.Common.Shared;
-using ATI.Loyalty.Common.Shared.BucketApiEnums;
-using ATI.Loyalty.Common.Shared.Entity;
-using ATI.Loyalty.Common.Shared.Utilities;
-using ATI.Loyalty.WebApp.Business;
-using ATI.Loyalty.WebApp.BUSINESS;
-using ATI.Loyalty.WebApp.CommonBase;
-using ATI.Loyalty.WebApp.CommonHelper;
-using ATI.Loyalty.WebApp.Entity;
-using ATI.Loyalty.WebApp.Utils;
-using ATI.Loyalty.Doorman.Common;
 
 namespace ATI.Loyalty.WebApp
 {
@@ -33,6 +35,9 @@ namespace ATI.Loyalty.WebApp
     {
         private const string BUCKETVIEW_MASTERLIST = "BucketViewMasterList";
         private const string FREEPLAY_BUCKETVIEW = "FreePlayBucketViews";
+        private const string COUNTDOWNCONFIG = "CountDownConfig";
+        private const string PropertyInfo = "PropertyInfo";
+
         GroupPermissionInfo objGroupPermission;
         SessionInfo objSessionInfo;
         CountDownDAL dal;
@@ -380,6 +385,7 @@ namespace ATI.Loyalty.WebApp
                 if (bucketViewId > 0)
                     one.BucketViewId = bucketViewId;
                 dal.CountDown_Save(one);
+                InvalidateCountDownConfigCache();
                 BindCountDownGrid(GetDataTable());
                 ScriptManager.RegisterStartupScript(Page, this.GetType(), "HideModelPopUp", "HideModelPopUp('divAddEditCountDonePopup');", true);
             }
@@ -444,7 +450,20 @@ namespace ATI.Loyalty.WebApp
 
 
         }
+        private void InvalidateCountDownConfigCache()
+        {
 
+            List<string> cacheKeys = new List<string>();
+            cacheKeys.Add(COUNTDOWNCONFIG);
+            try
+            {
+                ApiHelper.RestApiAccess.InvalidateCache(cacheKeys, PropertyInfo);
+            }
+            catch (Exception ex)
+            {
+                LoggingManager.WriteError(ex);
+            }
+        }
         private List<long> GetAdGroupIds()
         {
             List<long> adGroupIds = null;
