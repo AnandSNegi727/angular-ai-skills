@@ -202,11 +202,8 @@ export class RewardRuleListComponent implements OnInit {
           if (context.groupandreward == RewardRuleConstant.MULTIPLIERRULES && context?.ruleId && context?.ruleStatus && context?.openSummaary) {
             this.showLandingPage = true;
             this.ruleStatusForSummaryGroupAndReward = context?.ruleStatus;
-            this.disableEditButtonByStatus = false;
+            this.disableEditButtonByStatus = context?.ruleStatus === RewardRuleConstant.ACTIVESTATUS;
             this.getRewardRuleData(Number(context.ruleId));
-            if (this.ruleStatusForSummaryGroupAndReward === 'Active') {
-              this.disableEditButtonByStatus = true;
-            }
           }
 
           this.statusList = this.rewardruleHelper.getDefaultStatusList().filter(item => item.value !== RewardRuleConstant.ACTIVESTATUS.toLowerCase() && item.value !== RewardRuleConstant.AWAITINGAPPROVAL.toLowerCase() && item.value !== RewardRuleConstant.DRAFT.toLowerCase() && item.value !== RewardRuleConstant.AllSTATUS.toLowerCase());
