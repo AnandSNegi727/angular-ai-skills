@@ -86,7 +86,7 @@ namespace ATI.Loyalty.WebApp
         /// <summary>
         /// The parent printcard
         /// </summary>
-        private const string PARENT_PRINTCARD = "parent.printcard(";
+        private const string PARENT_PRINTCARD = "if (!isBackForwardNavigation()) parent.printcard(";
         /// <summary>
         /// The comma
         /// </summary>
