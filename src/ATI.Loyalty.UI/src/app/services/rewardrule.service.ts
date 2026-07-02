@@ -115,11 +115,12 @@ export class RewardruleService {
     if (context) {
       context.ruleId = null;
       context.ruleStatus = null;
+      context.openSummaary = null;
 
       sessionStorage.setItem(RewardRuleConstant.REDIRECTCONTEXT, btoa(JSON.stringify(context)));
     }
 
-    if (context?.groupId) {
+    if (context?.groupandreward) {
       this.router.navigate(['/rewardrulelist'], {
         queryParams: {
           GroupAndReward: RewardRuleConstant.MULTIPLIERRULES
