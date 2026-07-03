@@ -876,14 +876,23 @@ export class RewardRuleListComponent implements OnInit {
     }
   }
 
-
   editRule() {
-    if (this.selectedItem.isGroupAndRewardEarningRule) {
-      this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
-      (document.querySelector(this.warningMessageToast) as HTMLElement).click();
-    }
-    else {
-      this.redirectToRewardRuleForm(this.selectedItem.ruleId, this.selectedItem.ruleStatus, RewardRuleConstant.EDITMODE);
+    if (this.ruleStatusForSummaryGroupAndReward != "") {
+      if (this.rewardRuleDetail?.isGroupAndRewardEarningRule) {
+        this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
+        (document.querySelector(this.warningMessageToast) as HTMLElement).click();
+      }
+      else {
+        this.redirectToRewardRuleForm(this.rewardRuleDetail?.ruleId, this.ruleStatusForSummaryGroupAndReward, RewardRuleConstant.EDITMODE);
+      }
+    } else {
+      if (this.selectedItem.isGroupAndRewardEarningRule) {
+        this.warningSnackbarConfig.message = RewardRuleConstant.GROUPREWARDEARNINGGENERICERRORMESSAGE;
+        (document.querySelector(this.warningMessageToast) as HTMLElement).click();
+      }
+      else {
+        this.redirectToRewardRuleForm(this.selectedItem.ruleId, this.selectedItem.ruleStatus, RewardRuleConstant.EDITMODE);
+      }
     }
   }
 
