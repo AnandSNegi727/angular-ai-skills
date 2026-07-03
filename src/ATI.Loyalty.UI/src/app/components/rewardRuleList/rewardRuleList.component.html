@@ -45,7 +45,7 @@
     </div>
   </div>
   <div class="custom-verbiage" *ngIf="showLandingPage">
-    Results display only where reward type =Multiplier and rule status of In Draft or Inactive. Draft rules are shown only if they match the current group configuration.
+    Showing only inactive rules that have Multiplier Rewards.
   </div>
   <div class="list-container mt-3">
     <at-custom-table id="custom-table" [ngClass]="isBlueHighlightRequired ? 'blue-highlighted' : 'yellow-highlighted'" [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
@@ -107,7 +107,7 @@
                ariaLabel="Default Button"
                color="undefined"
                size="medium"
-               (handleClick)="confirmForEdit()"
+               (handleClick)="editRule()"
                [isDisabled]="disableEditButtonByStatus || !isBuildRulePermission"
                [isDanger]="false">
       <mat-icon svgIcon="at-edit"></mat-icon>
@@ -116,10 +116,6 @@
   </div>
 </div>
 
-<div id="list-edit-button-modal">
-  <at-modal-dialog [popUpConfig]="editPopupModelConfig" style="visibility: hidden;"
-                   (handlePopUpEvent)="editConfirmation($event)"></at-modal-dialog>
-</div>
 
 <div id="list-cancel-button-modal">
   <at-modal-dialog [popUpConfig]="copyPopupModelConfig" style="visibility: hidden;"
