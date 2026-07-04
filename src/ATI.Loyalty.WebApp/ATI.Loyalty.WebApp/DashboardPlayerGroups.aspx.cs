@@ -103,13 +103,13 @@ namespace ATI.Loyalty.WebApp
             }
             else
             {
-                DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
+                DateTimeOffset currentPropertyDateTimeOffset = WebAppPageHelper.GetPropertyDateTimeOffset(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
                 string errorMessage;
                 var patron = new Patron()
                 {
                     GroupMasterID = uc_GroupSearchView.SelectedGroupMasterId,
                     UniversalPlayerID = Convert.ToString(Session[GlobalConstants.UniversalPlayerId_Str]),
-                    AddedDTO = currentPropertyDateTime,
+                    AddedDTO = currentPropertyDateTimeOffset,
                     IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE
                 };
                 var patrons = new List<Patron>() { patron };
