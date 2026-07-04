@@ -114,13 +114,13 @@ namespace ATI.Loyalty.WebApp
                 };
                 var patrons = new List<Patron>() { patron };
                 bool result = ApiHelper.RestApiAccess.AddPlayersToGroup(uc_GroupSearchView.SelectedGroupMasterId, patrons, out errorMessage);
-                if (uc_GroupSearchView.SelectedStartDate != DateTime.MinValue && uc_GroupSearchView.SelectedStartDate <= currentPropertyDateTime.Date)
+                if (uc_GroupSearchView.SelectedStartDate != DateTime.MinValue && uc_GroupSearchView.SelectedStartDate <= currentPropertyDateTimeOffset.Date)
                 {
                     LoggingManager.WriteInfo("Starting process for for sending request for assigning group benefits to player");
                     GroupBenefitsAssignmentRemovalRequest benefitsAssignmentRequest = new GroupBenefitsAssignmentRemovalRequest();
                     benefitsAssignmentRequest.PlayerID = Convert.ToInt64(Session[GlobalConstants.PLAYERID].ToString());
                     benefitsAssignmentRequest.PropertyID = Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]);
-                    benefitsAssignmentRequest.CurrentDate = currentPropertyDateTime;
+                    benefitsAssignmentRequest.CurrentDate = currentPropertyDateTimeOffset.Date;
                     benefitsAssignmentRequest.UserID = (int)ApiHelper.SessionUserId;
                     benefitsAssignmentRequest.GroupMasterID = uc_GroupSearchView.SelectedGroupMasterId;
                     benefitsAssignmentRequest.RemoveGroupBenefits = false;
