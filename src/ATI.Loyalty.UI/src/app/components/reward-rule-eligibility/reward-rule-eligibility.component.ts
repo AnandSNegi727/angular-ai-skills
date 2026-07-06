@@ -445,8 +445,8 @@ export class RewardRuleEligibilityComponent {
     const parentCorpProps = parentPropertyNames
       .map(name =>
         this.properties?.find(
-          p => p.label?.trim() === name
-        )?.value
+          p => p.name?.trim() === name
+        )?.corpProp
       )
       .filter(Boolean)
       .map(x => x.toString().trim());
