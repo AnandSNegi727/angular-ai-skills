@@ -72,17 +72,14 @@
         <div *ngFor="let item of previewerewardruledata.playerEligibilities">
           <div class="section-previewtitle">{{item.eligibilityName}}</div>
           <div class="section-previewvalue">{{getCriteriaByEligibilityName(item.eligibilityName)}}</div>
-          <div *ngIf="item.eligibilityValue!=undefined && item.eligibilityValue!=null
-               && item.eligibilityValue.length>
-            getLength(item.eligibilityValue)
-            && this.criteriaValueKeyValuePair[item.eligibilityName][1].includes('...')"
-            class="section-previewactionlink">
-            <a href="javascript:void(0)" (click)="showViewAllLink(item.eligibilityName)">
-              View All
-            </a>
+          <div *ngIf="item.eligibilityValue && item.eligibilityValue.length > getLength(item.eligibilityValue) && criteriaValueKeyValuePair[item.eligibilityName]?.[1]?.includes('...')"
+               class="section-previewactionlink">
+              <a href="javascript:void(0)" (click)="showViewAllLink(item.eligibilityName)">
+                View All
+              </a>
+            </div>
           </div>
         </div>
-      </div>
     </div>
 
     <div class="preview-container">
@@ -97,11 +94,8 @@
         <div *ngFor="let item of criteriaData">
           <div class="section-previewtitle">{{item.criterianame}}</div>
           <div class="section-previewvalue">{{this.criteriaValueKeyValuePair[item.criterianame][1]}} </div>
-          <div *ngIf="item.criteriavalue!=undefined && item.criteriavalue!=null &&
-               item.criteriavalue.length>
-            getLength(item.criteriavalue)
-            && this.criteriaValueKeyValuePair[item.criterianame][1].includes('...')"
-            class="section-previewactionlink">
+          <div *ngIf="item.criteriavalue && item.criteriavalue.length > getLength(item.criteriavalue) && criteriaValueKeyValuePair[item.criterianame]?.[1]?.includes('...')"
+               class="section-previewactionlink">
             <a href="javascript:void(0)" (click)="showViewAllLink(item.criterianame)">
               View All
             </a>

@@ -811,7 +811,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
             this.rewardRuleData.reward.rewardType = "";
             this.rewardRuleData.reward.periodicAward = {} as PeriodicAward; 
             break;
-          case RewardRuleConstant.BUCKETEARNING:
+          case RewardRuleConstant.BUCKETEARNING: case EnumRewardType.BucketEarning:
             this.rewardRuleData.reward.rewardType = "";
             this.rewardRuleData.reward.bucketEarningReward = {} as BucketEarningReward; 
             break;
@@ -828,7 +828,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           case RewardRuleConstant.PERIODICAWARD:
             this.selectedRadioOptionCtrl.setValue(this.customOptions.find(x => x.label === RewardRuleConstant.PERIODICAWARD)?.value ?? "");
             break;
-          case RewardRuleConstant.BUCKETEARNING:
+          case RewardRuleConstant.BUCKETEARNING: case EnumRewardType.BucketEarning:
             this.selectedRadioOptionCtrl.setValue(this.customOptions.find(x => x.label === RewardRuleConstant.BUCKETEARNING)?.value ?? "");
             break;
           case RewardRuleConstant.MULTIPLIER:
@@ -842,6 +842,9 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   onChangeRadioOption(value: any) {
     this.selectedRadioOptionCtrl.setValue(value);
     if (this.rewardRuleData?.reward?.rewardType != null && this.rewardRuleData?.reward?.rewardType != "") {
+      if (value == "3") {
+        this.resetMultiplierForm();
+      }
       (document.querySelector('#reward-type-change-modal button') as HTMLElement).click();
     } else {
       switch (value) {
