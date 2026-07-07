@@ -553,3 +553,9 @@ app-bucketearning .columncustomformula {
   align-items: center;
   z-index: 9999;
 }
+.at-inputfield .label-margin {
+  margin-bottom: 0.39rem !important;
+}
+.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+  color:var(--white) !important
+}

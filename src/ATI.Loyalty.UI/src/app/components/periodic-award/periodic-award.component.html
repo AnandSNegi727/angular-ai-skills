@@ -5,7 +5,7 @@
                    [options]="bucketTypeList ?? []"
                    [errors]="bucketTypeErrorMessages" (handleEvents)="setCurrencySymbol($event)"></at-dropdown>
     </div>
-    <div style="width:18%">
+    <div style="width: 18%; padding-top: 4px;">
       <label class="form-label control-label">Earning Type</label>
       <div id="custom-radio-button">
         <at-radio-button class="peridic-radio-btn-gap" [selectedOption]="selectedRadioOption" [options]="customOptions" (selectedValueChange)="selectedRadioOption = $event;onChangeRadioOption()"></at-radio-button>
