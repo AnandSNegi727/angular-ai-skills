@@ -44,14 +44,11 @@
     <div class="small-column">
     </div>
   </div>
-  <div style="padding-bottom:20px">
-    <div class="error-msg" style="padding-top: 4px !important" *ngIf="periodicAwardForm.get('limits')?.errors?.['maxCountInvalid']">
-      Max Periodic Award Count Per Day should be less than or equal to Max Periodic Award Count Per Promotion
-    </div>
-
+  <div class="error-msg" style="padding-top: 4px !important" *ngIf="periodicAwardForm.get('limits')?.errors?.['maxCountInvalid']">
+    Max Periodic Award Count Per Day should be less than or equal to Max Periodic Award Count Per Promotion
   </div>
   <div class="row preview">
-     <div style="width:10%;white-space:nowrap">
+    <div style="width:10%;white-space:nowrap">
       <a (click)="getPreviewText()">Preview Reward</a>
     </div>
     <div style="color: #000000; font-weight: 400; width: 85%;line-height:normal">
