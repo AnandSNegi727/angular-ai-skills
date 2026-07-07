@@ -559,3 +559,6 @@ app-bucketearning .columncustomformula {
 .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
   color:var(--white) !important
 }
+.calendar-header .navigation-buttons mat-icon {
+  box-sizing: initial !important;
+}
