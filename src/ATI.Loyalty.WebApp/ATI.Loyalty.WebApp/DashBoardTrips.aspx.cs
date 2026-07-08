@@ -135,6 +135,8 @@ namespace ATI.Loyalty.WebApp
             {
                 try
                 {
+                    btnTripSummary.Visible = objGroupPermissionInfo.VIEWTRIPHIST;
+
                     if (!Page.IsPostBack)
                     {
                         _propertyGroups = null;
@@ -256,6 +258,13 @@ namespace ATI.Loyalty.WebApp
 
         private void DefaultTripsTab(string linkId = "Default")
         {
+            //This is a safeguard in the code to handle cases where a user does not have the required permissions
+            //but manages to enable the Trip History link using browser developer tools (Inspect Element) or JavaScript manipulation.
+            if (linkId == "btnTripSummary" && !objGroupPermissionInfo.VIEWTRIPHIST)
+            {
+                linkId = "btnPlyrTrpHstry";
+            }
+
             btnPlyrTrpHstry.RemoveCssClass("active");
             btnPlayerRatings.RemoveCssClass("active");
             btnActivityCharts.RemoveCssClass("active");

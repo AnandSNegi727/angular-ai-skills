@@ -908,6 +908,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTIERPOINTEARNINGSTAB") { ObjGroupPermissionInfo.VIEWTIERPOINTEARNINGSTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTIERHISTORYTAB") { ObjGroupPermissionInfo.VIEWTIERHISTORYTAB = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTRIPSTAB") { ObjGroupPermissionInfo.VIEWTRIPSTAB = true; }
+                        else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "VIEWTRIPHIST") { ObjGroupPermissionInfo.VIEWTRIPHIST = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "UPLOADPROPERTYIMAGE") { ObjGroupPermissionInfo.UPLOADPROPERTYIMAGE = true; }
                         else if (dataReader[FUNCTION_NAME].ToString().ToUpper() == "MOB_UPLOADMOBILEIMAGES") { ObjGroupPermissionInfo.MOB_UPLOADMOBILEIMAGES = true; }
 
@@ -1496,6 +1497,7 @@ namespace ATI.Loyalty.WebApp.BUSINESS
             objGroupPermissionInfo.VIEWTIERPOINTEARNINGSTAB = false;
             objGroupPermissionInfo.VIEWTIERHISTORYTAB = false;
             objGroupPermissionInfo.VIEWTRIPSTAB = false;
+            objGroupPermissionInfo.VIEWTRIPHIST = false;
             objGroupPermissionInfo.VIEWPLAYEROPTINS = false;
             objGroupPermissionInfo.ADDPLAYEROPTINS = false;
             objGroupPermissionInfo.MANAGEMOBILEDEVICES = false;
