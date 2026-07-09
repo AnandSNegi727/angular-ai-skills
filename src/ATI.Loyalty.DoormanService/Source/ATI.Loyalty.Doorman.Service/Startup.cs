@@ -14,6 +14,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Serilog;
 using System;
+using ATI.EAPI.Framework.GracefulShutdown;
 
 namespace ATI.Loyalty.Doorman.Service
 {
@@ -34,7 +35,7 @@ namespace ATI.Loyalty.Doorman.Service
         public void Configure(IApplicationBuilder app,
             IWebHostEnvironment env,
             ILoggerFactory loggerFactory,
-            ServiceSettings serviceSettings)
+            ServiceSettings serviceSettings, IHostApplicationLifetime hostApplicationLifetime, IGracefulShutdownManager gracefulShutdownManager)
         {
             app.ConfigureForwardedHeaders();
             loggerFactory.AddSerilog(Log.Logger, dispose: true);
@@ -49,6 +50,7 @@ namespace ATI.Loyalty.Doorman.Service
             }
             app.UseRouting();
             app.UseHealthCheckEndpoints();
+            hostApplicationLifetime.UseGracefulShutdown(gracefulShutdownManager, Logger);
             #region Add WCF Services           
             var ServiceVirtualDirectoryPath = _configuration.GetSection(SERVICE_VIRTUAL_DIRECTORY_PATH).Value.ToString();
 
