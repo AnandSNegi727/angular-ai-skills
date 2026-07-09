@@ -1477,8 +1477,8 @@ export class RewardruleformComponent implements OnInit {
         continue;
       }
       const overlap =
-        currentStart < otherEnd &&
-        currentEnd > otherStart;
+        currentStart <= otherEnd &&
+        currentEnd >= otherStart;
 
       if (overlap) {
         return {

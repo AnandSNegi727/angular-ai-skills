@@ -90,6 +90,7 @@ export const RewardRuleConstant = {
   GROUPDISPLAYNAME: 'Group Name',
   ISUNIVERSEPROPERTY: 'IsUniverseProperty',
   ONBLUR: 'BLUR',
+  ONSELECT: 'SELECT',
   REDIRECTCONTEXT: 'redirectContext',
   OPENSUMMARY: 'opensummary'
 }

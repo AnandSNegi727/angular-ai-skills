@@ -28,7 +28,7 @@
   <div class="custom-column" style="width: 10% !important" *ngIf="showApplyandValue">
     <at-input-field (handleKey)="validateDecimalInput($event,valueControl)" [config]="valueConfig"
                     [formControl]="valueControl"
-                    [errorMessages]="pendingHourErrorMessages">
+                    [errorMessages]="valueErrorMessages">
     </at-input-field>
   </div>
   <div class="custom-column" style="width: 20% !important" *ngIf="showApplyandValue">
@@ -61,7 +61,7 @@
     </at-input-field>
   </div>
 </div>
-<div class="row">
+<div class="row" style="margin-top:15px;">
   <div class="previewBox" [ngStyle]="{'max-width': '155px;','margin-top':'8px'}"
        *ngIf="showApplyandValue && showvaraibleother">
     <a href="javascript:void(0)" style="color:rgba(85, 119, 255, 1);

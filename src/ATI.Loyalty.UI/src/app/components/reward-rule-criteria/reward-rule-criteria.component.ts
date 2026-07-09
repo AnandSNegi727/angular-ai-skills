@@ -287,7 +287,7 @@ export class RewardRuleCriteriaComponent {
   }
 
   onOperatorChange(displayName: string, selectedValue: any): void {
-    if (displayName === RewardRuleConstant.REWARDRULERatingType) {
+    if (displayName === RewardRuleConstant.REWARDRULERatingType && selectedValue?.type == RewardRuleConstant.ONSELECT) {
       let ruleid: number | undefined;
       let ruleDetails: any;
       let rulestatus: string;

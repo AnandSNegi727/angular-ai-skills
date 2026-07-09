@@ -40,7 +40,8 @@
                       <div *ngIf="control.controlType === 'TextBox' && shouldShowControl(group.displayName, control.controlName, 'TextBox')"
                            [ngClass]="getColumnClass(control.displayName, control.controlType)"
                            style="padding:0px 0px 20px 9px">
-                        <at-input-field id="custom-input-field" [config]="control.config" [ngClass]="{
+                        <at-input-field id="custom-input-field" [config]="control.config"
+                                        (input)="handleInputChange(control.controlName, $event, control.dataType)" [ngClass]="{
                                         'invalid-border': eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]}"
                                         [formControlName]="control.controlName">
                         </at-input-field>

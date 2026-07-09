@@ -510,6 +510,8 @@ export class BucketearningComponent {
     ].forEach(ctrl => {
       ctrl?.clearValidators();
       ctrl?.reset();
+      ctrl?.markAsPristine();
+      ctrl?.markAsUntouched();
       ctrl?.updateValueAndValidity();
     });
     this.bucketTypeControl?.disable();
