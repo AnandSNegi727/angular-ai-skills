@@ -126,7 +126,8 @@ namespace ATI.Loyalty.WebApp.Utils
         /// <returns></returns>
         public static DateTimeOffset GetPropertyDateTimeOffset(long propertyId)
         {
-            return TimeZoneHelper.Instance.GetPropertyCurrentDateTimeOffset(propertyId);
+            TimeZoneInfo propertyTimeZone = TimeZoneInfo.FindSystemTimeZoneById(TimeZoneHelper.Instance.GetTimeZoneByPropertyId(propertyId));
+            return TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, propertyTimeZone);
         }
 
         public static string GetTimeSpan(double duration)
