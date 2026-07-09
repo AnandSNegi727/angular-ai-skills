@@ -99,7 +99,7 @@ spec:
               value: https://{{.Values.configurationSource.server}}
             - name: NETCORE_ENVIRONMENT
               value: {{ .Release.Name | quote}}
-              name: TERMINATION_GRACE_PERIOD_SECONDS
+            - name: TERMINATION_GRACE_PERIOD_SECONDS
               value: {{ .Values.terminationGracePeriodSeconds | quote}}
             - name: LOYALTYENV_Auth__IdentityServer__Authority
               value: https://{{.Values.auth.identityServer.authority}}/identityserver
