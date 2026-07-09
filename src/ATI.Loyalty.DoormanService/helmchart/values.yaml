@@ -197,3 +197,17 @@ affinity:
             values:
               - app
               - loyalty
+
+terminationGracePeriodSeconds: 30
+healthCheck:
+  livenessProbe:
+    initialDelaySeconds: 30
+    periodSeconds: 30            
+    timeoutSeconds: 30
+    failureThreshold: 3
+  readinessProbe:
+    initialDelaySeconds: 30
+    periodSeconds: 30            
+    timeoutSeconds: 30
+    failureThreshold: 3
+    successThreshold: 1
