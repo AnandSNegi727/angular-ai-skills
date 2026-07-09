@@ -134,9 +134,6 @@ export class RewardruleComponent {
       if (canNavigateImmediately) {
         this.navigateToStep(index);
       }
-      else {
-        this.currentStep = index
-      }
     }
     else {
       this.pendingStepIndex = index;
