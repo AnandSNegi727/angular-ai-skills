@@ -111,11 +111,9 @@ export class RewardruleformComponent implements OnInit {
   rewardRuleOverviewForm: FormGroup;
   maxLength: number = 150;
   enabledDays: string[] = [];
-  buildRulePermission: boolean;
   ruleName: FormControl;
   overviewCancelPopupModelConfig: IPopUpDialogData;
   backPopupModelConfig: IPopUpDialogData;
-  isBuildRewardRulePermission: boolean = false;
   footerConfig: IFooter;
   isload: boolean=false;
   isStepperClick: boolean | undefined = undefined;
@@ -177,52 +175,48 @@ export class RewardruleformComponent implements OnInit {
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.overviewCancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
     this.backPopupModelConfig = this.rewardruleHelper.getDefaultbackPopUpConfig();
-    this.isBuildRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
-    if (this.isBuildRewardRulePermission) {      
-      this.isload=true;
-      this.rewardRuleOverviewForm = this.fb.group({
-        isAddDayWiseSchedule: [false],
-        isAddRestriction:[false],
-        ruleName: ['', [
-          Validators.required,
-          Validators.maxLength(this.maxLength)
-        ]],
-        corprop: [[], Validators.required],
-        rewardRuleStartDateTime: [null, [Validators.required, this.validDateValidator], [this.yearRangeValidator()]],
-        rewardRuleEndDateTime: [null, [Validators.required, this.validDateValidator], [this.yearRangeValidator()]],
-        rewardRuleRestrictions: this.fb.array([]),
-        activationSchedule: this.fb.array(this.getWeekdaysFullName().map(day => this.fb.group({
-          day: [day],
-          isActive: [false],
-          isDisable: [true],
-          startTime: [''],
-          endTime: ['']
-        })),
-          {
-            validators: this.atLeastOneEnabledDayActiveValidator.bind(this)
-          })
-      },
+    this.isload = true;
+    this.rewardRuleOverviewForm = this.fb.group({
+      isAddDayWiseSchedule: [false],
+      isAddRestriction: [false],
+      ruleName: ['', [
+        Validators.required,
+        Validators.maxLength(this.maxLength)
+      ]],
+      corprop: [[], Validators.required],
+      rewardRuleStartDateTime: [null, [Validators.required, this.validDateValidator], [this.yearRangeValidator()]],
+      rewardRuleEndDateTime: [null, [Validators.required, this.validDateValidator], [this.yearRangeValidator()]],
+      rewardRuleRestrictions: this.fb.array([]),
+      activationSchedule: this.fb.array(this.getWeekdaysFullName().map(day => this.fb.group({
+        day: [day],
+        isActive: [false],
+        isDisable: [true],
+        startTime: [''],
+        endTime: ['']
+      })),
         {
-          validators: [this.rewardRuleStartAndEndDateRangeValidator.bind(this)]
-        });
-      this.rewardRuleOverviewForm.get('isAddRestriction')?.disable();
-      this.rewardRuleStartDtTimeConfig.control = this.rewardRuleOverviewForm.get('rewardRuleStartDateTime') as FormControl;
-      this.rewardRuleEndDtTimeConfig.control = this.rewardRuleOverviewForm.get('rewardRuleEndDateTime') as FormControl;
-      this.ruleNameErrorMessages = {
-        required: RewardRuleConstant.RULENAMEREQUIREDERRORMESSAGE,
-        maxlength: RewardRuleConstant.RULENAMEMAXLENGTHERRORMESSAGE
-      };
-      this.propertyErrorMessages = {
-        required: 'Property Name is required.'
-      };
-      this.isEditMode = this.rewardRuleService.isEditOrCopyModeEnable();
-      if (this.rewardRuleService.isEditOrCopyModeEnable()) {
-        this.isload = false;
-        this.editModeProcessInOverviewForm().then(() => {
-          this.initializeCustomValidators();
-        });
-      }
-
+          validators: this.atLeastOneEnabledDayActiveValidator.bind(this)
+        })
+    },
+      {
+        validators: [this.rewardRuleStartAndEndDateRangeValidator.bind(this)]
+      });
+    this.rewardRuleOverviewForm.get('isAddRestriction')?.disable();
+    this.rewardRuleStartDtTimeConfig.control = this.rewardRuleOverviewForm.get('rewardRuleStartDateTime') as FormControl;
+    this.rewardRuleEndDtTimeConfig.control = this.rewardRuleOverviewForm.get('rewardRuleEndDateTime') as FormControl;
+    this.ruleNameErrorMessages = {
+      required: RewardRuleConstant.RULENAMEREQUIREDERRORMESSAGE,
+      maxlength: RewardRuleConstant.RULENAMEMAXLENGTHERRORMESSAGE
+    };
+    this.propertyErrorMessages = {
+      required: 'Property Name is required.'
+    };
+    this.isEditMode = this.rewardRuleService.isEditOrCopyModeEnable();
+    if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+      this.isload = false;
+      this.editModeProcessInOverviewForm().then(() => {
+        this.initializeCustomValidators();
+      });
     }
   }
 

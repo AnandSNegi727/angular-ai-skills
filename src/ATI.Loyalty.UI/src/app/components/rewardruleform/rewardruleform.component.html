@@ -1,4 +1,4 @@
-<div class="overview-page" *ngIf="isBuildRewardRulePermission">
+<div class="overview-page">
 
   <!-- Header -->
   <div class="overview-header">
@@ -302,13 +302,13 @@
 </div>
 
 <!-- Footer -->
-<at-footer id="overview-footer" *ngIf="isBuildRewardRulePermission"
+<at-footer id="overview-footer"
            [footerConfig]="footerConfig"
            (handleFooterEvent)="handleFooterClick($event)">
 </at-footer>
 
 <!-- Snackbar -->
-<div id="error-snackbar-wrapper" *ngIf="isBuildRewardRulePermission">
+<div id="error-snackbar-wrapper">
   <at-snackbar [config]="errorSnackbarConfig"
                [showOpenSnackbarButton]="true"
                style="visibility: hidden;">
@@ -316,21 +316,16 @@
 </div>
 
 <!-- Modals -->
-<div id="overview-cancel-button-modal" *ngIf="isBuildRewardRulePermission">
+<div id="overview-cancel-button-modal">
   <at-modal-dialog [popUpConfig]="overviewCancelPopupModelConfig"
                    style="visibility: hidden;"
                    (handlePopUpEvent)="overviewCancelConfirmation($event)">
   </at-modal-dialog>
 </div>
 
-<div id="overview-back-button-modal" *ngIf="isBuildRewardRulePermission">
+<div id="overview-back-button-modal">
   <at-modal-dialog [popUpConfig]="backPopupModelConfig"
                    style="visibility: hidden;"
                    (handlePopUpEvent)="proceedConfirmation($event)">
   </at-modal-dialog>
-</div>
-
-<!-- Permission Denied -->
-<div *ngIf="!isBuildRewardRulePermission">
-  <app-permissiondenied></app-permissiondenied>
 </div>
