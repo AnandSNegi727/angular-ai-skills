@@ -326,7 +326,8 @@ export class RewardrulepreviewComponent implements OnInit {
     this.meetEligibilityonditionText = '';
     this.meetCriteriaConditionText = '';
     this.plainTextbucketearning = undefined;
-    this.previewMultiplierTierData=[];
+    this.previewMultiplierTierData = [];
+    this.previewMultiplierData = undefined;
 
    /* if (this.rewardRuleService.isEditOrCopyModeEnable() && this.rewardRuleData.playerEligibility == undefined) {
       this.rewardData = this.editResponseData.reward;

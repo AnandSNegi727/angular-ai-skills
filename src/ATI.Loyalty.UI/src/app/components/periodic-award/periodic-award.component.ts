@@ -71,7 +71,7 @@ export class PeriodicAwardComponent {
     this.thresholdPointConfig = this.getInputFieldConfig(this.labelForThreshold, true);
     this.amountConfig = this.getAmountInputFieldConfig();
     this.bucketTypeConfig = this.getDropdownConfig(this.labelForBucketType);
-    if (this.rewardRuleData?.ruleId > 0 && this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD && this.rewardRuleService.isEditOrCopyModeEnable()) {
+    if (this.rewardRuleData?.ruleId > 0 && (this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD || this.rewardRuleData?.reward?.rewardType == EnumRewardType.PeriodicAward)) {
       this.patchPeriodicFormData();
     }
     this.periodicAwardForm.get('limits')?.get('maxPeriodicAwardCountPerPromotion')?.valueChanges.subscribe(value => {

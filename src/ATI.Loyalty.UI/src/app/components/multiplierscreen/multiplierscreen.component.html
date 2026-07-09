@@ -10,7 +10,7 @@
         </div>
         <div class="row">
           <at-radio-button id="custom-radio-button"
-                           [formControl]="selectedRadioOptionCtrl"
+                           [formControl]="currentSelectedRewardType"
                            [options]="customOptions"
                            (selectedValueChange)="onChangeRadioOption($event)">
           </at-radio-button>
