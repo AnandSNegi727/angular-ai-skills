@@ -8,7 +8,7 @@
                        (stepClicked)="onStepClicked($event)"></at-progress-stepper>
 </div>
 
-<app-rewardruleform #overviewComp [hidden]="componentToShow !== 'rewardruleoverview'"  
+<app-rewardruleform #overviewComp [hidden]="componentToShow !== 'rewardruleoverview'"
   (proceedWithDontsave)="backFromCurrent('rewardruleoverview', $event)" (saveOverview)="onSaveChildComponent('rewardruleoverview',$event)"
   (savedAfterPopup)="onChildSavedAfterPopup('rewardruleoverview', $event)"></app-rewardruleform>
 <app-reward-rule-eligibility #eligibilityComp [hidden]="componentToShow !== 'eligibility'" [rewardRuleData]="rewardRuleData"
@@ -37,13 +37,17 @@
 
 <div class="modal-overlay" *ngIf="!buildRulePermission">
   <div class="modal-content">
-    <button class="close-btn" [routerLink]="'/rewardrulelist'">X</button>
+    <button class="close-btn" (click)="navigateToLandingPage()">X</button>
     <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="lock"></mat-icon>
 
     <h2 style="font-family: Arial, Helvetica, sans-serif; font-size: large;">Alert</h2>
     <p style="font-family: Arial, Helvetica, sans-serif; font-size:small;">
       You do not have permission to create a reward rule.
     </p>
-    <button class="ok-btn" [routerLink]="'/rewardrulelist'">OK</button>
+    <button class="ok-btn" (click)="navigateToLandingPage()">OK</button>
   </div>
+</div>
+
+<div id="error-rewardrule-snackbar-wrapper" style="display: none;">
+  <at-snackbar [showOpenSnackbarButton]="true" [config]="errorSnackbarConfig"></at-snackbar>
 </div>

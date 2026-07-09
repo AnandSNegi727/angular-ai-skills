@@ -37,7 +37,6 @@ describe('AutoConfigurationComponent', () => {
 
      // Create a mock for ExcelService
      excelServiceMock = jasmine.createSpyObj('ExcelService', ['BulkOperationProcess','ExportErrorExcel','ExportExcelUsingLib']);
-     excelServiceMock.showloader = false; // Initial state
 
    
     authServiceMock = jasmine.createSpyObj('AuthService', ['verifyAuthentication', 'notifyOtherTabs','signout','logoutFromOtherApp', 'isAuthenticated']);
@@ -75,7 +74,6 @@ describe('AutoConfigurationComponent', () => {
 
     
     expect(excelServiceMock.BulkOperationProcess).not.toHaveBeenCalled();
-    expect(excelServiceMock.showloader).toBeFalse();
   });
 
   it('ImportData_not_empty', () => {

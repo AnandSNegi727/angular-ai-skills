@@ -77,6 +77,7 @@ import { RewardRuleEligibilityComponent } from './components/reward-rule-eligibi
 import { RewardruleComponent } from './components/rewardrule/rewardrule.component';
 import { ATRadioButtonModule } from '@aristocrat/components/atoms/radio-button';
 import { PermissiondeniedComponent } from './components/permissiondenied/permissiondenied.component';
+import { PageNotFoundComponent } from './components/pagenotfound/pagenotfound.component';
 import { MultiplierscreenComponent } from './components/multiplierscreen/multiplierscreen.component';
 import { RewardrulepreviewComponent } from './components/rewardrulepreview/rewardrulepreview.component';
 import { RewardRuleCriteriaComponent } from './components/reward-rule-criteria/reward-rule-criteria.component';
@@ -86,6 +87,7 @@ import { PeriodicAwardComponent } from './components/periodic-award/periodic-awa
 import { EnvironmentConfig } from '@aristocrat/components/cookie-auth';
 import { ATTextAreaModule } from '@aristocrat/components/atoms/text-area';
 import { ATTooltipModule } from '@aristocrat/components/atoms/tooltip';
+import { ATSpinnerModule } from '@aristocrat/components/atoms/spinner';
 import { LoggedOutComponent } from './components/logged-out/logged-out.component';
 export function initializerFactory(initializer: InitializerService) {
   return () => initializer.authenticate();
@@ -108,6 +110,7 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     RewardRuleEligibilityComponent,
     RewardruleComponent,
     PermissiondeniedComponent,
+    PageNotFoundComponent,
     MultiplierscreenComponent,
     RewardrulepreviewComponent,
     RewardRuleCriteriaComponent,
@@ -134,6 +137,7 @@ export function customTranslateLoader(http: HttpClient, commonTranslate: CommonT
     ATTitleModule,
     HttpClientModule,
     ATTooltipModule,
+    ATSpinnerModule,
     ATFileUploaderModule,
     ATButtonModule,
     ATTableModule,

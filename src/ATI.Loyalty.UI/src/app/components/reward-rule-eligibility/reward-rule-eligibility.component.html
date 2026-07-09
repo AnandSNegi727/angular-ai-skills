@@ -57,7 +57,7 @@
 
                         <at-dropdown id="custom-dropdown" [formControl]="getFormControl(control.controlName)"
                                      [options]="dropdownOriginalLists[control.controlName]"
-                                     [config]="control.config" (handleEvents)="onOperatorChange(group.displayName, $event)">
+                                     [config]="control.config" (handleEvents)="onOperatorChange(group.displayName, $event,control.controlName)">
                         </at-dropdown>
                         <div class="trip-msg" *ngIf="!isGroupInvalid(group) && eligibilityForm.errors?.['numericOrderInvalid_' + group.displayName]">
                           Minimum value must be less than maximum value.
@@ -90,6 +90,15 @@
                         <img src="assets/deleteiconfigma.svg" style="width:24px; height:24px;" />
                       </at-button>
                     </div>
+                  </div>
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName == groupDisplayName && (eligibilityForm.hasError('groupDateMismatch') || eligibilityForm.hasError('groupPropertyMismatch'))">
+                    All groups associated with the same multiplier rule must have identical properties, start dates, and end dates.
+                  </div>
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName == groupDisplayName && eligibilityForm.hasError('parentPropertyMismatch')">
+                    The multiplier properties must be one, some or all of the properties for which the group is associated.
+                  </div>
+                  <div class="error-msg" style="margin-left:14px;" *ngIf="group.displayName == groupDisplayName && eligibilityForm.hasError('parentDateRangeMismatch')">
+                    The multiplier start date and end date must be equal to or within the start date and end date of the group.
                   </div>
                   <div class="error-msg" style="margin-left:14px;" *ngIf="isGroupInvalid(group) && group.displayName != tripCountDisplayName">
                     {{ group.displayName }} is required.

@@ -5,7 +5,6 @@ import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { PeriodicAward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
-import { AuthService } from '@aristocrat/components/auth';
 import { catchError, lastValueFrom, throwError } from 'rxjs';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { ExternalService } from '../../services/external.service';
@@ -13,6 +12,7 @@ import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
 import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { HttpErrorResponse } from '@angular/common/http';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-periodic-award',
@@ -47,7 +47,7 @@ export class PeriodicAwardComponent {
   amountErrorMessages: { [key: string]: any } = {};
   thresholdPointErrorMessages: { [key: string]: any } = {};
   constructor(private rewardRuleService: RewardruleService, private externalService: ExternalService,
-    private router: Router, public authService: AuthService, public rewardruleHelper: RewardRuleHelper, private fb: FormBuilder) { }
+    private router: Router, public rewardruleHelper: RewardRuleHelper, private fb: FormBuilder) { }
 
   ngOnInit() {    
     if (!(this.bucketTypeList && this.bucketTypeList?.length > 0)) {
@@ -108,7 +108,7 @@ export class PeriodicAwardComponent {
   private async getBucketTypeList() {
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=MultiplierEarningTimeframe,BucketView`;
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
-    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
     if (getallResponse.result.single != undefined) {
       this.bucketTypeList = getallResponse.result.single.baseBucketViewList;      
     }
@@ -241,7 +241,7 @@ export class PeriodicAwardComponent {
           this.periodicAwardForm.markAsUntouched();
           this.periodicAwardForm.updateValueAndValidity();
           if (iscancel) {
-            this.router.navigate(['/rewardrulelist']);
+            this.rewardRuleService.redirectToListPage();
           }
           else if (isback) {
             let backRouteDetails: any = { backCall: isback, rewardData: res?.result?.single[0]?.right, stepperClick: isStepper ? isStepper : undefined };
@@ -253,7 +253,7 @@ export class PeriodicAwardComponent {
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
+            this.showUnauthorizedError(err);
           }
           else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
@@ -381,4 +381,10 @@ export class PeriodicAwardComponent {
   getFormControl(controlName: string): FormControl {
     return this.periodicAwardForm.get(controlName) as FormControl;
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement)?.click();
+  }
 }
+

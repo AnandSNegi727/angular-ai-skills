@@ -6,20 +6,34 @@ import {
 } from '@aristocrat/components/auth';
 import { ATStorageService } from '@aristocrat/components/services/storage';
 import { environment } from '../../environments/environment';
-import { lastValueFrom } from 'rxjs';
+import { firstValueFrom, lastValueFrom } from 'rxjs';
 import { Configuiconstant } from '../shared/constants/Configuiconstant';
 import { ExternalService } from './external.service';
 import { Router } from '@angular/router';
 import { CommonTranslateService } from '../../common/services/common-translate.service';
+import {
+  getWebAppContinueIdsLogoutUrl,
+  getWebAppLoginUrl,
+  getWebAppSpaLogoutUrl
+} from '../utils/webapp-url.util';
+import { closeCurrentTab, redirectOwningBrowserContext } from '../utils/logout-tab.util';
+import { RewardruleService } from './rewardrule.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class InitializerService {
+  properties: any[] = [];
+  masterPropertyData: any[] = [];
   private readonly logoutCallbackExpectedKey = 'loyaltyui.logoutCallbackExpected';
   private readonly forcedLogoutSignalKey = 'loyaltyui.forceLogout';
   private readonly authServiceSignoutPatchedKey = '__loyaltyUiSignoutPatched';
   private readonly logPrefix = '[LogoutSync][LoyaltyUI][Exception]';
+  private readonly actualUrlStorageKey = 'actualurl';
+  private readonly returnUrlStorageKey = 'returnUrl';
+  private readonly loyaltyBasePath = '/ati.loyaltyui';
+  private readonly defaultLandingRoute = '/rewardrulelist';
+  private readonly preservedQueryParams = ['GroupAndReward'];
 
   constructor(
     private router: Router,
@@ -28,7 +42,8 @@ export class InitializerService {
     private storage: ATStorageService,
     private authService: AuthService,
     private http: HttpClient,
-    private externalservice: ExternalService
+    private externalservice: ExternalService,
+    private rewardRuleService: RewardruleService
   ) { }
 
   async authenticate() {
@@ -55,19 +70,8 @@ export class InitializerService {
       environment.urls.idsAuthority = idsurl;
       environment.web_api_url = eapiurl;
 
-      environment.urls.webAppBaseUrl = appConfig.WEBAPP_URL || environment.urls.webAppBaseUrl || environment.web_app_url;
-      environment.urls.webAppHeartbeatPath = appConfig.WEBAPP_HEARTBEAT_PATH || environment.urls.webAppHeartbeatPath;
-      environment.web_app_url = environment.urls.webAppBaseUrl;
-      environment.web_app_heartbeat_path = environment.urls.webAppHeartbeatPath;
-      environment.heartbeat_interval_seconds = 30;
-
-      environment.urls.webAppContinueIdsLogoutPath = appConfig.WEBAPP_CONTINUE_IDS_LOGOUT_PATH || environment.urls.webAppContinueIdsLogoutPath;
-      environment.urls.webAppSpaLogoutPath = appConfig.WEBAPP_SPA_LOGOUT_PATH || environment.urls.webAppSpaLogoutPath;
-      environment.urls.webAppLoginPath = appConfig.WEBAPP_LOGIN_PATH || environment.urls.webAppLoginPath;
-
-      environment.web_app_logout_url = this.toAbsoluteWebAppUrl(environment.urls.webAppContinueIdsLogoutPath || environment.web_app_logout_url);
-      environment.web_app_spa_logout_url = this.toAbsoluteWebAppUrl(appConfig.webappFrontChannelLogoutUrl || environment.urls.webAppSpaLogoutPath || environment.web_app_spa_logout_url);
-      environment.web_app_login_url = this.toAbsoluteWebAppUrl(appConfig.WEBAPP_LOGIN_URL || environment.urls.webAppLoginPath || environment.web_app_login_url);
+      environment.urls.webAppBaseUrl = appConfig.WEBAPP_URL || environment.urls.webAppBaseUrl;
+      environment.heartbeat_interval_seconds = Number(appConfig.HEARTBEAT_INTERVAL_SECONDS) || 30;
 
       this.authService.updateSettings(environment.OIDC_CLIENT_SETTINGS);
       this.patchAuthServiceSignout();
@@ -78,7 +82,8 @@ export class InitializerService {
       }
 
       if (this.isLoggedOutRoute()) {
-        await this.clearLoggedOutState();
+        const shouldNotifyTabs = !this.isLoggedOutHandoffRoute();
+        await this.clearLoggedOutState(shouldNotifyTabs);
         return;
       }
 
@@ -87,39 +92,22 @@ export class InitializerService {
       const hashPath = window.location.hash;
       const currentPath = hashPath ? hashPath.replace('#', '') : window.location.pathname;
 
+      this.captureActualUrl();
+
       // Capture the originally requested Loyalty UI route before IDS redirects to
       // its login page. Without this, a first-time visit to a deep link such as
       // /updateconfiguration comes back to the app root and Angular applies the
       // default rewardrulelist redirect instead of restoring the requested page.
-      if (!sessionStorage.getItem('returnUrl')) {
-        const normalizedCurrentPath = (currentPath || '').replace(/\/+$/, '');
-        if (!this.authService.isAuthenticated() &&
-          normalizedCurrentPath &&
-          normalizedCurrentPath !== '/ati.loyaltyui' &&
-          !normalizedCurrentPath.endsWith('/loggedout')) {
-          sessionStorage.setItem('returnUrl', currentPath);
-        }
-      }
+
+      this.captureReturnUrl(currentPath);
+      
       await this.appInitializer.verifyAuthentication();
 
       await this.initialWork();
-
+      
       if (this.authService.isAuthenticated()) {
-        let returnUrl = sessionStorage.getItem('returnUrl');
-        if (returnUrl) {
-          sessionStorage.removeItem('returnUrl');
-          if (returnUrl.startsWith('/ati.loyaltyui')) {
-            returnUrl = returnUrl.replace('/ati.loyaltyui', '');
-          }
-          // Only fall back to the default landing page when the stored route is
-          // empty. Valid deep links such as /updateconfiguration must win here.
-          if (!returnUrl || returnUrl === '/') {
-            returnUrl = '/rewardrulelist';
-          }
-          this.router.navigateByUrl(returnUrl).then(() => {
-            this.common.postLoginNavigation$.next(returnUrl ?? "");
-          });
-        }
+        await this.loadProperties();
+        await this.handlePostLoginNavigation();
       }
 
       if (!this.storage.ls.getItem('isLoggedIn', true)) {
@@ -181,6 +169,86 @@ export class InitializerService {
     }
   }
 
+  private captureActualUrl(): void {
+    const params = new URLSearchParams(window.location.search);
+    const shouldPreserveUrl = this.preservedQueryParams.some((param) => params.has(param));
+
+    if (!shouldPreserveUrl) {
+      return;
+    }
+
+    sessionStorage.setItem(this.actualUrlStorageKey, this.getCurrentLoyaltyRoute());
+  }
+
+  private captureReturnUrl(currentPath: string): void {
+    if (sessionStorage.getItem(this.returnUrlStorageKey)) {
+      return;
+    }
+
+    const normalizedCurrentPath = (currentPath || '').replace(/\/+$/, '');
+    if (
+      this.authService.user?.expired === true &&
+      normalizedCurrentPath &&
+      normalizedCurrentPath !== this.loyaltyBasePath &&
+      !normalizedCurrentPath.endsWith('/loggedout')) {
+      sessionStorage.setItem(this.returnUrlStorageKey, currentPath);
+    }
+  }
+
+  private async handlePostLoginNavigation(): Promise<void> {
+    const actualUrl = sessionStorage.getItem(this.actualUrlStorageKey);
+
+    if (actualUrl) {
+      if (sessionStorage.getItem(this.returnUrlStorageKey)) {
+        sessionStorage.removeItem(this.returnUrlStorageKey);
+      }
+
+      try {
+        await this.router.navigateByUrl(actualUrl);
+        this.common.postLoginNavigation$.next(actualUrl);
+      } finally {
+        sessionStorage.removeItem(this.actualUrlStorageKey);
+      }
+
+      return;
+    }
+
+    let returnUrl = sessionStorage.getItem(this.returnUrlStorageKey);
+    if (!returnUrl) {
+      return;
+    }
+
+    sessionStorage.removeItem(this.returnUrlStorageKey);
+    returnUrl = this.normalizeReturnUrl(returnUrl);
+
+    await this.router.navigateByUrl(returnUrl);
+    this.common.postLoginNavigation$.next(returnUrl);
+  }
+
+  private getCurrentLoyaltyRoute(): string {
+    const currentPath = window.location.pathname;
+    const basePathLength = this.loyaltyBasePath.length;
+    const relativePath = currentPath.toLowerCase().startsWith(this.loyaltyBasePath)
+      ? currentPath.slice(basePathLength) || '/'
+      : currentPath;
+
+    return `${relativePath}${window.location.search}`;
+  }
+
+  private normalizeReturnUrl(returnUrl: string): string {
+    if (returnUrl.startsWith(this.loyaltyBasePath)) {
+      returnUrl = returnUrl.replace(this.loyaltyBasePath, '');
+    }
+
+    // Only fall back to the default landing page when the stored route is
+    // empty. Valid deep links such as /updateconfiguration must win here.
+    if (!returnUrl || returnUrl === '/') {
+      returnUrl = this.defaultLandingRoute;
+    }
+
+    return returnUrl;
+  }
+
   private isLogoutCallback(): boolean {
     const params = new URLSearchParams(window.location.search);
     return this.isLogoutCallbackExpected() && params.has('state') && !params.has('code');
@@ -202,7 +270,7 @@ export class InitializerService {
   }
 
   private redirectToWebAppLogout() {
-    const logoutUrl = environment.web_app_spa_logout_url || environment.web_app_logout_url;
+    const logoutUrl = getWebAppSpaLogoutUrl() || getWebAppContinueIdsLogoutUrl();
     if (!logoutUrl) {
       window.history.replaceState({}, document.title, window.location.pathname);
       this.router.navigateByUrl('/loggedout');
@@ -211,35 +279,27 @@ export class InitializerService {
 
     // After Loyalty UI finishes its own callback cleanup, hand control back to the
     // WebApp logout endpoint so the shared IDS session can finish consistently.
-    const returnUrl = environment.web_app_login_url || `${window.location.origin}/ati.loyaltyui/loggedout`;
+    const returnUrl = getWebAppLoginUrl() || `${window.location.origin}/ati.loyaltyui/loggedout`;
     const separator = logoutUrl.includes('?') ? '&' : '?';
     const finalUrl = `${logoutUrl}${separator}returnUrl=${encodeURIComponent(returnUrl)}&ts=${Date.now()}`;
-    window.location.href = finalUrl;
+
+    if (redirectOwningBrowserContext(finalUrl)) {
+      closeCurrentTab(250);
+      return;
+    }
+
+    window.location.replace(finalUrl);
   }
 
-  private toAbsoluteWebAppUrl(url: string): string {
-    if (!url) {
-      return '';
+  private async clearLoggedOutState(notifyTabs = true) {
+    if (notifyTabs) {
+      try {
+        this.authService.notifyOtherTabs();
+      } catch (error) {
+        this.logException('NotifyOtherTabsFailed', error);
+      }
     }
 
-    if (/^https?:\/\//i.test(url)) {
-      return url;
-    }
-
-    const webAppUrl = (environment.urls.webAppBaseUrl || environment.web_app_url || '').replace(/\/+$/, '');
-    if (!webAppUrl) {
-      return url;
-    }
-
-    return `${webAppUrl}/${url.replace(/^\/+/, '')}`;
-  }
-
-  private async clearLoggedOutState() {
-    try {
-      this.authService.notifyOtherTabs();
-    } catch (error) {
-      this.logException('NotifyOtherTabsFailed', error);
-    }
     try {
       await this.authService.manager?.removeUser();
     } catch (error) {
@@ -250,12 +310,20 @@ export class InitializerService {
     this.authService.clearSessionTimeout();
     this.authService.setUserDetails(null);
     this.storage.ls.deleteItem('isLoggedIn', true);
-    sessionStorage.removeItem('returnUrl');
+    sessionStorage.removeItem(this.returnUrlStorageKey);
+    sessionStorage.removeItem(this.actualUrlStorageKey);
     sessionStorage.removeItem(this.logoutCallbackExpectedKey);
   }
 
   private isLogoutCallbackExpected(): boolean {
     return sessionStorage.getItem(this.logoutCallbackExpectedKey) === 'true';
+  }
+
+  private isLoggedOutHandoffRoute(): boolean {
+    const params = new URLSearchParams(window.location.search);
+    // WebApp handoff and close-only tabs are already in their final logout path;
+    // notifying other tabs here can create an extra visible /loggedout pass.
+    return params.has('returnTo') || params.get('closeLoyaltyUiTab') === '1';
   }
 
   private patchAuthServiceSignout() {
@@ -294,13 +362,12 @@ export class InitializerService {
 
     await this.clearLoggedOutState();
 
-    const fallbackUrl = environment.web_app_logout_url || environment.web_app_login_url || `${window.location.origin}/ati.loyaltyui`;
+    const fallbackUrl = getWebAppLoginUrl() || `${window.location.origin}/ati.loyaltyui`;
     window.location.replace(fallbackUrl);
   }
 
   private removeOidcStorageEntries() {
     try {
-      const removedKeys: string[] = [];
       const prefixes = ['oidc.user:', 'oidc.', 'signin.', 'signout.'];
       for (let index = window.localStorage.length - 1; index >= 0; index--) {
         const key = window.localStorage.key(index);
@@ -309,10 +376,59 @@ export class InitializerService {
         }
 
         if (prefixes.some((prefix) => key.indexOf(prefix) === 0)) {
-          removedKeys.push(key);
           window.localStorage.removeItem(key);
         }
       }
+    } catch (error) {
+      this.logException('RemoveOidcStorageEntriesFailed', error);
+    }
+  }
+
+  async loadProperties(): Promise<void> {
+
+    const url =
+      `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo`;
+
+    try {
+
+      const res = await firstValueFrom(
+        this.rewardRuleService.GetAllProperty(url)
+      );
+
+      const profiles = res?.result?.single ?? [];
+
+      profiles.forEach(y => {
+
+        const isUniverse = Boolean(
+          y.extensions?.find(x => x.name === 'IsUniverseProperty')?.value
+        );
+
+        if (!isUniverse) {
+
+          const propertyId = y.extensions?.find(
+            x => x.name === 'PropertyId'
+          )?.value;
+
+          const propertyName = y.propertyProfile?.propertyName?.trim();
+
+          const corpProp = y.propertyProfile?.corpProp;
+
+          this.properties.push({
+            label: propertyName,
+            value: propertyName
+          });
+
+          this.masterPropertyData.push({
+            id: propertyId,
+            name: propertyName,
+            corpProp: corpProp
+          });
+        }
+      });
+
+      this.properties.sort((a, b) =>
+        a.label.toLowerCase().localeCompare(b.label.toLowerCase())
+      );
 
     } catch (error) {
       this.logException('RemoveOidcStorageEntriesFailed', error);

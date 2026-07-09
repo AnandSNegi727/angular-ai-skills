@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { IDropdownConfig } from '@aristocrat/components/atoms/dropdown';
@@ -17,6 +17,8 @@ import { EnumRewardType, RewardRuleConstant } from '../../shared/constants/rewar
 import { AuthService } from '@aristocrat/components/auth';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IDateTimePickerConfig } from '@aristocrat/components/atoms/date-time-picker';
+import { InitializerService } from '../../services/initializer.service';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-rewardruleform',
@@ -33,14 +35,12 @@ export class RewardruleformComponent implements OnInit {
   endTimeDefaultValue: string = "11:59 PM";
   startTimeDefaultValue: string = "12:00 AM";
   ruleId: number = 0;
-  propertyProfiles: Observable<PropertySingle[]>;
   weekdaysBetween: string[];
   isAllSelected: boolean = false;
   disableSelectAllCheckbox: boolean = true;
   checkboxLabel: string = "Select All";
   scheduleLabel: string = "Add Daily Schedule";
   restrictLabel: string = "Add Restriction Period";
-  isUniverseValue:string='IsUniverseProperty';
   errorSnackbarConfig: any = {};
   editResponseData:RewardRule;
   cancelButtonPopUpLabel:string|undefined=undefined;
@@ -118,16 +118,15 @@ export class RewardruleformComponent implements OnInit {
   isBuildRewardRulePermission: boolean = false;
   footerConfig: IFooter;
   isload: boolean=false;
-  showLoader: boolean=false;
   isStepperClick: boolean | undefined = undefined;
   isEditDataBindingInProgress: boolean = false;
   isEditMode = false;
   restrictionRows: RestrictionRows[] = [];
-  properties: any[] = [];
   ruleNameErrorMessages: { [key: string]: any } = {};
   propertyErrorMessages: { [key: string]: any } = {};
-  constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService, 
-    private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper,public authService: AuthService) {
+  properties: any[] = [];
+  constructor(private router: Router, private datePipe: DatePipe, private rewardRuleService: RewardruleService,
+    private fb: FormBuilder, public rewardruleHelper: RewardRuleHelper, public authService: AuthService, private initializerService: InitializerService) {
   }
 
   getRuleNameFormControl(): FormControl {
@@ -173,6 +172,7 @@ export class RewardruleformComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.properties = this.initializerService.properties;
     this.footerConfig = this.rewardruleHelper.createFooterConfig("rewardRuleOverviewForm", "overview", false);
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.overviewCancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
@@ -180,7 +180,6 @@ export class RewardruleformComponent implements OnInit {
     this.isBuildRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
     if (this.isBuildRewardRulePermission) {      
       this.isload=true;
-      this.getProperties();
       this.rewardRuleOverviewForm = this.fb.group({
         isAddDayWiseSchedule: [false],
         isAddRestriction:[false],
@@ -218,14 +217,10 @@ export class RewardruleformComponent implements OnInit {
       };
       this.isEditMode = this.rewardRuleService.isEditOrCopyModeEnable();
       if (this.rewardRuleService.isEditOrCopyModeEnable()) {
-        this.propertyProfiles.subscribe((x: any[]) => {
-          if (x != undefined && x.length > 0) {
-            this.isload = false;
-            this.editModeProcessInOverviewForm().then(() => {
-             this.initializeCustomValidators();
-            });
-          }
-        })
+        this.isload = false;
+        this.editModeProcessInOverviewForm().then(() => {
+          this.initializeCustomValidators();
+        });
       }
 
     }
@@ -965,30 +960,6 @@ export class RewardruleformComponent implements OnInit {
     return activeDays;
   }
 
-  getProperties() {
-    let urlname: string = `${environment.web_api_url}${environment.web_propertyeapi_url}propertyinfo`;
-    this.propertyProfiles = this.rewardRuleService.GetAllProperty(urlname).pipe(
-      map((res: Properties) => {
-        const first = res;
-        return first?.result?.single ?? [];
-      }),
-      catchError(err => {
-        return of([]);
-      })
-    );
-    this.propertyProfiles.forEach(x => {
-      x.forEach(y => {
-        const isUniverseValues = y.extensions?.filter(item => item.name === this.isUniverseValue)?.map(item => item.value);
-        const isUniverse: boolean = Boolean(isUniverseValues?.[0]);
-        if (!isUniverse)
-          this.properties?.push({ label: y.propertyProfile.propertyName, value: y.propertyProfile.propertyName });
-      })
-      this.properties = this.properties.sort((a, b) =>
-        a.label.toLowerCase().localeCompare(b.label.toLowerCase())
-      );
-    })
-  }
-
   setRewardRuleStartDate(value: any) {
     this.rewardRuleOverviewForm.controls['rewardRuleStartDateTime'].setValue(this.datePipe.transform(value, RewardRuleConstant.DATETIMEFORMAT), { emitEvent: false });
   }
@@ -1064,7 +1035,7 @@ export class RewardruleformComponent implements OnInit {
           }
        /*  ----------------------------------------------------------*/
           if (isFromCancelButton)
-            this.router.navigate(['/rewardrulelist']);
+            this.rewardRuleService.redirectToListPage();
           else
             this.saveOverview.emit(res?.result?.single[0]?.right);
         },
@@ -1086,7 +1057,7 @@ export class RewardruleformComponent implements OnInit {
         const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
         const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
           error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-            this.authService.signout() : this.showLoader = false; null;
+            this.showUnauthorizedError(error) : null;
         });
         if (getallResponse.result.single != undefined) {
           this.editResponseData = {} as RewardRule
@@ -1128,13 +1099,13 @@ export class RewardruleformComponent implements OnInit {
             this.rewardRuleOverviewForm.markAsUntouched();
             this.rewardRuleOverviewForm.updateValueAndValidity();
             if (isFromCancelButton)
-              this.router.navigate(['/rewardrulelist']);
+              this.rewardRuleService.redirectToListPage();
             else
               this.saveOverview.emit(res?.result?.single[0]?.right);
           },
           error: (err: any) => {
             if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-              this.authService.signout();
+              this.showUnauthorizedError(err);
             }
             else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
               if (err.error.errors?.length > 0) {
@@ -1171,7 +1142,7 @@ export class RewardruleformComponent implements OnInit {
   overviewCancelConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.onSubmit(true);
@@ -1253,12 +1224,11 @@ export class RewardruleformComponent implements OnInit {
         rulestatus = ruleDetails.ruleStatus;
       } 
 
-      this.showLoader = true;      
       let marketingMetaDataUrl: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleid}`;
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-        this.authService.signout() : this.showLoader = false; null;
+        this.showUnauthorizedError(error) : null;
       });
 
       if (getallResponse.result.single != undefined) {
@@ -1358,7 +1328,6 @@ export class RewardruleformComponent implements OnInit {
           this.rewardRuleOverviewForm.get('isAddRestriction')?.enable();
           this.setRestrictionData(this.editResponseData.rewardRuleRestrictions);
         }
-        this.showLoader = false;
         setTimeout(() => {
           this.rewardRuleOverviewForm.markAsPristine();
           this.rewardRuleOverviewForm.markAsUntouched();
@@ -1370,7 +1339,6 @@ export class RewardruleformComponent implements OnInit {
     }
     catch (error) {
       if (this.authService.isAuthenticated()) {
-        this.showLoader = false;
         this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
         (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
       }
@@ -1520,9 +1488,15 @@ export class RewardruleformComponent implements OnInit {
     }
     return null;
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-snackbar-wrapper button') as HTMLElement)?.click();
+  }
 }
 interface RestrictionRows {
   formGroup: FormGroup;
   startConfig: IDateTimePickerConfig;
   endConfig: IDateTimePickerConfig;
 }
+

@@ -1,10 +1,4 @@
 <div class="list-page-container" *ngIf="isViewRewardRulePermission">
-
-
-  <div class="loading-indicator" *ngIf="showLoader">
-     <mat-spinner id="spinnerimport"></mat-spinner>
-  </div>
-
   <div style="display:flex;">
     <div class="list-container1">
       <label class="list-section-title">Rules</label>
@@ -39,8 +33,8 @@
     </div>
     <div class="custom-col flex-end" style="padding-right:0px;">
       <at-button disabledInteractive [atTooltip]="bulkActionTooltip"
-atTooltipPosition="below"
-[atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'" id="cutom-small-button"
+                 atTooltipPosition="below"
+                 [atTooltipDelay]="0" [atTooltipClass]="'at-tooltip-dark'" id="cutom-small-button"
                  type="secondary"
                  [isDisabled]="isBulkActionDisable"
                  size="small" [isMatMenuRequired]="true"
@@ -50,8 +44,8 @@ atTooltipPosition="below"
       </at-button>
     </div>
   </div>
-  <div class="custom-verbiage" *ngIf="isGroupAndReward">
-    Results display only rules where the Reward Type is Multiplier and the Rule Status is not Active. Select an existing rule to edit or copy, or create a new rule to configure a multiplier.
+  <div class="custom-verbiage" *ngIf="showLandingPage">
+    Showing only inactive rules that have Multiplier Rewards.
   </div>
   <div class="list-container mt-3">
     <at-custom-table id="custom-table" [ngClass]="isBlueHighlightRequired ? 'blue-highlighted' : 'yellow-highlighted'" [tableData]="tableData" [columnDefinitions]="columnDefinition" [paginationRequired]="false"
@@ -113,7 +107,7 @@ atTooltipPosition="below"
                ariaLabel="Default Button"
                color="undefined"
                size="medium"
-              (handleClick)="editRule()"
+               (handleClick)="editRule()"
                [isDisabled]="disableEditButtonByStatus || !isBuildRulePermission"
                [isDanger]="false">
       <mat-icon svgIcon="at-edit"></mat-icon>
@@ -122,7 +116,8 @@ atTooltipPosition="below"
   </div>
 </div>
 
+
 <div id="list-cancel-button-modal">
   <at-modal-dialog [popUpConfig]="copyPopupModelConfig" style="visibility: hidden;"
-    (handlePopUpEvent)="copyConfirmation($event)"></at-modal-dialog>
+                   (handlePopUpEvent)="copyConfirmation($event)"></at-modal-dialog>
 </div>

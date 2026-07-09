@@ -3,13 +3,13 @@ import { BucketEarningReward, PeriodicAward, PreviewRewardRuleResponse, PreviewR
 import { environment } from '../../../environments/environment';
 import { RewardruleService } from '../../services/rewardrule.service';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
-import { AuthService } from '@aristocrat/components/auth';
 import { ExternalService } from 'src/app/services/external.service';
 import { RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { lastValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-summary-screen',
@@ -31,7 +31,6 @@ export class SummaryScreenComponent {
   previewMultiplierData: any;
   previewMultiplierTierData: any[];
   disabledsubmitaction: boolean = false;
-  showLoader: boolean = false;
   saveMessageToast: string = '#save-previewrewardrule-snackbar-wrapper button';
   errorMessageToast: string = '#error-previewrewardrule-snackbar-wrapper button';
   actualProperty: string;
@@ -58,14 +57,12 @@ export class SummaryScreenComponent {
   groupAndRewardEarningName: string | undefined = undefined;
   /**
    * Constructor for the RewardrulepreviewComponent.
-   * @param router - The Angular Router for navigation.
    * @param rewardRuleService - Service to handle reward rule operations.
-   * @param authService - Service to handle authentication operations.
    * @param externalService - Service to handle external API calls.
    * @param rewardruleHelper - Helper service for reward rule related operations.
    */
   constructor(private rewardRuleService: RewardruleService,
-    public authService: AuthService, private externalService: ExternalService,private rewardruleHelper: RewardRuleHelper) {
+    private externalService: ExternalService,private rewardruleHelper: RewardRuleHelper) {
   }
   /**
    * Initializes the component and sets up any necessary data or state.
@@ -108,7 +105,6 @@ export class SummaryScreenComponent {
   }
 
   private loadPreviewData(ruleid: number) {
-    this.showLoader = true;
     let urlname: string = `${environment.web_marketingapi_url}rewardrule/${ruleid ?? this.rewardRuleData.ruleId}/preview`;
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: PreviewRewardRuleResponse) => {
@@ -155,9 +151,8 @@ export class SummaryScreenComponent {
 
               },
               error: (err: any) => {
-                this.showLoader = false;
                 if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                  this.authService.signout();
+                  this.showUnauthorizedError(err);
                 }
               }
             });
@@ -166,14 +161,12 @@ export class SummaryScreenComponent {
          // this.getRewardRuleStatus(this.previewerewardruledata?.overviewSchedule?.ruleName, ruleid);
           this.getPreviewRewardRuleData();
         }
-        this.showLoader = false;
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else {
-          this.showLoader = false;
           this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
           (document.querySelector(this.errorMessageToast) as HTMLElement).click();
         }
@@ -292,7 +285,7 @@ export class SummaryScreenComponent {
             this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
           });
         }
-        if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEPropertyAndLocationBasedTargeting) {
+        if (element.criteriaComponentName == RewardRuleConstant.REWARDRULELocationBasedTargeting) {
           element.criteria.forEach((element1: any) => {
             this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 5 });
 
@@ -343,7 +336,7 @@ else if (this.previewerewardruledata != undefined && this.previewerewardruledata
           const ratingAttributeData = this.externalService.GetAllData(ratingAttributeUrl);
           const getallResponse: any = await lastValueFrom(ratingAttributeData).catch((error: HttpErrorResponse) => {
             error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-              this.authService.signout() : null;
+              this.showUnauthorizedError(error) : null;
           });
           if (getallResponse.result.single != undefined) {
             let ratingAttributes = getallResponse.result.single.ratingAttributes;
@@ -380,7 +373,6 @@ else if (this.previewerewardruledata != undefined && this.previewerewardruledata
       this.periodicAwardData = this.previewerewardruledata?.rewards?.periodicAward;
       this.getBucketViewList();
     }
-    this.showLoader = false;
   }
 
   viewAllProperties() {
@@ -424,7 +416,7 @@ else if (this.previewerewardruledata != undefined && this.previewerewardruledata
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
       }
     });
@@ -435,4 +427,10 @@ else if (this.previewerewardruledata != undefined && this.previewerewardruledata
       return this.criteriaValueKeyValuePair[name][1];
     }
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector(this.errorMessageToast) as HTMLElement)?.click();
+  }
 }
+

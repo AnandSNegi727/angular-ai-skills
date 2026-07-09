@@ -7,15 +7,16 @@ import {
   HttpInterceptor,
   HttpErrorResponse
 } from '@angular/common/http';
-import { Observable, catchError, from, lastValueFrom, throwError } from 'rxjs';
+import { Observable, catchError, throwError } from 'rxjs';
 import { ErrorhandlerService } from '../services/errorhandler.service';
 import { AuthService } from '@aristocrat/components/auth';
+import { LoaderService } from '../services/loader.service';
+import { finalize } from 'rxjs';
 
 @Injectable()
 export class HttpRequestInterceptor implements HttpInterceptor {
-  private static readonly renewAttemptHeader = 'x-auth-renew-attempt';
   public userToken: string | null |undefined = null;
-  constructor(private errHandlerService: ErrorhandlerService,private authService: AuthService) {}
+  constructor(private errHandlerService: ErrorhandlerService, private authService: AuthService, private loaderService: LoaderService) {}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if (request.url.includes('../assets')) {
@@ -25,26 +26,14 @@ export class HttpRequestInterceptor implements HttpInterceptor {
           url: newUrl
         });
 
-        return next.handle(modifiedReqForNewAssets).pipe(catchError((error: HttpErrorResponse) => {
-          this.errHandlerService.handleError(error);
-          return throwError(() => error);
-        }));
+        return this.handleRequest(modifiedReqForNewAssets, next);
 
       }
     }
 
     const modifiedReq = this.attachAuthHeaders(request);
 
-    return next.handle(modifiedReq).pipe(
-      catchError((error: HttpErrorResponse) => {
-        if (this.shouldAttemptSilentRenew(error, modifiedReq)) {
-          return from(this.renewAndRetry(modifiedReq, next, error));
-        }
-
-        this.errHandlerService.handleError(error);
-        return throwError(() => error);
-      })
-    );
+    return this.handleRequest(modifiedReq, next);
   }
 
   private attachAuthHeaders(request: HttpRequest<any>): HttpRequest<any> {
@@ -58,31 +47,24 @@ export class HttpRequestInterceptor implements HttpInterceptor {
     });
   }
 
-  private shouldAttemptSilentRenew(error: HttpErrorResponse, request: HttpRequest<any>): boolean {
-    return error.status === 401 &&
-      !request.headers.has(HttpRequestInterceptor.renewAttemptHeader) &&
-      !!this.authService.manager?.signinSilent;
-  }
+  private handleRequest(request: HttpRequest<any>, next: HttpHandler) {
 
-  private async renewAndRetry(
-    request: HttpRequest<any>,
-    next: HttpHandler,
-    originalError: HttpErrorResponse
-  ): Promise<HttpEvent<any>> {
-    try {
-      const renewedUser = await this.authService.manager.signinSilent();
-      this.authService.setUserDetails(renewedUser ?? null);
+    const shouldShowLoader = ['GET', 'POST', 'PUT', 'PATCH'].includes(request.method);
 
-      const retriedRequest = this.attachAuthHeaders(
-        request.clone({
-          headers: request.headers.set(HttpRequestInterceptor.renewAttemptHeader, '1')
-        })
-      );
-
-      return await lastValueFrom(next.handle(retriedRequest));
-    } catch {
-      this.errHandlerService.handleError(originalError);
-      throw originalError;
+    if (shouldShowLoader) {
+      this.loaderService.show();
     }
+
+    return next.handle(request).pipe(
+      catchError((error: HttpErrorResponse) => {
+        this.errHandlerService.handleError(error);
+        return throwError(() => error);
+      }),
+      finalize(() => {
+        if (shouldShowLoader) {
+          this.loaderService.hide();
+        }
+      })
+    );
   }
 }

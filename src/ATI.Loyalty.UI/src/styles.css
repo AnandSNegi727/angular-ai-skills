@@ -312,6 +312,7 @@ app-bucketearning .columncustomformula {
 }
 .mat-mdc-dialog-content {
   overflow: hidden !important;
+  text-align: center !important;
 }
 .mat-mdc-dialog-inner-container .mdc-dialog__content {
   width: auto !important;
@@ -542,4 +543,13 @@ app-bucketearning .columncustomformula {
 .time-section .period-toggle .period-option {
   align-items: center;
   justify-content: center;
+}
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(211, 211, 211, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
 }

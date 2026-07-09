@@ -803,13 +803,18 @@ namespace ATI.Loyalty.WebApp
                 groupForCreation.InterfaceID = InterfacesEnum.OasisLoyaltyWeb;
 
                 try
-                {
-                    if (oldGroup != null && !hasGroupStarted)
+                {                    
+
+                    if ((oldGroup != null && !hasGroupStarted))
                     {
                         bool startDateChanged = oldGroup.StartDate.HasValue && groupForCreation.StartDate.HasValue
-                                                && oldGroup.StartDate.Value.Date != groupForCreation.StartDate.Value.Date;
+                                               && oldGroup.StartDate.Value.Date != groupForCreation.StartDate.Value.Date;
                         bool endDateChanged = oldGroup.EndDate.HasValue && groupForCreation.EndDate.HasValue
                                               && oldGroup.EndDate.Value.Date != groupForCreation.EndDate.Value.Date;
+
+                        bool propertiesChanged = oldGroup.GroupProperties != null && groupForCreation.GroupProperties != null
+                                                    && !oldGroup.GroupProperties.OrderBy(p => p).SequenceEqual(groupForCreation.GroupProperties.OrderBy(p => p));
+
                         if (startDateChanged || endDateChanged)
                         {
                             Session[PENDINGGROUPFORSAVE] = groupForCreation;
@@ -817,9 +822,7 @@ namespace ATI.Loyalty.WebApp
                             ShowValidationModal(Localize(GROUPDATECHANGEWARNING));
                             return;
                         }
-
-                        bool propertiesChanged = oldGroup.GroupProperties != null && groupForCreation.GroupProperties != null
-                                                 && !oldGroup.GroupProperties.OrderBy(p => p).SequenceEqual(groupForCreation.GroupProperties.OrderBy(p => p));
+                       
                         if (propertiesChanged)
                         {
                             Session[PENDINGGROUPFORSAVE] = groupForCreation;

@@ -26,7 +26,6 @@ export class ExcelService {
   confgiList: any = jsonConfigListData;
   bulkRequestInstance: BulkRequest = new BulkRequest();
   bulkOperationRequest: BulkOperationRequest[] = [];
-  showloader: boolean = false;
   IsErrorExist: boolean = false;
   intervalid: NodeJS.Timeout;
   errorList: ErrorMapEntity[] = [];
@@ -127,7 +126,6 @@ export class ExcelService {
     {
       this.ProcessFifthOrderData(bulkData);
     } else {
-      this.showloader = false;
       this.openErrorSnackbar("Please choose valid file to import!");
     }
   }
@@ -166,7 +164,6 @@ export class ExcelService {
     if (this.bulkRequestInstance.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
-        this.showloader = false;
         this.openErrorSnackbar();
       });
       if (bulkResult != undefined) {
@@ -183,7 +180,6 @@ export class ExcelService {
   private async CheckFirstOrderDataProgress(bulkidprocess: string, data: any) {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
-      this.showloader = false;
       this.openErrorSnackbar();
     })
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
@@ -202,7 +198,6 @@ export class ExcelService {
         this.ProcessFifthOrderData(data)
       }
       else {
-        this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
           this.openWarningSnackbar();
@@ -230,7 +225,6 @@ export class ExcelService {
     if (this.bulkRequestInstance.Requests.length != undefined && this.bulkRequestInstance.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
-        this.showloader = false;
         this.openErrorSnackbar();
       });
       if (bulkResult != undefined) {
@@ -259,7 +253,6 @@ export class ExcelService {
     if (this.bulkRequestInstance.Requests.length != undefined && this.bulkRequestInstance.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
-        this.showloader = false;
         this.openErrorSnackbar();
       });
       if (bulkResult != undefined) {
@@ -276,7 +269,6 @@ export class ExcelService {
   private async CheckThirdOrderDataProgress(bulkidprocess: string, data: any[]) {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
-      this.showloader = false;
       this.openErrorSnackbar();
     });;
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
@@ -289,7 +281,6 @@ export class ExcelService {
         this.ProcessFifthOrderData(data)
       }
       else {
-        this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
           this.openWarningSnackbar();
@@ -304,7 +295,6 @@ export class ExcelService {
   private async CheckSecondOrderDataProgress(bulkidprocess: string, data: any[]) {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
-      this.showloader = false;
       this.openErrorSnackbar();
     });;
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
@@ -320,7 +310,6 @@ export class ExcelService {
         this.ProcessFifthOrderData(data)
       }
       else {
-        this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
           this.openWarningSnackbar();
@@ -346,7 +335,6 @@ export class ExcelService {
     if (this.bulkRequestInstance.Requests.length != undefined && this.bulkRequestInstance.Requests.length > 0) {
       const bulkProcessDataResponse = this.bulkOperationService.BulkOperationProcess(this.bulkRequestInstance);
       const bulkResult = await lastValueFrom(bulkProcessDataResponse).catch((error: HttpErrorResponse) => {
-        this.showloader = false;
         this.openErrorSnackbar();
       });
       if (bulkResult != undefined) {
@@ -363,7 +351,6 @@ export class ExcelService {
   private async CheckFourthOrderDataProgress(bulkidprocess: string, bulkData: any[]) {
     const getBulkOpDetail = this.bulkOperationService.GetBulkOperationDetail(bulkidprocess);
     const bulkOpDetailResult = await lastValueFrom(getBulkOpDetail).catch((error: HttpErrorResponse) => {
-      this.showloader = false;
       this.openErrorSnackbar();
     });;
     if (bulkOpDetailResult != undefined && bulkOpDetailResult.result.single.responses[0].body.BulkStatus == 'Done') {
@@ -373,7 +360,6 @@ export class ExcelService {
         this.ProcessFifthOrderData(bulkData)
       }
       else {
-        this.showloader = false;
         if (this.errorList.length > 0) {
           this.IsErrorExist = true;
           this.openWarningSnackbar();
@@ -392,7 +378,6 @@ export class ExcelService {
     if (this.bulkRequestInstance.Requests.length != undefined && this.bulkRequestInstance.Requests.length > 0) {
     }
     else {
-      this.showloader = false;
       if (this.errorList.length > 0) {
         this.IsErrorExist = true;
         this.openWarningSnackbar();

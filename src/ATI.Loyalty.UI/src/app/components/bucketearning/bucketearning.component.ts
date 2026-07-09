@@ -11,9 +11,9 @@ import { RewardruleService } from '../../services/rewardrule.service';
 import { ExternalService } from '../../services/external.service';
 import { Router } from '@angular/router';
 import { EnumRewardType, RewardRuleConstant } from 'src/app/shared/constants/rewardRuleConstant';
-import { AuthService } from '@aristocrat/components/auth';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ITextAreaConfig } from '@aristocrat/components/atoms/text-area';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 const applyRewardList = [
   { label: 'On Every', value: 'On Every' },
@@ -30,7 +30,6 @@ const applyRewardList = [
 export class BucketearningComponent {
   applyRewardList: any = applyRewardList;
   maxLengthDefault: number = 15;
-  showLoader: any;
   showcustomformula: boolean = false;
   showApplyandValue: boolean = false;
   showvaraibleother: boolean = false
@@ -99,7 +98,7 @@ export class BucketearningComponent {
     size: "large"
   };
   constructor(private rewardRuleService: RewardruleService, private externalService: ExternalService,
-    private router: Router, public authService: AuthService,public rewardruleHelper: RewardRuleHelper) {
+    private router: Router, public rewardruleHelper: RewardRuleHelper) {
       this.setConfig();
   }
   setConfig() {
@@ -188,7 +187,7 @@ export class BucketearningComponent {
           const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
           const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
             error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-              this.authService.signout() : null;
+              this.showUnauthorizedError(error) : null;
           });
           if (getallResponse.result.single != undefined) {
             this.editResponseData = {} as RewardRule
@@ -267,7 +266,6 @@ export class BucketearningComponent {
  
   private async Initialize(ratingtypeid: number = 0) {
     let ratingTypeNameFromCriteria: string = ''
-    this.showLoader = true;
     this.iscustomformula = false;
     this.showcustomformula = false;
     this.disbledPending = false;
@@ -275,7 +273,7 @@ export class BucketearningComponent {
     this.enableAndApplyValidatorinControl();
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=BucketView`;
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
-    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
     if (getallResponse.result.single != undefined) {
       if (this.bucketTypeList?.length === 0) {
         getallResponse.result.single.baseBucketViewList.forEach((element: any) => {
@@ -286,7 +284,7 @@ export class BucketearningComponent {
     }
     let ratingTypeUrl: string = `${environment.web_backendeapi_url}MetaData/GetAllRatingTypes`
     const resultData=this.externalService.GetAllData(ratingTypeUrl);
-    const getallResponse1 = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    const getallResponse1 = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
     this.variableKeyValues = {};
     this.variableKeyValuesnew = {};
     if (getallResponse1.Result != undefined) {
@@ -296,7 +294,7 @@ export class BucketearningComponent {
       let ratingAttributeUrl: string = `${environment.web_marketingapi_url}rewardrule/ratingattributes/${ratingTypeNameFromCriteria}`
       const d3 = this.externalService.GetAllData(ratingAttributeUrl);
 
-      const d4 = await lastValueFrom(d3).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+      const d4 = await lastValueFrom(d3).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
       if (d4.result.single != undefined) {
         let ratingAttributeDetails: any[] = d4.result.single.ratingAttributes;
         ratingAttributeDetails = ratingAttributeDetails.sort((a, b) => {
@@ -315,7 +313,6 @@ export class BucketearningComponent {
           this.variableKeyValues[element.name] = element.excludedAttributes
           this.variableKeyValuesnew[element.name] = [element.displayName, element.excludedAttributes];
         });
-        this.showLoader = false;
       }
     }    
   }
@@ -691,7 +688,6 @@ export class BucketearningComponent {
         this.showcustomformulaerror = true;
       }
       else if (valid == true) {
-        this.showLoader = true;
         var rewardRuleObj: RewardRule = {} as RewardRule;
         if (!this.rewardRuleService.isEditOrCopyModeEnable() && (this.rewardRuleData.reward == undefined || this.rewardRuleData.reward == null)) {
           rewardRuleObj = this.settingRewardRuleObj(rewardRuleObj, iscancel, isback);
@@ -704,7 +700,7 @@ export class BucketearningComponent {
             const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
             const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
               error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-                this.authService.signout() : null;
+                this.showUnauthorizedError(error) : null;
             });
             if (getallResponse.result.single != undefined) {
               this.editResponseData = {} as RewardRule
@@ -735,7 +731,6 @@ export class BucketearningComponent {
 
       }
     } catch (error) {
-      this.showLoader = false;
       (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement).click();
     }
   }
@@ -823,10 +818,9 @@ export class BucketearningComponent {
       })
     ).subscribe({
       next: (res: RewardRuleResponse) => {
-        this.showLoader = false;
         this.markPrestineAndUntouched();
         if (iscancel) {
-          this.router.navigate(['/rewardrulelist']);
+          this.rewardRuleService.redirectToListPage();
         }
         else if (isback) {
           this.rewardRuleChangeBucketEarningData = res?.result?.single[0]?.right;
@@ -841,9 +835,8 @@ export class BucketearningComponent {
         }
       },
       error: (err: any) => {
-        this.showLoader = false;
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
           if (err.error.errors?.length > 0) {
@@ -975,7 +968,7 @@ export class BucketearningComponent {
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-          this.authService.signout() : null;
+          this.showUnauthorizedError(error) : null;
       });
 
       if (getallResponse.result.single != undefined) {
@@ -1051,4 +1044,10 @@ export class BucketearningComponent {
     return false;
   }
 
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement)?.click();
+  }
+
 }
+

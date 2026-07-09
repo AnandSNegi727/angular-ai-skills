@@ -1,7 +1,7 @@
-import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild, effect } from '@angular/core';
 import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { Configuiconstant } from '../../shared/constants/Configuiconstant';
-import { Reward, RewardRule } from '../../models/rewardrule';
+import { Properties, PropertySingle, RewardRule } from '../../models/rewardrule';
 import { MultiplierscreenComponent } from '../multiplierscreen/multiplierscreen.component';
 import { RewardruleformComponent } from '../rewardruleform/rewardruleform.component';
 import { RewardRuleEligibilityComponent } from '../reward-rule-eligibility/reward-rule-eligibility.component';
@@ -11,7 +11,9 @@ import { RewardruleService } from 'src/app/services/rewardrule.service';
 import { RewardRuleConstant } from '../../shared/constants/rewardRuleConstant';
 import { environment } from '../../../environments/environment';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
-import { AuthService } from '@aristocrat/components/auth';
+import { Observable, catchError, map, of } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 @Component({
   selector: 'app-rewardrule',
   templateUrl: './rewardrule.component.html',
@@ -20,6 +22,8 @@ import { AuthService } from '@aristocrat/components/auth';
 })
 export class RewardruleComponent {
 
+  propertyProfiles: Observable<PropertySingle[]>;
+  isUniverseValue: string = RewardRuleConstant.ISUNIVERSEPROPERTY;
   buildRulePermission: boolean;
   steps = [
     { title: 'OVERVIEW & SCHEDULE', componentKey: 'rewardruleoverview' },
@@ -31,10 +35,12 @@ export class RewardruleComponent {
   currentStep = 0;
   clickableSteps = true;
   showSelectedStepContent = true;
-  componentToShow: string = "rewardruleoverview";
+  componentToShow: string = "";
   clickedSteps: number[] = [0];
   lastDirtyStep: number = 0;
   completedSteps: number[] = [];
+  isFromGroupMultiplier: boolean = false;
+  errorSnackbarConfig: any = {};
 
   @ViewChild('overviewComp') overviewComponent: RewardruleformComponent;
   @ViewChild('eligibilityComp') eligibilityComponent: RewardRuleEligibilityComponent;
@@ -47,7 +53,22 @@ export class RewardruleComponent {
   pendingStepIndex: number = -1;
 
   rewardRuleData: RewardRule = {} as RewardRule;
-  constructor(public rewardruleHelper: RewardRuleHelper, public authService: AuthService, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService) {
+  constructor(public rewardruleHelper: RewardRuleHelper, private cdr: ChangeDetectorRef, private rewardRuleService: RewardruleService, private route: ActivatedRoute) {
+    this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
+
+    //for group and reward multiplier
+    const params = this.route.snapshot.queryParams;
+    this.isFromGroupMultiplier =
+      params[RewardRuleConstant.GROUPANDREWARDS] ===
+      RewardRuleConstant.MULTIPLIERRULES;
+
+    if (this.isFromGroupMultiplier) {
+      this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+      this.currentStep = 4;
+      this.componentToShow = "previewrewardrule";
+    } else {
+      this.componentToShow = "rewardruleoverview";
+    }
   }
 
   ngOnInit() {
@@ -55,27 +76,29 @@ export class RewardruleComponent {
     if (this.isEditModeEnable()) {
       let ruleDetails: any;
       ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
-
       let urlname: string = `${environment.web_api_url}${environment.web_marketingapi_url}rewardrule/${ruleDetails.ruleId}`;
       this.rewardRuleService.getRewardRuleById(urlname).subscribe({
         next: (response: any) => {
           let responseData = response.result.single;
           var ruleData: RewardRule = responseData;
-          ruleData = responseData;
-          this.rewardruleHelper.completedSteps = [0];
-          if (ruleData?.playerEligibility != null) {
-            this.rewardruleHelper.completedSteps = [0, 1];
-          }
-          if (ruleData?.criteria != null) {
-            this.rewardruleHelper.completedSteps = [0, 1, 2];
-          }
-          if (ruleData?.reward?.rewardType != null) {
-            this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+          this.rewardRuleData = ruleData;
+          if (!this.isFromGroupMultiplier) {
+            this.rewardruleHelper.completedSteps = [0];
+            this.currentStep = 0;
+            if (ruleData?.playerEligibility != null) {
+              this.rewardruleHelper.completedSteps = [0, 1];
+            }
+            if (ruleData?.criteria != null) {
+              this.rewardruleHelper.completedSteps = [0, 1, 2];
+            }
+            if (ruleData?.reward?.rewardType != null) {
+              this.rewardruleHelper.completedSteps = [0, 1, 2, 3, 4];
+            }
           }
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
+            this.showUnauthorizedError(err);
           }
         }
       });
@@ -217,5 +240,14 @@ export class RewardruleComponent {
 
     this.currentStep = targetIndex;
     this.componentToShow = stepOrder[targetIndex];
+  }
+
+  navigateToLandingPage() {
+    this.rewardRuleService.redirectToListPage();
+  }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-rewardrule-snackbar-wrapper button') as HTMLElement)?.click();
   }
 }

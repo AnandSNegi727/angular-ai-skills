@@ -12,6 +12,7 @@ import { RewardRuleHelper } from '../../helpers/RewardRuleHelper';
 import { IPopUpDialogData } from '@aristocrat/components/organisms/modal-dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-rewardrulepreview',
@@ -34,7 +35,6 @@ export class RewardrulepreviewComponent implements OnInit {
   previewMultiplierData:any;
   previewMultiplierTierData:any[];
   disabledsubmitaction: boolean = false;
-  showLoader: boolean = false;
   saveMessageToast: string = '#save-previewrewardrule-snackbar-wrapper button';
   errorMessageToast: string = '#error-previewrewardrule-snackbar-wrapper button';
   actualProperty:string;
@@ -146,7 +146,7 @@ export class RewardrulepreviewComponent implements OnInit {
           },
           error: (err: any) => {
             if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-              this.authService.signout();
+              this.showUnauthorizedError(err);
             }
           }
         });
@@ -161,7 +161,6 @@ export class RewardrulepreviewComponent implements OnInit {
   }
 
   private loadPreviewData(ruleid: number) {
-    this.showLoader = true;
     let urlname: string = `${environment.web_marketingapi_url}rewardrule/${ruleid ?? this.rewardRuleData.ruleId}/preview`;
     this.externalService.GetAllData(urlname).subscribe({
       next: (response: PreviewRewardRuleResponse) => {
@@ -207,9 +206,8 @@ export class RewardrulepreviewComponent implements OnInit {
 
               },
               error: (err: any) => {
-                this.showLoader = false;
                 if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-                  this.authService.signout();
+                  this.showUnauthorizedError(err);
                 }
               }
             });
@@ -218,14 +216,12 @@ export class RewardrulepreviewComponent implements OnInit {
           this.getRewardRuleStatus(this.previewerewardruledata?.overviewSchedule?.ruleName, ruleid);
           this.getPreviewRewardRuleData();
         }
-        this.showLoader = false;
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else {
-          this.showLoader = false;
           this.errorSnackbarConfig.message = RewardRuleConstant.GENERICERRORMESSAGE;
           (document.querySelector(this.errorMessageToast) as HTMLElement).click();
         }
@@ -313,7 +309,7 @@ export class RewardrulepreviewComponent implements OnInit {
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
+            this.showUnauthorizedError(err);
           }
         }
       });
@@ -437,7 +433,7 @@ export class RewardrulepreviewComponent implements OnInit {
             this.criteriaValueKeyValuePair[element1.criteriaName] = [element1.criteriaValue, modifiedValue.toString().replace(/,/g, ', ')];
           });
         }
-        if (element.criteriaComponentName == RewardRuleConstant.REWARDRULEPropertyAndLocationBasedTargeting) {
+        if (element.criteriaComponentName == RewardRuleConstant.REWARDRULELocationBasedTargeting) {
           element.criteria.forEach((element1: any) => {
             this.criteriaData.push({ criterianame: element1.criteriaName, criteriavalue: element1.criteriaValue, sortorder: 5 });
 
@@ -483,7 +479,7 @@ export class RewardrulepreviewComponent implements OnInit {
           const ratingAttributeData = this.externalService.GetAllData(ratingAttributeUrl);
           const getallResponse: any = await lastValueFrom(ratingAttributeData).catch((error: HttpErrorResponse) => {
             error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-              this.authService.signout() : null;
+              this.showUnauthorizedError(error) : null;
           });
           if (getallResponse.result.single != undefined) {
             let ratingAttributes = getallResponse.result.single.ratingAttributes;
@@ -521,7 +517,6 @@ export class RewardrulepreviewComponent implements OnInit {
       this.periodicAwardData = this.previewerewardruledata?.rewards?.periodicAward;
       this.getBucketViewList();
     }
-    this.showLoader = false;    
   }
   /**
    * Updates the player status in preview based on the provided data.
@@ -597,7 +592,6 @@ export class RewardrulepreviewComponent implements OnInit {
       ruleid: this.rewardRuleService.isEditOrCopyModeEnable()?this.editResponseData.ruleId: rewardRuleObj.ruleId,
       RewardRuleStatus: ruleStatus
     }];
-    this.showLoader = true;
 
     var ruleStatusObj: RewardRuleStatus = {} as RewardRuleStatus;
     ruleStatusObj.ruleStatus = RuleStatus;
@@ -609,7 +603,6 @@ export class RewardrulepreviewComponent implements OnInit {
     this.rewardRuleService.UpdateRewardRuleStatus(urlname, ruleStatusObj)
       .pipe(
         catchError((error) => {
-          this.showLoader = false;
           return throwError(() => error);
         })
       ).subscribe({
@@ -619,16 +612,15 @@ export class RewardrulepreviewComponent implements OnInit {
           }
           this.snackbarConfig.message=`${rewardRuleObj.ruleName==undefined ? this.editResponseData.ruleName: rewardRuleObj.ruleName} ${this.snackbarConfig.message}`;
           (document.querySelector(this.saveMessageToast) as HTMLElement).click();
-          this.showLoader = false;
           let rewardRuleResultFornavigation:any={ruleName: rewardRuleObj.ruleName==undefined ? this.editResponseData.ruleName: rewardRuleObj.ruleName,status: ruleStatus.toLowerCase(),
                                   ruleId: rewardRuleObj.ruleId};         
 
           this.rewardRuleService.setTempData(rewardRuleResultFornavigation);
-          this.router.navigate(['/rewardrulelist']);
+          this.rewardRuleService.redirectToListPage();
         },
         error: (err: any) => {
           if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-            this.authService.signout();
+            this.showUnauthorizedError(err);
           }
           else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
             if (err.error.errors?.length > 0) {
@@ -636,7 +628,6 @@ export class RewardrulepreviewComponent implements OnInit {
               (document.querySelector(this.errorMessageToast) as HTMLElement).click();
             }
           }
-          this.showLoader = false;
         }
       });
   }
@@ -648,7 +639,7 @@ export class RewardrulepreviewComponent implements OnInit {
   cancelConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.isEditMode() ? this.rewardruleHelper.cancelButtonTextModifyByRuleStatus(this.editResponseData.ruleStatus) : 'Save as Draft':
         this.updatePlayerStatusInPreview(this.isEditMode() ? this.editResponseData.ruleStatus : 'Save as Draft');
@@ -714,7 +705,7 @@ export class RewardrulepreviewComponent implements OnInit {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
       }
     });
@@ -741,4 +732,10 @@ export class RewardrulepreviewComponent implements OnInit {
         break;
     }
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector(this.errorMessageToast) as HTMLElement)?.click();
+  }
 }
+

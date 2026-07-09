@@ -29,7 +29,7 @@ function loadXMLDoc(url, txtObj, divObj, btnObj) {
                         window.redirectToUnifiedLogout("AjaxUtility.loadXMLDoc.DomUpdateError");
                     }
                     else {
-                        window.location.href = "SessionOut.aspx";
+                        window.location.href = window.WebAppUnifiedLogoutUrl || "SessionOut.aspx";
                     }
                 }
                 //alert(xmlhttp.responseText);

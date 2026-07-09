@@ -1,11 +1,6 @@
 <div class="preview-page-container">
   <h3 class="section-title">Preview</h3>
 
-
-  <div class="loading-previewindicator" *ngIf="showLoader">
-    <mat-spinner id="spinnerimport"></mat-spinner>
-  </div>
-
   <div style="display: flex; gap:15px;margin-top:17px;">
 
     <div class="preview-container">
@@ -77,17 +72,14 @@
         <div *ngFor="let item of previewerewardruledata.playerEligibilities">
           <div class="section-previewtitle">{{item.eligibilityName}}</div>
           <div class="section-previewvalue">{{getCriteriaByEligibilityName(item.eligibilityName)}}</div>
-          <div *ngIf="item.eligibilityValue!=undefined && item.eligibilityValue!=null
-               && item.eligibilityValue.length>
-            getLength(item.eligibilityValue)
-            && this.criteriaValueKeyValuePair[item.eligibilityName][1].includes('...')"
-            class="section-previewactionlink">
-            <a href="javascript:void(0)" (click)="showViewAllLink(item.eligibilityName)">
-              View All
-            </a>
+          <div *ngIf="item.eligibilityValue && item.eligibilityValue.length > getLength(item.eligibilityValue) && criteriaValueKeyValuePair[item.eligibilityName]?.[1]?.includes('...')"
+               class="section-previewactionlink">
+              <a href="javascript:void(0)" (click)="showViewAllLink(item.eligibilityName)">
+                View All
+              </a>
+            </div>
           </div>
         </div>
-      </div>
     </div>
 
     <div class="preview-container">
@@ -102,11 +94,8 @@
         <div *ngFor="let item of criteriaData">
           <div class="section-previewtitle">{{item.criterianame}}</div>
           <div class="section-previewvalue">{{this.criteriaValueKeyValuePair[item.criterianame][1]}} </div>
-          <div *ngIf="item.criteriavalue!=undefined && item.criteriavalue!=null &&
-               item.criteriavalue.length>
-            getLength(item.criteriavalue)
-            && this.criteriaValueKeyValuePair[item.criterianame][1].includes('...')"
-            class="section-previewactionlink">
+          <div *ngIf="item.criteriavalue && item.criteriavalue.length > getLength(item.criteriavalue) && criteriaValueKeyValuePair[item.criterianame]?.[1]?.includes('...')"
+               class="section-previewactionlink">
             <a href="javascript:void(0)" (click)="showViewAllLink(item.criterianame)">
               View All
             </a>
@@ -147,7 +136,7 @@
         <div class="section-previewvaluemultiplier" [innerHTML]="previewMultiplierData">
         </div>
 
-        <div *ngIf="isMultiplierTierEarningValid(previewerewardruledata.rewards.multiplier.multiplierTierEarning)"
+        <div *ngIf="isMultiplierTierEarningValid(previewerewardruledata.rewards?.multiplier?.multiplierTierEarning)"
              class="section-previewtitlemultiplier">Max Base earning for each tier:</div>
         <div class="section-previewvaluemultiplier"
              *ngFor="let item of previewMultiplierTierData">

@@ -5,7 +5,7 @@
 
 // const mock = '/mock';
 // const baseUrl = '/user-access-control/api/v1/';
-import { UserManager, UserManagerSettings, WebStorageStateStore } from 'oidc-client';
+import { UserManagerSettings, WebStorageStateStore } from 'oidc-client';
 
 const APP_URLS = {
   idsAuthority: 'https://olty-dev16-rhel.dev.local/identityserver',
@@ -27,9 +27,6 @@ const OIDC_CLIENT_SETTINGS: UserManagerSettings = {
     scope: 'openid profile admin_ui_profile loyalty.api loyalty.backend loyalty.property loyalty.management loyalty.marketing',
     filterProtocolClaims: true,
     loadUserInfo: true,
-    automaticSilentRenew: true,
-    includeIdTokenInSilentRenew: false,
-    silent_redirect_uri: APP_URLS.loyaltyUiBaseUrl + '/assets/silent-renew.html',
     userStore: new WebStorageStateStore({ store: window.localStorage }),
     monitorSession: false,
     
@@ -49,11 +46,6 @@ export const environment = {
   web_marketingapi_url:'/loyalty.marketingapi/api/v1/',
   web_managementapi_url:'/loyalty.bucketmanagementapi/api/v1/',
   urls: APP_URLS,
-  web_app_url: APP_URLS.webAppBaseUrl,
-  web_app_heartbeat_path: APP_URLS.webAppHeartbeatPath,
-  web_app_logout_url: APP_URLS.webAppContinueIdsLogoutPath,
-  web_app_spa_logout_url: APP_URLS.webAppSpaLogoutPath,
-  web_app_login_url: APP_URLS.webAppLoginPath,
   heartbeat_interval_seconds:30,
   propertyCode:'MC',
   userid:1,//Default

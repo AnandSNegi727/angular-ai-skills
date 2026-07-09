@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-permissiondenied',
@@ -22,28 +21,14 @@ export class PermissiondeniedComponent {
         type: 'secondary',
         size: 'medium'
       },
-      {
-        label: 'Return to Home',
-        ariaLabel: 'Submit Form',
-        disabled: false,
-        color: 'primary',
-        show: true,
-        actionType: 'submit',
-        form: 'myForm',
-        id: 'submit',
-        type: 'primary',
-        size: 'medium'
-      },
     ],
   };
-  constructor(private router: Router) { }
+  constructor() { }
+
   handleButtonClick(footerEventConfig: IFooterEvent) {
     switch (footerEventConfig?.button?.actionType) {
       case 'cancel':
         window.close();
-        break;
-      case 'submit':
-        void this.router.navigateByUrl('/rewardrulelist');
         break;
     }
   }

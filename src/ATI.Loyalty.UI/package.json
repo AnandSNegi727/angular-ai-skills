@@ -3,9 +3,9 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "set WATCHPACK_POLLING=true&& ng serve --poll 2000",
+    "start": "ng serve",
     "build": "ng build",
-    "watch": "set WATCHPACK_POLLING=true&& ng build --watch --poll 2000 --configuration development",
+    "watch": "ng build --watch --configuration development",
     "link:all": "npm link @aristocrat/theme @aristocrat/components",
     "test": "ng test",
     "test:coverage": "ng test --code-coverage"
@@ -23,8 +23,8 @@
     "@angular/platform-browser": "^18.0.0",
     "@angular/platform-browser-dynamic": "^18.0.0",
     "@angular/router": "^18.0.0",
-    "@aristocrat/components": "0.1.1-528-Daily",
-    "@aristocrat/theme": "0.1.1-119-Daily",
+    "@aristocrat/components": "0.1.1-529-Daily",
+    "@aristocrat/theme": "0.1.1-122-Daily",
     "@ngx-translate/core": "^15.0.0",
     "bootstrap": "^5.3.3",
     "exceljs": "^4.4.0",

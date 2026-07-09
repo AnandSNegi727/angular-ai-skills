@@ -29,7 +29,6 @@ namespace ATI.Loyalty.WebApp.Handlers
         public void ProcessRequest(HttpContext context)
         {
             context.Response.ContentType = "application/json";
-            ApplyCorsHeaders(context);
 
             if (string.Equals(context.Request.HttpMethod, "OPTIONS", StringComparison.OrdinalIgnoreCase))
             {
@@ -81,35 +80,6 @@ namespace ATI.Loyalty.WebApp.Handlers
                 context.Response.ContentType = "application/json";
                 context.Response.Write("{\"success\":false,\"error\":\"Internal Server Error\"}");
             }
-        }
-
-        private static void ApplyCorsHeaders(HttpContext context)
-        {
-            string requestOrigin = context.Request.Headers["Origin"];
-            string allowedOrigin = GetLoyaltyUiAllowedOrigin();
-
-            if (!string.IsNullOrWhiteSpace(requestOrigin) &&
-                !string.IsNullOrWhiteSpace(allowedOrigin) &&
-                string.Equals(requestOrigin, allowedOrigin, StringComparison.OrdinalIgnoreCase))
-            {
-                SetResponseHeader(context, "Access-Control-Allow-Origin", requestOrigin);
-                SetResponseHeader(context, "Access-Control-Allow-Credentials", "true");
-                SetResponseHeader(context, "Vary", "Origin");
-            }
-
-            SetResponseHeader(context, "Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-            SetResponseHeader(context, "Access-Control-Allow-Headers", "Content-Type, Accept, X-Requested-With");
-        }
-
-        private static void SetResponseHeader(HttpContext context, string name, string value)
-        {
-            context.Response.Headers.Remove(name);
-            context.Response.Headers.Add(name, value);
-        }
-
-        private static string GetLoyaltyUiAllowedOrigin()
-        {
-            return Utils.WebAppPageHelper.GetLoyaltyUiAllowedOrigin();
         }
     }
 }

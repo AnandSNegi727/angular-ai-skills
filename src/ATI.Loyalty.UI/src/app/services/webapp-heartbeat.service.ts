@@ -4,7 +4,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { EMPTY, fromEvent, merge, Subscription, timer } from 'rxjs';
 import { catchError, filter, switchMap, throttleTime } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
-import { buildWebAppUrl, getWebAppOrigin } from '../utils/webapp-url.util';
+import { getWebAppHeartbeatUrl, getWebAppOrigin } from '../utils/webapp-url.util';
 
 @Injectable({
   providedIn: 'root'
@@ -106,10 +106,7 @@ export class WebappHeartbeatService {
   }
 
   private getHeartbeatUrl(): string {
-    return buildWebAppUrl(
-      environment.urls?.webAppHeartbeatPath ||
-      environment.web_app_heartbeat_path
-    );
+    return getWebAppHeartbeatUrl();
   }
 
   private notifyWebAppBrowserContexts(): void {

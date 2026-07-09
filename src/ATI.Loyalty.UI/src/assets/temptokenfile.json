@@ -1,11 +1,5 @@
 {
   "singlednsname": "https://olty-dev16-rhel.dev.local",
-  "webappFrontChannelLogoutUrl": "http://localhost:52000/SessionOut.aspx?spalogout=1",
   "WEBAPP_URL": "http://localhost:52000",
-  "WEBAPP_HEARTBEAT_PATH": "/live?source=loyaltyui",
-  "HEARTBEAT_INTERVAL_SECONDS": 60,
-  "propertyCode": "PS",
-  "WEBAPP_CONTINUE_IDS_LOGOUT_PATH": "/SessionOut.aspx?continueIdsLogout=1",
-  "WEBAPP_SPA_LOGOUT_PATH": "/SessionOut.aspx?spalogout=1",
-  "WEBAPP_LOGIN_PATH": "/Login.aspx"
+  "propertyCode": "PS"
 }

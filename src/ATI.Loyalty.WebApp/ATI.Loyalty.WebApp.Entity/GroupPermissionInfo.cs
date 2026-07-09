@@ -1658,6 +1658,13 @@ namespace ATI.Loyalty.WebApp.Entity
         /// </value>
         public bool VIEWTRIPSTAB { get; set; }
         /// <summary>
+        /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewtriphist.
+        /// </summary>
+        /// <value>
+        ///   <c>true</c> if viewtriphist; otherwise, <c>false</c>.
+        /// </value>
+        public bool VIEWTRIPHIST { get; set; }
+        /// <summary>
         /// Gets or sets a value indicating whether this <see cref="GroupPermissionInfo"/> is viewtierhistorytab.
         /// </summary>
         /// <value>

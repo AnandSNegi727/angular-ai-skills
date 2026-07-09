@@ -9,6 +9,7 @@
 <%@ Register Assembly="AjaxControlToolkit, Version=19.1.0.0, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 
 <%@ Register Src="UserControls/uc_MainSidebar.ascx" TagName="ucSidebar" TagPrefix="ucs" %>
+<%@ Register Src="UserControls/uc_MainHeaderControl.ascx" TagName="ucHeader" TagPrefix="uch" %>
 <%@ Register Src="UserControls/uc_PlayerDashBoardTopMenu.ascx" TagName="UcTopMenuHeader" TagPrefix="uc" %>
 
 <!DOCTYPE html>
@@ -92,9 +93,6 @@
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
     <script type="text/javascript">
-        window.LoyaltyUiAllowedOrigin = '<%= LoyaltyUiAllowedOriginForScript %>';
-        window.WebAppUnifiedLogoutUrl = '<%= UnifiedLogoutUrlForScript %>';
-
         function navigateToUnifiedLogout(event, source) {
             if (event) {
                 if (event.preventDefault) {
@@ -308,6 +306,8 @@
     </script>
     <form id="form1" runat="server">
         <input type="text" name="txtUserame" id="txtUserame" style="width: 0; height: 0; visibility: hidden; position: absolute; left: 0; top: 0" />
+        <asp:HiddenField ID="hdnLoyaltyUiAllowedOrigin" runat="server" />
+        <asp:HiddenField ID="hdnUnifiedLogoutUrl" runat="server" />
         <asp:HiddenField ID="hdnReset" runat="server" Value="2" />
         <asp:HiddenField ID="hidnWaitPeriod" runat="server" />
         <asp:HiddenField ID="hidAssignWaitPeriod" runat="server" />
@@ -323,6 +323,15 @@
                     Name="Infragistics.Web.UI.SharedScripts.igDragDrop.js" />
             </Scripts>
         </asp:ScriptManager>
+        <script type="text/javascript">
+            (function initializeUnifiedLogoutConfig() {
+                var loyaltyUiAllowedOriginField = document.getElementById('<%= hdnLoyaltyUiAllowedOrigin.ClientID %>');
+                var unifiedLogoutUrlField = document.getElementById('<%= hdnUnifiedLogoutUrl.ClientID %>');
+
+                window.LoyaltyUiAllowedOrigin = loyaltyUiAllowedOriginField ? loyaltyUiAllowedOriginField.value : '';
+                window.WebAppUnifiedLogoutUrl = unifiedLogoutUrlField ? unifiedLogoutUrlField.value : '';
+            })();
+        </script>
 
         <div class="wrapper">
             <%-- main header --%>
@@ -384,7 +393,7 @@
                         </a>
                         <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow" style="left: 0px; right: inherit;">
                             <li>
-                                <a href="<%= UnifiedLogoutUrl %>" class="dropdown-item" id="ctl00_lnkLogout" onclick="return navigateToUnifiedLogout(event, 'header-user-dropdown');">
+                                <a id="lnkUnifiedLogout" runat="server" href="SessionOut.aspx" class="dropdown-item" onclick="return navigateToUnifiedLogout(event, 'header-user-dropdown');">
                                     <i class="fas fa-sign-out-alt"></i>
                                     Logout
                                 </a>

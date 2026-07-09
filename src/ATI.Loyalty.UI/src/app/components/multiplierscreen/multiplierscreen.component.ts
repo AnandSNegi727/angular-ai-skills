@@ -3,7 +3,7 @@ import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Valida
 import { IDropdownConfig, IDropdownEvent } from '@aristocrat/components/atoms/dropdown';
 import { IInputFieldConfig } from '@aristocrat/components/atoms/input-field';
 import { ErrorStatusCode } from '../../shared/constants/errorStatusCode';
-import { MultiPlierReward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
+import { BucketEarningReward, MultiPlierReward, PeriodicAward, Reward, RewardRule, RewardRuleResponse } from '../../models/rewardrule';
 import { environment } from 'src/environments/environment';
 import { catchError, lastValueFrom, Observable, throwError } from 'rxjs';
 import { AuthService } from '@aristocrat/components/auth';
@@ -17,6 +17,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { BucketearningComponent } from '../bucketearning/bucketearning.component';
 import { PeriodicAwardComponent } from '../periodic-award/periodic-award.component';
 import { IFooter, IFooterEvent } from '@aristocrat/components/organisms/shell/footer';
+import { getUnauthorizedErrorMessage } from 'src/app/utils/unauthorized-error.util';
 
 @Component({
   selector: 'app-multiplierscreen',
@@ -33,7 +34,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   bucketTypeMasterList: any[] | null;
   multiplierMaxLength: number = 9;
   customOptions = [{ label: "Bucket Earning", value: "1" }, { label: "Periodic Award", value: "2" }, { label: "Multiplier", value: "3" }];
-  selectedRadioOption: string = "1";
+  selectedRadioOptionCtrl = new FormControl('1');
   @Output() savemultiplier = new EventEmitter<RewardRule>();
   @Output() backMultiplier = new EventEmitter<any>();
   @Output() confirmNavigation = new EventEmitter<boolean>();
@@ -122,6 +123,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   @ViewChild(BucketearningComponent) childComponent!: BucketearningComponent;
   @ViewChild(PeriodicAwardComponent) periodicAwardChildComponent!: PeriodicAwardComponent;
   multiplierplaintext: string = '';
+  rewardTypeChangePopupModelConfig: IPopUpDialogData;
 
   footerConfig: IFooter;
   // #endregion
@@ -140,6 +142,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.errorSnackbarConfig = this.rewardruleHelper.getDefaultErrorSnabarConfig(RewardRuleConstant.GENERICERRORMESSAGE, 0);
     this.cancelPopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
     this.backPopupModelConfig = this.rewardruleHelper.getDefaultbackPopUpConfig();
+    this.rewardTypeChangePopupModelConfig = this.rewardruleHelper.getDefaultCancelPopUpConfig();
+    this.rewardTypeChangePopupModelConfig.title = 'Are you sure you want to continue changing the reward type?'
+    this.rewardTypeChangePopupModelConfig.body = ''
+    if (this.rewardTypeChangePopupModelConfig.buttons != undefined) {
+      this.rewardTypeChangePopupModelConfig.buttons[0].label = 'No'
+      this.rewardTypeChangePopupModelConfig.buttons[1].label = 'Yes'
+    }
     this.createFormControls();
     if (this.rewardRuleService.isEditOrCopyModeEnable()) {
       this.setControlDynamic();
@@ -264,7 +273,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       let urlname: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&baseBucketAccountName=${value}`;
       const responsedata = this.externalService.GetAllData(urlname);
       this.targetbucketTypeList=[];
-      const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+      const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
       if (getallResponse.result.single != undefined) {
         this.targetbucketTypeList = getallResponse.result.single.targetBucketViewList;
       }
@@ -278,13 +287,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   private async setControls(tiercoll: any='', tierids: number[]=[]) {
     let marketingMetaDataUrl: string = `${environment.web_marketingapi_url}metadata?user=${environment.loggedinusername}&domain=${environment.domainname}&$search=MultiplierEarningTimeframe,BucketView`;
     const responsedata = this.externalService.GetAllData(marketingMetaDataUrl);
-    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    const getallResponse = await lastValueFrom(responsedata).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
     if (getallResponse.result.single != undefined) {
       this.bucketTypeList = getallResponse.result.single.baseBucketViewList;         
     }
     let tierDataUrl: string = `${environment.web_propertyeapi_url}propertyinfo/clubranks`;
     const tierDataResponse = this.externalService.GetAllData(tierDataUrl);
-    const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.authService.signout() : null; });
+    const tierDataResult = await lastValueFrom(tierDataResponse).catch((error: HttpErrorResponse) => { error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ? this.showUnauthorizedError(error) : null; });
     let tierResponse = tierDataResult.result.single.filter((X: any) => X.clubActive === true);
     this.allActiveTiers = [];
     if (tierResponse != undefined) {
@@ -441,13 +450,13 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.tiercollection.updateValueAndValidity();
   }
   onSubmit(iscancel: boolean, isback: boolean) {
-    if (this.selectedRadioOption === "1") {
+    if (this.selectedRadioOptionCtrl.value === "1") {
       this.childComponent.submitBucketEarning(iscancel, isback,this.isStepperClick);
     }
-    else if (this.selectedRadioOption === "2") {
+    else if (this.selectedRadioOptionCtrl.value === "2") {
       this.periodicAwardChildComponent.onSubmit(iscancel, isback, this.isStepperClick);
     }
-    else if (this.selectedRadioOption === "3") {
+    else if (this.selectedRadioOptionCtrl.value === "3") {
       if (this.rewardRuleMultiplierForm.valid) {
 
         var rewardRuleObj: RewardRule = {} as RewardRule;         
@@ -485,7 +494,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
             const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
             const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
               error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-                this.authService.signout() : null;
+                this.showUnauthorizedError(error) : null;
             });
             if (getallResponse.result.single != undefined) {
               this.editResponseData = {} as RewardRule
@@ -539,7 +548,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.rewardRuleMultiplierForm.markAsUntouched();
         this.rewardRuleMultiplierForm.updateValueAndValidity();
         if (iscancel)
-          this.router.navigate(['/rewardrulelist']);
+          this.rewardRuleService.redirectToListPage();
         else if (isback) {
           let backRouteDetails: any = { backCall: isback, rewardData: res?.result?.single[0]?.right, stepperClick: this.isStepperClick ? this.isStepperClick : undefined };
           this.backMultiplier.emit(backRouteDetails);
@@ -549,7 +558,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       },
       error: (err: any) => {
         if (err.status == ErrorStatusCode.UNAUTHORIZEDSTATUSCODE) {
-          this.authService.signout();
+          this.showUnauthorizedError(err);
         }
         else if (err.status == ErrorStatusCode.BADREQUESTSTATUSCODE) {
           if (err.error.errors?.length > 0) {
@@ -572,14 +581,14 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.rewardRuleMultiplierForm.markAsPristine();
         this.rewardRuleMultiplierForm.markAsUntouched();
         this.rewardRuleMultiplierForm.updateValueAndValidity();
-        if (this.selectedRadioOption == '3') {
+        if (this.selectedRadioOptionCtrl.value == '3') {
           this.editModeProcessInMultiplierForm().then(x => {
             this.backMultiplier.emit({backCall:this.isBackRoute,stepperClick:this.isStepperClick});            
             this.isBackRoute = false;
             this.isStepperClick=undefined;
           })
         }
-        if (this.selectedRadioOption == '1') {
+        if (this.selectedRadioOptionCtrl.value == '1') {
           this.childComponent.editModeProcessInBucketEarningForm().then(x => {
             this.backMultiplier.emit({backCall:this.isBackRoute,stepperClick:this.isStepperClick});
             this.isBackRoute = false;
@@ -587,7 +596,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           }
           )
         }
-        if (this.selectedRadioOption == '2') {
+        if (this.selectedRadioOptionCtrl.value == '2') {
           if (this.rewardRuleData?.ruleId > 0 && (this.rewardRuleData?.reward?.rewardType == RewardRuleConstant.PERIODICAWARD || this.rewardRuleData?.reward?.rewardType == EnumRewardType.PeriodicAward)) {
             this.periodicAwardChildComponent.patchPeriodicFormData();
           } else {
@@ -602,7 +611,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         }  
         break;
       case 'save':   
-        if (this.rewardRuleMultiplierForm.invalid && this.selectedRadioOption === '3') {
+        if (this.rewardRuleMultiplierForm.invalid && this.selectedRadioOptionCtrl.value === '3') {
           this.rewardRuleMultiplierForm.markAllAsTouched();
           this.isStepperClick=undefined;
           this.savedAfterPopup.emit({ saved: false, isvalid: 'invalid' });
@@ -622,7 +631,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   cancelConfirmation(value: any) {
     switch (value?.Action) {
       case "Yes":
-        this.router.navigate(['/rewardrulelist']);
+        this.rewardRuleService.redirectToListPage();
         break;
       case this.cancelButtonPopUpLabel == undefined ? 'Save as Draft' : this.cancelButtonPopUpLabel:
         this.onSubmit(true, false)
@@ -635,7 +644,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   backFromEligibility() {
     this.isBackRoute = true;
     this.isStepperClick=undefined;
-    if (this.selectedRadioOption === "1") {
+    if (this.selectedRadioOptionCtrl.value === "1") {
       if (this.childComponent.hasDirtyOrInvalidBucketEarningControls()) {
         this.isBackRoute = true;
         (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
@@ -645,7 +654,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.isBackRoute = false;
       }
     }
-    else if (this.selectedRadioOption === "2") {
+    else if (this.selectedRadioOptionCtrl.value === "2") {
       if (this.periodicAwardChildComponent.hasDirtyOrInvalidPeriodicAwardControls()) {
         this.isBackRoute = true;
         (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
@@ -655,7 +664,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         this.isBackRoute = false;
       }
     }
-    else if (this.selectedRadioOption === "3") {
+    else if (this.selectedRadioOptionCtrl.value === "3") {
       const hasUnsavedChanges = this.hasDirtyOrInvalidMultiplierControls();
       if (hasUnsavedChanges || this.rewardRuleMultiplierForm.touched) {
         this.isBackRoute = true;
@@ -667,19 +676,19 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     }
   }
   public checkDirtyAndConfirmNavigation() {    
-    if (this.selectedRadioOption == '3' && (this.hasDirtyOrInvalidMultiplierControls() || this.rewardRuleMultiplierForm.touched)) {
+    if (this.selectedRadioOptionCtrl.value == '3' && (this.hasDirtyOrInvalidMultiplierControls() || this.rewardRuleMultiplierForm.touched)) {
       (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
       this.isStepperClick=true;
       this.confirmNavigation.emit(false);
       return false
     }
-    else if (this.selectedRadioOption == '2' && this.periodicAwardChildComponent.hasDirtyOrInvalidPeriodicAwardControls()) {
+    else if (this.selectedRadioOptionCtrl.value == '2' && this.periodicAwardChildComponent.hasDirtyOrInvalidPeriodicAwardControls()) {
       (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
       this.isStepperClick = true;
       this.confirmNavigation.emit(false);
       return false
     }
-    else if (this.selectedRadioOption == '1' && this.childComponent.hasDirtyOrInvalidBucketEarningControls()) {
+    else if (this.selectedRadioOptionCtrl.value == '1' && this.childComponent.hasDirtyOrInvalidBucketEarningControls()) {
       (document.querySelector('#multiplier-back-button-modal button') as HTMLElement).click();
       this.isStepperClick=true;
       this.confirmNavigation.emit(false);
@@ -794,15 +803,59 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
     this.savemultiplier.emit($event);
   }
 
-  onChangeRadioOption() {
-    switch (this.selectedRadioOption) {
-      case "1":
+  rewardTypeChangeConfirmation(value: any) {
+    switch (value?.Action) {
+      case "Yes":
+        switch (this.rewardRuleData?.reward?.rewardType) {
+          case RewardRuleConstant.PERIODICAWARD:
+            this.rewardRuleData.reward.rewardType = "";
+            this.rewardRuleData.reward.periodicAward = {} as PeriodicAward; 
+            break;
+          case RewardRuleConstant.BUCKETEARNING: case EnumRewardType.BucketEarning:
+            this.rewardRuleData.reward.rewardType = "";
+            this.rewardRuleData.reward.bucketEarningReward = {} as BucketEarningReward; 
+            break;
+          case RewardRuleConstant.MULTIPLIER:
+            this.rewardRuleData.reward.rewardType = "";
+            this.rewardRuleData.reward.multiPlierReward = {} as MultiPlierReward; 
+            break;
+        }
         break;
-      case "2":
+      case "Dialog Opened":
+        return;
+      default:
+        switch (this.rewardRuleData?.reward?.rewardType) {
+          case RewardRuleConstant.PERIODICAWARD:
+            this.selectedRadioOptionCtrl.setValue(this.customOptions.find(x => x.label === RewardRuleConstant.PERIODICAWARD)?.value ?? "");
+            break;
+          case RewardRuleConstant.BUCKETEARNING: case EnumRewardType.BucketEarning:
+            this.selectedRadioOptionCtrl.setValue(this.customOptions.find(x => x.label === RewardRuleConstant.BUCKETEARNING)?.value ?? "");
+            break;
+          case RewardRuleConstant.MULTIPLIER:
+            this.selectedRadioOptionCtrl.setValue(this.customOptions.find(x => x.label === RewardRuleConstant.MULTIPLIER)?.value ?? "");
+            break;
+        }
         break;
-      case "3":
+    }
+  }
+
+  onChangeRadioOption(value: any) {
+    this.selectedRadioOptionCtrl.setValue(value);
+    if (this.rewardRuleData?.reward?.rewardType != null && this.rewardRuleData?.reward?.rewardType != "") {
+      if (value == "3") {
         this.resetMultiplierForm();
-        break;
+      }
+      (document.querySelector('#reward-type-change-modal button') as HTMLElement).click();
+    } else {
+      switch (value) {
+        case "1":
+          break;
+        case "2":
+          break;
+        case "3":
+          this.resetMultiplierForm();
+          break;
+      }
     }
   }
 
@@ -829,7 +882,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
       const resultData = this.rewardRuleService.getRewardRuleById(marketingMetaDataUrl);
       const getallResponse: any = await lastValueFrom(resultData).catch((error: HttpErrorResponse) => {
         error.status === ErrorStatusCode.UNAUTHORIZEDSTATUSCODE ?
-          this.authService.signout() : null;
+          this.showUnauthorizedError(error) : null;
       });
       if (getallResponse.result.single != undefined) {
         this.editResponseData = getallResponse.result.single;
@@ -842,7 +895,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
         let periodicAward = this.editResponseData.reward.periodicAward;
         this.rewardRuleData = this.editResponseData;
         if (multiplierReward != null && multiplierReward != undefined) {
-          this.selectedRadioOption = "3"
+          this.selectedRadioOptionCtrl.setValue("3");
           this.rewardRuleMultiplierForm.get('multiplierpoint')?.setValue(multiplierReward.multiplier)
           this.rewardRuleMultiplierForm.get('basebucket')?.setValue(multiplierReward.baseAccountName)
           this.bindTargetBucketByBaseBucketViewId(multiplierReward.baseAccountName).then(x => {
@@ -893,10 +946,10 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
           }
         }
         else if (periodicAward != null && periodicAward != undefined) {
-          this.selectedRadioOption = "2"
+          this.selectedRadioOptionCtrl.setValue("2");
         }
         else {
-          this.selectedRadioOption = "1"
+          this.selectedRadioOptionCtrl.setValue("1");
         }
       }
     } catch (error) {
@@ -1007,5 +1060,11 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   getFormControl(controlName: string): FormControl {
     return this.rewardRuleMultiplierForm.get(controlName) as FormControl;
   }
+
+  private showUnauthorizedError(error: any): void {
+    this.errorSnackbarConfig.message = getUnauthorizedErrorMessage(error);
+    (document.querySelector('#error-multiplier-snackbar-wrapper button') as HTMLElement)?.click();
+  }
   // #endregion
 }
+

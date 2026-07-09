@@ -17,7 +17,6 @@ using ATI.Loyalty.Models.BO.GroupsAndRewards;
 using ATI.Loyalty.Models.Constants;
 using ATI.Loyalty.Models.Enums.GroupsAndRewards;
 using ATI.Loyalty.Rewards.DAL;
-using ATI.Loyalty.WebApp.App_Constants;
 using ATI.Loyalty.WebApp.Business;
 using ATI.Loyalty.WebApp.Common;
 using ATI.Loyalty.WebApp.CommonBase;
@@ -65,6 +64,7 @@ namespace ATI.Loyalty.WebApp
         private const string TRANSPORTATION_BENEFIT_ID = "2";
         private const string GRID_SELECTED_ROW_INDEX = "GridSelectedRowIndex";
         private const string WHITESPACE = " ";
+        private const string REWARD_RULE_LIST_URL_PATH = "/rewardrulelist?GroupAndReward=MultiplierRules";
         #endregion
 
         #region Variable Declaration
@@ -416,6 +416,7 @@ namespace ATI.Loyalty.WebApp
 
         public bool AddBenefitPermission = true;
         public bool BuildRulesPermission = false;
+        public bool IsGroupExpired = false;
         #endregion Properties
 
         protected void Page_Load(object sender, EventArgs e)
@@ -462,7 +463,7 @@ namespace ATI.Loyalty.WebApp
                         GroupStartDate = group.StartDate;
                         GroupEndDate = group.EndDate;
 
-                        IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                        IEnumerable<GroupBenefit> selectedBenfits = GetGroupOptionBenefits(group.GroupMasterID);
                         populateBenefits(selectedBenfits);
                         if (selectedBenfits.Any(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID))
                             rewardMatrixStatus(selectedBenfits);
@@ -487,6 +488,15 @@ namespace ATI.Loyalty.WebApp
             return (Session["GroupMasterId"] != null && Convert.ToInt32(Session["GroupMasterId"]) > 0);
         }
 
+        private IEnumerable<GroupBenefit> GetGroupOptionBenefits(int groupMasterId)
+        {
+            IEnumerable<GroupBenefit> groupOptionBenefits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(groupMasterId);
+
+            return groupOptionBenefits == null
+                ? Enumerable.Empty<GroupBenefit>()
+                : groupOptionBenefits;
+        }
+
         public bool IsGroupOptionsChanged()
         {
             bool isChanged = false;
@@ -495,7 +505,7 @@ namespace ATI.Loyalty.WebApp
                 var group = (Group)Session["GroupInfo"];
                 masterGroupId = group.GroupMasterID;
 
-                IEnumerable<GroupBenefit> selectedBenefits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
+                IEnumerable<GroupBenefit> selectedBenefits = GetGroupOptionBenefits(masterGroupId);
                 IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits();
 
                 int? doormanBenefitID = benefits?.FirstOrDefault(x => x.BenefitName.Equals("Doorman", StringComparison.InvariantCultureIgnoreCase))?.BenefitID;
@@ -978,10 +988,10 @@ namespace ATI.Loyalty.WebApp
             {
                 if (Session["GroupInfo"] != null && (((Group)Session["GroupInfo"]).GroupExpired == true))
                 {
+                    IsGroupExpired = true;
                     foreach (ListItem listBoxItem in lstBenefits.Items)
                     {
-                        if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(listBoxItem.Value)).IsConfigurable
-                            && !listBoxItem.Text.Equals(FixedBenefits.Multiplier.GetDisplayName(), StringComparison.OrdinalIgnoreCase))
+                        if ((bool)!Benefits.First(b => b.BenefitID == Convert.ToInt32(listBoxItem.Value)).IsConfigurable)
                         {
                             listBoxItem.Attributes.Add("class", "disabled");
                         }
@@ -1004,6 +1014,10 @@ namespace ATI.Loyalty.WebApp
                     TransportationManagementGrid.CheckBoxEnabled = btnTransportationSave.Enabled = btnAddEventBlock.Enabled = EventBlockGrid.ActionVisible =
                     EventBlockGrid.ActionEnabled = uc_CustomDataListOffer.DeleteVisible = ddlRewards.Enabled = btnRewardsMatrix.Enabled = false;
                     divNonConfiguredControls.Disabled = true;
+
+                    lkbConfigMultiplier.Enabled = false;
+                    lkbConfigMultiplier.OnClientClick = "return false;";
+                    lkbConfigMultiplier.CssClass = "btn btn-sm btn-info config-multiplier-disabled";
                 }
 
             }
@@ -1369,11 +1383,15 @@ namespace ATI.Loyalty.WebApp
                 {
                     var args = e.CommandArgument.ToString().Split(',');
                     long ruleId = Convert.ToInt64(args[0]);                    
-                    string ruleStatus = args.Length > 1 ? GetApiRewardRuleStatus(args[1]) : string.Empty;                    
-
-                    string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
-                    string angularAppUrl = "" + baseUrl + "/rewardrulelist?ruleid=" + ruleId + "&rulestatus=" + ruleStatus;
-                    ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
+                    string ruleStatus = args.Length > 1 ? GetApiRewardRuleStatus(args[1]) : string.Empty;
+                    int groupId = 0;
+                    var groupInfo = (Group)Session["GroupInfo"];
+                    if (groupInfo != null)
+                    {
+                        groupId = groupInfo.GroupMasterID;
+                    }                    
+                    string angularAppUrl = BuildRewardRuleListUrl("&ruleid=" + ruleId + "&rulestatus=" + HttpUtility.UrlEncode(ruleStatus));
+                    OpenLoyaltyUiTab(angularAppUrl);
                 }
                 else if (isDeleteCommand)
                 {
@@ -1392,7 +1410,7 @@ namespace ATI.Loyalty.WebApp
                         .Select(x => Convert.ToInt64(x.Value))
                         .ToList();
 
-                    if (!remainingIds.Any() && IsOnlyMultiplierSelectedBenefit())
+                    if (!remainingIds.Any() && IsMultiplierSelectedBenefit())
                     {
                         RemoveMultiplierFromSelectedBenefits();
                     }
@@ -1407,12 +1425,11 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private bool IsOnlyMultiplierSelectedBenefit()
+        private bool IsMultiplierSelectedBenefit()
         {
             string multiplierBenefitName = FixedBenefits.Multiplier.GetDisplayName();
 
             return SelectedBenefits != null
-                && SelectedBenefits.Count == 1
                 && SelectedBenefits.Any(x => x.BenefitName.Equals(multiplierBenefitName, StringComparison.OrdinalIgnoreCase));
         }
 
@@ -1447,7 +1464,7 @@ namespace ATI.Loyalty.WebApp
                 dtConfigureBenefits.Columns.Add(BENEFITNAME);
                 dtConfigureBenefits.Columns.Add(IsConfigured, typeof(bool));
                 int selectedCount = 0;
-                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                IEnumerable<GroupBenefit> selectedBenfits = GetGroupOptionBenefits(group.GroupMasterID);
                 SelectedBenefits = new List<GroupMasterBenefits>();
                 foreach (ListItem item in lstBenefits.Items)
                 {
@@ -1556,7 +1573,7 @@ namespace ATI.Loyalty.WebApp
                                 divPeriodicMultiplier.Visible = true;
                                 SelectedBenefits.Add(new GroupMasterBenefits() { BenefitID = Convert.ToByte(item.Value), BenefitName = item.Text });
                                 giveWarningMessage = true;
-                                lblErrorMessage.Text = "Multiplier benefit cannot be removed as active periodic multiplier(s) are associated.";
+                                lblErrorMessage.Text = Localize("VALIDATION_ACTIVE_MULTIPLIER_ASSOCIATED");
                                 lblErrorMessage.ForeColor = System.Drawing.Color.Red;
                             }
                             else if (rptPeriodicMultiplier?.Items?.Count > 0)
@@ -1694,7 +1711,7 @@ namespace ATI.Loyalty.WebApp
                         GroupBenefits = new List<GroupBenefit>()
                     };
                     IEnumerable<GroupMasterBenefits> benefits = ApiHelper.RestApiAccess.GetMasterBenefits()?.FindAll(x => x.Active);
-                    IEnumerable<GroupBenefit> allSelectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                    IEnumerable<GroupBenefit> allSelectedBenfits = GetGroupOptionBenefits(group.GroupMasterID);
                     if (SelectedBenefits.Count > 0)
                     {
                         GroupOptionBenefitRequest groupOptionBenefitRequest = new GroupOptionBenefitRequest();
@@ -1999,7 +2016,7 @@ namespace ATI.Loyalty.WebApp
                         lblErrorMessage.Text = Localize("SAVE_MESSAGE");
                         lblErrorMessage.ForeColor = System.Drawing.Color.Green;
                     }
-                    IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                    IEnumerable<GroupBenefit> selectedBenfits = GetGroupOptionBenefits(group.GroupMasterID);
                     GroupSelectedBenefit = selectedBenfits?.Select(x => x.BenefitID).ToList();
                     TourIdsToAdd = null;
                     EventBlockDetails = null;
@@ -2098,7 +2115,7 @@ namespace ATI.Loyalty.WebApp
 
         protected void btnRewardsMatrix_Click(object sender, EventArgs e)
         {
-            IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+            IEnumerable<GroupBenefit> selectedBenfits = GetGroupOptionBenefits(group.GroupMasterID);
             var data = selectedBenfits.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.Rewards.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID).Select(x => new { x.GroupBenefitID }).FirstOrDefault();
 
             if (this.RewardMatrixConfiguration.IsNullOrEmpty())
@@ -2324,7 +2341,7 @@ namespace ATI.Loyalty.WebApp
                     {
                         int benefitId = Convert.ToInt32(e.CommandArgument);
                         GroupBenefitID = 0;
-                        IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(masterGroupId);
+                        IEnumerable<GroupBenefit> selectedBenfits = GetGroupOptionBenefits(masterGroupId);
                         if (selectedBenfits != null && selectedBenfits.Any(x => x.BenefitID == benefitId))
                             GroupBenefitID = selectedBenfits.FirstOrDefault(x => x.BenefitID == benefitId).GroupBenefitID;
                     }
@@ -4246,7 +4263,7 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureEventBlock", "ShowEventBlockModal('" + header + "');", true);
                 BindEvents();
                 lblEventBlockError.Text = String.Empty;
-                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                IEnumerable<GroupBenefit> selectedBenfits = GetGroupOptionBenefits(group.GroupMasterID);
                 selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.EventBlock.GetDisplayName(), StringComparison.OrdinalIgnoreCase)).BenefitID).ToList();
                 List<EventBlockDetailsEntity> detailsEntity = new List<EventBlockDetailsEntity>();
                 if (selectedBenfits?.Any() == true && selectedBenfits?.Any(x => x.OtherBenefitTypeID.HasValue == true) == true)
@@ -4273,7 +4290,7 @@ namespace ATI.Loyalty.WebApp
                 ScriptManager.RegisterStartupScript(this.Page, GetType(), "ConfigureTransportationManagement", "ShowTransportationManagement('" + header + "');", true);
                 lblTransportationErrorMessage.Text = String.Empty;
                 TransportationManagementGrid.ResetPageIndex();
-                IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+                IEnumerable<GroupBenefit> selectedBenfits = GetGroupOptionBenefits(group.GroupMasterID);
                 selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.TransportationManagement.GetDisplayName())).BenefitID).ToList();
                 List<TourDetailsEntity> scheduledTours = new List<TourDetailsEntity>();
                 DataTable dt = new ScheduledTourDAL().GetScheduledTourSummaryForGroups(new TourSearchCriteria
@@ -4435,7 +4452,7 @@ namespace ATI.Loyalty.WebApp
         protected void btnTransportationCancel_Click(object sender, EventArgs e)
         {
             TourIdsToAdd = new List<long>();
-            IEnumerable<GroupBenefit> selectedBenfits = ApiHelper.RestApiAccess.GetGroupOptionBenefits(group.GroupMasterID);
+            IEnumerable<GroupBenefit> selectedBenfits = GetGroupOptionBenefits(group.GroupMasterID);
             selectedBenfits = selectedBenfits?.Where(x => x.BenefitID == Benefits?.FirstOrDefault(y => y.BenefitName.Equals(FixedBenefits.TransportationManagement.GetDisplayName())).BenefitID).ToList();
             if (selectedBenfits?.Any() == true)
             {
@@ -4456,9 +4473,59 @@ namespace ATI.Loyalty.WebApp
 
         protected void lkbConfigMultiplier_Click(object sender, EventArgs e)
         {
-            string baseUrl = WebAppPageHelper.GetSystemSettingValue(AppConstants.AutoConfigAddress);
-            string angularAppUrl = "" + baseUrl + "/rewardrulelist?GroupAndReward=MultiplierRules";
-            ScriptManager.RegisterStartupScript(this.Page, GetType(), "OpenAngularApp", $"window.open('{angularAppUrl}', '_blank');", true);
+            int groupId = 0;
+            var groupInfo = (Group)Session["GroupInfo"];
+            if (groupInfo != null)
+            {
+                groupId = groupInfo.GroupMasterID;
+            }
+            string angularAppUrl = BuildRewardRuleListUrl(string.Empty);
+            OpenLoyaltyUiTab(angularAppUrl);
+        }
+
+        protected void lkbRuleName_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                int groupId = 0;
+                var groupInfo = (Group)Session["GroupInfo"];
+                if (groupInfo != null)
+                {
+                    groupId = groupInfo.GroupMasterID;
+                }
+
+                long ruleId = 0;
+                string ruleStatus = string.Empty;
+                var lkbRule = sender as LinkButton;
+                if (lkbRule != null && !string.IsNullOrEmpty(lkbRule.CommandArgument))
+                {
+                    var args = lkbRule.CommandArgument.Split(',');
+                    long.TryParse(args[0], out ruleId);
+                    ruleStatus = args.Length > 1 ? GetApiRewardRuleStatus(args[1]) : string.Empty;
+                }
+                string angularAppUrl = BuildRewardRuleListUrl("&ruleid=" + ruleId + "&rulestatus=" + HttpUtility.UrlEncode(ruleStatus) + "&opensummary=true");
+                OpenLoyaltyUiTab(angularAppUrl);
+            }
+            catch (Exception ex)
+            {
+                ErrorLoggerDAL.ErrorLog(MethodBase.GetCurrentMethod().Name, this.GetType().Name, ex.ToString());
+            }
+        }
+
+        private string BuildRewardRuleListUrl(string queryStringSuffix)
+        {
+            return WebAppPageHelper.BuildLoyaltyUiUrl(REWARD_RULE_LIST_URL_PATH + queryStringSuffix);
+        }
+
+        private void OpenLoyaltyUiTab(string loyaltyUiUrl)
+        {
+            string encodedUrl = HttpUtility.JavaScriptStringEncode(loyaltyUiUrl ?? string.Empty);
+            ScriptManager.RegisterStartupScript(
+                this.Page,
+                GetType(),
+                "OpenAngularApp",
+                $"window.open('{encodedUrl}', '_blank');",
+                true);
         }
 
         protected void rptRewardMatrix_ItemDataBound(object sender, RepeaterItemEventArgs e)

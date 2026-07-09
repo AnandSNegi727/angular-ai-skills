@@ -12,6 +12,7 @@ import { AuthService } from '@aristocrat/components/auth';
 import { filter, Subscription } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { WebappHeartbeatService } from './services/webapp-heartbeat.service';
+import { LoaderService } from './services/loader.service';
 
 @Component({
   selector: 'app-root',
@@ -35,15 +36,12 @@ export class AppComponent implements OnInit, OnDestroy {
   private logoutBroadcastChannel?: BroadcastChannel;
   private forcedLogoutMonitorId: number | null = null;
 
-  title = 'ATI.Loyalty.UI';
-  apiUrl: string = 'Comp';
-
   private readonly storageEventHandler = (event: StorageEvent) => {
     if (event.key !== this.forcedLogoutSignalKey || !event.newValue) {
       return;
     }
 
-    this.triggerForcedLogout('storage-event');
+    this.triggerForcedLogout();
   };
   
 
@@ -54,7 +52,8 @@ export class AppComponent implements OnInit, OnDestroy {
     private snackbar: SnackbarService,
     private router: Router,
     private authService: AuthService,
-    private webappHeartbeatService: WebappHeartbeatService
+    private webappHeartbeatService: WebappHeartbeatService,
+    public loaderService: LoaderService
   ) {
     this.subscriptions.add(
       this.router.events
@@ -203,10 +202,15 @@ export class AppComponent implements OnInit, OnDestroy {
     this.logoutInProgress = true;
 
     this.clearAuthState().finally(() => {
+      const queryParams = {
+        source: 'webapp-forced',
+        redirectToIdsLogin: '1',
+        closeLoyaltyUiTab: '1'
+      };
+
       this.router.navigate(['/loggedout'], {
         queryParams: {
-          source: 'webapp-forced',
-          redirectToIdsLogin: '1'
+          ...queryParams
         }
       });
 
@@ -238,8 +242,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private removeOidcStorageEntries() {
     try {
-      const removedKeys: string[] = [];
-
       const prefixes = [
         'oidc.user:',
         'oidc.',
@@ -255,7 +257,6 @@ export class AppComponent implements OnInit, OnDestroy {
         }
 
         if (prefixes.some((prefix) => key.indexOf(prefix) === 0)) {
-          removedKeys.push(key);
           window.localStorage.removeItem(key);
         }
       }
@@ -273,11 +274,11 @@ export class AppComponent implements OnInit, OnDestroy {
     this.logoutBroadcastChannel = new BroadcastChannel('loyaltyui.logout');
 
     this.logoutBroadcastChannel.onmessage = (event: MessageEvent) => {
-      this.triggerForcedLogout('BroadcastChannel');
+      this.triggerForcedLogout();
     };
   }
 
-  private triggerForcedLogout(reason: string) {
+  private triggerForcedLogout() {
     if (this.logoutInProgress) {
       return;
     }
@@ -308,7 +309,7 @@ export class AppComponent implements OnInit, OnDestroy {
         return;
       }
 
-      this.triggerForcedLogout('forced-logout-monitor');
+      this.triggerForcedLogout();
     }, 1000);
   }
 
