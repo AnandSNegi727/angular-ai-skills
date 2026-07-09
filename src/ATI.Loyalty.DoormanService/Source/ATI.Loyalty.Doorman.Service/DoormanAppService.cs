@@ -58,7 +58,7 @@ namespace ATI.Loyalty.Doorman.Service
         public override async Task StopAsync(CancellationToken cancellationToken)
         {
             _logger.Information("Stopping:" + ServiceName + "Service");
-            _engine.Stop();
+            _engine?.Stop();
             _logger.Information("Worker stopped at: {time}", DateTimeOffset.Now);
             await base.StopAsync(cancellationToken).ConfigureAwait(false);
         }

@@ -91,7 +91,7 @@ namespace ATI.Loyalty.Doorman.Service
             // because in constructor of ConfigurationBLL, we are resolving same by this 2nd container.
             ATI.Loyalty.Common.Container.Unity.CheckRegistered<IRepositoryHelper>(repository);
             services.AddHealthCheckers(addSqlHealthChecker: true, sqlConnectionString: conString);
-
+            services.AddGracefulShutdown();
             return services;
         }
 

@@ -36,7 +36,8 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="ATI.EAPI.Framework.Configuration.Client.Extensions" Version="8.0.0-9" />
-    <PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-151-Daily" />
+    <PackageReference Include="ATI.EAPI.Framework.Http.Extensions" Version="8.0.0-54-Daily" />
+    <PackageReference Include="ATI.Loyalty.API.Common" Version="1.0.0-195-Daily" />
     <PackageReference Include="CoreWCF.Http" Version="1.3.1" />
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="6.0.0" />
