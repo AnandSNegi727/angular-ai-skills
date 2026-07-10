@@ -125,7 +125,7 @@ export class MultiplierscreenComponent implements OnInit, OnChanges {
   multiplierplaintext: string = '';
   rewardTypeChangePopupModelConfig: IPopUpDialogData;
   shouldShowRewardTypeChangePopup: boolean = false;
-  currentSelectedRewardType = new FormControl('1');
+  currentSelectedRewardType = new FormControl(RewardRuleConstant.SELECTBUCKETEARNING);
   footerConfig: IFooter;
   multiplierValue = RewardRuleConstant.SELECTMULTIPLIER;
   periodicAwardValue = RewardRuleConstant.SELECTPERIODICAWARD;
