@@ -245,7 +245,7 @@ export class BucketearningComponent {
         ?.trim();
       this.Initialize(ratingTypeId);
     }
-    if (this.rewardRuleService.isEditOrCopyModeEnable()) {
+    if ((this.rewardRuleChangeBucketEarningData != undefined && this.rewardRuleChangeBucketEarningData != null) || this.rewardRuleService.isEditOrCopyModeEnable()) {
       this.editModeProcessInBucketEarningForm();
     }
   }

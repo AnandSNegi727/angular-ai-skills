@@ -25,6 +25,7 @@ export class RewardruleComponent {
   propertyProfiles: Observable<PropertySingle[]>;
   isUniverseValue: string = RewardRuleConstant.ISUNIVERSEPROPERTY;
   buildRulePermission: boolean;
+  isViewRewardRulePermission: boolean = false;
   steps = [
     { title: 'OVERVIEW & SCHEDULE', componentKey: 'rewardruleoverview' },
     { title: 'PLAYER ELIGIBILITY', componentKey: 'eligibility' },
@@ -73,6 +74,7 @@ export class RewardruleComponent {
 
   ngOnInit() {
     this.buildRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.BUILDRULES);
+    this.isViewRewardRulePermission = this.rewardruleHelper.isPermissionExist(Configuiconstant.VIEWREWARDRULES);
     if (this.isEditModeEnable()) {
       let ruleDetails: any;
       ruleDetails = JSON.parse(this.rewardRuleService.getRewardRuleEditDataFromSessionStorage([RewardRuleConstant.EDITMODE, RewardRuleConstant.COPY]));
@@ -131,9 +133,6 @@ export class RewardruleComponent {
 
       if (canNavigateImmediately) {
         this.navigateToStep(index);
-      }
-      else {
-        this.currentStep = index
       }
     }
     else {

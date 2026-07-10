@@ -133,7 +133,7 @@ export class RewardRuleEligibilityComponent {
             id: 'inputField',
             bgcolor: "gray",
             placeholder: '',
-            allowOnlyIntegers: true,
+            allowOnlyIntegers: false,
             suppressRequiredError: true,
           } as IInputFieldConfig;
           break;

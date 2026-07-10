@@ -92,7 +92,10 @@ export const RewardRuleConstant = {
   ONBLUR: 'BLUR',
   ONSELECT: 'SELECT',
   REDIRECTCONTEXT: 'redirectContext',
-  OPENSUMMARY: 'opensummary'
+  OPENSUMMARY: 'opensummary',
+  SELECTBUCKETEARNING: '1',
+  SELECTPERIODICAWARD: '2',
+  SELECTMULTIPLIER: '3'
 }
 
 export enum EnumRewardType{
