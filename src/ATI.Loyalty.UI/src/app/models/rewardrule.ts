@@ -34,8 +34,8 @@ export interface RewardRuleListRight {
   ruleId: number;
   ruleName: string;
   ruleStatus: string;
-  startDateTime: string;
-  endDateTime: string;
+  rewardRuleStartDateTime: string;
+  rewardRuleEndDateTime: string;
   properties: string[];
   propertyNames: string;
   state:string;
@@ -358,7 +358,7 @@ export interface PreviewRewardRuleSingle {
   playerEligibilities: PlayerEligibilityModel[];
   meetAnyRuleFormula: boolean;
   criterias: RuleCriteriaModel[];
-  rewards: RewardModel;
+  reward: RewardModel;
   isGroupAndRewardEarningRule: boolean;
 }
 

@@ -22,7 +22,7 @@ export const RewardRuleConstant = {
   SENDFORAPPROVAL: 'Send for Approval',
   GENERICERRORMESSAGE: 'Something went wrong.',
   RULESTATUSCOLFIELD: 'ruleStatus',
-  RULESTARTDATETIMECOLFIELD: 'startDateTime',
+  RULESTARTDATETIMECOLFIELD: 'rewardRuleStartDateTime',
   BULKACTIONTOOLTIPSHOWALLFILTER: 'Not Available Due To Show All filter',
   BULKACTIONTOOLTIPPERMISSION: 'Not Available Due To Permission',
   REWARDRULELISTSHEETNAME: 'Reward Rule Collection',
