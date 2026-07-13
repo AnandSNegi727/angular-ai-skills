@@ -234,6 +234,9 @@
   <data name="UniversalPromoBucketExits" xml:space="preserve">
     <value>Universal Promo Bucket already exists.</value>
   </data>
+  <data name="EGMRedeemableBucketAlreadyExistsMessage" xml:space="preserve">
+    <value>'{0}' is already marked Redeemable at EGM. Only one bucket can be Redeemable at EGM.</value>
+  </data>
   <data name="Asc" xml:space="preserve">
     <value>Asc</value>
   </data>
