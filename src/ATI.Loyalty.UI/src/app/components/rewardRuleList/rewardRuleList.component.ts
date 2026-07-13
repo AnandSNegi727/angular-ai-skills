@@ -84,8 +84,8 @@ export class RewardRuleListComponent implements OnInit {
   columnDefinition: ColumnDefinition[] = [
     { field: "ruleName", header: "Name", type: "link", width: "30%" },
     { field: "ruleStatus", header: "Status", type: "label", width: "10%" },
-    { field: "startDateTime", header: "Start Date/Time", type: "text", width: "15%" },
-    { field: "endDateTime", header: "End Date/Time", type: "text", width: "15%" },
+    { field: "rewardRuleStartDateTime", header: "Start Date/Time", type: "text", width: "15%" },
+    { field: "rewardRuleEndDateTime", header: "End Date/Time", type: "text", width: "15%" },
     { field: "propertyNames", header: "Property", type: "text", width: "15%" },
     { field: "action", header: "Action", type: "action", width: "10%" }
   ];
@@ -319,8 +319,8 @@ export class RewardRuleListComponent implements OnInit {
               this.paginationConfig.totalResults = this.tableData.length;
               this.paginationConfig.pageNumber = 1;
               this.tableData.forEach(item => {
-                item.startDateTime = this.datePipe.transform(item.startDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
-                item.endDateTime = this.datePipe.transform(item.endDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
+                item.rewardRuleStartDateTime = this.datePipe.transform(item.rewardRuleStartDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
+                item.rewardRuleEndDateTime = this.datePipe.transform(item.rewardRuleEndDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
                 item.propertyNames = this.setProperties(item.properties.join(", "));
                 item.label = item.ruleStatus;
                 item.state = this.rewardruleHelper.getRuleStateByStatus(item.ruleStatus);

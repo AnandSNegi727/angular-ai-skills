@@ -101,9 +101,9 @@
 
 
   <div class="form-section"
-       *ngIf="previewerewardruledata?.rewards?.periodicAward != null && previewerewardruledata?.rewards?.periodicAward != undefined">
+       *ngIf="previewerewardruledata?.reward?.periodicAward != null && previewerewardruledata?.reward?.periodicAward != undefined">
     <div class="section-previewtitle">Reward Type</div>
-    <div class="section-previewvalue">{{previewerewardruledata.rewards.rewardType}}</div>
+    <div class="section-previewvalue">{{previewerewardruledata.reward.rewardType}}</div>
     <div class="section-previewtitle"></div>
     <div class="section-previewvaluemultiplier" [innerHTML]="periodicAwardText">
     </div>
@@ -125,7 +125,7 @@
     <div class="section-previewvaluemultiplier" [innerHTML]="previewMultiplierData">
     </div>
 
-    <div *ngIf="isMultiplierTierEarningValid(previewerewardruledata.rewards.multiplier.multiplierTierEarning)"
+    <div *ngIf="isMultiplierTierEarningValid(previewerewardruledata.reward.multiplier.multiplierTierEarning)"
          class="section-previewtitlemultiplier">Max Base earning for each tier:</div>
     <div class="section-previewvaluemultiplier"
          *ngFor="let item of previewMultiplierTierData">

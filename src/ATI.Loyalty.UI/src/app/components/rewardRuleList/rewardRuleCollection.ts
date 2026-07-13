@@ -18,8 +18,8 @@ export class RewardRuleCollection extends Sheet{
       return this.CustomMap(datajson, (r1: any) => ({      
       Name: r1.ruleName,
       Status: r1.ruleStatus,
-      'Start Date/Time': r1.startDateTime,
-      'End Date/Time': r1.endDateTime,
+      'Start Date/Time': r1.rewardRuleStartDateTime,
+      'End Date/Time': r1.rewardRuleEndDateTime,
       Property: r1.properties.join(", ")
     }));
         

@@ -292,9 +292,9 @@ export class RewardRuleHelper {
   getBucketEarningRewardPlainText(tempData: PreviewRewardRuleSingle): string {
     if (tempData != null && tempData != undefined) {
       let plainText: string = '';
-      var bucketEarningrewardData: BucketEarningReward = tempData.rewards.bucketEarning;
+      var bucketEarningrewardData: BucketEarningReward = tempData.reward.bucketEarning;
       let ispointBucket: boolean = bucketEarningrewardData.currencySymbol === RewardRuleConstant.POINT ? true : false;
-      if (tempData.rewards.bucketEarning.rewardApplicationMethod === RewardRuleConstant.MULTIPLIED) {
+      if (tempData.reward.bucketEarning.rewardApplicationMethod === RewardRuleConstant.MULTIPLIED) {
         if (bucketEarningrewardData.excluding != undefined && bucketEarningrewardData.excluding.length > 0) {
           plainText = `Player earns <span class='bold-text'>${this.getMultipltext(ispointBucket)}</span> in the <span class='bold-text'>${bucketEarningrewardData.accountName}</span> Bucket equal to 
                                     <span class='bold-text'>${bucketEarningrewardData.earningValue}</span> <span class='bold-text'>${this.GetApplyText(bucketEarningrewardData.rewardApplicationMethod)}</span> 

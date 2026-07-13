@@ -450,7 +450,7 @@ export class RewardruleformComponent implements OnInit {
         return null;
       }
       if (!startControl.errors && !endControl.errors) {
-        if (startDate >= endDate) {
+        if (startDate > endDate) {
           return { endBeforeStart: true };
         }
       }
@@ -676,7 +676,7 @@ export class RewardruleformComponent implements OnInit {
     if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
       return null;
     }
-    if (startDate >= endDate) {
+    if (startDate > endDate) {
       return { dateRangeInvalid: true };
     }
     return null;
@@ -716,7 +716,7 @@ export class RewardruleformComponent implements OnInit {
     const [endHour, endMin] = end.split(':').map(Number);
     const startTotalMinutes = startHour * 60 + startMin;
     const endTotalMinutes = endHour * 60 + endMin;
-    if (startTotalMinutes >= endTotalMinutes) {
+    if (startTotalMinutes > endTotalMinutes) {
       return { timeRangeInvalid: true };
     }
     return null;
