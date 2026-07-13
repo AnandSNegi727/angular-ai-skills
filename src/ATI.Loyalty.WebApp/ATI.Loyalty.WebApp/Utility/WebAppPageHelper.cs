@@ -119,6 +119,17 @@ namespace ATI.Loyalty.WebApp.Utils
             return TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propertyId);
         }
 
+        /// <summary>
+        /// Gets Local Property Datetime offset
+        /// </summary>
+        /// <param name="propertyId"></param>
+        /// <returns></returns>
+        public static DateTimeOffset GetPropertyDateTimeOffset(long propertyId)
+        {
+            TimeZoneInfo propertyTimeZone = TimeZoneInfo.FindSystemTimeZoneById(TimeZoneHelper.Instance.GetTimeZoneByPropertyId(propertyId));
+            return TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, propertyTimeZone);
+        }
+
         public static string GetTimeSpan(double duration)
         {
             TimeSpan t = TimeSpan.FromSeconds(duration);

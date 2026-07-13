@@ -454,13 +454,13 @@ namespace ATI.Loyalty.WebApp
             try
             {
                 if (!isClearList && !IsValidatePlayer()) { return; }
-                DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[CommonShared.GlobalConstants.DEFAULTPROP]));
+                DateTimeOffset currentPropertyDateTimeOffset = WebAppPageHelper.GetPropertyDateTimeOffset(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
                 string errorMessage;
                 var patron = new Patron()
                 {
                     GroupMasterID = GroupMasterId,
                     UniversalPlayerID = txtPlayer.Text.Trim(),
-                    AddedDTO = currentPropertyDateTime,
+                    AddedDTO = currentPropertyDateTimeOffset,
                     IsRedeemer = chkRedeemer.Checked,
                     IsEarner = chkEarner.Checked,
                     IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE
@@ -470,18 +470,18 @@ namespace ATI.Loyalty.WebApp
                 {
                     var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, String.Empty, out errorMessage);
                     ShowActionMessage(result, CLEAR, errorMessage);
-                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTime.Date)
+                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTimeOffset.Date)
                     {
-                        GroupBenefitsAssignRemove(currentPropertyDateTime, String.Empty, true);
+                        GroupBenefitsAssignRemove(currentPropertyDateTimeOffset.DateTime, String.Empty, true);
                     }
                 }
                 else if (isRemove && !isClearList)
                 {
                     var result = ApiHelper.RestApiAccess.DeletePlayerFromGroup(GroupMasterId, patron.UniversalPlayerID, out errorMessage);
                     ShowActionMessage(result, REMOVE, errorMessage);
-                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTime.Date)
+                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTimeOffset.Date)
                     {
-                        GroupBenefitsAssignRemove(currentPropertyDateTime, patron.UniversalPlayerID, true);
+                        GroupBenefitsAssignRemove(currentPropertyDateTimeOffset.DateTime, patron.UniversalPlayerID, true);
                     }
                 }
                 else
@@ -491,9 +491,9 @@ namespace ATI.Loyalty.WebApp
                     ShowActionMessage(result, ADD, errorMessage);
                     #region Assign Benefits To Player
 
-                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTime.Date)
+                    if (GroupStartDate != null && string.IsNullOrEmpty(errorMessage) && GroupStartDate.HasValue && GroupStartDate.Value.Date <= currentPropertyDateTimeOffset.Date)
                     {
-                        GroupBenefitsAssignRemove(currentPropertyDateTime, patron.UniversalPlayerID, false);
+                        GroupBenefitsAssignRemove(currentPropertyDateTimeOffset.DateTime, patron.UniversalPlayerID, false);
                     }
                     #endregion
                 }
@@ -800,7 +800,7 @@ namespace ATI.Loyalty.WebApp
 
         private IEnumerable<Patron> GetRequestBodyToAddPlayer(List<GroupPlayer> players)
         {
-            DateTime currentPropertyDateTime = WebAppPageHelper.GetPropertyDateTime(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
+            DateTimeOffset currentPropertyDateTimeOffset = WebAppPageHelper.GetPropertyDateTimeOffset(Convert.ToInt64(Session[GlobalConstants.DEFAULTPROP]));
             var apiRequestBody = new List<Patron>();
             try
             {
@@ -812,7 +812,7 @@ namespace ATI.Loyalty.WebApp
                     patron.IsEarner = player.Earner != null && player.Earner.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
                     patron.IsRedeemer = player.Redeemer != null && player.Redeemer.Equals(YES, StringComparison.InvariantCultureIgnoreCase);
                     patron.IsDapOverrideGranted = _objGroupPermission.DAPOVERRIDE;
-                    patron.AddedDTO = currentPropertyDateTime;
+                    patron.AddedDTO = currentPropertyDateTimeOffset;
                     apiRequestBody.Add(patron);
                 }
             }
