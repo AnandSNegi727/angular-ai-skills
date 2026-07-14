@@ -1161,15 +1161,17 @@ namespace ATI.Loyalty.WebApp
             if (IsRequiredText(txtEBucketName, "Bucket Name")) return false;
             if (IsRequiredText(txtEarningStartDate, "Earning Start Date")) return false;
             if (IsRequiredText(txtRedemptionStartDate, "Redemption Start Date")) return false;
+
             //Gives validation message if, already any bucket is marked as redeemable
             if (chkRdmableAtEGM.Checked)
             {
+                var currentDefaultPropertyTime = GetCurrentPropertyTime();
                 long currentBucketId = BucketInfoViewState?.ID ?? 0;
                 var existingEgmBucket = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true)
                     .FirstOrDefault(x => x.IsRedeemableAtEGM
                                       && !x.IsFreeplay
                                       && x.IsActive
-                                      && (x.RedeemEndDateTime == null || x.RedeemEndDateTime > DateTimeOffset.Now)
+                                      && (x.RedeemEndDateTime == null || x.RedeemEndDateTime > currentDefaultPropertyTime)
                                       && x.ID != currentBucketId);
                 if (existingEgmBucket != null)
                 {
@@ -1643,10 +1645,15 @@ namespace ATI.Loyalty.WebApp
             }
         }
 
-        private string GetStatus(Ati.Buckets.Models.BO.BucketStore.BucketInfo ebucket)
+        private DateTime GetCurrentPropertyTime()
         {
             long propID = Convert.ToInt64(Session["DefaultProp"]);
-            var currentDefaultPropertyTime = TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+            return TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
+        }
+
+        private string GetStatus(Ati.Buckets.Models.BO.BucketStore.BucketInfo ebucket)
+        {
+            var currentDefaultPropertyTime = GetCurrentPropertyTime();
 
             if (!ebucket.IsActive)
             {
