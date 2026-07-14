@@ -20,11 +20,13 @@
   box-sizing: border-box !important;
   border-radius: 8px !important;
 }
-
-  #custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline {
-    border: 1px solid #B0BEC5;
-    border-radius: 8px !important;
-  }
+#custom-date-field .mat-mdc-icon-button{
+    cursor:auto !important;
+}
+#custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline {
+  border: 1px solid #B0BEC5;
+  border-radius: 8px !important;
+}
 
 #custom-date-field.invalid-border .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline {
   border: 1px solid #EF0000;
@@ -48,9 +50,9 @@
 }
 
 #custom-date-field .at-inputfield .mat-mdc-form-field .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-icon-suffix {
-  order: 3;
-  padding: 0px 0px 10px 0px !important;
-  height: 38px;
+  padding: 9px 0px 0px 0px !important;
+  display: flex !important;
+  align-items: center !important;
 }
 
 .at-container-fluid.at-shell.with-nav .app-container .main-content.viewport-height {
@@ -562,3 +564,34 @@ app-bucketearning .columncustomformula {
 .calendar-header .navigation-buttons mat-icon {
   box-sizing: initial !important;
 }
+#custom-search-bar .mat-mdc-form-field-icon-suffix {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+#custom-search-bar .suffix-icon {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+  #custom-search-bar .suffix-icon .mat-icon {
+    width: 16px !important;
+    height: 16px !important;
+    font-size: 16px !important;
+    line-height: 16px !important;
+  }
+
+    #custom-search-bar .suffix-icon .mat-icon svg {
+      width: 16px !important;
+      height: 16px !important;
+    }
+    .mat-icon {
+        cursor:pointer !important
+     }
