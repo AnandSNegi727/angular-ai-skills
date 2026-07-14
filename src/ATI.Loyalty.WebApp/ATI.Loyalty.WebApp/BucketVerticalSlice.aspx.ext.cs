@@ -1161,6 +1161,22 @@ namespace ATI.Loyalty.WebApp
             if (IsRequiredText(txtEBucketName, "Bucket Name")) return false;
             if (IsRequiredText(txtEarningStartDate, "Earning Start Date")) return false;
             if (IsRequiredText(txtRedemptionStartDate, "Redemption Start Date")) return false;
+            //Gives validation message if, already any bucket is marked as redeemable
+            if (chkRdmableAtEGM.Checked)
+            {
+                long currentBucketId = BucketInfoViewState?.ID ?? 0;
+                var existingEgmBucket = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true)
+                    .FirstOrDefault(x => x.IsRedeemableAtEGM
+                                      && x.IsActive
+                                      && (x.RedeemEndDateTime == null || x.RedeemEndDateTime > DateTimeOffset.Now)
+                                      && x.ID != currentBucketId);
+                if (existingEgmBucket != null)
+                {
+                    lblEBMessage.Text = string.Format(Localize("EGMRedeemableBucketAlreadyExistsMessage"), existingEgmBucket.Name);
+                    lblEBMessage.ForeColor = System.Drawing.Color.Red;
+                    return false;
+                }
+            }
 
             //Seeded Bucket Tier Cases
             if (txtEBucketName.Text.Trim().Equals(AppConstants.SeededBucket_TierPoints, StringComparison.InvariantCultureIgnoreCase))
