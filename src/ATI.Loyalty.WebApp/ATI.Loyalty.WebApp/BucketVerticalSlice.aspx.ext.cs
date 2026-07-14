@@ -1167,6 +1167,7 @@ namespace ATI.Loyalty.WebApp
                 long currentBucketId = BucketInfoViewState?.ID ?? 0;
                 var existingEgmBucket = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true)
                     .FirstOrDefault(x => x.IsRedeemableAtEGM
+                                      && !x.IsFreeplay
                                       && x.IsActive
                                       && (x.RedeemEndDateTime == null || x.RedeemEndDateTime > DateTimeOffset.Now)
                                       && x.ID != currentBucketId);
