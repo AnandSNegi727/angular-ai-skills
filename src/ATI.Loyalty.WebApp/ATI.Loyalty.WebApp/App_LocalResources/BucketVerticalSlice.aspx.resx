@@ -235,7 +235,7 @@
     <value>Universal Promo Bucket already exists.</value>
   </data>
   <data name="EGMRedeemableBucketAlreadyExistsMessage" xml:space="preserve">
-    <value>'{0}' is already marked Redeemable at EGM. Only one bucket can be Redeemable at EGM.</value>
+    <value>Only one bucket can be configured as Redeemable at EGM. Disable the currently configured Redeemable at EGM bucket before enabling this option for another bucket.</value>
   </data>
   <data name="Asc" xml:space="preserve">
     <value>Asc</value>
@@ -476,17 +476,17 @@
   </data>
   <data name="IncorrectMaxBalance" xml:space="preserve">
     <value>Max Earn Per Day cannot be greater than Max Balance</value>
-    </data>
-    <data name="ConversionValidationMessage" xml:space="preserve">
+  </data>
+  <data name="ConversionValidationMessage" xml:space="preserve">
     <value>Conversion Rate (Currency and amount) is required</value>
   </data>
-    <data name="ConversionValueValidationMessage" xml:space="preserve">
+  <data name="ConversionValueValidationMessage" xml:space="preserve">
     <value>Value should be between {0} and {1}</value>
   </data>
-    <data name="AmtToolTip" xml:space="preserve">
+  <data name="AmtToolTip" xml:space="preserve">
     <value>Amount</value>
   </data>
-    <data name="ConversionRateRange" xml:space="preserve">
+  <data name="ConversionRateRange" xml:space="preserve">
     <value>Conv. Rate should be within 0.00001 to 100000 range</value>
   </data>
 </root>
