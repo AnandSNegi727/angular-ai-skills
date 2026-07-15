@@ -310,14 +310,13 @@ export class RewardRuleListComponent implements OnInit {
           next: (response: any) => {
             this.tableData = response?.result?.single[0]?.right;
             if (this.tableData.length == 0) {
+              this.updatePaginationConfig(0);
               this.blankmessage = RewardRuleConstant.NODATAFOUNDMESSAGE
               this.isExportActionDisable = true;
               this.isBulkActionDisable = true;
             }
             else {
               this.checkRewardRuleStatusSame(this.tableData);
-              this.paginationConfig.totalResults = this.tableData.length;
-              this.paginationConfig.pageNumber = 1;
               this.tableData.forEach(item => {
                 item.rewardRuleStartDateTime = this.datePipe.transform(item.rewardRuleStartDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
                 item.rewardRuleEndDateTime = this.datePipe.transform(item.rewardRuleEndDateTime, RewardRuleConstant.DATETIMEFORMAT) ?? "";
@@ -337,6 +336,7 @@ export class RewardRuleListComponent implements OnInit {
                 finalData = this.rewardruleHelper.take(this.tableDataorignal, RewardRuleConstant.DEFAULTPAGESIZEVALUE);
               }
               this.tableData = finalData;
+              this.updatePaginationConfig(this.tableDataorignal.length);
               this.isloadingData = false;
               this.isExportActionDisable = false;             
               if (this.rewardRuleData != undefined && this.rewardRuleData != null && this.rewardRuleData != '') {
@@ -359,6 +359,20 @@ export class RewardRuleListComponent implements OnInit {
           }
         });
       }
+    }
+  }
+
+  updatePaginationConfig(NoOfRecords:number = 0) {
+    if (NoOfRecords > 0) {
+      this.paginationConfig.totalResults = NoOfRecords;
+      this.paginationConfig.pageNumber = 1;
+      this.paginationConfig.previousButtonDisabled = false;
+      this.paginationConfig.nextButtonDisabled = false;
+    } else {
+      this.paginationConfig.totalResults = 0;
+      this.paginationConfig.pageNumber = 0;
+      this.paginationConfig.previousButtonDisabled = true;
+      this.paginationConfig.nextButtonDisabled = true;
     }
   }
   setProperties(value: string) {
