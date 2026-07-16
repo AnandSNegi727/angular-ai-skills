@@ -1515,7 +1515,7 @@ namespace ATI.Loyalty.WebApp
         {
             try
             {
-                BucketInfoViewState = BucketApiHandler.ApiAccess.GetBucketById(extBucketId);
+                BucketInfoViewState = BucketApiHandler.ApiAccess.GetBucketById(extBucketId, true);
                 btnCopyEBucket.Visible = true;
                 btnCopyEBucket.Enabled = true;
                 btnSaveEBucket.Enabled = false;
