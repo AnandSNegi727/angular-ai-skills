@@ -410,6 +410,9 @@ export class BucketearningComponent {
           this.variableValueControl?.setValidators([Validators.required]);
           if (!editMode)
             this.variableValueControl?.reset();
+          this.variableValueControl?.markAsPristine();
+          this.variableValueControl?.markAsUntouched();
+
           this.variableValueControl?.updateValueAndValidity();
         }
         else {
@@ -451,6 +454,8 @@ export class BucketearningComponent {
           this.variableValueControl?.setValidators([Validators.required, this.minValueValidator(0)]);
           if (!editMode)
             this.variableValueControl?.reset();
+          this.variableValueControl?.markAsPristine();
+          this.variableValueControl?.markAsUntouched();
           this.variableValueControl?.updateValueAndValidity();
         }
 
@@ -462,6 +467,8 @@ export class BucketearningComponent {
           this.variableValueControl?.setValidators([Validators.required, this.minValueValidator(0)]);
           if (!editMode)
             this.variableValueControl?.reset();
+          this.variableValueControl?.markAsPristine();
+          this.variableValueControl?.markAsUntouched();
           this.variableValueControl?.updateValueAndValidity();
         }
         else {
