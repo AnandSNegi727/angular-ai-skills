@@ -458,6 +458,7 @@ export class RewardRuleListComponent implements OnInit {
     if (paginationeventdetails.type === PAGINATION_EVENTS.DROPDOWN_CHANGE) {
       let renderData = this.rewardruleHelper.take(this.tableDataorignal, paginationeventdetails.data.pageSize);
       this.tableData = renderData;
+      this.updatePaginationConfig(this.tableDataorignal?.length);
     }
     else if (paginationeventdetails.data.pageNumber == 1) {
       let finalData = this.rewardruleHelper.take(this.tableDataorignal, paginationeventdetails.data.pageSize);

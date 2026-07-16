@@ -461,6 +461,26 @@ app-bucketearning .columncustomformula {
 #custom-accordion .at-accordion.at-simple-accordion > .mat-accordion > .mat-expansion-panel > .mat-expansion-panel-header {
   padding: 0px 0px 0px 0px !important;
 }
+#custom-accordion .mat-expansion-panel-header {
+  display: flex !important;
+  align-items: center !important;
+}
+
+#custom-accordion .mat-expansion-indicator {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: static !important;
+  top: unset !important;
+  margin-top: 0 !important;
+}
+
+
+#custom-accordion .mat-content {
+  align-items: center !important;
+}
+
+
 #custom-dropdown .mat-mdc-select-value-text, .mat-mdc-select-min-line {
   line-height: normal !important;
 }
