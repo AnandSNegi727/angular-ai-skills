@@ -1409,6 +1409,7 @@ namespace ATI.Loyalty.WebApp
                 txtMaxNegativeBalance.Enabled = false;
             }
             EnableBuckets();
+            ApplyEgmRedeemableAvailability();
         }
 
         private BucketInfo SetExtendedBucketModel()
@@ -1651,6 +1652,35 @@ namespace ATI.Loyalty.WebApp
             return TimeZoneHelper.Instance.ConvertedPropertyDateTimeByPropertyId(DateTime.Now, propID);
         }
 
+        private void ApplyEgmRedeemableAvailability()
+        {
+            
+            if (IsCopySave)
+            {
+                return;
+            }
+
+            if (!chkRdmableAtEGM.Enabled || chkRdmableAtEGM.Checked)
+            {
+                return;
+            }
+
+            long currentBucketId = BucketInfoViewState?.ID ?? 0;
+            var currentDefaultPropertyTime = GetCurrentPropertyTime();
+            bool anotherEgmBucketExists = BucketApiHandler.ApiAccess.GetAllExtendedBuckets(true)
+                .Any(x => x.IsRedeemableAtEGM
+                       && !x.IsFreeplay
+                       && x.IsActive
+                       && (x.RedeemEndDateTime == null || x.RedeemEndDateTime > currentDefaultPropertyTime)
+                       && x.ID != currentBucketId);
+
+            if (anotherEgmBucketExists)
+            {
+                chkRdmableAtEGM.Checked = false;
+                chkRdmableAtEGM.Enabled = false;
+            }
+        }
+
         private string GetStatus(Ati.Buckets.Models.BO.BucketStore.BucketInfo ebucket)
         {
             var currentDefaultPropertyTime = GetCurrentPropertyTime();
@@ -1777,6 +1807,7 @@ namespace ATI.Loyalty.WebApp
             {
                 TransactionConsolidatedExistOnBuckets(ebucket.IsTransactionExists, BucketInfoViewState.BucketViewInfos.Any(x => x.IsConsolidatedBucketView));
             }
+            ApplyEgmRedeemableAvailability();
         }
 
         private void TransactionConsolidatedExistOnBuckets(bool isTransactionDone, bool bucketIsPartOFConsolidatedBV)
