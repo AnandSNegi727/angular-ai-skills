@@ -1,0 +1,4 @@
+interface:
+  display_name: "Angular Unit Test Generator"
+  short_description: "Generate Angular 18+ Jasmine unit tests"
+  default_prompt: "Use $automatic-angular-ut-generator to add coverage-focused Jasmine tests for this Angular 18+ project."
