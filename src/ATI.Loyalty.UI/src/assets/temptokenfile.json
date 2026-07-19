@@ -1,5 +1,5 @@
 {
   "singlednsname": "https://olty-dev16-rhel.dev.local",
-  "WEBAPP_URL": "http://localhost:52000",
+  "WEBAPP_URL":  "http://localhost:52000",
   "propertyCode": "PS"
 }
