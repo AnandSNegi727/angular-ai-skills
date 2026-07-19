@@ -218,61 +218,25 @@ describe('RewardRuleEligibilityComponent', () => {
     expect(mockAuthService.signout).toHaveBeenCalled();
   }));
 
-  describe('searchDropdownItems', () => {
+  describe('onSearch', () => {
     beforeEach(() => {
-      component.groupedEligibilityDetails = [
-        {
-          displayName: 'Gender',
-          controls: [
-            {
-              controlName: 'gender',
-              config: {
-                list: [
-                  { UniqueID: 'M', Value: 'Male' },
-                  { UniqueID: 'F', Value: 'Female' }
-                ]
-              },
-              controlType: 'DropDown'
-            }
-          ]
-        }
+      component.eligibilityWithUniqueDisplayNames = [
+        { category: { id: 1, title: 'Profile' }, uniqueDisplayNames: [{ label: 'Gender', isChecked: false }, { label: 'Age', isChecked: false }] }
       ];
     });
-    it('should reset list if search text is empty', () => {
-      component.groupedEligibilityDetails[0].controls[0].config.list = [];
-      component.searchDropdownItems({ data: '  ' }, 'gender');
-      expect(component.groupedEligibilityDetails[0].controls[0].config.list.length).toBe(2);
+
+    it('restores all categories for blank search text', () => {
+      component.onSearch({ data: '  ' });
+      expect(component.filteredCategories).toEqual(component.eligibilityWithUniqueDisplayNames);
     });
 
-    it('should filter list by search text ignoring case', () => {
-      component.groupedEligibilityDetails = [
-        {
-          controls: [
-            {
-              config: {
-                list: [
-                  { Value: 'Male' },
-                  { Value: 'Female' },
-                  { Value: 'Other' }
-                ]
-              }
-            }
-          ]
-        }
-      ];
-      component.searchDropdownItems({ data: 'male' }, 'gender');
-      const list = component.groupedEligibilityDetails[0].controls[0].config.list;
-      expect(list.length).toBe(1);
-      expect(list[0].Value.toLowerCase()).toBe('male');
-    });
-
-
-    it('should return early if control not found', () => {
-      expect(() => component.searchDropdownItems({ data: 'test' }, 'nonexistent')).not.toThrow();
+    it('filters category display names case-insensitively', () => {
+      component.onSearch({ data: 'gender' });
+      expect(component.filteredCategories).toEqual([
+        { category: { id: 1, title: 'Profile' }, uniqueDisplayNames: [{ label: 'Gender', isChecked: false }] }
+      ]);
     });
   });
-
-
   describe('removeDisplayName', () => {
     it('should remove displayName from selections and uncheck uniqueDisplayNames', () => {
       const label = 'Age';

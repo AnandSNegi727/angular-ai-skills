@@ -32,7 +32,7 @@ module.exports = function (config) {
       dir : 'coverage/',
       file : 'cobertura-coverage.xml'
     },
-    reporters: ['progress', 'kjhtml', 'junit'],
+    reporters: ['progress', 'kjhtml', 'junit', 'coverage-istanbul'],
     junitReporter: {
       outputDir: "testResults",
       outputFile: "test-results.xml"
