@@ -45,7 +45,8 @@ const fullMockRewardRule: RewardRule = {
   },
   extensions: [],
   ruleStatus: 'Draft',
-  RewardType: 'PeriodicAward'
+  RewardType: 'PeriodicAward',
+  isGroupAndRewardEarningRule: false
 };
 
 const mockRewardRuleService = {
@@ -113,7 +114,8 @@ describe('PeriodicAwardComponent', () => {
       },
       extensions: [],
       ruleStatus: 'Draft',
-      RewardType: 'PeriodicAward'
+      RewardType: 'PeriodicAward',
+  isGroupAndRewardEarningRule: false
     };
 
     fixture.detectChanges();
@@ -246,7 +248,7 @@ describe('PeriodicAwardComponent', () => {
         }
       } as RewardRule;
       component.bucketTypeList = [{ label: 'Main Bucket', value: 'main_bucket' }];
-      component.bucketTypeMasterList = [
+      component.bucketTypeList = [
         { bucketViewDisplayName: 'Main Bucket', accountType: 'Money' }
       ];
       return true;
@@ -261,11 +263,11 @@ describe('PeriodicAwardComponent', () => {
   });
 
   it('should set prefixText based on accountType', () => {
-    component.bucketTypeMasterList = [
+    component.bucketTypeList = [
       { accountName: 'main_bucket', accountType: 'Money', currencySymbol: '$' }
     ];
     component.amountConfig = { prefixText: '' } as any;
-    component.setCurrencySymbol({ data: { value: 'main_bucket' } });
+    component.setCurrencySymbol({ type: 'SELECT', data: { value: 'main_bucket' } });
     expect(component.amountConfig.prefixText).toBe('$');
   });
 
@@ -279,15 +281,13 @@ describe('PeriodicAwardComponent', () => {
     expect(result).toEqual({ maxCountInvalid: true });
   });
 
-  it('should filter dropdown items and validate control value', () => {
+  it('validates account labels against the current bucket list', () => {
     component.bucketTypeList = [
       { label: 'Main Bucket', value: 'main_bucket' },
       { label: 'Bonus Bucket', value: 'bonus_bucket' }
     ];
-    component.bucketTypeConfig = { list: [] } as any;
-    const control = new FormBuilder().control('main_bucket');
-    component.searchDropdownItems({ data: 'main' }, control);
-    expect(component.bucketTypeConfig.list?.length).toBeGreaterThan(0);
+    expect(component.validateLabelsAgainstList('Main Bucket', component.bucketTypeList)).toBeTrue();
+    expect(component.validateLabelsAgainstList('Unknown Bucket', component.bucketTypeList)).toBeFalse();
   });
 
   it('should return true if form or controls are dirty/invalid', () => {

@@ -1,5 +1,5 @@
 /* tslint:disable:no-unused-variable */
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ATFooterModule } from '@aristocrat/components/organisms/shell/footer';
 
 import { PermissiondeniedComponent } from './permissiondenied.component';
@@ -14,7 +14,7 @@ describe('PermissiondeniedComponent', () => {
   let component: PermissiondeniedComponent;
   let fixture: ComponentFixture<PermissiondeniedComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         MatIconModule,
